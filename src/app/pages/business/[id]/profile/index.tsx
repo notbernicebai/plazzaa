@@ -1,0 +1,389 @@
+import {
+  ArrowLeftRightIcon,
+  BanknoteIcon,
+  CreditCardIcon,
+  LandmarkIcon,
+  MapPinIcon,
+  PhoneIcon,
+  StarIcon,
+  type LucideIcon,
+} from "lucide-react"
+import { useLocation, useParams, Link as LinkWouter } from "wouter"
+import { Tabs } from "@base-ui-components/react/tabs"
+
+import type { Business as B } from "@/features/business/types"
+
+import * as RemoteData from "@/lib/remote-data"
+import { PathParameterError } from "@/lib/errors/ui"
+
+import { useBusinesses } from "@/features/business/stores"
+
+import { Topbar } from "@/components/topbar"
+import * as Scroll from "@/components/scroll"
+
+import {
+  Menu as TabMenu,
+  Skeleton as SkeletonTabMenu,
+} from "@/features/menu/components"
+
+import { ICONS } from "@/config"
+import { useMenu } from "@/features/menu/stores"
+import type { ReactNode } from "react"
+
+export function Business() {
+  const { id, tab } = useParams()
+
+  if (id === undefined) {
+    const tag = "missing"
+    const details = { tag } as const
+    const parameter = "id"
+    const schema = "/business/:id/profile/:tab"
+    throw new PathParameterError(parameter, schema, details)
+  }
+
+  if (tab === undefined) {
+    const tag = "missing"
+    const details = { tag } as const
+    const parameter = "tab"
+    const schema = "/business/:id/profile/:tab"
+    throw new PathParameterError(parameter, schema, details)
+  }
+
+  if (!isBusinessTab(tab)) {
+    const value = tab
+    const tag = "invalid"
+    const details = { tag, value } as const
+    const parameter = "tab"
+    const schema = "/business/:id/profile/:tab"
+    throw new PathParameterError(parameter, schema, details)
+  }
+
+  const remoteDataMenu = useMenu(id)
+  const remoteDataBusiness = useBusinesses()
+
+  const business = RemoteData.map(remoteDataBusiness, (businesses) => {
+    const business = businesses.find((b) => b.id === id)
+
+    if (business === undefined) {
+      const message = `[business]: not found ${id}`
+      throw new Error(message)
+    }
+
+    return business
+  })
+
+  return (
+    <section className="min-h-screen flex flex-col">
+      <Scroll.Auto.Top />
+      <Scroll.Button.Top />
+
+      <Topbar />
+
+      <div className="flex flex-col gap-4">
+        {RemoteData.fold3Unsafe(business, {
+          onNone: (): ReactNode => <SkeletonHero />,
+          onSuccess: (business): ReactNode => <Hero business={business} />,
+        })}
+      </div>
+
+      <div className="h-4" />
+
+      <BusinessTabs tab={tab} id={id}>
+        <Tabs.Panel value="home" className="contents">
+          {RemoteData.fold3Unsafe(business, {
+            onNone: (): ReactNode => <SkeletonTabHome />,
+            onSuccess: (business): ReactNode => <TabHome business={business} />,
+          })}
+        </Tabs.Panel>
+
+        <Tabs.Panel value="menu" className="contents">
+          {RemoteData.fold3Unsafe(remoteDataMenu, {
+            onNone: (): ReactNode => <SkeletonTabMenu />,
+            onSuccess: (menu): ReactNode => <TabMenu menu={menu} />,
+          })}
+        </Tabs.Panel>
+      </BusinessTabs>
+    </section>
+  )
+}
+
+function SkeletonHero() {
+  return (
+    <section className="flex flex-col gap-2 px-6">
+      <div className="h-62 rounded-xl grow-1 bg-neutral-100 border-1 border-neutral-200 animate-pulse" />
+
+      <div />
+      <div />
+
+      <div className="flex flex-col gap-4">
+        <div className="flex justify-between items-start gap-2">
+          <div className="h-7 w-50 bg-neutral-100 border-1 border-neutral-200 animate-pulse rounded-md" />
+          <div className="flex gap-2 items-center justify-start pt-1.5">
+            <ul className="flex gap-1">
+              {[0, 1, 2, 3, 4].map((_, index) => (
+                <li key={index}>
+                  <StarIcon
+                    key={index}
+                    className="stroke-neutral-200 fill-neutral-100 size-4 animate-pulse"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="grow-1 flex flex-row">
+          <li className="w-full flex flex-row gap-2 items-start">
+            <MapPinIcon className="shrink-0 text-neutral-400 size-5 pt-1" />
+            <div className="grow flex flex-col gap-1">
+              <div className="w-full h-5 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+              <div className="w-40 h-5 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+            </div>
+          </li>
+        </div>
+
+        <ul className="flex flex-row item-center gap-2">
+          {["CARD", "CASH", "TRANSFER"].map((_) => {
+            return (
+              <div
+                key={_}
+                className="bg-neutral-100 border-1 border-neutral-200 rounded-md flex flex-row gap-2 items-center p-1 px-2 animate-pulse"
+              >
+                <LandmarkIcon className="text-transparent size-4" />
+                <span className="font-sora text-xs font-semibold text-transparent">
+                  {_}
+                </span>
+              </div>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+type HeroProps = { business: B }
+function Hero({ business }: HeroProps) {
+  const Icon = ICONS[business.category] ?? ICONS.default
+
+  return (
+    <section className="flex flex-col gap-2 px-6">
+      <div className="h-62 rounded-xl grow-1 bg-neutral-50 relative">
+        <img
+          src={business.logo}
+          alt={`cover photo of ${business.name}`}
+          className="object-cover w-full h-full rounded-xl border-1 border-neutral-300 -z-10"
+        />
+        <LinkWouter
+          href={`/discover/categories/${business.category}`}
+          className="contents"
+        >
+          <div className="absolute bottom-0 right-0 p-2">
+            <div className="w-min flex gap-2 items-center p-2 bg-white/10 backdrop-blur-sm rounded-lg">
+              <Icon className="text-white size-4" />
+              <div className="capitalize font-sora text-xs text-white font-semibold">
+                {business.category}
+              </div>
+            </div>
+          </div>
+        </LinkWouter>
+      </div>
+
+      <div />
+      <div />
+
+      <div className="flex flex-col gap-4">
+        <header className="flex justify-between items-start gap-2">
+          <h1 className="font-sora text-xl text-neutral-700 font-bold">
+            {business.name}
+          </h1>
+          <div className="flex gap-2 items-center justify-start pt-1.5">
+            <ul className="flex gap-1">
+              {[0, 1, 2, 3, 4].map((index) => (
+                <li key={index}>
+                  <StarIcon
+                    className={
+                      index + 1 <= Math.round(business.rating)
+                        ? "text-secondary fill-secondary size-4"
+                        : "text-neutral-200 fill-neutral-200 size-4"
+                    }
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </header>
+
+        <ul className="flex flex-col gap-2">
+          <li className="flex flex-row gap-2 items-start">
+            <MapPinIcon className="shrink-0 text-neutral-400 size-5 pt-1" />
+            <span className="font-sora text-sm text-neutral-400 line-clamp-2">
+              {business.street} {business.town}
+            </span>
+          </li>
+        </ul>
+
+        <ul className="flex flex-row item-center gap-2">
+          {business.payments.map((method) => {
+            const ICONS: Readonly<Record<string, LucideIcon>> = {
+              CARD: CreditCardIcon,
+              CASH: BanknoteIcon,
+              TRANSFER: ArrowLeftRightIcon,
+              default: LandmarkIcon,
+            }
+
+            const Icon = ICONS[method] ?? ICONS.default
+
+            return (
+              <li key={method}>
+                <div className="bg-neutral-50 border-1 border-neutral-100 rounded-md flex flex-row gap-2 items-center p-1 px-2">
+                  <Icon className="text-neutral-400 size-4" />
+                  <span className="font-sora text-xs font-medium text-neutral-400">
+                    {method}
+                  </span>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+type BusinessTab = "home" | "menu"
+
+function isBusinessTab(tab: unknown): tab is BusinessTab {
+  const isHome = tab === "home"
+  const isMenu = tab === "menu"
+  return isHome || isMenu
+}
+
+type BusinessTabsProp = { id: string; tab: BusinessTab }
+function BusinessTabs({
+  id,
+  children,
+  tab,
+}: React.PropsWithChildren<BusinessTabsProp>) {
+  const [_, setLocation] = useLocation()
+  return (
+    <section className="grow flex flex-col">
+      <Tabs.Root
+        value={tab}
+        onValueChange={(tab) => {
+          const replace = true
+          const path = `/business/${id}/profile/${tab}`
+          setLocation(path, { replace })
+        }}
+        className="contents"
+      >
+        <Tabs.List className="px-6 py-4 border-b-1 border-neutral-100 flex justify-start gap-12">
+          <Tabs.Tab
+            value="home"
+            className={`font-sora text-neutral-400 text-sm ${tab === "home" && "font-semibold text-neutral-700"}`}
+          >
+            Home
+          </Tabs.Tab>
+
+          <Tabs.Tab
+            value="menu"
+            className={`font-sora text-neutral-400 text-sm ${tab === "menu" && "font-semibold text-neutral-700"}`}
+          >
+            Menu
+          </Tabs.Tab>
+        </Tabs.List>
+
+        <div className="flex flex-col grow">{children}</div>
+      </Tabs.Root>
+    </section>
+  )
+}
+
+function SkeletonTabHome() {
+  return (
+    <section className="px-8 py-6 flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium">About Us</h2>
+        </div>
+
+        <div className="flex flex-col gap-1.5">
+          <div className="w-full h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+          <div className="w-full h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+          <div className="w-1/2 h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium">
+            Contact Information
+          </h2>
+          <p className="font-sora text-neutral-400 text-xs">
+            Get in touch or connect with us online
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-row gap-4 items-center">
+            <div className="bg-primary/10 rounded-xl p-3">
+              <PhoneIcon className="text-primary size-4" />
+            </div>
+            <div className="flex flex-col gap-1 grow-1">
+              <span className="font-sora text-sm font-medium text-neutral-700">
+                Phone
+              </span>
+              <span className="font-sora text-neutral-400 text-xs">
+                sitnrsitnrs
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+type TabHomeProps = { business: B }
+function TabHome({ business }: TabHomeProps) {
+  return (
+    <section className="px-8 py-6 flex flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium ">About Us</h2>
+        </div>
+
+        <p className="font-sora text-neutral-500 text-sm">
+          {business.description}
+        </p>
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium">
+            Contact Information
+          </h2>
+          <p className="font-sora text-neutral-400 text-xs">
+            Get in touch or connect with us online
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          <div className="flex flex-row gap-4 items-center">
+            <div className="bg-primary/10 rounded-xl p-3">
+              <PhoneIcon className="text-primary size-4" />
+            </div>
+            <div className="flex flex-col gap-1 grow-1">
+              <span className="font-sora text-sm font-medium text-neutral-700">
+                Phone
+              </span>
+              <span className="font-sora text-neutral-400 text-xs">
+                {business.telephone}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

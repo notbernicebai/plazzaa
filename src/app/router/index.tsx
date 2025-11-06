@@ -1,0 +1,97 @@
+import { Redirect, Route, Router as WouterRouter, Switch } from "wouter"
+
+import * as RemoteData from "@/lib/remote-data"
+
+import { useEnv } from "@/stores/env"
+
+import * as Discover from "@/app/pages/discover"
+import * as Business from "@/app/pages/business/[id]/profile/index.tsx"
+import * as Search from "@/app/pages/search"
+import * as Recommendations from "@/app/pages/recommendations"
+import * as Logo from "@/components/logo"
+import { useTrackSessionDuration } from "@/utils/hooks"
+
+export function Router() {
+  const env = useEnv()
+  useTrackSessionDuration()
+
+  return RemoteData.fold3Unsafe(env, {
+    onNone: (): React.ReactNode => {
+      return (
+        <section className="h-svh bg-primary flex justify-center items-center *:animate-pulse">
+          <Logo.Root>
+            <Logo.Icon bg="fill-white" letter="fill-primary" size="xl" />
+            <Logo.Text color="white" size="xl" />
+          </Logo.Root>
+        </section>
+      )
+    },
+    onSuccess: ({ APP_ROOT }): React.ReactNode => {
+      return (
+        <WouterRouter base={APP_ROOT}>
+          <Switch>
+            <Route
+              path="/"
+              component={() => <Redirect to="/discover/Lagos" />}
+            />
+            <Route
+              path="/discover"
+              component={() => <Redirect to="/discover/Lagos" />}
+            />
+
+            <Route path="/discover/:city" component={Discover.Discover} />
+
+            <Route path="/discover/:city/tags" component={Discover.Tags} />
+            <Route path="/discover/:city/tags/:name" component={Discover.Tag} />
+            <Route
+              path="/discover/:city/tags/:name/filters"
+              component={Discover.TagFilters}
+            />
+
+            <Route
+              path="/discover/:city/categories"
+              component={Discover.Categories}
+            />
+            <Route
+              path="/discover/:city/categories/:name"
+              component={Discover.Category}
+            />
+            <Route
+              path="/discover/:city/categories/:name/filters"
+              component={Discover.CategoryFilters}
+            />
+
+            <Route
+              path="/recommendations"
+              component={Recommendations.Recommendations}
+            />
+
+            <Route
+              path="/recommendations/picks"
+              component={Recommendations.Picks}
+            />
+
+            <Route
+              path="/recommendations/picks/filters"
+              component={Recommendations.PicksFilters}
+            />
+
+            <Route
+              path="/business/:id/profile/:tab"
+              component={Business.Business}
+            />
+            <Route path="/search" component={Search.Search} />
+            <Route path="/search/results" component={Search.Results} />
+            <Route path="/search/filters" component={Search.Filters} />
+            <Route
+              path="/search/results/filters"
+              component={Search.ResultsFilters}
+            />
+
+            <Route>page not found</Route>
+          </Switch>
+        </WouterRouter>
+      )
+    },
+  })
+}

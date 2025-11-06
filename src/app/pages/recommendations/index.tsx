@@ -1,384 +1,500 @@
-import zod from "zod/v3";
-import { useLocation } from "wouter";
-import { useState } from "react";
-
-import * as option from "fp-ts/Option";
-import * as either from "fp-ts/Either";
-import * as predicate from "fp-ts/Predicate";
-import * as str from "fp-ts/string";
-import * as func from "fp-ts/function";
-import * as array from "fp-ts/Array";
-
-import { Business, FiltersSearch } from "../../../types";
+import { Form } from "@base-ui-components/react/form"
 import {
-  applyFilters,
-  concat,
-  empty,
-  toString,
-} from "../../../hooks/filters-search";
+  BabyIcon,
+  BrainIcon,
+  EyeClosedIcon,
+  PartyPopperIcon,
+  RoseIcon,
+  UserRoundIcon,
+  UsersRoundIcon,
+} from "lucide-react"
+import { Controller, useForm } from "react-hook-form"
 
-import { BasePage } from "../../../components/BasePage";
-import { PageTitle } from "../../../components/PageTitle";
-import { Authenticated, Unauthenticated } from "../../../components/Auth";
-import {
-  NavigationPageDefault,
-  NavigationPageDefaultUser,
-} from "../../../components/NavigationPage";
+import * as Scroll from "@/components/scroll"
+import { Topbar } from "@/components/topbar"
+import { Button, Question, Prompt, Choice } from "@/components/recommendations"
+import React from "react"
+import { useLocation } from "wouter"
 
-import { QuestionVibe } from "./QuestionVibe";
-import { QuestionBudget } from "./QuestionBudget";
-import { QuestionTown } from "./QuestionTown";
-import { QuestionMustHaves } from "./QuestionMustHaves";
-import { QuestionGroupSize } from "./QuestionGroupSize";
-import {
-  Check,
-  CheckCheck,
-  LoaderCircle,
-  Mail,
-  TriangleAlert,
-} from "lucide-react";
-import {
-  sendBusinessesToUser,
-  sendRecommendationsResponse,
-} from "../../../api";
-import { useBaseUrl } from "../../../stores/env";
-import { useBusinesses } from "../../../stores/data";
+export { Picks } from "./picks"
+export { Filters as PicksFilters } from "./picks/filters"
 
 export function Recommendations() {
-  const baseUrl = useBaseUrl();
-  const [, setLocation] = useLocation();
-  const [status, setStatus] = useState<
-    "initial" | "pending" | "success" | "failure"
-  >("initial");
+  const [_, setLocation] = useLocation()
+  type FormValues = {
+    vibe: string[]
+    place: string
+    mandatory: string[]
+    size: string | undefined
+    budget: string | undefined
+  }
 
-  const [budget] = useState<FiltersSearch>(empty());
-  const [groupSize, setGroupSize] = useState<FiltersSearch>(empty());
-  const [town, setTown] = useState<FiltersSearch>(empty());
-  const [mustHaves, setMustHaves] = useState<FiltersSearch>(empty());
-  const [vibe, setVibe] = useState<FiltersSearch>(empty());
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>({
+    mode: "onSubmit",
+    reValidateMode: "onSubmit",
+  })
 
-  type FieldEmail = either.Either<string, string>;
-  const [email, setEmail] = useState<FieldEmail>(either.left(""));
-  const [showUserData, setShowUserData] = useState(false);
+  const vibe = React.useRef<HTMLDivElement>(null)
+  const place = React.useRef<HTMLDivElement>(null)
 
-  const filters = [budget, groupSize, town, mustHaves, vibe].reduce(
-    concat,
-    empty(),
-  );
+  React.useEffect(() => {
+    const options = { behavior: "smooth", block: "center" } as const
 
-  const businesses = useBusinesses();
+    if (errors.vibe !== undefined) {
+      vibe.current?.scrollIntoView(options)
+      return
+    }
 
-  type Answer = Readonly<{ question: string; answers: readonly string[] }>;
-
-  const [answerBudget, setAnswerBudget] = useState<option.Option<Answer>>(
-    option.none,
-  );
-  const [answerGroupSize, setAnswerGroupSize] = useState<option.Option<Answer>>(
-    option.none,
-  );
-  const [answerTown, setAnswerTown] = useState<option.Option<Answer>>(
-    option.none,
-  );
-  const [answerMustHaves, setAnswerMustHaves] = useState<option.Option<Answer>>(
-    option.none,
-  );
-  const [answerVibe, setAnswerVibe] = useState<option.Option<Answer>>(
-    option.none,
-  );
+    if (errors.place !== undefined) {
+      place.current?.scrollIntoView(options)
+      return
+    }
+  }, [JSON.stringify(errors)])
 
   return (
-    <BasePage>
-      <PageTitle title="recommendations" />
+    <section className="min-h-svh flex flex-col gap-4">
+      <Scroll.Auto.Top />
 
-      <section className="p-6 flex flex-col gap-8">
-        <QuestionVibe handleFilters={setVibe} handleAnswers={setAnswerVibe} />
-        <QuestionTown handleFilters={setTown} handleAnswers={setAnswerTown} />
-        <QuestionBudget
-          handleFilters={() => {}}
-          handleAnswers={setAnswerBudget}
-        />
-        <QuestionMustHaves
-          handleFilters={setMustHaves}
-          handleAnswers={setAnswerMustHaves}
-        />
-        <QuestionGroupSize
-          handleFilters={setGroupSize}
-          handleAnswers={setAnswerGroupSize}
-        />
+      <Topbar />
 
-        <UserData
-          email={email}
-          handleEmail={setEmail}
-          open={showUserData}
-          handleOpen={setShowUserData}
-        />
+      <Form
+        className="flex flex-col gap-12 p-4"
+        onSubmit={handleSubmit(({ vibe, place }) => {
+          const tags = vibe
+            .flatMap((vibe) => CONFIG_VIBE[vibe])
+            .map((tag) => ["tag", tag])
 
-        {!showUserData && (
-          <>
-            <button
-              onClick={() => {
-                setLocation(`/search?${toString(filters)}`);
+          const { city, towns } = CONFIG_PLACE[place]
+
+          const params = new URLSearchParams([
+            ...tags,
+            ["city", city],
+            ...towns.map((town) => ["town", town]),
+          ])
+
+          setLocation(`/recommendations/picks?${params}`)
+        })}
+      >
+        <Question.Root name="vibe">
+          <Question.Index index={1} />
+
+          <Question.Content>
+            <Question.Prompt>
+              <Prompt.Root>
+                <Prompt.Title>What's the Vibe/Occasion?</Prompt.Title>
+                <Prompt.Subtitle>
+                  {errors.vibe?.message ? (
+                    <span className="text-red-600">{errors.vibe.message}</span>
+                  ) : (
+                    <span>Select as many options that apply</span>
+                  )}
+                </Prompt.Subtitle>
+              </Prompt.Root>
+            </Question.Prompt>
+
+            <Controller
+              name="vibe"
+              control={control}
+              defaultValue={[]}
+              rules={{ required: "Select at least one option" }}
+              render={({ field }) => {
+                return (
+                  <Question.Choices
+                    ref={vibe}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    multiple
+                  >
+                    <div className="grid grid-cols-2 gap-1">
+                      <Question.Choice value="Romantic">
+                        <Choice.Vibe
+                          icon={RoseIcon}
+                          title="Romantic"
+                          subtitle="For something special or date nights."
+                        />
+                      </Question.Choice>
+
+                      <Question.Choice value="Group Fun">
+                        <Choice.Vibe
+                          icon={UsersRoundIcon}
+                          title="Group Fun"
+                          subtitle="Great for lively hangout and shared experiences"
+                        />
+                      </Question.Choice>
+
+                      <Question.Choice value="Family Time">
+                        <Choice.Vibe
+                          icon={BabyIcon}
+                          title="Family Time"
+                          subtitle="Safe, fun and kid-friendly picks."
+                        />
+                      </Question.Choice>
+
+                      <Question.Choice value="Celebrations">
+                        <Choice.Vibe
+                          icon={PartyPopperIcon}
+                          title="Celebrations"
+                          subtitle="Great for birthdays and special moments."
+                        />
+                      </Question.Choice>
+
+                      <Question.Choice value="Me Time">
+                        <Choice.Vibe
+                          icon={UserRoundIcon}
+                          title="Me Time"
+                          subtitle="Peaceful spots to unwind solo."
+                        />
+                      </Question.Choice>
+
+                      <Question.Choice value="Self Care">
+                        <Choice.Vibe
+                          icon={EyeClosedIcon}
+                          title="Self Care"
+                          subtitle="Wellness, beauty and pampering options."
+                        />
+                      </Question.Choice>
+
+                      <Question.Choice value="Work">
+                        <Choice.Vibe
+                          icon={BrainIcon}
+                          title="Work"
+                          subtitle="Perfect for focused tasks and productive sessions."
+                        />
+                      </Question.Choice>
+                    </div>
+                  </Question.Choices>
+                )
               }}
-              className="bg-plazzaa-primary py-4 text-sm text-white font-medium capitalize rounded-lg"
-            >
-              show me recommendations
-            </button>
-          </>
-        )}
+            />
+          </Question.Content>
+        </Question.Root>
 
-        {showUserData && either.isLeft(email) && (
-          <button
-            onClick={() => {}}
-            className="bg-red-500 opacity-50 cursor-not-allowed py-4 text-sm text-white font-medium capitalize rounded-lg"
-          >
-            show me recommendations
-          </button>
-        )}
+        <Question.Root name="place">
+          <Question.Index index={2} />
 
-        {showUserData && either.isRight(email) && (
-          <button
-            onClick={() => {
-              setStatus("pending");
-
-              if (showUserData && either.isLeft(email)) {
-                console.warn("userdata invalid can not send email");
-                return;
-              }
-
-              function renderBusinessEmailHtml(business: Business): string {
-                return `
-                <table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family: arial, sans-serif; margin-bottom: 20px;">
-                  <tr>
-                    <td style="font-size: 18px; font-weight: bold;">${business.name}</td>
-                  </tr>
-
-                  <tr>
-                    <td style="font-size: 14px; color: #555;">
-                      <a href="https://plazzaa.com/business/${business.id}">Go To Business</a> &nbsp;|
-                      Telephone: <a href="tel:${business.telephone}"> ${business.telephone} </a> &nbsp;|
-                      Address: <a href="https://maps.google.com/?q=${business.street}"> ${business.street} </a> 
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td style="font-size: 14px; color: #555;">
-                      Category: ${business.businessCategory[0]}
-                    </td>
-                  </tr>
-
-                  <tr>
-                    <td style="font-size: 14px; color: #555;">
-                      Tags: ${business.themes.map((theme) => theme.name).join(" | ")}
-                    </td>
-                  </tr>
-                </table>
-                `.trim();
-              }
-
-              function renderBusinessesEmailHtml(
-                businesses: readonly Business[],
-              ): string {
-                const businessBlocks = businesses
-                  .map(renderBusinessEmailHtml)
-                  .join(
-                    '\n<hr style="border: none; border-top: 1px solid #ccc; margin: 20px 0;" />\n',
-                  );
-
-                return `
-                <div style="padding: 20px; font-family: Arial, sans-serif;">
-                  ${businessBlocks}
-                </div>
-              `.trim();
-              }
-
-              function renderAnswerEmailHtml(answer: Answer): string {
-                const answersHtml = answer.answers
-                  .map((a) => `<li style="margin-bottom: 4px;">${a}</li>`)
-                  .join("\n");
-
-                return `
-                <table cellpadding="0" cellspacing="0" border="0" width="100%" style="font-family: Arial, sans-serif; margin-bottom: 20px;">
-                  <tr>
-                    <td style="font-size: 16px; font-weight: bold; padding-bottom: 6px;">${answer.question}</td>
-            
-                  </tr>
-                  <tr>
-                    <td>
-                      <ul style="padding-left: 20px; margin: 0; font-size: 14px; color: #333;">
-                        ${answersHtml}
-                      </ul>
-                    </td>
-                  </tr>
-                </table>
-                `.trim();
-              }
-
-              function renderAnswersEmailHtml(
-                answers: readonly Answer[],
-              ): string {
-                const answerBlocks = answers
-                  .map(renderAnswerEmailHtml)
-                  .join(
-                    '\n<hr style="border: none; border-top: 1px solid #ccc; margin: 20px 0;" />\n',
-                  );
-
-                return `
-                  <div style="padding: 20px; font-family: Arial, sans-serif;">
-                    ${answerBlocks}
-                  </div>
-                `.trim();
-              }
-
-              const filtered = applyFilters(filters, businesses);
-
-              const toUser = sendBusinessesToUser(
-                baseUrl,
-                either.getOrElse(() => "not provided")(email),
-                renderBusinessesEmailHtml(filtered),
-              );
-
-              const toPlazzaa = sendRecommendationsResponse(
-                baseUrl,
-                {
-                  name: "Anonymous User",
-                  email: either.getOrElse(() => "not provide")(email),
-                },
-                {
-                  id: crypto.randomUUID(),
-                  email: "hello@plazzaa.com",
-                },
-                `
-                <h1> User Response to recommendations from </h1>
-                ${renderAnswersEmailHtml(
-                  array.compact([
-                    answerBudget,
-                    answerGroupSize,
-                    answerTown,
-                    answerMustHaves,
-                    answerVibe,
-                  ]),
+          <Question.Content>
+            <Question.Prompt>
+              <Prompt.Root>
+                <Prompt.Title>Where are you headed?</Prompt.Title>
+                {errors.place?.message && (
+                  <Prompt.Subtitle>
+                    <span className="text-red-600">{errors.place.message}</span>
+                  </Prompt.Subtitle>
                 )}
-                `,
-              );
+              </Prompt.Root>
+            </Question.Prompt>
 
-              Promise.all([toUser, toPlazzaa])
-                .then(() => {
-                  console.log("mail sent");
-                  setStatus("success");
-                  setLocation(`/search?${toString(filters)}`);
-                })
-                .catch((error) => {
-                  setStatus(error);
-                  console.error(error);
-                  setLocation(`/search?${toString(filters)}`);
-                });
-            }}
-            className="flex justify-center items-center bg-plazzaa-primary py-4 text-sm text-white font-medium capitalize rounded-lg"
-          >
-            {status === "pending" && <LoaderCircle className="animate-spin" />}
-            {status === "initial" && <span>show me recommendations</span>}
-            {status === "success" && <CheckCheck className="text-white" />}
-            {status === "failure" && <TriangleAlert className="text-red-500" />}
-          </button>
-        )}
-      </section>
+            <Controller
+              name="place"
+              control={control}
+              rules={{ required: "Select an option" }}
+              defaultValue={undefined}
+              render={({ field }) => {
+                return (
+                  <Question.Choices
+                    ref={place}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  >
+                    <Question.Choice value="Mainland (Lagos)">
+                      <Choice.Root>
+                        <Choice.Title>Mainland (Lagos)</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
 
-      <Authenticated>
-        <NavigationPageDefaultUser />
-      </Authenticated>
+                    <Question.Choice value="Island (Lagos)">
+                      <Choice.Root>
+                        <Choice.Title>Island (Lagos)</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
 
-      <Unauthenticated>
-        <NavigationPageDefault />
-      </Unauthenticated>
-    </BasePage>
-  );
+                    <Question.Choice value="Abuja">
+                      <Choice.Root>
+                        <Choice.Title>Abuja</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
+                  </Question.Choices>
+                )
+              }}
+            />
+          </Question.Content>
+        </Question.Root>
+
+        <Question.Root name="size">
+          <Question.Index index={3} />
+
+          <Question.Content>
+            <Question.Prompt>
+              <Prompt.Root>
+                <Prompt.Title>How many people are going?</Prompt.Title>
+              </Prompt.Root>
+            </Question.Prompt>
+
+            <Controller
+              name="size"
+              control={control}
+              defaultValue={undefined}
+              render={({ field }) => {
+                return (
+                  <Question.Choices
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  >
+                    <Question.Choice value="Just Me">
+                      <Choice.Root>
+                        <Choice.Title>Just Me</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
+
+                    <Question.Choice value="Two People">
+                      <Choice.Root>
+                        <Choice.Title>Two People</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
+
+                    <Question.Choice value="Small Group">
+                      <Choice.Root>
+                        <Choice.Title>Small Group</Choice.Title>
+                        <Choice.Subtitle>(3-5)</Choice.Subtitle>
+                      </Choice.Root>
+                    </Question.Choice>
+
+                    <Question.Choice value="Large Group">
+                      <Choice.Root>
+                        <Choice.Title>Large Group</Choice.Title>
+                        <Choice.Subtitle>(over 6)</Choice.Subtitle>
+                      </Choice.Root>
+                    </Question.Choice>
+                  </Question.Choices>
+                )
+              }}
+            />
+          </Question.Content>
+        </Question.Root>
+
+        <Question.Root name="budget">
+          <Question.Index index={4} />
+
+          <Question.Content>
+            <Question.Prompt>
+              <Prompt.Root>
+                <Prompt.Title>What is your budget?</Prompt.Title>
+              </Prompt.Root>
+            </Question.Prompt>
+
+            <Controller
+              name="budget"
+              control={control}
+              defaultValue={undefined}
+              render={({ field }) => {
+                return (
+                  <Question.Choices
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  >
+                    <Question.Choice value="Affordable">
+                      <Choice.Root>
+                        <Choice.Title>Affordable</Choice.Title>
+                        <Choice.Subtitle>(Under N15,000)</Choice.Subtitle>
+                      </Choice.Root>
+                    </Question.Choice>
+
+                    <Question.Choice value="Mid-Range">
+                      <Choice.Root>
+                        <Choice.Title>Mid-Range</Choice.Title>
+                        <Choice.Subtitle>(N15,000-N30,000)</Choice.Subtitle>
+                      </Choice.Root>
+                    </Question.Choice>
+
+                    <Question.Choice value="High-End">
+                      <Choice.Root>
+                        <Choice.Title>High-End</Choice.Title>
+                        <Choice.Subtitle>(Over N30,000)</Choice.Subtitle>
+                      </Choice.Root>
+                    </Question.Choice>
+                  </Question.Choices>
+                )
+              }}
+            />
+          </Question.Content>
+        </Question.Root>
+
+        <Question.Root name="mandatory">
+          <Question.Index index={5} />
+
+          <Question.Content>
+            <Question.Prompt>
+              <Prompt.Root>
+                <Prompt.Title>Select any must haves</Prompt.Title>
+                <Prompt.Subtitle>
+                  Select any options that may apply
+                </Prompt.Subtitle>
+              </Prompt.Root>
+            </Question.Prompt>
+
+            <Controller
+              name="mandatory"
+              control={control}
+              defaultValue={[]}
+              render={({ field }) => {
+                return (
+                  <Question.Choices
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    multiple
+                  >
+                    <Question.Choice value="Food Available">
+                      <Choice.Root>
+                        <Choice.Title>Food Available</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
+
+                    <Question.Choice value="Parking">
+                      <Choice.Root>
+                        <Choice.Title>Parking</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
+
+                    <Question.Choice value="Card Payment">
+                      <Choice.Root>
+                        <Choice.Title>Card Payment</Choice.Title>
+                      </Choice.Root>
+                    </Question.Choice>
+                  </Question.Choices>
+                )
+              }}
+            />
+          </Question.Content>
+        </Question.Root>
+
+        <Button.Submit />
+      </Form>
+    </section>
+  )
 }
 
-function UserData({
-  email,
-  handleEmail,
-  open,
-  handleOpen,
-}: {
-  open: boolean;
-  email: either.Either<string, string>;
-  handleOpen: (open: boolean) => void;
-  handleEmail: (email: either.Either<string, string>) => void;
-}) {
-  return (
-    <div className="bg-blue-50 rounded-xl p-4">
-      <div className="flex justify-between items-center">
-        <h2 className="text-sm font-semibold text-plazzaa-primary">
-          Want to save or share your picks
-        </h2>
-        <button
-          onClick={() => handleOpen(!open)}
-          className="h-4 aspect-square border border-plazzaa-primary rounded-sm"
-        >
-          {open && <Check className="h-full w-full" />}
-        </button>
-      </div>
+const CONFIG_VIBE: Readonly<Record<string, readonly string[]>> = {
+  Romantic: [
+    "Date Night",
+    "Scenic Views",
+    "Instagram Worthy",
+    "Arts and Culture",
+    "Fine Dining",
+  ],
+  "Group Fun": [
+    "Best for Groups",
+    "Live Music",
+    "Singles and Mingling",
+    "Outdoor Adventure",
+    "Celebration",
+    "Afrobeats",
+    "Sports and Football",
+    "Girls Night Out",
+    "Vacation",
+  ],
+  "Family Time": [
+    "Family Fun",
+    "Outdoor Adventure",
+    "Best for Groups",
+    "Local Favourites",
+    "Kiddies fun",
+  ],
+  Celebrations: [
+    "Celebration",
+    "Best for Groups",
+    "Live Music",
+    "Afrobeats",
+    "Girls Night Out",
+  ],
+  "Me Time": [
+    "Arts and Culture",
+    "Instagram-Worthy",
+    "Scenic Views",
+    "Boujee",
+    "Local Favourites",
+    "Singles and mingling",
+    "Spa",
+    "Fine Dining",
+  ],
+  "Self-Care": ["Self-Care", "Spa", "Staycation", "Vacation"],
+  Work: ["Cafe", "Remote work", "Workspace"],
+}
 
-      <div className="h-2" />
-
-      <p className="text-[10px] text-gray-500">
-        Add your email and we'll send your recommendations straight to your
-        inbox so you can access or share them anytime.
-      </p>
-
-      {open && (
-        <>
-          <div className="h-4" />
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1">
-              {either.isLeft(email) && (
-                <div className="text-red-500 text-[10px] font-medium">
-                  Please enter a valid email!
-                </div>
-              )}
-              <div
-                className={`
-                  rounded-lg
-                  p-2 flex justify-between items-center gap-2 bg-white border 
-                  ${either.isLeft(email) ? "border-red-500" : "border-gray-300"}
-                `}
-              >
-                <Mail className="size-4 text-plazzaa-primary" />
-                <input
-                  type="email"
-                  value={either.getOrElse(func.identity)(email)}
-                  onChange={(event) => {
-                    const isNonEmpty = predicate.not(str.isEmpty);
-                    const isValidEmail = (value: string) => {
-                      return zod.string().email().safeParse(value).success;
-                    };
-
-                    const parseNonEmpty = either.fromPredicate(
-                      isNonEmpty,
-                      func.identity,
-                    );
-                    const parseEmail = either.fromPredicate(
-                      isValidEmail,
-                      func.identity,
-                    );
-
-                    const inspect = func.pipe(
-                      event.target.value,
-                      either.right,
-                      either.flatMap(parseNonEmpty),
-                      either.flatMap(parseEmail),
-                    );
-
-                    handleEmail(inspect);
-                  }}
-                  placeholder="Enter your email"
-                  className="w-48 flex-1 bg-transparent focus:outline-none focus:border-none text-xs font-medium text-gray-500"
-                />
-              </div>
-            </div>
-          </div>
-        </>
-      )}
-    </div>
-  );
+const CONFIG_PLACE: Readonly<
+  Record<string, { city: string; towns: readonly string[] }>
+> = {
+  "Mainland (Lagos)": {
+    city: "Lagos",
+    towns: [
+      "Ikeja",
+      "Yaba",
+      "Surulere",
+      "Agege",
+      "Mushin",
+      "Oshodi",
+      "Ilupeju",
+      "Ifako-Ijaye",
+      "Alimosho",
+      "Kosofe",
+      "Apapa",
+      "Ojo",
+      "Ajeromi-Ifelodun",
+      "Amuwo-Odofin",
+      "Shomolu",
+      "Gbagada",
+      "Maryland",
+      "Magodo",
+      "Festac",
+      "Ogudu",
+      "Makoko",
+      "Ebute Metta",
+      "Iwaya",
+      "Onike",
+      "Alagomeji",
+    ],
+  },
+  "Island (Lagos)": {
+    city: "Lagos",
+    towns: [
+      "Lagos Island ",
+      "Ikoyi",
+      "Victoria Island",
+      "Lekki ",
+      "Ajah",
+      "Banana Island",
+      "Parkview",
+      "Osapa",
+      "Agungi",
+      "Ikate",
+      "Igbo Efon",
+      "Abijo",
+      "Ajiran",
+      "Ibeju-Lekki",
+      "Epe",
+      "Ilashe",
+      "Ibeshe",
+      "Imore",
+      "Snake Island",
+    ].map((item) => item.trim()),
+  },
+  Abuja: {
+    city: "Abuja",
+    towns: [
+      "Maitama",
+      "Wuse 2",
+      "Wuse",
+      "Central Business District",
+      "Jabi",
+      "Wuye",
+      "Gwarinpa",
+      "Asokoro",
+      "Garki",
+      "Guzape",
+      "Utako",
+    ],
+  },
 }

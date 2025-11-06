@@ -1,14 +1,30 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
-import packageJson from "./package.json";
+import path from "node:path"
 
+import { defineConfig } from "vite"
+import legacy from "@vitejs/plugin-legacy"
+import react from "@vitejs/plugin-react"
+import tailwindcss from "@tailwindcss/vite"
+import packageJson from "./package.json"
+
+// https://vite.dev/config/
 export default defineConfig({
-  base: "/",
-  build: { target: "es6" },
-  plugins: [react(), tailwindcss()],
+  server: {
+    host: "0.0.0.0",
+  },
+  plugins: [
+    react(),
+    tailwindcss(),
+    legacy({
+      targets: ["defaults", "not IE 11"],
+    }),
+  ],
+  resolve: {
+    alias: {
+      "@": path.resolve(__dirname, "./src"),
+    },
+  },
   define: {
     __APP_VERSION__: JSON.stringify(packageJson.version),
     __APP_CODENAME__: JSON.stringify(packageJson.codename),
   },
-});
+})

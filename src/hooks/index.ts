@@ -1,22 +1,17 @@
-import {
-  addUserPreference,
-  fetchBusiness,
-  fetchUserPreferences,
-  fetchUserProfile,
-  login,
-  register,
-  removeUserPreference,
-  updateUserProfile,
-} from "../api";
-import { createRequestHook } from "./create-request-hook";
+import { PathParameterError } from "@/lib/errors/ui"
+import { useParams } from "wouter"
 
-export { useFiltersExplore } from "./filters-explore";
+export function useCity(): string {
+  const { city } = useParams()
 
-export const useLogin = createRequestHook(login);
-export const useRegister = createRequestHook(register);
-export const useUser = createRequestHook(fetchUserProfile);
-export const useUpdateUser = createRequestHook(updateUserProfile);
-export const useBusiness = createRequestHook(fetchBusiness);
-export const usePreferences = createRequestHook(fetchUserPreferences);
-export const useAddUserPreference = createRequestHook(addUserPreference);
-export const useRemoveUserPreference = createRequestHook(removeUserPreference);
+  if (city === undefined) {
+    return "Lagos"
+    const tag = "missing"
+    const details = { tag } as const
+    const parameter = "city"
+    const schema = "/discover/:city"
+    throw new PathParameterError(parameter, schema, details)
+  }
+
+  return city[0].toUpperCase() + city.slice(1)
+}
