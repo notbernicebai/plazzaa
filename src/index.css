@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Poppins", helvetica, sans-serif;
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+@theme {
+  --color-plazzaa-primary: #00509e;
+  --color-plazzaa-secondary: #ffebcf;
+}
+
+@font-face {
+  font-weight: 900;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-Black.ttf");
+}
+
+@font-face {
+  font-weight: 800;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-ExtraBold.ttf");
+}
+
+@font-face {
+  font-weight: 700;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-Bold.ttf");
+}
+
+@font-face {
+  font-weight: 600;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-SemiBold.ttf");
+}
+
+@font-face {
+  font-weight: 500;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-Medium.ttf");
+}
+
+@font-face {
+  font-weight: 400;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-Regular.ttf");
+}
+
+@font-face {
+  font-weight: 300;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-Light.ttf");
+}
+
+@font-face {
+  font-weight: 200;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-ExtraLight.ttf");
+}
+
+@font-face {
+  font-weight: 100;
+  font-family: "Poppins";
+  src: url("/fonts/Poppins/Poppins-Thin.ttf");
+}
