@@ -378,19 +378,24 @@ function TabHome({ business }: TabHomeProps) {
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <div className="flex flex-row gap-4 items-center">
-            <div className="bg-primary/10 rounded-xl p-3">
-              <PhoneIcon className="text-primary size-4" />
+          <a
+            href={`tel:${business.telephone}`}
+            aria-label={`Call ${business.name}`}
+          >
+            <div className="flex flex-row gap-4 items-center">
+              <div className="bg-primary/10 rounded-xl p-3">
+                <PhoneIcon className="text-primary size-4" />
+              </div>
+              <div className="flex flex-col gap-1 grow-1">
+                <span className="font-sora text-sm font-medium text-neutral-700">
+                  Phone
+                </span>
+                <span className="font-sora text-neutral-400 text-xs">
+                  Call us
+                </span>
+              </div>
             </div>
-            <div className="flex flex-col gap-1 grow-1">
-              <span className="font-sora text-sm font-medium text-neutral-700">
-                Phone
-              </span>
-              <span className="font-sora text-neutral-400 text-xs">
-                {business.telephone}
-              </span>
-            </div>
-          </div>
+          </a>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
             <div className="flex flex-row gap-4 items-center">
               <div className="bg-primary/10 rounded-xl p-3">
