@@ -8,6 +8,7 @@ import {
   StarIcon,
   type LucideIcon,
 } from "lucide-react"
+import WhatsAppIcon from "@/assets/icons/whatsapp.svg?react"
 import { useLocation, useParams, Link as LinkWouter } from "wouter"
 import { Tabs } from "@base-ui-components/react/tabs"
 
@@ -346,6 +347,14 @@ function SkeletonTabHome() {
 
 type TabHomeProps = { business: B }
 function TabHome({ business }: TabHomeProps) {
+  /**
+   * @link https://faq.whatsapp.com/5913398998672934/?locale=en_US
+   */
+  const prefilledMessage: string = `Hi ${business.name}!, I found your business profile on Plazzaa and I would like to make some inquiries.`
+  const encodedMessage: string = encodeURIComponent(prefilledMessage)
+  const formattedTelephone = business.telephone.replace(/\D/g, "")
+  const whatsappUrl: string = `https://wa.me/${formattedTelephone}?text=${encodedMessage}`
+
   return (
     <section className="px-8 py-6 flex flex-col gap-6">
       <div className="flex flex-col gap-1">
@@ -368,7 +377,7 @@ function TabHome({ business }: TabHomeProps) {
           </p>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="grid grid-cols-2 gap-2">
           <div className="flex flex-row gap-4 items-center">
             <div className="bg-primary/10 rounded-xl p-3">
               <PhoneIcon className="text-primary size-4" />
@@ -382,6 +391,21 @@ function TabHome({ business }: TabHomeProps) {
               </span>
             </div>
           </div>
+          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+            <div className="flex flex-row gap-4 items-center">
+              <div className="bg-primary/10 rounded-xl p-3">
+                <WhatsAppIcon className="fill-primary size-4" />
+              </div>
+              <div className="flex flex-col gap-1 grow-1">
+                <span className="font-sora text-sm font-medium text-neutral-700">
+                  WhatsApp
+                </span>
+                <span className="font-sora text-neutral-400 text-xs">
+                  Send a message
+                </span>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
     </section>

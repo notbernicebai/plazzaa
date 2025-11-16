@@ -5,6 +5,7 @@ import legacy from "@vitejs/plugin-legacy"
 import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import packageJson from "./package.json"
+import svgr from "vite-plugin-svgr"
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -12,6 +13,7 @@ export default defineConfig({
     host: "0.0.0.0",
   },
   plugins: [
+    svgr(),
     react(),
     tailwindcss(),
     legacy({
