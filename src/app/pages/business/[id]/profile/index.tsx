@@ -13,6 +13,7 @@ import {
 } from "lucide-react"
 import WhatsAppIcon from "@/assets/icons/whatsapp.svg?react"
 import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
+import UberIcon from "@/assets/icons/uber.svg?react"
 
 import { useLocation, useParams, Link as LinkWouter } from "wouter"
 import { Tabs } from "@base-ui-components/react/tabs"
@@ -446,6 +447,7 @@ function TabHome({ business }: TabHomeProps) {
 
         <div className="grid grid-cols-2 gap-2">
           <OpenGoogleMaps address={business.street} name={business.name} />
+          <CallUber address={business.street} name={business.name} />
         </div>
 
         <div className="h-12" />
@@ -574,6 +576,55 @@ function OpenGoogleMaps({
           </span>
           <span className="font-sora text-neutral-400 text-xs">
             Open in maps
+          </span>
+        </div>
+      </div>
+    </a>
+  )
+}
+
+function CallUber({
+  address: addressRaw,
+  name: nameRaw,
+}: {
+  address: string
+  name: string
+}) {
+  /**
+   * @link https://developers.google.com/maps/documentation/urls/get-started#directions-action
+   *
+   * note:
+   * use the google geolocation api to get the coordinates of the address and then use the
+   * `https://m.uber.com/location/ end points as it is more accurate
+   **/
+
+  const name: string = encodeURIComponent(nameRaw)
+  const address: string = encodeURIComponent(addressRaw)
+
+  // only works on mobile devices with the uber application installed
+  const uberUrl =
+    `uber://riderequest` +
+    `?pickup=my_location` +
+    `&dropoff[nickname]=${name}` +
+    `&dropoff[formatted_address]=${name},${address}`
+
+  return (
+    <a
+      href={`${uberUrl}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open google maps and show directions to ${nameRaw}`}
+    >
+      <div className="flex flex-row gap-4 items-center">
+        <div className="bg-neutral-50 border-1 border-neutral-100 rounded-xl p-3">
+          <UberIcon className="fill-primary/75 size-6" />
+        </div>
+        <div className="flex flex-col gap-1 grow-1">
+          <span className="font-sora text-sm font-medium text-neutral-700">
+            Uber
+          </span>
+          <span className="font-sora text-neutral-400 text-xs">
+            Request a ride.
           </span>
         </div>
       </div>
