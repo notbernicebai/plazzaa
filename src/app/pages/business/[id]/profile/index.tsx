@@ -346,6 +346,19 @@ function SkeletonTabHome() {
           </div>
         </div>
       </div>
+
+      <div className="flex flex-col gap-4">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium">Find Us</h2>
+          <p className="font-sora text-neutral-400 text-xs">
+            Plan your route or get a ride to this location.
+          </p>
+        </div>
+
+        <CopyAddressSkeleton />
+
+        <div className="h-12" />
+      </div>
     </section>
   )
 }
@@ -504,5 +517,22 @@ function CopyAddress({ address }: { address: string }) {
         ),
       })}
     </button>
+  )
+}
+
+function CopyAddressSkeleton() {
+  return (
+    <div
+      className="
+            flex justify-center items-center gap-2 p-2 
+            rounded-full
+            bg-neutral-50 border-1 border-neutral-100 animate-pulse
+          "
+    >
+      <div className="flex grow"></div>
+      <Pill size="sm" color="yellow">
+        Copy
+      </Pill>
+    </div>
   )
 }
