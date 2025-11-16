@@ -12,6 +12,8 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import WhatsAppIcon from "@/assets/icons/whatsapp.svg?react"
+import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
+
 import { useLocation, useParams, Link as LinkWouter } from "wouter"
 import { Tabs } from "@base-ui-components/react/tabs"
 
@@ -442,6 +444,10 @@ function TabHome({ business }: TabHomeProps) {
 
         <CopyAddress address={business.street} />
 
+        <div className="grid grid-cols-2 gap-2">
+          <OpenGoogleMaps address={business.street} name={business.name} />
+        </div>
+
         <div className="h-12" />
       </div>
     </section>
@@ -534,5 +540,43 @@ function CopyAddressSkeleton() {
         Copy
       </Pill>
     </div>
+  )
+}
+
+function OpenGoogleMaps({
+  address: addressRaw,
+  name: nameRaw,
+}: {
+  address: string
+  name: string
+}) {
+  /**
+   * @link https://developers.google.com/maps/documentation/urls/get-started#directions-action
+   * */
+  const name: string = encodeURIComponent(nameRaw)
+  const address: string = encodeURIComponent(addressRaw)
+  const mapsUrl: string = `https://www.google.com/maps/dir/?api=1&destination=${name},${address}`
+
+  return (
+    <a
+      href={`${mapsUrl}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open google maps and show directions to ${name}`}
+    >
+      <div className="flex flex-row gap-4 items-center">
+        <div className="bg-neutral-50 border-1 border-neutral-100 rounded-xl p-3">
+          <GoogleMapsIcon className="fill-primary/75 size-6" />
+        </div>
+        <div className="flex flex-col gap-1 grow-1">
+          <span className="font-sora text-sm font-medium text-neutral-700">
+            Maps
+          </span>
+          <span className="font-sora text-neutral-400 text-xs">
+            Open in maps
+          </span>
+        </div>
+      </div>
+    </a>
   )
 }
