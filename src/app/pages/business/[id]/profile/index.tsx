@@ -8,6 +8,7 @@ import {
   StarIcon,
   type LucideIcon,
 } from "lucide-react"
+import WhatsAppIcon from "@/assets/icons/whatsapp.svg?react"
 import { useLocation, useParams, Link as LinkWouter } from "wouter"
 import { Tabs } from "@base-ui-components/react/tabs"
 
@@ -368,7 +369,7 @@ function TabHome({ business }: TabHomeProps) {
           </p>
         </div>
 
-        <div className="flex flex-col gap-6">
+        <div className="grid grid-cols-2 gap-2">
           <div className="flex flex-row gap-4 items-center">
             <div className="bg-primary/10 rounded-xl p-3">
               <PhoneIcon className="text-primary size-4" />
@@ -379,6 +380,19 @@ function TabHome({ business }: TabHomeProps) {
               </span>
               <span className="font-sora text-neutral-400 text-xs">
                 {business.telephone}
+              </span>
+            </div>
+          </div>
+          <div className="flex flex-row gap-4 items-center">
+            <div className="bg-primary/10 rounded-xl p-3">
+              <WhatsAppIcon className="fill-primary size-4" />
+            </div>
+            <div className="flex flex-col gap-1 grow-1">
+              <span className="font-sora text-sm font-medium text-neutral-700">
+                WhatsApp
+              </span>
+              <span className="font-sora text-neutral-400 text-xs">
+                Send a message
               </span>
             </div>
           </div>
