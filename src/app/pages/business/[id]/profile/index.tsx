@@ -1,11 +1,14 @@
 import {
   ArrowLeftRightIcon,
   BanknoteIcon,
+  CheckCheckIcon,
   CreditCardIcon,
   LandmarkIcon,
+  LoaderCircle,
   MapPinIcon,
   PhoneIcon,
   StarIcon,
+  XIcon,
   type LucideIcon,
 } from "lucide-react"
 import WhatsAppIcon from "@/assets/icons/whatsapp.svg?react"
@@ -30,6 +33,8 @@ import {
 import { ICONS } from "@/config"
 import { useMenu } from "@/features/menu/stores"
 import type { ReactNode } from "react"
+import { Pill } from "@/components/pill"
+import React from "react"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -413,6 +418,91 @@ function TabHome({ business }: TabHomeProps) {
           </a>
         </div>
       </div>
+
+      <div className="flex flex-col gap-4">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium">Find Us</h2>
+          <p className="font-sora text-neutral-400 text-xs">
+            Plan your route or get a ride to this location.
+          </p>
+        </div>
+
+        <CopyAddress address={business.street} />
+
+        <div className="h-12" />
+      </div>
     </section>
+  )
+}
+
+function CopyAddress({ address }: { address: string }) {
+  type Status = RemoteData.RemoteData<string, null>
+  const [status, setStatus] = React.useState<Status>(RemoteData.initial)
+
+  return (
+    <button
+      onClick={() => {
+        const message = address
+        const notallowed = "[clipboard]: not allowed"
+        const unsupported = "[clipboard]: not supported"
+
+        if (!RemoteData.isInitial(status)) {
+          return
+        }
+
+        if (!navigator?.clipboard) {
+          setStatus(RemoteData.failure(unsupported))
+          setTimeout(() => setStatus(RemoteData.initial), 2000)
+          return
+        }
+
+        setStatus(RemoteData.pending)
+
+        navigator.clipboard
+          .writeText(message)
+          .then(() => setStatus(RemoteData.success(null)))
+          .catch(() => setStatus(RemoteData.failure(notallowed)))
+          .finally(() => setTimeout(() => setStatus(RemoteData.initial), 2000))
+      }}
+      className="
+            flex justify-center items-center gap-2 bg-neutral-50/50 p-2 
+            border-1 border-neutral-100 rounded-full 
+          "
+    >
+      <div className="flex grow truncate items-center px-2">
+        <span className="text-neutral-400 text-sm font-sora truncate">
+          {address}
+        </span>
+      </div>
+
+      {RemoteData.fold(status, {
+        onInitial: () => (
+          <Pill size="sm" color="yellow">
+            Copy
+          </Pill>
+        ),
+        onPending: () => (
+          <Pill size="sm" color="yellow">
+            <div className="px-1.5">
+              <LoaderCircle className="animate-spin size-4" />
+            </div>
+          </Pill>
+        ),
+        onFailure: () => (
+          <Pill size="sm" color="red">
+            <div className="px-1.5">
+              <XIcon className="size-4" />
+            </div>
+          </Pill>
+        ),
+        onSuccess: () => (
+          <Pill size="sm" color="yellow">
+            <div className="px-1.5">
+              <CheckCheckIcon className="size-4" />
+            </div>
+          </Pill>
+        ),
+      })}
+    </button>
   )
 }
