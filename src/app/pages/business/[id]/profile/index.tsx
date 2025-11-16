@@ -175,7 +175,7 @@ function Hero({ business }: HeroProps) {
           className="object-cover w-full h-full rounded-xl border-1 border-neutral-300 -z-10"
         />
         <LinkWouter
-          href={`/discover/categories/${business.category}`}
+          href={`/discover/${business.city}/categories/${business.category}`}
           className="contents"
         >
           <div className="absolute bottom-0 right-0 p-2">
