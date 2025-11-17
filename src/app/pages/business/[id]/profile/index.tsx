@@ -40,6 +40,7 @@ import { useMenu } from "@/features/menu/stores"
 import type { ReactNode } from "react"
 import { Pill } from "@/components/pill"
 import React from "react"
+import { ButtonShare } from "@/components/button"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -193,19 +194,43 @@ function Hero({ business }: HeroProps) {
           alt={`cover photo of ${business.name}`}
           className="object-cover w-full h-full rounded-xl border-1 border-neutral-300 -z-10"
         />
-        <LinkWouter
-          href={`/discover/${business.city}/categories/${business.category}`}
-          className="contents"
-        >
-          <div className="absolute bottom-0 right-0 p-2">
+        <div className="w-full absolute bottom-0 left-0 p-2 flex flex-row justify-between items-center">
+          <LinkWouter
+            href={`/discover/${business.city}/categories/${business.category}`}
+            className="contents"
+          >
             <div className="w-min flex gap-2 items-center p-2 bg-white/10 backdrop-blur-sm rounded-lg">
               <Icon className="text-white size-4" />
               <div className="capitalize font-sora text-xs text-white font-semibold">
                 {business.category}
               </div>
             </div>
-          </div>
-        </LinkWouter>
+          </LinkWouter>
+
+          {/* @ts-ignore */}
+          {navigator.canShare && navigator.share && (
+            <ButtonShare
+              onClick={() => {
+                const url = `${location.origin}/business/${business.id}/profile/home`
+                const title = `Check out ${business.name} on Plazzaa`
+                const text = `Found this awesome spot on Plazzaa! Its called ${business.name} and it is in ${business.town}, ${business.city}.`
+
+                const shareData = {
+                  url,
+                  title,
+                  text,
+                }
+
+                if (navigator.canShare(shareData)) {
+                  navigator.share(shareData)
+                  return
+                }
+
+                console.error(`[navigator]: unable to share ${shareData}`)
+              }}
+            />
+          )}
+        </div>
       </div>
 
       <div />
