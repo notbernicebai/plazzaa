@@ -10,9 +10,11 @@ import * as Search from "@/app/pages/search"
 import * as Recommendations from "@/app/pages/recommendations"
 import * as Logo from "@/components/logo"
 import { useTrackSessionDuration } from "@/utils/hooks"
+import { useCity } from "@/hooks"
 
 export function Router() {
   const env = useEnv()
+  const city = useCity()
   useTrackSessionDuration()
 
   return RemoteData.fold3Unsafe(env, {
@@ -31,11 +33,11 @@ export function Router() {
           <Switch>
             <Route
               path="/"
-              component={() => <Redirect to="/discover/Lagos" />}
+              component={() => <Redirect to={`/discover/${city}`} />}
             />
             <Route
               path="/discover"
-              component={() => <Redirect to="/discover/Lagos" />}
+              component={() => <Redirect to={`/discover/${city}`} />}
             />
 
             <Route path="/discover/:city" component={Discover.Discover} />
