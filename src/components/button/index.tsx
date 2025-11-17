@@ -1,8 +1,6 @@
 import type { ComponentProps, PropsWithChildren } from "react"
 import {
   CheckCheckIcon,
-  ClipboardCopyIcon,
-  ClipboardIcon,
   CopyIcon,
   HeartIcon,
   LoaderCircleIcon,
