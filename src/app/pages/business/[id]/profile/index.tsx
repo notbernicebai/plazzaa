@@ -3,8 +3,10 @@ import {
   BanknoteIcon,
   CheckCheckIcon,
   CreditCardIcon,
+  ExternalLinkIcon,
   LandmarkIcon,
   LoaderCircle,
+  MapIcon,
   MapPinIcon,
   PhoneIcon,
   RabbitIcon,
@@ -234,11 +236,16 @@ function Hero({ business }: HeroProps) {
         </header>
 
         <ul className="flex flex-col gap-2">
-          <li className="flex flex-row gap-2 items-start">
-            <MapPinIcon className="shrink-0 text-neutral-400 size-5 pt-1" />
-            <span className="font-sora text-sm text-neutral-400 line-clamp-2">
-              {business.street} {business.town}
-            </span>
+          <li>
+            <LinkWouter href={`/business/${business.id}/profile/find-us`}>
+              <div className="flex flex-row gap-3 items-center">
+                <MapPinIcon className="shrink-0 text-neutral-400 size-4" />
+                <span className="font-sora text-sm text-neutral-400 line-clamp-1">
+                  {business.street} {business.town}
+                </span>
+                <ExternalLinkIcon className="shrink-0 text-neutral-400 size-4" />
+              </div>
+            </LinkWouter>
           </li>
         </ul>
 
