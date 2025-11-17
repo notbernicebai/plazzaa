@@ -7,6 +7,7 @@ import {
   LoaderCircle,
   MapPinIcon,
   PhoneIcon,
+  RabbitIcon,
   StarIcon,
   XIcon,
   type LucideIcon,
@@ -109,6 +110,15 @@ export function Business() {
           {RemoteData.fold3Unsafe(remoteDataMenu, {
             onNone: (): ReactNode => <SkeletonTabMenu />,
             onSuccess: (menu): ReactNode => <TabMenu menu={menu} />,
+          })}
+        </Tabs.Panel>
+
+        <Tabs.Panel value="find-us" className="contents">
+          {RemoteData.fold3Unsafe(business, {
+            onNone: (): ReactNode => <SkeletonFindUs />,
+            onSuccess: (business): ReactNode => (
+              <TabFindUs business={business} />
+            ),
           })}
         </Tabs.Panel>
       </BusinessTabs>
@@ -260,12 +270,13 @@ function Hero({ business }: HeroProps) {
   )
 }
 
-type BusinessTab = "home" | "menu"
+type BusinessTab = "home" | "menu" | "find-us"
 
 function isBusinessTab(tab: unknown): tab is BusinessTab {
   const isHome = tab === "home"
   const isMenu = tab === "menu"
-  return isHome || isMenu
+  const isFindUs = tab === "find-us"
+  return isHome || isMenu || isFindUs
 }
 
 type BusinessTabsProp = { id: string; tab: BusinessTab }
@@ -299,6 +310,13 @@ function BusinessTabs({
             className={`font-sora text-neutral-400 text-sm ${tab === "menu" && "font-semibold text-neutral-700"}`}
           >
             Menu
+          </Tabs.Tab>
+
+          <Tabs.Tab
+            value="find-us"
+            className={`font-sora text-neutral-400 text-sm ${tab === "find-us" && "font-semibold text-neutral-700"}`}
+          >
+            Find Us
           </Tabs.Tab>
         </Tabs.List>
 
@@ -361,6 +379,77 @@ function SkeletonTabHome() {
         <CopyAddressSkeleton />
 
         <div className="h-12" />
+      </div>
+    </section>
+  )
+}
+
+function SkeletonFindUs() {
+  return (
+    <section className="px-8 py-6 flex flex-col gap-8">
+      <div className="flex flex-col gap-4">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium">
+            Location Information
+          </h2>
+          <p className="font-sora text-neutral-400 text-xs">
+            See where we are and find your way here.
+          </p>
+        </div>
+
+        <CopyAddressSkeleton />
+
+        <div className="grid grid-cols-2 gap-2">
+          <IconCardSkeleton />
+          <IconCardSkeleton />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function IconCardSkeleton() {
+  const titleLength = 8 // 6 + Math.random() * 4
+  const subtitleLength = 15 //10 + Math.random() * 5
+  return (
+    <div>
+      <div className="flex flex-row gap-4 items-center">
+        <div className="bg-neutral-50 border-1 border-neutral-100 rounded-xl p-3 animate-pulse">
+          <RabbitIcon className="text-transparent size-6" />
+        </div>
+        <div className="flex flex-col gap-1 grow-1">
+          <span className="font-sora text-sm font-medium text-transparent bg-neutral-50 border-1 border-neutral-100 animate-pulse rounded-md w-min">
+            {"x".repeat(titleLength)}
+          </span>
+          <span className="font-sora text-transparent text-xs bg-neutral-50 border-1 border-neutral-100 animate-pulse w-min whitespace-nowrap rounded-sm">
+            {"x".repeat(subtitleLength)}
+          </span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+type TabFindUsProps = { business: B }
+function TabFindUs({ business }: TabFindUsProps) {
+  return (
+    <section className="px-8 py-6 flex flex-col gap-8">
+      <div className="flex flex-col gap-4">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium">
+            Location Information
+          </h2>
+          <p className="font-sora text-neutral-400 text-xs">
+            See where we are and find your way here.
+          </p>
+        </div>
+
+        <CopyAddress address={business.street} />
+
+        <div className="grid grid-cols-2 gap-2">
+          <OpenGoogleMaps address={business.street} name={business.name} />
+          <CallUber address={business.street} name={business.name} />
+        </div>
       </div>
     </section>
   )
@@ -433,24 +522,6 @@ function TabHome({ business }: TabHomeProps) {
             </div>
           </a>
         </div>
-      </div>
-
-      <div className="flex flex-col gap-4">
-        <div>
-          <h2 className="font-sora text-neutral-600 font-medium">Find Us</h2>
-          <p className="font-sora text-neutral-400 text-xs">
-            Plan your route or get a ride to this location.
-          </p>
-        </div>
-
-        <CopyAddress address={business.street} />
-
-        <div className="grid grid-cols-2 gap-2">
-          <OpenGoogleMaps address={business.street} name={business.name} />
-          <CallUber address={business.street} name={business.name} />
-        </div>
-
-        <div className="h-12" />
       </div>
     </section>
   )
