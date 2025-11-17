@@ -25,7 +25,7 @@ export const Schema = Zod.object({
   ).transform(
     (_) =>
       _ ?? {
-        contentUrl: { url: `${import.meta.env.BASE_URL}/images/missing.jpg` },
+        contentUrl: { url: `${import.meta.env.BASE_URL}images/missing.jpg` },
       },
   ),
 }) satisfies Zod.ZodType<Business>
