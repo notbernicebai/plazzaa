@@ -6,7 +6,6 @@ import {
   ExternalLinkIcon,
   LandmarkIcon,
   LoaderCircle,
-  MapIcon,
   MapPinIcon,
   PhoneIcon,
   RabbitIcon,
@@ -158,7 +157,6 @@ function SkeletonHero() {
             <MapPinIcon className="shrink-0 text-neutral-400 size-5 pt-1" />
             <div className="grow flex flex-col gap-1">
               <div className="w-full h-5 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
-              <div className="w-40 h-5 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
             </div>
           </li>
         </div>
@@ -336,18 +334,6 @@ function BusinessTabs({
 function SkeletonTabHome() {
   return (
     <section className="px-8 py-6 flex flex-col gap-6">
-      <div className="flex flex-col gap-1">
-        <div>
-          <h2 className="font-sora text-neutral-600 font-medium">About Us</h2>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <div className="w-full h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
-          <div className="w-full h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
-          <div className="w-1/2 h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
-        </div>
-      </div>
-
       <div className="flex flex-col gap-4">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
@@ -360,32 +346,22 @@ function SkeletonTabHome() {
 
         <div className="flex flex-col gap-6">
           <div className="flex flex-row gap-4 items-center">
-            <div className="bg-primary/10 rounded-xl p-3">
-              <PhoneIcon className="text-primary size-4" />
-            </div>
-            <div className="flex flex-col gap-1 grow-1">
-              <span className="font-sora text-sm font-medium text-neutral-700">
-                Phone
-              </span>
-              <span className="font-sora text-neutral-400 text-xs">
-                sitnrsitnrs
-              </span>
-            </div>
+            <IconCardSkeleton />
+            <IconCardSkeleton />
           </div>
         </div>
       </div>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-1">
         <div>
-          <h2 className="font-sora text-neutral-600 font-medium">Find Us</h2>
-          <p className="font-sora text-neutral-400 text-xs">
-            Plan your route or get a ride to this location.
-          </p>
+          <h2 className="font-sora text-neutral-600 font-medium">About Us</h2>
         </div>
 
-        <CopyAddressSkeleton />
-
-        <div className="h-12" />
+        <div className="flex flex-col gap-1.5">
+          <div className="w-full h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+          <div className="w-full h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+          <div className="w-1/2 h-4 bg-neutral-100 border-neutral-200 border-1 rounded-sm animate-pulse" />
+        </div>
       </div>
     </section>
   )
@@ -474,16 +450,6 @@ function TabHome({ business }: TabHomeProps) {
 
   return (
     <section className="px-8 py-6 flex flex-col gap-8">
-      <div className="flex flex-col gap-1">
-        <div>
-          <h2 className="font-sora text-neutral-600 font-medium ">About Us</h2>
-        </div>
-
-        <p className="font-sora text-neutral-500 text-sm">
-          {business.description}
-        </p>
-      </div>
-
       <div className="flex flex-col gap-4">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
@@ -529,6 +495,15 @@ function TabHome({ business }: TabHomeProps) {
             </div>
           </a>
         </div>
+      </div>
+      <div className="flex flex-col gap-1">
+        <div>
+          <h2 className="font-sora text-neutral-600 font-medium ">About Us</h2>
+        </div>
+
+        <p className="font-sora text-neutral-500 text-sm">
+          {business.description}
+        </p>
       </div>
     </section>
   )
