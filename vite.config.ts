@@ -6,6 +6,7 @@ import react from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
 import packageJson from "./package.json"
 import svgr from "vite-plugin-svgr"
+import basicSsl from "@vitejs/plugin-basic-ssl"
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -19,6 +20,7 @@ export default defineConfig({
     legacy({
       targets: ["defaults", "not IE 11"],
     }),
+    basicSsl(),
   ],
   resolve: {
     alias: {
