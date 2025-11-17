@@ -40,7 +40,13 @@ import { useMenu } from "@/features/menu/stores"
 import type { ReactNode } from "react"
 import { Pill } from "@/components/pill"
 import React from "react"
-import { ButtonShare } from "@/components/button"
+import {
+  ButtonCopy,
+  ButtonFailure,
+  ButtonLoading,
+  ButtonShare,
+  ButtonSuccess,
+} from "@/components/button"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -186,6 +192,9 @@ type HeroProps = { business: B }
 function Hero({ business }: HeroProps) {
   const Icon = ICONS[business.category] ?? ICONS.default
 
+  type Status = RemoteData.RemoteData<string, null>
+  const [status, setStatus] = React.useState<Status>(RemoteData.initial)
+
   return (
     <section className="flex flex-col gap-2 px-6">
       <div className="h-62 rounded-xl grow-1 bg-neutral-50 relative">
@@ -208,18 +217,16 @@ function Hero({ business }: HeroProps) {
           </LinkWouter>
 
           {/* @ts-ignore */}
-          {navigator.canShare && navigator.share && (
+          {navigator.canShare && navigator.share ? (
             <ButtonShare
               onClick={() => {
                 const url = `${location.origin}/business/${business.id}/profile/home`
-                const title = `Check out ${business.name} on Plazzaa`
-                const text = `Found this awesome spot on Plazzaa! Its called ${business.name} and it is in ${business.town}, ${business.city}.`
+                const title = `Check out ${business.name} on Plazzaa!`
+                const text =
+                  `Found this awesome spot on Plazzaa!` +
+                  `Its called ${business.name} in ${business.town}, ${business.city}.\n`
 
-                const shareData = {
-                  url,
-                  title,
-                  text,
-                }
+                const shareData = { url, title, text }
 
                 if (navigator.canShare(shareData)) {
                   navigator.share(shareData)
@@ -229,6 +236,46 @@ function Hero({ business }: HeroProps) {
                 console.error(`[navigator]: unable to share ${shareData}`)
               }}
             />
+          ) : (
+            <>
+              {RemoteData.fold(status, {
+                onInitial: () => (
+                  <ButtonCopy
+                    onClick={() => {
+                      const url = `${location.origin}/business/${business.id}/profile/home`
+                      const title = `Check out ${business.name} on Plazzaa!\n`
+                      const text =
+                        `Found this awesome spot on Plazzaa!` +
+                        `Its called ${business.name} in ${business.town}, ${business.city}.\n`
+                      const link = `check it out here ${url}`
+
+                      const message = `${title}\n${text}\n\n${link}`
+                      const notallowed = "[clipboard]: not allowed"
+                      const unsupported = "[clipboard]: not supported"
+
+                      if (!navigator?.clipboard) {
+                        setStatus(RemoteData.failure(unsupported))
+                        setTimeout(() => setStatus(RemoteData.initial), 2000)
+                        return
+                      }
+
+                      setStatus(RemoteData.pending)
+
+                      navigator.clipboard
+                        .writeText(message)
+                        .then(() => setStatus(RemoteData.success(null)))
+                        .catch(() => setStatus(RemoteData.failure(notallowed)))
+                        .finally(() =>
+                          setTimeout(() => setStatus(RemoteData.initial), 2000),
+                        )
+                    }}
+                  />
+                ),
+                onPending: () => <ButtonLoading />,
+                onFailure: () => <ButtonFailure />,
+                onSuccess: () => <ButtonSuccess />,
+              })}
+            </>
           )}
         </div>
       </div>
