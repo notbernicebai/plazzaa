@@ -21,7 +21,6 @@ export function Router() {
         <section className="h-svh bg-primary flex justify-center items-center *:animate-pulse">
           <Logo.Root>
             <Logo.Icon bg="fill-white" letter="fill-primary" size="xl" />
-            <Logo.Text color="white" size="xl" />
           </Logo.Root>
         </section>
       )
