@@ -377,7 +377,7 @@ function TabHome({ business }: TabHomeProps) {
   const whatsappUrl: string = `https://wa.me/${formattedTelephone}?text=${encodedMessage}`
 
   return (
-    <section className="px-8 py-6 flex flex-col gap-6">
+    <section className="px-8 py-6 flex flex-col gap-8">
       <div className="flex flex-col gap-1">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium ">About Us</h2>
@@ -404,8 +404,8 @@ function TabHome({ business }: TabHomeProps) {
             aria-label={`Call ${business.name}`}
           >
             <div className="flex flex-row gap-4 items-center">
-              <div className="bg-primary/10 rounded-xl p-3">
-                <PhoneIcon className="text-primary size-4" />
+              <div className="bg-neutral-50 border-1 border-neutral-100 rounded-xl p-3">
+                <PhoneIcon className="text-primary/75 size-6" />
               </div>
               <div className="flex flex-col gap-1 grow-1">
                 <span className="font-sora text-sm font-medium text-neutral-700">
@@ -419,8 +419,8 @@ function TabHome({ business }: TabHomeProps) {
           </a>
           <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
             <div className="flex flex-row gap-4 items-center">
-              <div className="bg-primary/10 rounded-xl p-3">
-                <WhatsAppIcon className="fill-primary size-4" />
+              <div className="bg-neutral-50 border-1 border-neutral-100 rounded-xl p-3">
+                <WhatsAppIcon className="fill-primary/75 size-6" />
               </div>
               <div className="flex flex-col gap-1 grow-1">
                 <span className="font-sora text-sm font-medium text-neutral-700">
@@ -624,7 +624,7 @@ function CallUber({
             Uber
           </span>
           <span className="font-sora text-neutral-400 text-xs">
-            Request a ride.
+            Request a ride
           </span>
         </div>
       </div>
