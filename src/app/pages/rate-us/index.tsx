@@ -15,20 +15,25 @@ import {
   SmileIcon,
   StarIcon,
 } from "lucide-react"
+import { generateFeedbackEmail } from "@/utils/email"
+import { useEnvUnsafe } from "@/stores/env"
+import { sendEmail } from "@/api/endpoints/communications/messages"
 
 type FormValues = {
-  body: string
+  feedback: string
   rating: number
   likelihood: string
 }
 
 const defaultValues: FormValues = {
-  body: "",
+  feedback: "",
   rating: 0,
   likelihood: "",
 }
 
 export function RateUs() {
+  const env = useEnvUnsafe()
+
   const { control, setValue, handleSubmit } = useForm<FormValues>({
     criteriaMode: "all",
     mode: "onChange",
@@ -40,20 +45,26 @@ export function RateUs() {
   const [status, setStatus] = React.useState<Status>(RemoteData.initial)
 
   async function onSubmit(formValues: FormValues) {
-    console.log(formValues)
     setStatus(RemoteData.pending)
 
-    setTimeout(() => {
-      const success = Math.random() < 0.5
+    try {
+      const about = "Anonymous User Feedback"
+      const text = generateFeedbackEmail(formValues)
+      const recipients = [
+        "hello@plazzaa.com",
+        "msenbai@gmail.com",
+        "felicity@luminara.io",
+      ]
 
-      success
-        ? setStatus(RemoteData.success(null))
-        : setStatus(RemoteData.failure("unable to send feedback"))
-    }, 2000)
+      await sendEmail(env.API_URL, { about, text, recipients })
+      setStatus(RemoteData.success(null))
+    } catch (error) {
+      setStatus(RemoteData.failure(error))
+    }
   }
 
   return (
-    <section className="h-screen flex flex-col">
+    <section className="h-svh flex flex-col">
       <Topbar />
 
       <section className="pt-4 pb-12 flex flex-col gap-12 grow">
@@ -207,7 +218,7 @@ export function RateUs() {
             />
 
             <Controller
-              name="body"
+              name="feedback"
               control={control}
               render={({ field, fieldState }) => {
                 const errorMap = Object.values(fieldState.error?.types ?? {})
