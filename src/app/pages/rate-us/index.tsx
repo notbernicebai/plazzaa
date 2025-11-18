@@ -29,10 +29,19 @@ export function RateUs() {
   })
 
   type Status = RemoteData.RemoteData<unknown, null>
-  const [status] = React.useState<Status>(RemoteData.initial)
+  const [status, setStatus] = React.useState<Status>(RemoteData.initial)
 
   async function onSubmit(formValues: FormValues) {
     console.log(formValues)
+
+    setStatus(RemoteData.pending)
+    setTimeout(() => {
+      const success = Math.random() < 0.5
+
+      success
+        ? setStatus(RemoteData.success(null))
+        : setStatus(RemoteData.failure("unable to send feedback"))
+    }, 2000)
   }
 
   return (
@@ -53,8 +62,13 @@ export function RateUs() {
         >
           <div></div>
 
-          <div>
-            {}
+          <div className="flex flex-col gap-2">
+            {RemoteData.fold3(status, {
+              onNone: (): ReactNode => <></>,
+              onFailure: (): ReactNode => <Form.Toast.FeedbackFailure />,
+              onSuccess: (): ReactNode => <Form.Toast.FeedbackSuccess />,
+            })}
+
             {RemoteData.fold(status, {
               onInitial: (): ReactNode => <Form.Button.ShareYourFeedback />,
               onPending: (): ReactNode => <Form.Button.Pending />,

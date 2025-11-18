@@ -5,6 +5,7 @@ export * as Button from "./button"
 export * as Control from "./input"
 export * as Field from "./field"
 export * as Group from "./group"
+export * as Toast from "./toast"
 
 type RootProps = {} & ComponentProps<"form">
 export function Root({ children, ...props }: PropsWithChildren<RootProps>) {
