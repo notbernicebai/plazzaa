@@ -41,8 +41,8 @@ export function RateUs() {
 
   async function onSubmit(formValues: FormValues) {
     console.log(formValues)
-
     setStatus(RemoteData.pending)
+
     setTimeout(() => {
       const success = Math.random() < 0.5
 
@@ -108,6 +108,9 @@ export function RateUs() {
                               key={index}
                               type="button"
                               onClick={() => {
+                                if (RemoteData.isSuccess(status)) {
+                                  return
+                                }
                                 setValue("rating", index + 1, {
                                   shouldDirty: true,
                                   shouldTouch: true,
@@ -173,6 +176,9 @@ export function RateUs() {
                                 type="button"
                                 className="flex flex-col items-center gap-1"
                                 onClick={() => {
+                                  if (RemoteData.isSuccess(status)) {
+                                    return
+                                  }
                                   setValue("likelihood", text, {
                                     shouldDirty: true,
                                     shouldTouch: true,
