@@ -2,6 +2,7 @@ import React, { type ReactNode } from "react"
 import { Controller, useForm } from "react-hook-form"
 
 import * as RemoteData from "@/lib/remote-data"
+import { analytics } from "@/api/analytics"
 
 import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
@@ -46,6 +47,12 @@ export function RateUs() {
 
   async function onSubmit(formValues: FormValues) {
     setStatus(RemoteData.pending)
+
+    analytics.trackEvent("Anonymous Feedback Submitted", {
+      Rating: formValues.rating,
+      "Likelihood of Recommendation": formValues.likelihood || "Not filled",
+      Feedback: formValues.feedback || "Not filled",
+    })
 
     try {
       const about = "Anonymous User Feedback"
