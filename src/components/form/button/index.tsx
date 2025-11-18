@@ -39,6 +39,14 @@ export function Login() {
     </ButtonBadge>
   )
 }
+export function ShareYourFeedback() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Share your feedback!
+    </ButtonBadge>
+  )
+}
+
 export function ShareYourExperience() {
   return (
     <ButtonBadge type="submit" color="purple" size="lg">
