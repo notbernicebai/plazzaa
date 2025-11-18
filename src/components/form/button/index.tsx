@@ -1,13 +1,11 @@
 import { ButtonBadge } from "@/components/button"
 import { Icon } from "@/components/icon"
 import {
-  CheckCheckIcon,
   EyeIcon,
   EyeOffIcon,
   LoaderCircleIcon,
   RefreshCwIcon,
   Undo2Icon,
-  XIcon,
 } from "lucide-react"
 import type { ComponentProps } from "react"
 
