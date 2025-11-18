@@ -7,6 +7,7 @@ import { useEnv } from "@/stores/env"
 import * as Discover from "@/app/pages/discover"
 import * as Business from "@/app/pages/business/[id]/profile/index.tsx"
 import * as Search from "@/app/pages/search"
+import { RateUs } from "@/app/pages/rate-us"
 import * as Recommendations from "@/app/pages/recommendations"
 import * as Logo from "@/components/logo"
 import { useTrackSessionDuration } from "@/utils/hooks"
@@ -88,6 +89,8 @@ export function Router() {
               path="/search/results/filters"
               component={Search.ResultsFilters}
             />
+
+            <Route path="/rate-us" component={RateUs} />
 
             <Route>page not found</Route>
           </Switch>
