@@ -17,7 +17,7 @@ const black = tw`bg-black text-white !border-black`
 const xs = tw`rounded-sm p-1 text-xxs`
 const sm = tw`rounded-md px-1.5 py-1 text-xs`
 const md = tw`rounded-lg p-2 text-xs`
-const lg = tw`rounded-xl p-4 text-base !font-medium`
+const lg = tw`rounded-xl p-4 text-base !font-medium !gap-2`
 
 const variants = {
   color: { red, purple, yellow, neutral, white, light, transparent, black },
