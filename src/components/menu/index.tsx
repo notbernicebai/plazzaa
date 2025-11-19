@@ -3,6 +3,7 @@ import { Dialog } from "@base-ui-components/react"
 import {
   ChartNoAxesGanttIcon,
   CompassIcon,
+  ExternalLinkIcon,
   SearchIcon,
   StarIcon,
   XIcon,
@@ -66,6 +67,15 @@ export function Menu({ color }: MenuProps) {
                   href={`/discover/${city}/tags/Plazzaa Picks`}
                 />
               </Navigation>
+
+              <LinkWouter href="/rate-us">
+                <div className="flex flex-row gap-2 justify-center items-center">
+                  <div className="font-sora font-medium text-sm text-neutral-500 flex flex-row items-center justify-center">
+                    Enjoying Plazzaa? Give us feedback
+                  </div>
+                  <ExternalLinkIcon className="text-neutral-500 size-4" />
+                </div>
+              </LinkWouter>
 
               <div className="font-sora font-medium text-xs text-neutral-500 flex flex-row items-center justify-center">
                 {__APP_CODENAME__}/{__APP_VERSION__}
