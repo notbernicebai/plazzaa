@@ -16,9 +16,6 @@ import {
   SmileIcon,
   StarIcon,
 } from "lucide-react"
-import { generateFeedbackEmail } from "@/utils/email"
-import { useEnvUnsafe } from "@/stores/env"
-import { sendEmail } from "@/api/endpoints/communications/messages"
 
 type FormValues = {
   feedback: string
@@ -33,8 +30,6 @@ const defaultValues: FormValues = {
 }
 
 export function RateUs() {
-  const env = useEnvUnsafe()
-
   const { control, setValue, handleSubmit } = useForm<FormValues>({
     criteriaMode: "all",
     mode: "onChange",
@@ -48,23 +43,14 @@ export function RateUs() {
   async function onSubmit(formValues: FormValues) {
     setStatus(RemoteData.pending)
 
-    analytics.trackEvent("Anonymous Feedback Submitted", {
-      Rating: formValues.rating,
-      "Likelihood of Recommendation": formValues.likelihood || "Not filled",
-      Feedback: formValues.feedback || "Not filled",
-    })
-
     try {
-      const about = "Anonymous User Feedback"
-      const text = generateFeedbackEmail(formValues)
-      const recipients = [
-        "hello@plazzaa.com",
-        "msenbai@gmail.com",
-        "felicity@luminara.io",
-      ]
+      analytics.trackEvent("Anonymous Feedback Submitted", {
+        Rating: formValues.rating,
+        "Likelihood of Recommendation": formValues.likelihood || "Not filled",
+        Feedback: formValues.feedback || "Not filled",
+      })
 
-      await sendEmail(env.API_URL, { about, text, recipients })
-      setStatus(RemoteData.success(null))
+      setTimeout(() => setStatus(RemoteData.success(null)), 500)
     } catch (error) {
       setStatus(RemoteData.failure(error))
     }
