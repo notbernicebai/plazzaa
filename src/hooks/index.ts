@@ -1,17 +1,18 @@
-import { PathParameterError } from "@/lib/errors/ui"
 import { useParams } from "wouter"
 
 export function useCity(): string {
-  const { city } = useParams()
+  const { city: cityParam } = useParams()
+  const cityDefault = "Lagos"
+  const cityCached = localStorage.getItem("discover_city")
 
-  if (city === undefined) {
-    return "Lagos"
-    const tag = "missing"
-    const details = { tag } as const
-    const parameter = "city"
-    const schema = "/discover/:city"
-    throw new PathParameterError(parameter, schema, details)
-  }
+  const city = cityParam ?? cityCached ?? cityDefault
 
-  return city[0].toUpperCase() + city.slice(1)
+  localStorage.setItem("discover_city", city)
+  return formatCity(city)
+}
+
+function formatCity(city: string): string {
+  const first = city.slice(0, 1)
+  const rest = city.slice(1)
+  return first.toUpperCase() + rest
 }

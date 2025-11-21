@@ -98,7 +98,7 @@ export function Preface() {
 
       <h1 className="font-sora text-white font-bold text-3xl text-center">
         Best of the city, <br />
-        Currated just for you.
+        Curated just for you.
       </h1>
 
       <div className="h-4" />

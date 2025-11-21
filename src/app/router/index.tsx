@@ -7,12 +7,15 @@ import { useEnv } from "@/stores/env"
 import * as Discover from "@/app/pages/discover"
 import * as Business from "@/app/pages/business/[id]/profile/index.tsx"
 import * as Search from "@/app/pages/search"
+import { RateUs } from "@/app/pages/rate-us"
 import * as Recommendations from "@/app/pages/recommendations"
 import * as Logo from "@/components/logo"
 import { useTrackSessionDuration } from "@/utils/hooks"
+import { useCity } from "@/hooks"
 
 export function Router() {
   const env = useEnv()
+  const city = useCity()
   useTrackSessionDuration()
 
   return RemoteData.fold3Unsafe(env, {
@@ -21,7 +24,6 @@ export function Router() {
         <section className="h-svh bg-primary flex justify-center items-center *:animate-pulse">
           <Logo.Root>
             <Logo.Icon bg="fill-white" letter="fill-primary" size="xl" />
-            <Logo.Text color="white" size="xl" />
           </Logo.Root>
         </section>
       )
@@ -32,11 +34,11 @@ export function Router() {
           <Switch>
             <Route
               path="/"
-              component={() => <Redirect to="/discover/Lagos" />}
+              component={() => <Redirect to={`/discover/${city}`} />}
             />
             <Route
               path="/discover"
-              component={() => <Redirect to="/discover/Lagos" />}
+              component={() => <Redirect to={`/discover/${city}`} />}
             />
 
             <Route path="/discover/:city" component={Discover.Discover} />
@@ -87,6 +89,8 @@ export function Router() {
               path="/search/results/filters"
               component={Search.ResultsFilters}
             />
+
+            <Route path="/rate-us" component={RateUs} />
 
             <Route>page not found</Route>
           </Switch>

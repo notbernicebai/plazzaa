@@ -1,10 +1,11 @@
 import { ButtonBadge } from "@/components/button"
 import { Icon } from "@/components/icon"
 import {
-  CheckCheckIcon,
   EyeIcon,
   EyeOffIcon,
   LoaderCircleIcon,
+  RefreshCwIcon,
+  Undo2Icon,
 } from "lucide-react"
 import type { ComponentProps } from "react"
 
@@ -39,6 +40,14 @@ export function Login() {
     </ButtonBadge>
   )
 }
+export function ShareYourFeedback() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Share your feedback!
+    </ButtonBadge>
+  )
+}
+
 export function ShareYourExperience() {
   return (
     <ButtonBadge type="submit" color="purple" size="lg">
@@ -57,8 +66,9 @@ export function SignUp() {
 
 export function TryAgain({ ...props }: ComponentProps<"button">) {
   return (
-    <ButtonBadge {...props} type="submit" color="purple" size="lg">
-      TryAgain
+    <ButtonBadge {...props} type="submit" color="red" size="lg">
+      Try Again
+      <RefreshCwIcon className="size-5" />
     </ButtonBadge>
   )
 }
@@ -66,14 +76,15 @@ export function TryAgain({ ...props }: ComponentProps<"button">) {
 export function Pending() {
   return (
     <ButtonBadge type="button" color="purple" size="lg">
-      <LoaderCircleIcon className="animate-spin size-5" />
+      <LoaderCircleIcon className="animate-spin size-6" />
     </ButtonBadge>
   )
 }
 export function Success({ ...props }: ComponentProps<"button">) {
   return (
     <ButtonBadge {...props} type="button" color="purple" size="lg">
-      <CheckCheckIcon className="size-5" />
+      Back to Home
+      <Undo2Icon className="size-5" />
     </ButtonBadge>
   )
 }

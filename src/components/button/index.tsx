@@ -1,5 +1,11 @@
 import type { ComponentProps, PropsWithChildren } from "react"
-import { HeartIcon, Share2Icon } from "lucide-react"
+import {
+  CheckCheckIcon,
+  CopyIcon,
+  HeartIcon,
+  LoaderCircleIcon,
+  Share2Icon,
+} from "lucide-react"
 
 import { Badge, type BadgeVariantProps } from "@/components/badge"
 import { Pill, type PillVariantProps } from "@/components/pill"
@@ -71,6 +77,49 @@ export function ButtonShare({ ...props }: PropsWithChildren<ButtonShareProps>) {
   return (
     <button type="button" className="rounded-full bg-[#FF6B6B] p-2" {...props}>
       <Share2Icon className="size-4 fill-none stroke-white" />
+    </button>
+  )
+}
+
+type ButtonCopyProps = {} & ComponentProps<"button">
+
+export function ButtonCopy({ ...props }: PropsWithChildren<ButtonCopyProps>) {
+  return (
+    <button type="button" className="rounded-full bg-[#FF6B6B] p-2" {...props}>
+      <CopyIcon className="size-4 fill-none stroke-white" />
+    </button>
+  )
+}
+
+type ButtonLoadingProps = {} & ComponentProps<"button">
+export function ButtonLoading({
+  ...props
+}: PropsWithChildren<ButtonLoadingProps>) {
+  return (
+    <button type="button" className="rounded-full bg-[#FF6B6B] p-2" {...props}>
+      <LoaderCircleIcon className="animate-spin size-4 fill-none stroke-white" />
+    </button>
+  )
+}
+
+type ButtonFailureProps = {} & ComponentProps<"button">
+export function ButtonFailure({
+  ...props
+}: PropsWithChildren<ButtonFailureProps>) {
+  return (
+    <button type="button" className="rounded-full bg-[#FF6B6B] p-2" {...props}>
+      <CheckCheckIcon className="size-4 fill-none stroke-white" />
+    </button>
+  )
+}
+
+type ButtonSuccessProps = {} & ComponentProps<"button">
+export function ButtonSuccess({
+  ...props
+}: PropsWithChildren<ButtonSuccessProps>) {
+  return (
+    <button type="button" className="rounded-full bg-[#FF6B6B] p-2" {...props}>
+      <CheckCheckIcon className="size-4 fill-none stroke-white" />
     </button>
   )
 }
