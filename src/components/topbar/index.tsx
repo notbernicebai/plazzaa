@@ -3,9 +3,12 @@ import { ChevronLeftIcon } from "lucide-react"
 
 import * as Logo from "@/components/logo"
 import { Menu } from "@/components/menu"
+import { useCity } from "@/hooks"
 
 type TopbarProps = {}
 export function Topbar({}: TopbarProps) {
+  const city = useCity()
+
   return (
     <div>
       <section className="w-full py-6 px-4 grid grid-cols-3">
@@ -17,7 +20,7 @@ export function Topbar({}: TopbarProps) {
           <ChevronLeftIcon className="text-neutral-400 size-6" />
         </button>
         <div className="place-self-center">
-          <LinkWouter href={`/discover`}>
+          <LinkWouter href={`/discover/${city}`}>
             <Logo.Root>
               <Logo.Icon bg="fill-primary" letter="fill-white" size="md" />
             </Logo.Root>
