@@ -88,3 +88,11 @@ export function BackToHome({ ...props }: ComponentProps<"button">) {
     </ButtonBadge>
   )
 }
+
+export function AccountCreated({ ...props }: ComponentProps<"button">) {
+  return (
+    <ButtonBadge {...props} type="button" color="purple" size="lg">
+      Account Created!
+    </ButtonBadge>
+  )
+}

@@ -1,10 +1,12 @@
+import { useState, type ReactNode } from "react"
 import { Controller, useForm } from "react-hook-form"
+
+import * as RemoteData from "@/lib/remote-data"
 
 import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
 import NigeriaIcon from "@/assets/icons/nigeria.svg?react"
-import { useState } from "react"
 
 type FormValues = {
   name: string
@@ -23,6 +25,9 @@ const defaultValues: FormValues = {
 export function Register() {
   const [passwordVisible, setPasswordVisible] = useState(false)
 
+  type Status = RemoteData.RemoteData<unknown, null>
+  const [status, setStatus] = useState<Status>(RemoteData.initial)
+
   const { control, handleSubmit } = useForm<FormValues>({
     criteriaMode: "all",
     mode: "onChange",
@@ -32,6 +37,16 @@ export function Register() {
 
   async function onSubmit(formValues: FormValues) {
     console.log("[register submit]:", formValues)
+
+    setStatus(RemoteData.pending)
+
+    setTimeout(() => {
+      setStatus(
+        0.5 < Math.random()
+          ? RemoteData.failure(null)
+          : RemoteData.success(null),
+      )
+    }, 2000)
   }
 
   return (
@@ -227,7 +242,12 @@ export function Register() {
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Form.Button.SignUp />
+            {RemoteData.fold(status, {
+              onInitial: (): ReactNode => <Form.Button.SignUp />,
+              onPending: (): ReactNode => <Form.Button.Pending />,
+              onFailure: (): ReactNode => <Form.Button.TryAgain />,
+              onSuccess: (): ReactNode => <Form.Button.AccountCreated />,
+            })}
           </div>
         </Form.Root>
       </section>
