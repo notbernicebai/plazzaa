@@ -4,6 +4,7 @@ import * as RemoteData from "@/lib/remote-data"
 
 import { useEnv } from "@/stores/env"
 
+import * as Auth from "@/app/pages/auth"
 import * as Discover from "@/app/pages/discover"
 import * as Business from "@/app/pages/business/[id]/profile/index.tsx"
 import * as Search from "@/app/pages/search"
@@ -91,6 +92,8 @@ export function Router() {
             />
 
             <Route path="/rate-us" component={RateUs} />
+
+            <Route path="/auth/register" component={Auth.Register} />
 
             <Route>page not found</Route>
           </Switch>
