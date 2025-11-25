@@ -80,7 +80,7 @@ export function Pending() {
     </ButtonBadge>
   )
 }
-export function Success({ ...props }: ComponentProps<"button">) {
+export function BackToHome({ ...props }: ComponentProps<"button">) {
   return (
     <ButtonBadge {...props} type="button" color="purple" size="lg">
       Back to Home

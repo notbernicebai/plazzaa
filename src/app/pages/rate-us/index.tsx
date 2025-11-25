@@ -249,7 +249,7 @@ export function RateUs() {
               onPending: (): ReactNode => <Form.Button.Pending />,
               onFailure: (): ReactNode => <Form.Button.TryAgain />,
               onSuccess: (): ReactNode => (
-                <Form.Button.Success onClick={() => history.back()} />
+                <Form.Button.BackToHome onClick={() => history.back()} />
               ),
             })}
           </div>
