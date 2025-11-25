@@ -1,10 +1,236 @@
+import { Controller, useForm } from "react-hook-form"
+
+import { Topbar } from "@/components/topbar"
+import { Centered as Header } from "@/components/header"
+import * as Form from "@/components/form"
+import NigeriaIcon from "@/assets/icons/nigeria.svg?react"
+import { useState } from "react"
+
+type FormValues = {
+  name: string
+  email: string
+  telephone: string
+  password: string
+}
+
+const defaultValues: FormValues = {
+  name: "",
+  email: "",
+  telephone: "",
+  password: "",
+}
+
 export function Register() {
+  const [passwordVisible, setPasswordVisible] = useState(false)
+
+  const { control, handleSubmit } = useForm<FormValues>({
+    criteriaMode: "all",
+    mode: "onChange",
+    shouldUseNativeValidation: true,
+    defaultValues,
+  })
+
+  async function onSubmit(formValues: FormValues) {
+    console.log("[register submit]:", formValues)
+  }
+
   return (
-    <section>
-      <header>
-        <h1>Register</h1>
-        <p>Create a Plazzaa account</p>
-      </header>
+    <section className="h-svh flex flex-col">
+      <Topbar />
+
+      <section className="pt-4 pb-12 flex flex-col gap-12 grow">
+        <Header.Root>
+          <Header.Title>Sign Up</Header.Title>
+          <Header.Subtitle>Create an account!</Header.Subtitle>
+        </Header.Root>
+
+        <Form.Root
+          onSubmit={handleSubmit(onSubmit)}
+          className="px-6 grow flex flex-col"
+        >
+          <div className="flex flex-col grow w-full gap-6">
+            <Controller
+              name="name"
+              control={control}
+              rules={{
+                required: {
+                  value: true,
+                  message: "Required",
+                },
+                pattern: {
+                  value: /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/,
+                  message: "Invalid name",
+                },
+              }}
+              render={({ field, fieldState }) => {
+                const errorMap = Object.values(fieldState.error?.types ?? {})
+                const errors = errorMap.filter((e) => typeof e === "string")
+
+                return (
+                  <Form.Field.Root>
+                    <Form.Field.Label htmlFor={field.name}>
+                      Full name
+                    </Form.Field.Label>
+                    <Form.Control.Input
+                      {...field}
+                      id={field.name}
+                      autoComplete="name"
+                      color={fieldState.invalid ? "red" : "neutral"}
+                      placeholder="Enter your full name"
+                      type="text"
+                    />
+                    <Form.Field.Errors errors={errors} />
+                  </Form.Field.Root>
+                )
+              }}
+            />
+
+            <Controller
+              name="email"
+              control={control}
+              rules={{
+                required: {
+                  value: true,
+                  message: "Required",
+                },
+                pattern: {
+                  value: /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/,
+                  message: "Invalid email",
+                },
+              }}
+              render={({ field, fieldState }) => {
+                const errorMap = Object.values(fieldState.error?.types ?? {})
+                const errors = errorMap.filter((e) => typeof e === "string")
+
+                return (
+                  <Form.Field.Root>
+                    <Form.Field.Label htmlFor={field.name}>
+                      Email Address
+                    </Form.Field.Label>
+                    <Form.Control.Input
+                      {...field}
+                      id={field.name}
+                      autoComplete="email"
+                      color={fieldState.invalid ? "red" : "neutral"}
+                      placeholder="Enter your email"
+                      type="email"
+                    />
+                    <Form.Field.Errors errors={errors} />
+                  </Form.Field.Root>
+                )
+              }}
+            />
+
+            <Controller
+              name="telephone"
+              control={control}
+              rules={{
+                required: {
+                  value: true,
+                  message: "Required",
+                },
+                pattern: {
+                  value: /^0(7|8|9)\d{9}$/,
+                  message: "Invalid phone number",
+                },
+              }}
+              render={({ field, fieldState }) => {
+                const errorMap = Object.values(fieldState.error?.types ?? {})
+                const errors = errorMap.filter((e) => typeof e === "string")
+
+                return (
+                  <Form.Field.Root>
+                    <Form.Field.Label htmlFor={field.name}>
+                      Phone Number
+                    </Form.Field.Label>
+
+                    <Form.Control.Input
+                      {...field}
+                      id={field.name}
+                      autoComplete="tel-national"
+                      color={fieldState.invalid ? "red" : "neutral"}
+                      type="tel"
+                      placeholder="Enter your phone number"
+                    >
+                      <div className="cursor-pointer rounded-sm bg-neutral-200 px-1.5 py-0.5">
+                        <NigeriaIcon className="size-6" />
+                      </div>
+                    </Form.Control.Input>
+                    <Form.Field.Errors errors={errors} />
+                  </Form.Field.Root>
+                )
+              }}
+            />
+
+            <Controller
+              name="password"
+              control={control}
+              rules={{
+                required: { value: true, message: "Required" },
+                minLength: { value: 10, message: "Too short" },
+                validate: {
+                  noWhitespace: function excludeWhitespace(
+                    v: string,
+                  ): string | true {
+                    const message = "Spaces not allowed"
+                    return /^\S+$/.test(v) || message
+                  },
+                  oneDigit: function (v: string): true | string {
+                    const message = "Must have a digit"
+                    return /[0-9]/.test(v) || message
+                  },
+
+                  oneSymbol: function (v: string): string | true {
+                    const message = "Must have a symbol"
+                    return /[^a-zA-Z0-9\s]/.test(v) || message
+                  },
+                  oneUppercase: function (v: string): string | true {
+                    const message = "Must have an uppercase"
+                    return /[A-Z]/.test(v) || message
+                  },
+
+                  oneLowercase: function (v: string): string | true {
+                    const message = "Must have a lowercase"
+                    return /[a-z]/.test(v) || message
+                  },
+                },
+              }}
+              render={({ field, fieldState }) => {
+                const errorMap = Object.values(fieldState.error?.types ?? {})
+                const errors = errorMap
+                  .filter((e) => typeof e === "string")
+                  .slice(0, 3)
+
+                return (
+                  <Form.Field.Root>
+                    <Form.Field.Label htmlFor={field.name}>
+                      Password
+                    </Form.Field.Label>
+                    <Form.Control.Input
+                      {...field}
+                      id={field.name}
+                      autoComplete="current-password"
+                      type={passwordVisible ? "text" : "password"}
+                      placeholder="Enter your password"
+                      color={fieldState.invalid ? "red" : "neutral"}
+                    >
+                      <Form.Button.TogglePassword
+                        visible={passwordVisible}
+                        onVisibleChange={setPasswordVisible}
+                      />
+                    </Form.Control.Input>
+
+                    <Form.Field.Errors errors={errors} />
+                  </Form.Field.Root>
+                )
+              }}
+            />
+          </div>
+          <div className="flex flex-col gap-2">
+            <Form.Button.SignUp />
+          </div>
+        </Form.Root>
+      </section>
     </section>
   )
 }
