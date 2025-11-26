@@ -11,6 +11,7 @@ import * as ProblemDetail from "@/lib/http-problem-detail"
 import register from "@/api/endpoints/auth/register"
 import { useEnvUnsafe } from "@/stores/env"
 import { Badge } from "@/components/badge"
+import { LinkText } from "@/components/link"
 
 type FormValues = {
   name: string
@@ -272,6 +273,14 @@ export function SignUp() {
               onFailure: (): ReactNode => <Form.Button.TryAgain />,
               onSuccess: (): ReactNode => <Form.Button.AccountCreated />,
             })}
+
+            <div className="flex items-center justify-center gap-1">
+              <span className="font-sora text-xs text-neutral-400">
+                Already have an account?
+              </span>
+
+              <LinkText href="/auth/sign-in">Sign In</LinkText>
+            </div>
           </div>
         </Form.Root>
       </section>

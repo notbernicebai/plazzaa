@@ -10,6 +10,7 @@ import login from "@/api/endpoints/auth/login"
 import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
+import { LinkText } from "@/components/link"
 
 type FormValues = {
   email: string
@@ -154,6 +155,14 @@ export function SignIn() {
               onFailure: (): ReactNode => <Form.Button.TryAgain />,
               onSuccess: (): ReactNode => <Form.Button.SignInSuccess />,
             })}
+
+            <div className="flex items-center justify-center gap-1">
+              <span className="font-sora text-xs text-neutral-400">
+                Don't have an account?
+              </span>
+
+              <LinkText href="/auth/sign-up">Sign Up</LinkText>
+            </div>
           </div>
         </Form.Root>
       </section>
