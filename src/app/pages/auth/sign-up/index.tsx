@@ -26,7 +26,7 @@ const defaultValues: FormValues = {
   password: "",
 }
 
-export function Register() {
+export function SignUp() {
   const { API_URL } = useEnvUnsafe()
   const [passwordVisible, setPasswordVisible] = useState(false)
 
@@ -262,8 +262,8 @@ export function Register() {
           <div className="flex flex-col gap-2">
             {RemoteData.fold3(status, {
               onNone: (): ReactNode => <></>,
-              onFailure: (): ReactNode => <Form.Toast.RegistrationFailure />,
-              onSuccess: (): ReactNode => <Form.Toast.RegistrationSuccess />,
+              onFailure: (): ReactNode => <Form.Toast.SignUpFailure />,
+              onSuccess: (): ReactNode => <Form.Toast.SignUpSuccess />,
             })}
 
             {RemoteData.fold(status, {

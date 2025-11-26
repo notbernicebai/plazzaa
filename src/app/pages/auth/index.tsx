@@ -1,1 +1,1 @@
-export { Register } from "./register"
+export { SignUp } from "./sign-up"

@@ -24,7 +24,7 @@ export function FeedbackFailure() {
   )
 }
 
-export function RegistrationFailure() {
+export function SignUpFailure() {
   return (
     <Information.Root color="red">
       <Information.Title>Account Creation Failed.</Information.Title>
@@ -36,7 +36,7 @@ export function RegistrationFailure() {
   )
 }
 
-export function RegistrationSuccess() {
+export function SignUpSuccess() {
   return (
     <Information.Root color="green">
       <Information.Title>

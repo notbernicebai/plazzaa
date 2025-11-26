@@ -93,7 +93,7 @@ export function Router() {
 
             <Route path="/rate-us" component={RateUs} />
 
-            <Route path="/auth/register" component={Auth.Register} />
+            <Route path="/auth/sign-up" component={Auth.SignUp} />
 
             <Route>page not found</Route>
           </Switch>
