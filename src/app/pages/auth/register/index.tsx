@@ -7,7 +7,10 @@ import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
 import NigeriaIcon from "@/assets/icons/nigeria.svg?react"
-import type { HttpProblemDetail } from "@/lib/http-problem-detail"
+import * as ProblemDetail from "@/lib/http-problem-detail"
+import register from "@/api/endpoints/auth/register"
+import { useEnvUnsafe } from "@/stores/env"
+import { Badge } from "@/components/badge"
 
 type FormValues = {
   name: string
@@ -24,9 +27,10 @@ const defaultValues: FormValues = {
 }
 
 export function Register() {
+  const { API_URL } = useEnvUnsafe()
   const [passwordVisible, setPasswordVisible] = useState(false)
 
-  type Status = RemoteData.RemoteData<HttpProblemDetail, null>
+  type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
 
   const { control, handleSubmit } = useForm<FormValues>({
@@ -38,24 +42,24 @@ export function Register() {
 
   async function onSubmit(formValues: FormValues) {
     console.log("[register submit]:", formValues)
-
     setStatus(RemoteData.pending)
 
-    const error: HttpProblemDetail = {
-      detail: "Something went wrong. We're looking into it",
-      type: "about:blank",
-      instance: "/auth/register",
-      status: 500,
-      title: "Internal Server Error",
-    }
+    const telephone = formValues.telephone.startsWith("0")
+      ? `+234${formValues.telephone.slice(1)}`
+      : `+234${formValues.telephone}`
 
-    setTimeout(() => {
-      setStatus(
-        0.5 < Math.random()
-          ? RemoteData.failure(error)
-          : RemoteData.success(null),
-      )
-    }, 2000)
+    console.log(telephone)
+
+    try {
+      await register(API_URL, { ...formValues, telephone })
+      setStatus(RemoteData.success(null))
+    } catch (error) {
+      if (ProblemDetail.isProblemDetail(error)) {
+        setStatus(RemoteData.failure(error))
+      }
+
+      throw error
+    }
   }
 
   return (
@@ -102,6 +106,7 @@ export function Register() {
                       color={fieldState.invalid ? "red" : "neutral"}
                       placeholder="Enter your full name"
                       type="text"
+                      disabled={RemoteData.isSuccess(status)}
                     />
                     <Form.Field.Errors errors={errors} />
                   </Form.Field.Root>
@@ -138,6 +143,7 @@ export function Register() {
                       color={fieldState.invalid ? "red" : "neutral"}
                       placeholder="Enter your email"
                       type="email"
+                      disabled={RemoteData.isSuccess(status)}
                     />
                     <Form.Field.Errors errors={errors} />
                   </Form.Field.Root>
@@ -154,7 +160,7 @@ export function Register() {
                   message: "Required",
                 },
                 pattern: {
-                  value: /^0(7|8|9)\d{9}$/,
+                  value: /^0?(7|8|9)\d{9}$/,
                   message: "Invalid phone number",
                 },
               }}
@@ -175,10 +181,12 @@ export function Register() {
                       color={fieldState.invalid ? "red" : "neutral"}
                       type="tel"
                       placeholder="Enter your phone number"
+                      disabled={RemoteData.isSuccess(status)}
                     >
-                      <div className="cursor-pointer rounded-sm bg-neutral-200 px-1.5 py-0.5">
-                        <NigeriaIcon className="size-6" />
-                      </div>
+                      <Badge color="neutral" size="xs">
+                        <NigeriaIcon className="size-4" />
+                        <span>+234</span>
+                      </Badge>
                     </Form.Control.Input>
                     <Form.Field.Errors errors={errors} />
                   </Form.Field.Root>
@@ -237,6 +245,7 @@ export function Register() {
                       type={passwordVisible ? "text" : "password"}
                       placeholder="Enter your password"
                       color={fieldState.invalid ? "red" : "neutral"}
+                      disabled={RemoteData.isSuccess(status)}
                     >
                       <Form.Button.TogglePassword
                         visible={passwordVisible}

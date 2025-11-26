@@ -1,6 +1,7 @@
-import type { HttpProblemDetail } from "@/lib/http-problem-detail"
+import * as ProblemDetail from "@/lib/http-problem-detail"
 
 type Details = {
+  name: string
   email: string
   telephone: string
   password: string
@@ -17,6 +18,8 @@ export default async function (
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       agent: {
+        agentType: "PLATFORM_USER",
+        name: details.name,
         email: details.email,
         username: details.email,
         telephone: details.telephone,
@@ -27,13 +30,12 @@ export default async function (
 
   if (response.ok) return details
 
-  const problem: HttpProblemDetail = {
-    type: "about:blank",
+  const problem = ProblemDetail.create({
     status: response.status,
     title: response.statusText,
     instance: endpoint,
     detail: "Something unexpected happened",
-  }
+  })
 
   throw problem
 }
