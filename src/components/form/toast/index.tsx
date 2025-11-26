@@ -23,3 +23,30 @@ export function FeedbackFailure() {
     </Information.Root>
   )
 }
+
+export function RegistrationFailure() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Account Creation Failed.</Information.Title>
+      <Information.Content>
+        We couldn't sign you up. Please verify your details or try again in a
+        few moments.
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
+export function RegistrationSuccess() {
+  return (
+    <Information.Root color="green">
+      <Information.Title>
+        Congratulations! Your account is ready!
+      </Information.Title>
+      <Information.Content>
+        Welcome aboard your account has been created successfully. Hang tight
+        for just a moment while we log you in and get your personalized
+        recommendations ready.
+      </Information.Content>
+    </Information.Root>
+  )
+}

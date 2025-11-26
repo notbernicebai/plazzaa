@@ -7,6 +7,7 @@ import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
 import NigeriaIcon from "@/assets/icons/nigeria.svg?react"
+import type { HttpProblemDetail } from "@/lib/http-problem-detail"
 
 type FormValues = {
   name: string
@@ -25,7 +26,7 @@ const defaultValues: FormValues = {
 export function Register() {
   const [passwordVisible, setPasswordVisible] = useState(false)
 
-  type Status = RemoteData.RemoteData<unknown, null>
+  type Status = RemoteData.RemoteData<HttpProblemDetail, null>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
 
   const { control, handleSubmit } = useForm<FormValues>({
@@ -40,10 +41,18 @@ export function Register() {
 
     setStatus(RemoteData.pending)
 
+    const error: HttpProblemDetail = {
+      detail: "Something went wrong. We're looking into it",
+      type: "about:blank",
+      instance: "/auth/register",
+      status: 500,
+      title: "Internal Server Error",
+    }
+
     setTimeout(() => {
       setStatus(
         0.5 < Math.random()
-          ? RemoteData.failure(null)
+          ? RemoteData.failure(error)
           : RemoteData.success(null),
       )
     }, 2000)
@@ -242,6 +251,12 @@ export function Register() {
             />
           </div>
           <div className="flex flex-col gap-2">
+            {RemoteData.fold3(status, {
+              onNone: (): ReactNode => <></>,
+              onFailure: (): ReactNode => <Form.Toast.RegistrationFailure />,
+              onSuccess: (): ReactNode => <Form.Toast.RegistrationSuccess />,
+            })}
+
             {RemoteData.fold(status, {
               onInitial: (): ReactNode => <Form.Button.SignUp />,
               onPending: (): ReactNode => <Form.Button.Pending />,
