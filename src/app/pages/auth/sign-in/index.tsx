@@ -11,6 +11,8 @@ import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
 import { LinkText } from "@/components/link"
+import { useToken } from "@/stores/token"
+import { Redirect } from "wouter"
 
 type FormValues = {
   email: string
@@ -23,6 +25,12 @@ const defaultValues: FormValues = {
 }
 
 export function SignIn() {
+  const [token, setToken] = useToken()
+
+  if (token !== null) {
+    return <Redirect to="/user/my-plazzza" />
+  }
+
   const { API_URL } = useEnvUnsafe()
   const [passwordVisible, setPasswordVisible] = useState(false)
 
@@ -37,11 +45,11 @@ export function SignIn() {
   })
 
   async function onSubmit(formValues: FormValues) {
-    console.log("[sign-in submit]:", formValues)
     setStatus(RemoteData.pending)
 
     try {
-      await login(API_URL, formValues)
+      const token = await login(API_URL, formValues)
+      setToken(token)
       setStatus(RemoteData.success(null))
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
