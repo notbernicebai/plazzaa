@@ -50,3 +50,27 @@ export function SignUpSuccess() {
     </Information.Root>
   )
 }
+
+export function SignInFailure() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Sign In Failed.</Information.Title>
+      <Information.Content>
+        We couldn't sign you in. Please verify your details or try again in a
+        few moments.
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
+export function SignInSuccess() {
+  return (
+    <Information.Root color="green">
+      <Information.Title>Sign In Complete</Information.Title>
+      <Information.Content>
+        Glad to have you back. Hang tight for just a moment while we log you in
+        and get your personalized recommendations ready.
+      </Information.Content>
+    </Information.Root>
+  )
+}

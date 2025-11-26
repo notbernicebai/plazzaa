@@ -56,6 +56,14 @@ export function ShareYourExperience() {
   )
 }
 
+export function SignIn() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Sign In
+    </ButtonBadge>
+  )
+}
+
 export function SignUp() {
   return (
     <ButtonBadge type="submit" color="purple" size="lg">
@@ -85,6 +93,14 @@ export function BackToHome({ ...props }: ComponentProps<"button">) {
     <ButtonBadge {...props} type="button" color="purple" size="lg">
       Back to Home
       <Undo2Icon className="size-5" />
+    </ButtonBadge>
+  )
+}
+
+export function SignInSuccess({ ...props }: ComponentProps<"button">) {
+  return (
+    <ButtonBadge {...props} type="button" color="purple" size="lg">
+      Welcome Back!
     </ButtonBadge>
   )
 }
