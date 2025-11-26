@@ -5,6 +5,7 @@ import * as RemoteData from "@/lib/remote-data"
 import { useEnv } from "@/stores/env"
 
 import * as Auth from "@/app/pages/auth"
+import * as User from "@/app/pages/user"
 import * as Discover from "@/app/pages/discover"
 import * as Business from "@/app/pages/business/[id]/profile/index.tsx"
 import * as Search from "@/app/pages/search"
@@ -95,6 +96,8 @@ export function Router() {
 
             <Route path="/auth/sign-up" component={Auth.SignUp} />
             <Route path="/auth/sign-In" component={Auth.SignIn} />
+
+            <Route path="/user/my-plazzaa" component={User.MyPlazzaa} />
 
             <Route>page not found</Route>
           </Switch>
