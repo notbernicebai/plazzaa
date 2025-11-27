@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react"
-import { useForm } from "react-hook-form"
+import { Controller, useForm } from "react-hook-form"
 
 import * as ProblemDetail from "@/lib/http-problem-detail"
 import * as RemoteData from "@/lib/remote-data"
@@ -7,33 +7,46 @@ import * as RemoteData from "@/lib/remote-data"
 import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
+import logout from "@/api/endpoints/auth/logout"
+import { useEnvUnsafe } from "@/stores/env"
+import { useToken } from "@/stores/token"
+import { Redirect } from "wouter"
 
-type FormValues = {}
-const defaultValues: FormValues = {}
+type FormValues = { token: string }
 
 export function SignOut() {
-  const { handleSubmit } = useForm<FormValues>({
+  const { API_URL } = useEnvUnsafe()
+  const [token, setToken] = useToken()
+
+  if (token === null) {
+    return <Redirect to="/discover" />
+  }
+
+  const { control, handleSubmit } = useForm<FormValues>({
     criteriaMode: "all",
     mode: "onChange",
     shouldUseNativeValidation: true,
-    defaultValues,
+    defaultValues: { token },
   })
 
   type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
 
-  async function onSubmit() {
+  async function onSubmit(formValues: FormValues) {
     setStatus(RemoteData.pending)
 
-    setTimeout(() => {
-      const condition = 0.5 < Math.random()
-      const success = RemoteData.success(null)
-      const failure = RemoteData.failure(
-        null as unknown as ProblemDetail.ProblemDetail,
-      )
+    try {
+      await logout(API_URL, formValues.token)
+      setToken(null)
+      setStatus(RemoteData.success(null))
+    } catch (error) {
+      if (ProblemDetail.isProblemDetail(error)) {
+        setStatus(RemoteData.failure(error))
+        return
+      }
 
-      setStatus(condition ? success : failure)
-    }, 2000)
+      throw error
+    }
   }
 
   return (
@@ -50,7 +63,9 @@ export function SignOut() {
           onSubmit={handleSubmit(onSubmit)}
           className="px-6 grow flex flex-col"
         >
-          <div className="flex flex-col grow w-full gap-6"></div>
+          <div className="flex flex-col grow w-full gap-6">
+            <Controller name="token" control={control} render={() => <></>} />
+          </div>
           <div className="flex flex-col gap-2">
             {RemoteData.fold3(status, {
               onNone: (): ReactNode => <></>,
