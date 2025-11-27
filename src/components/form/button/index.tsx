@@ -1,5 +1,6 @@
 import { ButtonBadge } from "@/components/button"
 import { Icon } from "@/components/icon"
+import { LinkBadge } from "@/components/link"
 import {
   EyeIcon,
   EyeOffIcon,
@@ -56,6 +57,22 @@ export function ShareYourExperience() {
   )
 }
 
+export function SignOut() {
+  return (
+    <ButtonBadge type="submit" color="white" size="lg">
+      Yes, Sign Out
+    </ButtonBadge>
+  )
+}
+
+export function SignOutAbort() {
+  return (
+    <LinkBadge href="/user/profile" color="purple" size="lg">
+      No, Stay Signed In
+    </LinkBadge>
+  )
+}
+
 export function SignIn() {
   return (
     <ButtonBadge type="submit" color="purple" size="lg">
@@ -93,6 +110,14 @@ export function BackToHome({ ...props }: ComponentProps<"button">) {
     <ButtonBadge {...props} type="button" color="purple" size="lg">
       Back to Home
       <Undo2Icon className="size-5" />
+    </ButtonBadge>
+  )
+}
+
+export function GoHome({ ...props }: ComponentProps<"button">) {
+  return (
+    <ButtonBadge {...props} type="button" color="purple" size="lg">
+      Go Home
     </ButtonBadge>
   )
 }

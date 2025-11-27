@@ -95,7 +95,8 @@ export function Router() {
             <Route path="/rate-us" component={RateUs} />
 
             <Route path="/auth/sign-up" component={Auth.SignUp} />
-            <Route path="/auth/sign-In" component={Auth.SignIn} />
+            <Route path="/auth/sign-in" component={Auth.SignIn} />
+            <Route path="/auth/sign-out" component={Auth.SignOut} />
 
             <Route path="/user/profile" component={User.Profile} />
 
