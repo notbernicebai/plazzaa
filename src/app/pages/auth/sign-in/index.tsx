@@ -54,6 +54,7 @@ export function SignIn() {
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
         setStatus(RemoteData.failure(error))
+        return
       }
 
       throw error
