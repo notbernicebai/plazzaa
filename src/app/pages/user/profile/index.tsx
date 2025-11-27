@@ -32,12 +32,15 @@ export function Profile() {
           <li>
             <ShowLocation location="Lagos" />
           </li>
+
           <li>
             <Item icon={HeartIcon} text="Saved" href="#" />
           </li>
+
           <li>
             <Item icon={LockIcon} text="Change password" href="#" />
           </li>
+
           <li>
             <Item icon={ClockIcon} text="Recent activity" href="#" />
           </li>
@@ -53,13 +56,13 @@ export function Profile() {
           </li>
 
           <li>
-            <Item icon={StarIcon} text="Rate Us" href="#" />
+            <Item icon={StarIcon} text="Rate Us" href="/rate-us" />
           </li>
 
           <Divider />
 
           <li>
-            <Item icon={LogOutIcon} text="Log out" href="#" />
+            <Item icon={LogOutIcon} text="Sign out" href="/auth/sign-out" />
           </li>
         </ul>
       </div>
