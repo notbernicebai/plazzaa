@@ -114,11 +114,11 @@ export function BackToHome({ ...props }: ComponentProps<"button">) {
   )
 }
 
-export function GoHome({ ...props }: ComponentProps<"button">) {
+export function SignOutSuccess() {
   return (
-    <ButtonBadge {...props} type="button" color="purple" size="lg">
-      Go Home
-    </ButtonBadge>
+    <LinkBadge href="/discover" color="purple" size="lg">
+      Discover Plazzaa
+    </LinkBadge>
   )
 }
 

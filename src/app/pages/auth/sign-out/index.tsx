@@ -52,6 +52,12 @@ export function SignOut() {
         >
           <div className="flex flex-col grow w-full gap-6"></div>
           <div className="flex flex-col gap-2">
+            {RemoteData.fold3(status, {
+              onNone: (): ReactNode => <></>,
+              onFailure: (): ReactNode => <Form.Toast.SignOutFailure />,
+              onSuccess: (): ReactNode => <Form.Toast.SignOutSuccess />,
+            })}
+
             {RemoteData.fold(status, {
               onInitial: (): ReactNode => {
                 return (
@@ -63,7 +69,7 @@ export function SignOut() {
               },
               onPending: (): ReactNode => <Form.Button.Pending />,
               onFailure: (): ReactNode => <Form.Button.TryAgain />,
-              onSuccess: (): ReactNode => <Form.Button.GoHome />,
+              onSuccess: (): ReactNode => <Form.Button.SignOutSuccess />,
             })}
           </div>
         </Form.Root>

@@ -74,3 +74,28 @@ export function SignInSuccess() {
     </Information.Root>
   )
 }
+
+export function SignOutFailure() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Couldn't Sign Out</Information.Title>
+      <Information.Content>
+        We couldn't log you out right now. You are still signed in, so your
+        account remains active. Please check your connection and try again.
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
+export function SignOutSuccess() {
+  return (
+    <Information.Root color="green">
+      <Information.Title>Signed Out Successfully</Information.Title>
+      <Information.Content>
+        You've been signed out, but the exploration continues. Feel free to
+        browse businesses, find new places to go, and discover local gems as a
+        guest.
+      </Information.Content>
+    </Information.Root>
+  )
+}
