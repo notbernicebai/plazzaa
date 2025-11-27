@@ -15,7 +15,7 @@ import {
 } from "lucide-react"
 import { Link } from "wouter"
 
-export function Account() {
+export function Profile() {
   return (
     <section className="h-svh flex flex-col">
       <Topbar />

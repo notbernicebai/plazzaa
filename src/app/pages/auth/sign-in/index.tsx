@@ -28,7 +28,7 @@ export function SignIn() {
   const [token, setToken] = useToken()
 
   if (token !== null) {
-    return <Redirect to="/user/account" />
+    return <Redirect to="/user/profile" />
   }
 
   const { API_URL } = useEnvUnsafe()

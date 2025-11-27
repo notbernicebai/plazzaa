@@ -97,7 +97,7 @@ export function Router() {
             <Route path="/auth/sign-up" component={Auth.SignUp} />
             <Route path="/auth/sign-In" component={Auth.SignIn} />
 
-            <Route path="/user/account" component={User.Account} />
+            <Route path="/user/profile" component={User.Profile} />
 
             <Route>page not found</Route>
           </Switch>
