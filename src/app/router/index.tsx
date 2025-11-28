@@ -99,6 +99,7 @@ export function Router() {
             <Route path="/auth/sign-out" component={Auth.SignOut} />
 
             <Route path="/user/profile" component={User.Profile} />
+            <Route path="/user/profile/edit" component={User.Profile.Edit} />
 
             <Route>page not found</Route>
           </Switch>

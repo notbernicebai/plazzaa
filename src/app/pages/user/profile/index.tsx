@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from "lucide-react"
 import { Link } from "wouter"
+import { Edit } from "./edit"
 
 export function Profile() {
   return (
@@ -50,6 +51,8 @@ export function Profile() {
   )
 }
 
+Profile.Edit = Edit
+
 function Hero({ children }: React.PropsWithChildren<{}>) {
   return <div className="flex flex-row gap-6 items-center">{children}</div>
 }
@@ -76,7 +79,7 @@ function HeroContent() {
       </header>
 
       <Link
-        href="#"
+        href="/user/profile/edit"
         className="bg-primary/90 px-6 py-2 rounded-xl w-min whitespace-nowrap"
       >
         <span className="font-sora text-sm text-white font-light">

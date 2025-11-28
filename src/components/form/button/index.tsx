@@ -137,3 +137,19 @@ export function AccountCreated({ ...props }: ComponentProps<"button">) {
     </ButtonBadge>
   )
 }
+
+export function SaveChanges() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Save Changes
+    </ButtonBadge>
+  )
+}
+
+export function Saved() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Saved!
+    </ButtonBadge>
+  )
+}

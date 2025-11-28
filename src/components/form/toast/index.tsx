@@ -99,3 +99,27 @@ export function SignOutSuccess() {
     </Information.Root>
   )
 }
+
+export function EditProfileFailure() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Couldn't Update Profile.</Information.Title>
+      <Information.Content>
+        Something went wrong while saving your profile. Please check your
+        connection or refresh the page and try again
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
+export function EditProfileSuccess() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Profile Updated.</Information.Title>
+      <Information.Content>
+        Your changes have been saved successfully. Your new profile details are
+        now live.
+      </Information.Content>
+    </Information.Root>
+  )
+}
