@@ -53,6 +53,16 @@ export function Edit() {
     console.log("form edit profile", formValues)
     setStatus(RemoteData.pending)
 
+    setTimeout(() => {
+      const condition = 0.5 < Math.random()
+      const success = RemoteData.success(null)
+      const failure = RemoteData.failure(
+        null as any as ProblemDetail.ProblemDetail,
+      )
+
+      setStatus(condition ? success : failure)
+    }, 2000)
+
     console.log(API_URL)
   }
 

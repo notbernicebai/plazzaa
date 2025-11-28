@@ -148,8 +148,8 @@ export function SaveChanges() {
 
 export function Saved() {
   return (
-    <ButtonBadge type="submit" color="purple" size="lg">
-      Saved!
-    </ButtonBadge>
+    <LinkBadge href="/user/profile" color="purple" size="lg">
+      Done!
+    </LinkBadge>
   )
 }

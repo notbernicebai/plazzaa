@@ -114,7 +114,7 @@ export function EditProfileFailure() {
 
 export function EditProfileSuccess() {
   return (
-    <Information.Root color="red">
+    <Information.Root color="green">
       <Information.Title>Profile Updated.</Information.Title>
       <Information.Content>
         Your changes have been saved successfully. Your new profile details are
