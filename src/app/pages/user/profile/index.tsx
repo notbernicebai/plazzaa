@@ -2,15 +2,11 @@ import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
 import {
   ChevronRightIcon,
-  ClockIcon,
-  HeadsetIcon,
-  HeartIcon,
   LockIcon,
-  LogOutIcon,
   MapPinned,
-  PhoneIcon,
   StarIcon,
   UserRoundIcon,
+  UserRoundX,
   type LucideIcon,
 } from "lucide-react"
 import { Link } from "wouter"
@@ -34,26 +30,10 @@ export function Profile() {
           </li>
 
           <li>
-            <Item icon={HeartIcon} text="Saved" href="#" />
-          </li>
-
-          <li>
             <Item icon={LockIcon} text="Change password" href="#" />
           </li>
 
-          <li>
-            <Item icon={ClockIcon} text="Recent activity" href="#" />
-          </li>
-
           <Divider />
-
-          <li>
-            <Item icon={HeadsetIcon} text="Help Center" href="#" />
-          </li>
-
-          <li>
-            <Item icon={PhoneIcon} text="Contact Us" href="#" />
-          </li>
 
           <li>
             <Item icon={StarIcon} text="Rate Us" href="/rate-us" />
@@ -62,7 +42,7 @@ export function Profile() {
           <Divider />
 
           <li>
-            <Item icon={LogOutIcon} text="Sign out" href="/auth/sign-out" />
+            <Item icon={UserRoundX} text="Sign out" href="/auth/sign-out" />
           </li>
         </ul>
       </div>
