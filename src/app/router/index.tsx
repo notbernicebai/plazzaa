@@ -103,6 +103,11 @@ export function Router() {
               component={Auth.Password.Forgot}
             />
 
+            <Route
+              path="/auth/password/reset"
+              component={Auth.Password.Reset}
+            />
+
             <Route path="/user/profile" component={User.Profile} />
             <Route path="/user/profile/edit" component={User.Profile.Edit} />
 

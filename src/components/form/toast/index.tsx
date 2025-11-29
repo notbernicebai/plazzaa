@@ -147,3 +147,27 @@ export function VerifcationCodeFailure() {
     </Information.Root>
   )
 }
+
+export function PasswordResetSuccess() {
+  return (
+    <Information.Root color="green">
+      <Information.Title>Password Reset Successful</Information.Title>
+      <Information.Content>
+        Your password has been updated. You can now use your new password to
+        sign in.
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
+export function PasswordResetFailure() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Reset Failed</Information.Title>
+      <Information.Content>
+        We couldn't reset your password. Please check that your verification
+        code is correct and hasn't expired, then try again.
+      </Information.Content>
+    </Information.Root>
+  )
+}

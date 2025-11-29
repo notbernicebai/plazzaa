@@ -169,10 +169,27 @@ export function Send() {
     </ButtonBadge>
   )
 }
+
 export function Resend() {
   return (
     <ButtonBadge type="submit" color="white" size="lg">
       Resend Code
     </ButtonBadge>
+  )
+}
+
+export function ResetPassword() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Reset Password
+    </ButtonBadge>
+  )
+}
+
+export function PasswordResetSuccess() {
+  return (
+    <LinkBadge href="/auth/sign-in" color="purple" size="lg">
+      Password Reset!
+    </LinkBadge>
   )
 }
