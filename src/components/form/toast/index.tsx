@@ -123,3 +123,27 @@ export function EditProfileSuccess() {
     </Information.Root>
   )
 }
+
+export function VerifcationCodeSuccess() {
+  return (
+    <Information.Root color="green">
+      <Information.Title>Verification Code Sent</Information.Title>
+      <Information.Content>
+        A one-time code has been sent to your inbox. Once you have received it,
+        click the "Proceed" button below to continue.
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
+export function VerifcationCodeFailure() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Couldn't Send Code</Information.Title>
+      <Information.Content>
+        We were unable to send the verification email right now. Please check
+        your connection or refresh the page and try again.
+      </Information.Content>
+    </Information.Root>
+  )
+}

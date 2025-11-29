@@ -153,3 +153,26 @@ export function Saved() {
     </LinkBadge>
   )
 }
+
+export function Proceed() {
+  return (
+    <LinkBadge href="/auth/password/reset" color="purple" size="lg">
+      Proceed
+    </LinkBadge>
+  )
+}
+
+export function Send() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Send Code
+    </ButtonBadge>
+  )
+}
+export function Resend() {
+  return (
+    <ButtonBadge type="submit" color="white" size="lg">
+      Resend Code
+    </ButtonBadge>
+  )
+}

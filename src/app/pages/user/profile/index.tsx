@@ -31,7 +31,11 @@ export function Profile() {
           </li>
 
           <li>
-            <Item icon={LockIcon} text="Change password" href="#" />
+            <Item
+              icon={LockIcon}
+              text="Change password"
+              href="/auth/password/forgot"
+            />
           </li>
 
           <Divider />

@@ -98,6 +98,11 @@ export function Router() {
             <Route path="/auth/sign-in" component={Auth.SignIn} />
             <Route path="/auth/sign-out" component={Auth.SignOut} />
 
+            <Route
+              path="/auth/password/forgot"
+              component={Auth.Password.Forgot}
+            />
+
             <Route path="/user/profile" component={User.Profile} />
             <Route path="/user/profile/edit" component={User.Profile.Edit} />
 
