@@ -2,7 +2,7 @@ import * as ProblemDetail from "@/lib/http-problem-detail"
 
 type Details = {
   email: string
-  token: string
+  otp: string
   password: string
 }
 
@@ -14,8 +14,8 @@ export default async function (api: string, details: Details): Promise<void> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       usernameOrEmail: details.email,
-      token: details.token,
-      password: details.password,
+      otpCode: details.otp,
+      newPassword: details.password,
     }),
   })
 
