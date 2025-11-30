@@ -4,9 +4,9 @@ import {
   ChartNoAxesGanttIcon,
   CompassIcon,
   ExternalLinkIcon,
+  HeartIcon,
   SearchIcon,
   StarIcon,
-  UserRoundIcon,
   XIcon,
   type LucideIcon,
 } from "lucide-react"
@@ -43,6 +43,13 @@ export function Menu({ color }: MenuProps) {
 
               <Navigation>
                 <NavigationItem
+                  active={wouterLocation === "/user"}
+                  icon={HeartIcon}
+                  text="My Plazzaa"
+                  href={`/user`}
+                />
+
+                <NavigationItem
                   active={
                     wouterLocation.startsWith(`/discover`) &&
                     !wouterLocation.includes("/Plazzaa Picks")
@@ -66,16 +73,6 @@ export function Menu({ color }: MenuProps) {
                   icon={StarIcon}
                   text="Picks"
                   href={`/discover/${city}/tags/Plazzaa Picks`}
-                />
-
-                <NavigationItem
-                  active={
-                    wouterLocation.startsWith("/user") ||
-                    wouterLocation.startsWith("/auth")
-                  }
-                  icon={UserRoundIcon}
-                  text="Account"
-                  href={`/auth/sign-in`}
                 />
               </Navigation>
 

@@ -20,7 +20,7 @@ export function Edit() {
   const [token] = useToken()
 
   if (token === null) {
-    return <Redirect to="/auth/login" />
+    return <Redirect to="/auth/sign-in" />
   }
 
   const { API_URL } = useEnvUnsafe()

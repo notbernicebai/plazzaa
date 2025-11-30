@@ -9,10 +9,17 @@ import {
   UserRoundX,
   type LucideIcon,
 } from "lucide-react"
-import { Link } from "wouter"
+import { Link, Redirect } from "wouter"
 import { Edit } from "./edit"
+import { useToken } from "@/stores/token"
 
 export function Profile() {
+  const [token] = useToken()
+
+  if (token === null) {
+    return <Redirect to="/auth/sign-in" />
+  }
+
   return (
     <section className="h-svh flex flex-col">
       <Topbar />

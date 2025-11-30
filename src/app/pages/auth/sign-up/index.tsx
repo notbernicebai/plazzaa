@@ -12,6 +12,8 @@ import register from "@/api/endpoints/auth/register"
 import { useEnvUnsafe } from "@/stores/env"
 import { Badge } from "@/components/badge"
 import { LinkText } from "@/components/link"
+import { useToken } from "@/stores/token"
+import { Redirect } from "wouter"
 
 type FormValues = {
   name: string
@@ -28,6 +30,12 @@ const defaultValues: FormValues = {
 }
 
 export function SignUp() {
+  const [token] = useToken()
+
+  if (token !== null) {
+    return <Redirect to="/user" />
+  }
+
   const { API_URL } = useEnvUnsafe()
   const [passwordVisible, setPasswordVisible] = useState(false)
 
