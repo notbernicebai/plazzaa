@@ -7,10 +7,11 @@ import * as RemoteData from "@/lib/remote-data"
 import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
+import forgotpassword from "@/api/endpoints/auth/forgotpassword"
+import { useEnvUnsafe } from "@/stores/env"
 
 export function Forgot() {
-  type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
-  const [status, setStatus] = useState<Status>(RemoteData.initial)
+  const { API_URL } = useEnvUnsafe()
 
   type FormValues = {
     email: string
@@ -27,20 +28,23 @@ export function Forgot() {
     defaultValues,
   })
 
-  async function onSubmit(formValues: FormValues) {
-    console.log("[submitted]", formValues)
+  type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
+  const [status, setStatus] = useState<Status>(RemoteData.initial)
 
+  async function onSubmit(formValues: FormValues) {
     setStatus(RemoteData.pending)
 
-    setTimeout(() => {
-      const condition = 0.5 < Math.random()
-      const success = RemoteData.success(null)
-      const failure = RemoteData.failure(
-        null as any as ProblemDetail.ProblemDetail,
-      )
+    try {
+      await forgotpassword(API_URL, formValues)
+      setStatus(RemoteData.success(null))
+    } catch (error) {
+      if (ProblemDetail.isProblemDetail(error)) {
+        setStatus(RemoteData.failure(error))
+        return
+      }
 
-      setStatus(condition ? success : failure)
-    }, 2000)
+      throw error
+    }
   }
 
   return (
