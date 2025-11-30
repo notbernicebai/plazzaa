@@ -17,7 +17,7 @@ export function Profile() {
   const [token] = useToken()
 
   if (token === null) {
-    return <Redirect to="/auth/sign-in" />
+    return <Redirect to="/auth/sign-in" replace />
   }
 
   return (

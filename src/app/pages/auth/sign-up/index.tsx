@@ -33,7 +33,7 @@ export function SignUp() {
   const [token] = useToken()
 
   if (token !== null) {
-    return <Redirect to="/user" />
+    return <Redirect to="/user" replace />
   }
 
   const { API_URL } = useEnvUnsafe()

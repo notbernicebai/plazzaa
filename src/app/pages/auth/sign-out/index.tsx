@@ -19,7 +19,7 @@ export function SignOut() {
   const [token, setToken] = useToken()
 
   if (token === null) {
-    return <Redirect to="/discover" />
+    return <Redirect to="/discover" replace />
   }
 
   const { control, handleSubmit } = useForm<FormValues>({
