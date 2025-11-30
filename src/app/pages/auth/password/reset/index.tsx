@@ -9,8 +9,11 @@ import * as Form from "@/components/form"
 import * as ProblemDetail from "@/lib/http-problem-detail"
 
 import { LinkText } from "@/components/link"
+import { useEnvUnsafe } from "@/stores/env"
+import resetpassword from "@/api/endpoints/auth/resetpassword"
 
 export function Reset() {
+  const { API_URL } = useEnvUnsafe()
   const [passwordVisible, setPasswordVisible] = useState(false)
 
   type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
@@ -36,19 +39,19 @@ export function Reset() {
   })
 
   async function onSubmit(formValues: FormValues) {
-    console.log("[submitted]", formValues)
-
     setStatus(RemoteData.pending)
 
-    setTimeout(() => {
-      const condition = 0.5 < Math.random()
-      const success = RemoteData.success(null)
-      const failure = RemoteData.failure(
-        null as any as ProblemDetail.ProblemDetail,
-      )
+    try {
+      await resetpassword(API_URL, formValues)
+      setStatus(RemoteData.success(null))
+    } catch (error) {
+      if (ProblemDetail.isProblemDetail(error)) {
+        setStatus(RemoteData.failure(error))
+        return
+      }
 
-      setStatus(condition ? success : failure)
-    }, 2000)
+      throw error
+    }
   }
 
   return (
