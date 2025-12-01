@@ -41,7 +41,6 @@ const ResponseSchema = Zod.object({
     id: Zod.uuid(),
     email: Zod.email(),
     name: Zod.string(),
-    telephone: Zod.string(),
   }),
 })
 
