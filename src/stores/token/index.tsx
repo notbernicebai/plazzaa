@@ -1,4 +1,5 @@
 import React from "react"
+import { decodeJwt } from "jose"
 
 type Token = null | string
 
@@ -24,6 +25,9 @@ export function Provider({ children }: React.PropsWithChildren) {
     return localStorage.getItem("plazzaa:token")
   })
 
+  console.log(_token)
+  console.log(_token && decodeJwt(_token))
+
   function setToken(token: Token): void {
     if (token === null) localStorage.removeItem("plazzaa:token")
     else localStorage.setItem("plazzaa:token", token)
@@ -32,7 +36,20 @@ export function Provider({ children }: React.PropsWithChildren) {
   }
 
   function getToken(): Token {
-    return _token
+    if (_token === null) return null
+
+    const { exp } = decodeJwt(_token)
+
+    if (exp === undefined) return null
+
+    const now = Date.now()
+
+    if (now < exp * 1000) {
+      return _token
+    }
+
+    _setToken(null)
+    return null
   }
 
   return (
