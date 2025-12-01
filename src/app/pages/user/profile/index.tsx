@@ -12,9 +12,14 @@ import {
 import { Link, Redirect } from "wouter"
 import { Edit } from "./edit"
 import { useToken } from "@/stores/token"
+import { useUserProfile } from "@/hooks/user/profile"
+import { useEnvUnsafe } from "@/stores/env"
+import * as RemoteData from "@/lib/remote-data"
 
 export function Profile() {
+  const { API_URL } = useEnvUnsafe()
   const [token] = useToken()
+  const profile = useUserProfile(API_URL, token)
 
   if (token === null) {
     return <Redirect to="/auth/sign-in" replace />
@@ -29,12 +34,22 @@ export function Profile() {
       <div className="p-6 grow flex flex-col gap-16">
         <Hero>
           <HeroAvatar />
-          <HeroContent />
+          <HeroContent>
+            {RemoteData.fold3Unsafe(profile, {
+              onNone: () => <HeroHeaderSkeleton />,
+              onSuccess: ({ name, email }) => (
+                <HeroHeader name={name} email={email} />
+              ),
+            })}
+            <EditProfile />
+          </HeroContent>
         </Hero>
 
         <ul className="flex flex-col gap-8">
           <li>
-            <ShowLocation location="Lagos" />
+            <ShowLocation
+              location={localStorage.getItem("discover_city") ?? "Lagos"}
+            />
           </li>
 
           <li>
@@ -76,28 +91,43 @@ function HeroAvatar() {
   )
 }
 
-function HeroContent() {
+function HeroContent({ children }: React.PropsWithChildren<{}>) {
+  return <div className="flex flex-col gap-4 grow">{children}</div>
+}
+
+type HeroHeaderProps = { name: string; email: string }
+function HeroHeader({ name, email }: HeroHeaderProps) {
   return (
-    <div className="flex flex-col gap-4 grow">
-      <header className="flex flex-col">
-        <h1 className="font-sora font-bold text-base text-neutral-700 capitalize">
-          johnattah doe
-        </h1>
+    <header className="flex flex-col gap-1">
+      <h1 className="font-sora font-bold text-base text-neutral-700 capitalize">
+        {name}
+      </h1>
 
-        <p className="font-sora font-light text-sm text-neutral-400">
-          johnattah.doe@gmail.com
-        </p>
-      </header>
+      <p className="font-sora font-light text-sm text-neutral-400">{email}</p>
+    </header>
+  )
+}
 
-      <Link
-        href="/user/profile/edit"
-        className="bg-primary/90 px-6 py-2 rounded-xl w-min whitespace-nowrap"
-      >
-        <span className="font-sora text-sm text-white font-light">
-          Edit Profile
-        </span>
-      </Link>
-    </div>
+function HeroHeaderSkeleton() {
+  return (
+    <header className="flex flex-col gap-1">
+      <span className="block h-6 w-32 bg-neutral-100 border-1 border-neutral-200 animate-pulse rounded-lg" />
+
+      <span className="block h-5 w-48 bg-neutral-100 border-1 border-neutral-200 animate-pulse rounded-md" />
+    </header>
+  )
+}
+
+function EditProfile() {
+  return (
+    <Link
+      href="/user/profile/edit"
+      className="bg-primary/90 px-6 py-2 rounded-xl w-min whitespace-nowrap"
+    >
+      <span className="font-sora text-sm text-white font-light">
+        Edit Profile
+      </span>
+    </Link>
   )
 }
 
