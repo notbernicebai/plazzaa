@@ -15,6 +15,8 @@ import * as Form from "@/components/form"
 import { UserRoundIcon } from "lucide-react"
 import { useUserProfile } from "@/hooks/user/profile"
 
+import updateUserProfile from "@/api/endpoints/core/userprofiles/[id]"
+
 export function Edit() {
   const { API_URL } = useEnvUnsafe()
   const [token] = useToken()
@@ -40,22 +42,13 @@ export function Edit() {
   })
 
   async function onSubmit(formValues: FormValues) {
-    if (!RemoteData.isSuccess(profile)) return
+    RemoteData.map(profile, (profile) => {
+      setStatus(RemoteData.pending)
 
-    console.log("form edit profile", formValues)
-    setStatus(RemoteData.pending)
-
-    setTimeout(() => {
-      const condition = 0.5 < Math.random()
-      const success = RemoteData.success(null)
-      const failure = RemoteData.failure(
-        null as any as ProblemDetail.ProblemDetail,
-      )
-
-      setStatus(condition ? success : failure)
-    }, 2000)
-
-    console.log(API_URL)
+      updateUserProfile(API_URL, formValues.token, profile.id, formValues)
+        .then(() => setStatus(RemoteData.success(null)))
+        .catch((error) => setStatus(RemoteData.failure(error)))
+    })
   }
 
   return (
@@ -80,6 +73,13 @@ export function Edit() {
           className="px-6 grow flex flex-col"
         >
           <div className="flex flex-col grow w-full gap-6">
+            <Controller
+              name="token"
+              control={control}
+              defaultValue={token}
+              render={() => <></>}
+            />
+
             {RemoteData.fold3Unsafe(profile, {
               onNone: () => <PendingFormInput />,
               onSuccess: ({ name }) => (
