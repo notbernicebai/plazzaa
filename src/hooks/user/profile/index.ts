@@ -7,12 +7,14 @@ import fetchUserProfile from "@/api/endpoints/core/userprofiles/me"
 
 export function useUserProfile(
   api: string,
-  token: string,
+  token: string | null,
 ): RemoteData.RemoteData<unknown, User> {
   type Status = RemoteData.RemoteData<unknown, User>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
 
   useEffect(() => {
+    if (token === null) return
+
     let discard = false
     setStatus(RemoteData.pending)
 
