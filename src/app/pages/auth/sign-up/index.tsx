@@ -53,8 +53,6 @@ export function SignUp() {
       ? `+234${formValues.telephone.slice(1)}`
       : `+234${formValues.telephone}`
 
-    console.log(telephone)
-
     try {
       await register(API_URL, { ...formValues, telephone })
       const token = await login(API_URL, {
