@@ -14,6 +14,7 @@ import { Badge } from "@/components/badge"
 import { LinkText } from "@/components/link"
 import { useToken } from "@/stores/token"
 import { Redirect } from "wouter"
+import login from "@/api/endpoints/auth/login"
 
 type FormValues = {
   name: string
@@ -30,11 +31,7 @@ const defaultValues: FormValues = {
 }
 
 export function SignUp() {
-  const [token] = useToken()
-
-  if (token !== null) {
-    return <Redirect to="/user" replace />
-  }
+  const [token, setToken] = useToken()
 
   const { API_URL } = useEnvUnsafe()
   const [passwordVisible, setPasswordVisible] = useState(false)
@@ -50,7 +47,6 @@ export function SignUp() {
   })
 
   async function onSubmit(formValues: FormValues) {
-    console.log("[register submit]:", formValues)
     setStatus(RemoteData.pending)
 
     const telephone = formValues.telephone.startsWith("0")
@@ -61,6 +57,11 @@ export function SignUp() {
 
     try {
       await register(API_URL, { ...formValues, telephone })
+      const token = await login(API_URL, {
+        email: formValues.email,
+        password: formValues.password,
+      })
+      setToken(token)
       setStatus(RemoteData.success(null))
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
@@ -69,6 +70,10 @@ export function SignUp() {
 
       throw error
     }
+  }
+
+  if (token !== null) {
+    return <Redirect to="/user/profile" replace />
   }
 
   return (
