@@ -25,9 +25,6 @@ export function Provider({ children }: React.PropsWithChildren) {
     return localStorage.getItem("plazzaa:token")
   })
 
-  console.log(_token)
-  console.log(_token && decodeJwt(_token))
-
   function setToken(token: Token): void {
     if (token === null) localStorage.removeItem("plazzaa:token")
     else localStorage.setItem("plazzaa:token", token)
@@ -36,11 +33,17 @@ export function Provider({ children }: React.PropsWithChildren) {
   }
 
   function getToken(): Token {
-    if (_token === null) return null
+    if (_token === null) {
+      localStorage.removeItem("plazzaa:token")
+      return null
+    }
 
     const { exp } = decodeJwt(_token)
 
-    if (exp === undefined) return null
+    if (exp === undefined) {
+      localStorage.removeItem("plazzaa:token")
+      return null
+    }
 
     const now = Date.now()
 
@@ -48,7 +51,7 @@ export function Provider({ children }: React.PropsWithChildren) {
       return _token
     }
 
-    _setToken(null)
+    localStorage.removeItem("plazzaa:token")
     return null
   }
 
