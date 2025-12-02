@@ -19,12 +19,8 @@ import updateUserProfile from "@/api/endpoints/core/userprofiles/[id]"
 
 export function Edit() {
   const { API_URL } = useEnvUnsafe()
-  const [token] = useToken()
+  const [token, setToken] = useToken()
   const profile = useUserProfile(API_URL, token)
-
-  if (token === null) {
-    return <Redirect to="/auth/sign-in" replace />
-  }
 
   type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
@@ -49,6 +45,19 @@ export function Edit() {
         .then(() => setStatus(RemoteData.success(null)))
         .catch((error) => setStatus(RemoteData.failure(error)))
     })
+  }
+
+  if (RemoteData.isFailure(profile)) {
+    const error = profile.error
+
+    if (ProblemDetail.isProblemDetail(error) && error.status === 401) {
+      setToken(null)
+      return <></>
+    }
+  }
+
+  if (token === null) {
+    return <Redirect to="/auth/sign-in" replace />
   }
 
   return (

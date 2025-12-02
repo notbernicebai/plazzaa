@@ -18,15 +18,10 @@ export function SignOut() {
   const { API_URL } = useEnvUnsafe()
   const [token, setToken] = useToken()
 
-  if (token === null) {
-    return <Redirect to="/discover" replace />
-  }
-
   const { control, handleSubmit } = useForm<FormValues>({
     criteriaMode: "all",
     mode: "onChange",
     shouldUseNativeValidation: true,
-    defaultValues: { token },
   })
 
   type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
@@ -49,6 +44,23 @@ export function SignOut() {
     }
   }
 
+  if (token === null) {
+    return <Redirect to="/discover" replace />
+  }
+
+  if (RemoteData.isFailure(status)) {
+    const error = status.error
+
+    if (error.status === 401) {
+      setToken(null)
+      return <></>
+    }
+  }
+
+  if (token === null) {
+    return <Redirect to="/auth/sign-in" replace />
+  }
+
   return (
     <section className="h-svh flex flex-col">
       <Topbar />
@@ -64,7 +76,12 @@ export function SignOut() {
           className="px-6 grow flex flex-col"
         >
           <div className="flex flex-col grow w-full gap-6">
-            <Controller name="token" control={control} render={() => <></>} />
+            <Controller
+              name="token"
+              control={control}
+              defaultValue={token}
+              render={() => <></>}
+            />
           </div>
           <div className="flex flex-col gap-2">
             {RemoteData.fold3(status, {
