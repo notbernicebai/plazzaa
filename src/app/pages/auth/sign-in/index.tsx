@@ -27,10 +27,6 @@ const defaultValues: FormValues = {
 export function SignIn() {
   const [token, setToken] = useToken()
 
-  if (token !== null) {
-    return <Redirect to="/user" replace />
-  }
-
   const { API_URL } = useEnvUnsafe()
   const [passwordVisible, setPasswordVisible] = useState(false)
 
@@ -59,6 +55,10 @@ export function SignIn() {
 
       throw error
     }
+  }
+
+  if (token !== null) {
+    return <Redirect to="/user/profile" replace />
   }
 
   return (
