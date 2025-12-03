@@ -3,7 +3,7 @@ import React from "react"
 import * as Promotion from "@/types/promotion"
 import fetchPromotions from "@/api/endpoints/catalog/promotions"
 
-const KEEP_ALIVE = 0
+const KEEP_ALIVE = 2 * 60 * 1000
 const EXP = "plazzaa:promotions:exp"
 const DATA = "plazzaa:promotions:data"
 
