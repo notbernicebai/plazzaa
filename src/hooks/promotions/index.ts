@@ -26,7 +26,7 @@ export function usePromotions(
     return () => {
       discard = true
     }
-  })
+  }, [api])
 
   return data
 }
