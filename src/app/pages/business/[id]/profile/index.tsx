@@ -52,10 +52,13 @@ import {
 import { usePromotions } from "@/hooks/promotions"
 import { useEnvUnsafe } from "@/stores/env"
 import type { Promotion } from "@/types/promotion"
+import { useToken } from "@/stores/token"
 
 export function Business() {
   const { id, tab } = useParams()
   const { API_URL } = useEnvUnsafe()
+
+  const [token] = useToken()
 
   if (id === undefined) {
     const tag = "missing"
@@ -141,7 +144,7 @@ export function Business() {
           {RemoteData.fold3Unsafe(promotions, {
             onNone: (): ReactNode => <SkeletonPromotions />,
             onSuccess: (promotions): ReactNode => (
-              <TabPromotions promotions={promotions} />
+              <TabPromotions promotions={promotions} hidden={token === null} />
             ),
           })}
         </Tabs.Panel>
@@ -791,8 +794,57 @@ function SkeletonPromotions() {
   )
 }
 
-type PromotionsTabProps = { promotions: readonly Promotion[] }
-function TabPromotions({ promotions }: PromotionsTabProps) {
+type PromotionsTabProps = { promotions: readonly Promotion[]; hidden: boolean }
+function TabPromotions({ promotions, hidden }: PromotionsTabProps) {
+  return (
+    <section className="grow relative">
+      {hidden && <Overlay />}
+      <div className="px-6 py-4 bg-primary/10 border-t-1 border-b-1 border-primary flex flex-col gap-2">
+        <span className="font-sora text-base font-medium text-primary">
+          Active Promotions ({promotions.length})
+        </span>
+        <span className="font-sora text-sm text-primary">
+          Save more when you order on promotion days
+        </span>
+      </div>
+
+      {promotions.map((p) => (
+        <PromotionCard key={p.id} promotion={p} />
+      ))}
+    </section>
+  )
+}
+
+function Overlay() {
+  return (
+    <div className="h-full w-full bg-black/10 backdrop-blur-[2px] z-5 absolute flex justify-center">
+      <div className="bg-white rounded-4xl border-1 border-neutral-100 h-min sticky top-[35%] my-16 w-4/5 p-8 flex flex-col justify-center">
+        <div className="font-sora font-bold text-xl text-neutral-700 text-center">
+          Want to access our Promotions?
+        </div>
+
+        <div className="h-2" />
+
+        <div className="font-sora text-neutral-400 text-base text-center">
+          Create an account to view amazing discounts and offers
+        </div>
+
+        <div className="h-10" />
+
+        <LinkWouter
+          href="/auth/sign-up"
+          className="bg-primary/90 p-4 rounded-2xl flex justify-center items-center"
+        >
+          <span className="font-sora font-medium text-white">
+            Create an account
+          </span>
+        </LinkWouter>
+      </div>
+    </div>
+  )
+}
+
+function PromotionCard({ promotion: p }: { promotion: Promotion }) {
   const mapping = [
     ["MONDAY", "M"],
     ["TUESDAY", "T"],
@@ -804,88 +856,68 @@ function TabPromotions({ promotions }: PromotionsTabProps) {
   ] as const
 
   return (
-    <section className="grow">
-      <div className="px-6 py-4 bg-primary/10 border-t-1 border-b-1 border-primary flex flex-col gap-2">
-        <span className="font-sora text-base font-medium text-primary">
-          Active Promotions ({promotions.length})
-        </span>
-        <span className="font-sora text-sm text-primary">
-          Save more when you order on promotion days
+    <article className="px-6 py-4 border-b-1 border-neutral-200">
+      <header>
+        <h2 className="font-sora text-sm text-neutral-700 font-medium capitalize">
+          {p.name}
+        </h2>
+      </header>
+
+      <div className="h-1" />
+
+      <p className="font-sora text-sm text-neutral-400 font-light">
+        {p.description}
+      </p>
+
+      <div className="h-4" />
+
+      <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
+        <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
+        <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
+          {Math.floor((p.discountPrice.price * 100) / p.originalPrice.price)}%
+          off
         </span>
       </div>
 
-      {promotions.map((p) => {
-        return (
-          <article
-            key={p.id}
-            className="px-6 py-4 border-b-1 border-neutral-200"
-          >
-            <header>
-              <h2 className="font-sora text-sm text-neutral-700 font-medium capitalize">
-                {p.name}
-              </h2>
-            </header>
+      <div className="h-4" />
 
-            <div className="h-1" />
+      <div className="flex flex-row gap-2">
+        <span className="font-sora font-medium text-neutral-300 text-sm line-through">
+          N{p.originalPrice.price}
+        </span>
+        <span className="font-sora font-medium text-neutral-600 text-sm">
+          N{p.discountPrice.price}
+        </span>
+      </div>
 
-            <p className="font-sora text-sm text-neutral-400 font-light">
-              {p.description}
-            </p>
+      <div className="h-4" />
 
-            <div className="h-4" />
+      <div className="flex flex-row gap-1 justify-start items-center">
+        <CalendarIcon className="text-neutral-400 size-4" />
+        <span className="font-sora font-medium text-xs text-neutral-400">
+          Active Days
+        </span>
+      </div>
 
-            <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
-              <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
-              <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
-                {Math.floor(
-                  (p.discountPrice.price * 100) / p.originalPrice.price,
-                )}
-                % off
+      <div className="h-2" />
+
+      <div className="flex flex-row gap-2">
+        {mapping.map(([long, short]) => {
+          const active = p.recurrentDaysOfWeek.includes(long)
+          return (
+            <div
+              key={long}
+              className={`flex justify-center items-center rounded-full ${active ? "bg-primary" : "bg-neutral-50 border-1 border-neutral-100"} h-6 w-6`}
+            >
+              <span
+                className={`font-sora text-xs ${active ? "text-white" : "text-neutral-300"}`}
+              >
+                {short}
               </span>
             </div>
-
-            <div className="h-4" />
-
-            <div className="flex flex-row gap-2">
-              <span className="font-sora font-medium text-neutral-300 text-sm line-through">
-                N{p.originalPrice.price}
-              </span>
-              <span className="font-sora font-medium text-neutral-600 text-sm">
-                N{p.discountPrice.price}
-              </span>
-            </div>
-
-            <div className="h-4" />
-
-            <div className="flex flex-row gap-1 justify-start items-center">
-              <CalendarIcon className="text-neutral-400 size-4" />
-              <span className="font-sora font-medium text-xs text-neutral-400">
-                Active Days
-              </span>
-            </div>
-
-            <div className="h-2" />
-
-            <div className="flex flex-row gap-2">
-              {mapping.map(([long, short]) => {
-                const active = p.recurrentDaysOfWeek.includes(long)
-                return (
-                  <div
-                    key={long}
-                    className={`flex justify-center items-center rounded-full ${active ? "bg-primary" : "bg-neutral-50 border-1 border-neutral-100"} h-6 w-6`}
-                  >
-                    <span
-                      className={`font-sora text-xs ${active ? "text-white" : "text-neutral-300"}`}
-                    >
-                      {short}
-                    </span>
-                  </div>
-                )
-              })}
-            </div>
-          </article>
-        )
-      })}
-    </section>
+          )
+        })}
+      </div>
+    </article>
   )
 }
