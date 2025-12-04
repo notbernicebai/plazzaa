@@ -86,7 +86,7 @@ export function Business() {
   }
 
   const remoteDataMenu = useMenu(id)
-  const promotions = usePromotions(API_URL)
+  const remotePromotions = usePromotions(API_URL)
   const remoteDataBusiness = useBusinesses()
 
   const business = RemoteData.map(remoteDataBusiness, (businesses) => {
@@ -98,6 +98,10 @@ export function Business() {
     }
 
     return business
+  })
+
+  const promotions = RemoteData.map(remotePromotions, (promotions) => {
+    return promotions.filter((p) => p.offeredBy.id === id)
   })
 
   return (
