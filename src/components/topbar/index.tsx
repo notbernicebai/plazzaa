@@ -1,5 +1,5 @@
 import { Link as LinkWouter } from "wouter"
-import { ChevronLeftIcon } from "lucide-react"
+import { ChevronLeftIcon, UserRoundIcon } from "lucide-react"
 
 import * as Logo from "@/components/logo"
 import { Menu } from "@/components/menu"
@@ -19,6 +19,7 @@ export function Topbar({}: TopbarProps) {
         >
           <ChevronLeftIcon className="text-neutral-400 size-6" />
         </button>
+
         <div className="place-self-center">
           <LinkWouter href={`/discover/${city}`}>
             <Logo.Root>
@@ -26,7 +27,11 @@ export function Topbar({}: TopbarProps) {
             </Logo.Root>
           </LinkWouter>
         </div>
-        <div className="place-self-end">
+
+        <div className="place-self-end flex flex-row gap-4 justify-between items-center">
+          <LinkWouter href="/user/profile">
+            <UserRoundIcon className="size-6 text-neutral-400" />
+          </LinkWouter>
           <Menu color="neutral" />
         </div>
       </section>

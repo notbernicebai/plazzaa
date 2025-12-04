@@ -1,5 +1,6 @@
 import { ButtonBadge } from "@/components/button"
 import { Icon } from "@/components/icon"
+import { LinkBadge } from "@/components/link"
 import {
   EyeIcon,
   EyeOffIcon,
@@ -56,6 +57,30 @@ export function ShareYourExperience() {
   )
 }
 
+export function SignOut() {
+  return (
+    <ButtonBadge type="submit" color="white" size="lg">
+      Yes, Sign Out
+    </ButtonBadge>
+  )
+}
+
+export function SignOutAbort() {
+  return (
+    <LinkBadge href="/user/profile" color="purple" size="lg">
+      No, Stay Signed In
+    </LinkBadge>
+  )
+}
+
+export function SignIn() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Sign In
+    </ButtonBadge>
+  )
+}
+
 export function SignUp() {
   return (
     <ButtonBadge type="submit" color="purple" size="lg">
@@ -80,11 +105,91 @@ export function Pending() {
     </ButtonBadge>
   )
 }
-export function Success({ ...props }: ComponentProps<"button">) {
+export function BackToHome({ ...props }: ComponentProps<"button">) {
   return (
     <ButtonBadge {...props} type="button" color="purple" size="lg">
       Back to Home
       <Undo2Icon className="size-5" />
     </ButtonBadge>
+  )
+}
+
+export function SignOutSuccess() {
+  return (
+    <LinkBadge href="/discover" color="purple" size="lg">
+      Discover Plazzaa
+    </LinkBadge>
+  )
+}
+
+export function SignInSuccess({ ...props }: ComponentProps<"button">) {
+  return (
+    <ButtonBadge {...props} type="button" color="purple" size="lg">
+      Welcome Back!
+    </ButtonBadge>
+  )
+}
+
+export function AccountCreated({ ...props }: ComponentProps<"button">) {
+  return (
+    <ButtonBadge {...props} type="button" color="purple" size="lg">
+      Account Created!
+    </ButtonBadge>
+  )
+}
+
+export function SaveChanges() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Save Changes
+    </ButtonBadge>
+  )
+}
+
+export function Saved() {
+  return (
+    <LinkBadge href="/user/profile" color="purple" size="lg">
+      Done!
+    </LinkBadge>
+  )
+}
+
+export function Proceed() {
+  return (
+    <LinkBadge href="/auth/password/reset" color="purple" size="lg">
+      Proceed
+    </LinkBadge>
+  )
+}
+
+export function Send() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Send Code
+    </ButtonBadge>
+  )
+}
+
+export function Resend() {
+  return (
+    <ButtonBadge type="submit" color="white" size="lg">
+      Resend Code
+    </ButtonBadge>
+  )
+}
+
+export function ResetPassword() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Reset Password
+    </ButtonBadge>
+  )
+}
+
+export function PasswordResetSuccess() {
+  return (
+    <LinkBadge href="/auth/sign-in" color="purple" size="lg">
+      Password Reset!
+    </LinkBadge>
   )
 }

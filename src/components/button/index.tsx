@@ -123,3 +123,14 @@ export function ButtonSuccess({
     </button>
   )
 }
+
+type ButtonTextProps = {} & ComponentProps<"button">
+export function ButtonText({ children, ...props }: ButtonTextProps) {
+  return (
+    <button type="submit" {...props}>
+      <span className="block text-primary font-sora text-xs font-bold underline">
+        {children}
+      </span>
+    </button>
+  )
+}
