@@ -146,7 +146,11 @@ export function Business() {
           {RemoteData.fold3Unsafe(promotions, {
             onNone: (): ReactNode => <SkeletonPromotions />,
             onSuccess: (promotions): ReactNode => (
-              <TabPromotions promotions={promotions} hidden={token === null} />
+              <TabPromotions
+                businessId={id}
+                promotions={promotions}
+                hidden={token === null}
+              />
             ),
           })}
         </Tabs.Panel>
@@ -796,11 +800,15 @@ function SkeletonPromotions() {
   )
 }
 
-type PromotionsTabProps = { promotions: readonly Promotion[]; hidden: boolean }
-function TabPromotions({ promotions, hidden }: PromotionsTabProps) {
+type PromotionsTabProps = {
+  businessId: string
+  promotions: readonly Promotion[]
+  hidden: boolean
+}
+function TabPromotions({ businessId, promotions, hidden }: PromotionsTabProps) {
   return (
     <section className="grow relative">
-      {hidden && <Overlay />}
+      {hidden && <Overlay businessId={businessId} />}
       <div className="px-6 py-4 bg-primary/10 border-t-1 border-b-1 border-primary flex flex-col gap-2">
         <span className="font-sora text-base font-medium text-primary">
           Active Promotions ({promotions.length})
@@ -817,7 +825,7 @@ function TabPromotions({ promotions, hidden }: PromotionsTabProps) {
   )
 }
 
-function Overlay() {
+function Overlay({ businessId }: { businessId: string }) {
   return (
     <div className="h-full w-full bg-black/10 backdrop-blur-[2px] z-5 absolute flex justify-center">
       <div className="bg-white rounded-4xl border-1 border-neutral-100 h-min sticky top-[35%] my-16 w-4/5 p-8 flex flex-col justify-center">
@@ -834,7 +842,7 @@ function Overlay() {
         <div className="h-10" />
 
         <LinkWouter
-          href="/auth/sign-up"
+          href={`/auth/sign-up?redirect=/business/${businessId}/profile/promotions`}
           className="bg-primary/90 p-4 rounded-2xl flex justify-center items-center"
         >
           <span className="font-sora font-medium text-white">
