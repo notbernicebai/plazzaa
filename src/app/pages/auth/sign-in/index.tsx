@@ -146,6 +146,12 @@ export function SignIn() {
                     </Form.Control.Input>
 
                     <Form.Field.Errors errors={errors} />
+
+                    <div className="flex flex-row justify-end items-center">
+                      <LinkText href="/auth/password/forgot">
+                        Forgot Password?
+                      </LinkText>
+                    </div>
                   </Form.Field.Root>
                 )
               }}
