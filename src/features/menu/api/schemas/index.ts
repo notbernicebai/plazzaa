@@ -9,7 +9,7 @@ export const Schema = Zod.object({
         Zod.object({
           id: Zod.string(),
           name: Zod.string(),
-          description: Zod.string(),
+          description: Zod.string().optional(),
           priceSpecification: Zod.object({
             price: Zod.number(),
             priceCurrency: Zod.string(),
