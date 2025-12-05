@@ -53,6 +53,22 @@ export const of = <E, A>(value: A): RemoteData<E, A> => {
   return success(value)
 }
 
+export const bind = <E1, E2, A, B>(
+  fa: RemoteData<E1, A>,
+  aFb: (a: A) => RemoteData<E2, B>,
+): RemoteData<E1 | E2, B> => {
+  switch (fa.tag) {
+    case "RemoteInitial":
+      return fa
+    case "RemotePending":
+      return fa
+    case "RemoteFailure":
+      return fa
+    case "RemoteSuccess":
+      return aFb(fa.value)
+  }
+}
+
 export const map = <E, A, B>(
   fa: RemoteData<E, A>,
   f: (a: A) => B,
