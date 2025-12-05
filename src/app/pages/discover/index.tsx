@@ -19,6 +19,8 @@ import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
 
+export { Promotions } from "./promotions"
+
 export { Tags } from "./tags"
 export { Tag } from "./tags/[name]"
 export { Filters as TagFilters } from "./tags/[name]/filters"
