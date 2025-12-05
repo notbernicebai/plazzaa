@@ -1,5 +1,5 @@
 import { type ReactNode } from "react"
-import { useSearchParams } from "wouter"
+import { Link as WouterLink, useSearchParams } from "wouter"
 
 import { useBusinesses } from "@/features/business/stores"
 
@@ -17,9 +17,11 @@ import { Url, Filter } from "@/features/business/lib"
 import { Empty } from "@/components/empty"
 import { useCity } from "@/hooks"
 import { usePromotions } from "@/stores/promotions"
+import { useToken } from "@/stores/token"
 
 export function Promotions() {
   const city = useCity()
+  const [token] = useToken()
   const [params] = useSearchParams()
 
   const remoteData = useBusinesses()
@@ -56,6 +58,8 @@ export function Promotions() {
       <Scroll.Button.Top />
 
       <Topbar />
+
+      {token === null && <Overlay city={city} />}
 
       <section className="grow p-4 flex flex-col gap-6">
         <div className="flex flex-col gap-2">
@@ -114,5 +118,45 @@ export function Promotions() {
         })}
       </section>
     </section>
+  )
+}
+
+function Overlay({ city }: { city: string }) {
+  return (
+    <div className="h-full w-full bg-black/10 backdrop-blur-[2px] z-5 absolute flex justify-center">
+      <div className="bg-white rounded-4xl border-1 border-neutral-100 h-min sticky top-[35%] my-16 w-4/5 p-8 flex flex-col justify-center">
+        <div className="font-sora font-bold text-xl text-neutral-700 text-center">
+          Want to access our Promotions?
+        </div>
+
+        <div className="h-2" />
+
+        <div className="font-sora text-neutral-400 text-base text-center">
+          Create an account to view amazing discounts and offers in{" "}
+          <span className="font-semibold">{city}</span>
+        </div>
+
+        <div className="h-10" />
+
+        <div className="flex flex-col gap-4 items-center">
+          <WouterLink
+            className="w-full"
+            href={`/auth/sign-up?redirect=/discover/${city}/promotions`}
+          >
+            <div className="w-full bg-primary/90 p-4 rounded-2xl flex justify-center items-center">
+              <span className="font-sora font-medium text-white">
+                Create an account
+              </span>
+            </div>
+          </WouterLink>
+
+          <WouterLink href={`/discover/${city}`}>
+            <span className="block text-neutral-400 font-sora text-xs font-semibold">
+              Maybe later
+            </span>
+          </WouterLink>
+        </div>
+      </div>
+    </div>
   )
 }
