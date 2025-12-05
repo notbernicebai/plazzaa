@@ -49,6 +49,10 @@ export const isInitial = (
   data: RemoteData<unknown, unknown>,
 ): data is RemoteInitial => data.tag === "RemoteInitial"
 
+export const of = <E, A>(value: A): RemoteData<E, A> => {
+  return success(value)
+}
+
 export const map = <E, A, B>(
   fa: RemoteData<E, A>,
   f: (a: A) => B,
