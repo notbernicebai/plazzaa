@@ -18,6 +18,9 @@ import { GetRecommendations } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
+import { usePromotions } from "@/stores/promotions"
+
+export { Promotions } from "./promotions"
 
 export { Tags } from "./tags"
 export { Tag } from "./tags/[name]"
@@ -30,6 +33,7 @@ export { Filters as CategoryFilters } from "./categories/[name]/filters"
 export function Discover() {
   const [, setLocation] = useLocation()
   const remoteData = useBusinesses()
+  const remotePromotions = usePromotions()
 
   const city = useCity()
 
@@ -47,6 +51,20 @@ export function Discover() {
       },
     )
     return { categories, cities, groups: sorted }
+  })
+
+  const businessesWithPromotions = RemoteData.bind(remoteData, (businesses) => {
+    return RemoteData.bind(remotePromotions, (promotions) => {
+      const businessToPromotions = Object.fromEntries(
+        promotions.map((p) => [p.offeredBy.id, p.id]),
+      )
+
+      const final = Filter.byCity(city, businesses).filter((b) => {
+        return businessToPromotions[b.id] !== undefined
+      })
+
+      return RemoteData.of(final)
+    })
   })
 
   return (
@@ -159,6 +177,21 @@ export function Discover() {
           })}
 
           <GetRecommendations />
+
+          {RemoteData.fold3Unsafe(businessesWithPromotions, {
+            onNone: (): ReactNode => {
+              return <Business.Skeleton.Group />
+            },
+            onSuccess: (businesses): ReactNode => {
+              return (
+                <Business.Group
+                  businesses={businesses}
+                  href={`/discover/${city}/promotions`}
+                  name="Promotions"
+                />
+              )
+            },
+          })}
 
           {RemoteData.fold3Unsafe(data, {
             onNone: (): ReactNode => {
