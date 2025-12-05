@@ -13,7 +13,7 @@ import { useEnvUnsafe } from "@/stores/env"
 import { Badge } from "@/components/badge"
 import { LinkText } from "@/components/link"
 import { useToken } from "@/stores/token"
-import { Redirect } from "wouter"
+import { Redirect, useSearchParams } from "wouter"
 import login from "@/api/endpoints/auth/login"
 
 type FormValues = {
@@ -31,6 +31,8 @@ const defaultValues: FormValues = {
 }
 
 export function SignUp() {
+  const [params] = useSearchParams()
+  const redirect = params.get("redirect") ?? "/discover/"
   const [token, setToken] = useToken()
 
   const { API_URL } = useEnvUnsafe()
@@ -71,7 +73,7 @@ export function SignUp() {
   }
 
   if (token !== null) {
-    return <Redirect to="/user/profile" replace />
+    return <Redirect to={redirect} replace />
   }
 
   return (
@@ -290,7 +292,9 @@ export function SignUp() {
                 Already have an account?
               </span>
 
-              <LinkText href="/auth/sign-in">Sign In</LinkText>
+              <LinkText href={`/auth/sign-in?redirect=${redirect}`}>
+                Sign In
+              </LinkText>
             </div>
           </div>
         </Form.Root>

@@ -12,7 +12,7 @@ import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
 import { LinkText } from "@/components/link"
 import { useToken } from "@/stores/token"
-import { Redirect } from "wouter"
+import { Redirect, useSearchParams } from "wouter"
 
 type FormValues = {
   email: string
@@ -25,6 +25,8 @@ const defaultValues: FormValues = {
 }
 
 export function SignIn() {
+  const [params] = useSearchParams()
+  const redirect = params.get("redirect") ?? "/discover/"
   const [token, setToken] = useToken()
 
   const { API_URL } = useEnvUnsafe()
@@ -58,7 +60,7 @@ export function SignIn() {
   }
 
   if (token !== null) {
-    return <Redirect to="/user/profile" replace />
+    return <Redirect to={redirect} replace />
   }
 
   return (
@@ -176,7 +178,9 @@ export function SignIn() {
                 Don't have an account?
               </span>
 
-              <LinkText href="/auth/sign-up">Sign Up</LinkText>
+              <LinkText href={`/auth/sign-up?redirect=${redirect}`}>
+                Sign Up
+              </LinkText>
             </div>
           </div>
         </Form.Root>
