@@ -49,14 +49,12 @@ import {
   ButtonShare,
   ButtonSuccess,
 } from "@/components/button"
-import { usePromotions } from "@/hooks/promotions"
-import { useEnvUnsafe } from "@/stores/env"
 import type { Promotion } from "@/types/promotion"
 import { useToken } from "@/stores/token"
+import { usePromotions } from "@/stores/promotions"
 
 export function Business() {
   const { id, tab } = useParams()
-  const { API_URL } = useEnvUnsafe()
 
   const [token] = useToken()
 
@@ -86,7 +84,7 @@ export function Business() {
   }
 
   const remoteDataMenu = useMenu(id)
-  const remotePromotions = usePromotions(API_URL)
+  const remotePromotions = usePromotions()
   const remoteDataBusiness = useBusinesses()
 
   const business = RemoteData.map(remoteDataBusiness, (businesses) => {
