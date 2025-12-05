@@ -1,8 +1,11 @@
-import { MapPinIcon, StarIcon } from "lucide-react"
+import { BadgePercentIcon, MapPinIcon, StarIcon } from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
 import type { Business } from "@/features/business/types"
 import { analytics } from "@/api/analytics"
+import { usePromotions } from "@/stores/promotions"
+
+import * as RemoteData from "@/lib/remote-data"
 
 type SmallProps = { business: Business }
 
@@ -19,11 +22,40 @@ export function Card({ business }: SmallProps) {
     })
   }
 
+  const remotePromotions = usePromotions()
+  const hasPromotion = RemoteData.map(remotePromotions, (promotions) => {
+    const index = promotions.findIndex((p) => p.offeredBy.id === business.id)
+    return -1 < index
+  })
+
   return (
     <article
       className="w-full h-full relative rounded-xl border border-neutral-100"
       onClick={trackCardClick}
     >
+      <div className="w-full absolute top-0 left-0 p-2 rounded-xl flex flex-row justify-between items-center">
+        <div></div>
+
+        {RemoteData.fold3Unsafe(hasPromotion, {
+          onNone: () => <></>,
+          onSuccess: (hasPromotion) => {
+            if (hasPromotion)
+              return (
+                <LinkWouter
+                  href={`/business/${business.id}/profile/promotions`}
+                >
+                  <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
+                    <BadgePercentIcon className="stroke-secondary fill-primary size-4" />
+                    <span className="font-sora font-medium font-neutral-700 text-xxs whitespace-nowrap">
+                      Discounts Available
+                    </span>
+                  </div>
+                </LinkWouter>
+              )
+          },
+        })}
+      </div>
+
       <LinkWouter href={`/business/${business.id}/profile/home`}>
         <div className="flex flex-col h-full w-full">
           <div className="rounded-t-xl grow-1 min-h-0 w-full bg-neutral-50">
