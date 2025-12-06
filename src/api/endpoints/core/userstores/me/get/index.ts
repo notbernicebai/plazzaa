@@ -1,10 +1,9 @@
 import Zod from "zod/v4"
 import * as ProblemDetail from "@/lib/http-problem-detail"
+import { fromRecord } from "@/utils/user/store"
+import type { Store } from "@/types/user/store"
 
-export async function get(
-  api: string,
-  token: string,
-): Promise<Record<string, string>> {
+export async function get(api: string, token: string): Promise<Store> {
   const endpoint = `${api}/core/userstores/me`
 
   const response = await fetch(endpoint, {
@@ -29,7 +28,9 @@ export async function get(
   try {
     const json = await response.json()
     const parsed = GetResponseSchema.parse(json)
-    return normalize(parsed)
+    const normalized = normalize(parsed)
+    const store = fromRecord(normalized)
+    return store
   } catch (error) {
     const message = "Response validation error at /core/userstores/me"
     throw new Error(message, { cause: error })
