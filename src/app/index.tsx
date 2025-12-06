@@ -1,4 +1,4 @@
-import { Env, Promotions, Token } from "@/stores"
+import { Env, Promotions, Token, User } from "@/stores"
 import * as Business from "@/features/business/stores"
 import * as Menu from "@/features/menu/stores"
 import "@/api/analytics"
@@ -14,7 +14,9 @@ export function App() {
           <Business.Provider>
             <Promotions.Provider>
               <Menu.Provider>
-                <Router />
+                <User.Store.Provider>
+                  <Router />
+                </User.Store.Provider>
               </Menu.Provider>
             </Promotions.Provider>
           </Business.Provider>
