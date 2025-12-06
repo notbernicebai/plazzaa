@@ -53,7 +53,9 @@ const GetResponseSchema = Zod.object({
 
 type GetResponseSchema = Zod.infer<typeof GetResponseSchema>
 
-function normalize(response: GetResponseSchema): Record<string, string> {
+type Normalized = Readonly<Record<string, string>>
+
+function normalize(response: GetResponseSchema): Normalized {
   const item = response.data[0]
 
   if (item === null) return {}

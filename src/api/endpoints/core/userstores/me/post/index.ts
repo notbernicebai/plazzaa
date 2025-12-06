@@ -33,7 +33,7 @@ export async function post(
   }
 }
 
-type Normalized = Record<string, string>
+type Normalized = Readonly<Record<string, string>>
 type Serialized = readonly Readonly<Record<"key" | "value", string>>[]
 
 function serialize(record: Normalized): Serialized {
