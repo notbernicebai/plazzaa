@@ -1,16 +1,13 @@
 import Zod from "zod/v4"
 
 import * as ProblemDetail from "@/lib/http-problem-detail"
-import type { Store } from "@/types/user/store"
-import { fromRecord } from "@/utils/user/store"
-
-type Details = Record<string, string>
+import { deserialize, serialize, type Deserialized } from "@/utils/kv"
 
 export async function post(
   api: string,
   token: string,
-  details: Details,
-): Promise<Store> {
+  record: Deserialized,
+): Promise<Partial<Deserialized>> {
   const endpoint = `${api}/core/userstores/me`
 
   const response = await fetch(endpoint, {
@@ -21,7 +18,7 @@ export async function post(
     },
 
     body: JSON.stringify({
-      userData: serialize(details),
+      userData: serialize(record),
     }),
   })
 
@@ -38,10 +35,8 @@ export async function post(
 
   try {
     const json = await response.json()
-    const parsed = PostResponseSchema.parse(json)
-    const normalized = normalize(parsed)
-    const store = fromRecord(normalized)
-    return store
+    const { data } = PostResponseSchema.parse(json)
+    return deserialize(data.userData)
   } catch (error) {
     const message = "Response validation error at /core/userstores/me"
     throw new Error(message, { cause: error })
@@ -60,20 +55,3 @@ const PostResponseSchema = Zod.object({
 })
 
 type PostResponseSchema = Zod.infer<typeof PostResponseSchema>
-
-function normalize(response: PostResponseSchema): Normalized {
-  const item = response.data
-
-  const record: Record<string, string> = {}
-
-  return item.userData.reduce((prev, { key, value }) => {
-    return { ...prev, [key]: value }
-  }, record)
-}
-
-type Normalized = Readonly<Record<string, string>>
-type Serialized = readonly Readonly<Record<"key" | "value", string>>[]
-
-function serialize(record: Normalized): Serialized {
-  return Object.entries(record).map(([key, value]) => ({ key, value }))
-}
