@@ -193,3 +193,11 @@ export function PasswordResetSuccess() {
     </LinkBadge>
   )
 }
+
+export function Continue() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Continue
+    </ButtonBadge>
+  )
+}
