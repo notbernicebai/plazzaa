@@ -166,186 +166,190 @@ export function Step1() {
             },
             onSuccess: (defaults) => {
               return (
-                <div className="grow flex flex-col gap-12">
-                  <Question.Root name="age_range">
-                    <Question.Index index={1} />
+                <>
+                  <div className="grow flex flex-col gap-12">
+                    <Question.Root name="age_range">
+                      <Question.Index index={1} />
 
-                    <Question.Content>
-                      <Question.Prompt>
-                        <Prompt.Root>
-                          <Prompt.Title>What's your age group?</Prompt.Title>
-                          <Prompt.Subtitle>
-                            {errors.age_range?.message && (
-                              <Prompt.Subtitle>
-                                <span className="text-red-600">
-                                  {errors.age_range.message}
-                                </span>
-                              </Prompt.Subtitle>
-                            )}
-                          </Prompt.Subtitle>
-                        </Prompt.Root>
-                      </Question.Prompt>
+                      <Question.Content>
+                        <Question.Prompt>
+                          <Prompt.Root>
+                            <Prompt.Title>What's your age group?</Prompt.Title>
+                            <Prompt.Subtitle>
+                              {errors.age_range?.message && (
+                                <Prompt.Subtitle>
+                                  <span className="text-red-600">
+                                    {errors.age_range.message}
+                                  </span>
+                                </Prompt.Subtitle>
+                              )}
+                            </Prompt.Subtitle>
+                          </Prompt.Root>
+                        </Question.Prompt>
 
-                      <Controller
-                        name="age_range"
-                        control={control}
-                        defaultValue={defaults?.["age_range"]}
-                        rules={{ required: "Select an option" }}
-                        render={({ field }) => {
-                          return (
-                            <Question.Choices
-                              value={field.value}
-                              onValueChange={field.onChange}
-                            >
-                              <Question.Choice value="under_18">
-                                <Choice.Root>
-                                  <Choice.Title>Under 18</Choice.Title>
-                                </Choice.Root>
-                              </Question.Choice>
+                        <Controller
+                          name="age_range"
+                          control={control}
+                          defaultValue={defaults?.["age_range"]}
+                          rules={{ required: "Select an option" }}
+                          render={({ field }) => {
+                            return (
+                              <Question.Choices
+                                value={field.value}
+                                onValueChange={field.onChange}
+                              >
+                                <Question.Choice value="under_18">
+                                  <Choice.Root>
+                                    <Choice.Title>Under 18</Choice.Title>
+                                  </Choice.Root>
+                                </Question.Choice>
 
-                              <Question.Choice value="18_to_24">
-                                <Choice.Root>
-                                  <Choice.Title>18 &ndash; 24</Choice.Title>
-                                </Choice.Root>
-                              </Question.Choice>
+                                <Question.Choice value="18_to_24">
+                                  <Choice.Root>
+                                    <Choice.Title>18 &ndash; 24</Choice.Title>
+                                  </Choice.Root>
+                                </Question.Choice>
 
-                              <Question.Choice value="25_to_34">
-                                <Choice.Root>
-                                  <Choice.Title>24 &ndash; 34</Choice.Title>
-                                </Choice.Root>
-                              </Question.Choice>
+                                <Question.Choice value="25_to_34">
+                                  <Choice.Root>
+                                    <Choice.Title>24 &ndash; 34</Choice.Title>
+                                  </Choice.Root>
+                                </Question.Choice>
 
-                              <Question.Choice value="35_to_44">
-                                <Choice.Root>
-                                  <Choice.Title>35 &ndash; 44</Choice.Title>
-                                </Choice.Root>
-                              </Question.Choice>
+                                <Question.Choice value="35_to_44">
+                                  <Choice.Root>
+                                    <Choice.Title>35 &ndash; 44</Choice.Title>
+                                  </Choice.Root>
+                                </Question.Choice>
 
-                              <Question.Choice value="over_45">
-                                <Choice.Root>
-                                  <Choice.Title>45+</Choice.Title>
-                                </Choice.Root>
-                              </Question.Choice>
-                            </Question.Choices>
-                          )
-                        }}
-                      />
-                    </Question.Content>
-                  </Question.Root>
+                                <Question.Choice value="over_45">
+                                  <Choice.Root>
+                                    <Choice.Title>45+</Choice.Title>
+                                  </Choice.Root>
+                                </Question.Choice>
+                              </Question.Choices>
+                            )
+                          }}
+                        />
+                      </Question.Content>
+                    </Question.Root>
 
-                  <Question.Root name="gender">
-                    <Question.Index index={2} />
+                    <Question.Root name="gender">
+                      <Question.Index index={2} />
 
-                    <Question.Content>
-                      <Question.Prompt>
-                        <Prompt.Root>
-                          <Prompt.Title>
-                            What's your gender identity?
-                          </Prompt.Title>
-                          <Prompt.Subtitle>
-                            {errors.gender?.message && (
-                              <Prompt.Subtitle>
-                                <span className="text-red-600">
-                                  {errors.gender.message}
-                                </span>
-                              </Prompt.Subtitle>
-                            )}
-                          </Prompt.Subtitle>
-                        </Prompt.Root>
-                      </Question.Prompt>
+                      <Question.Content>
+                        <Question.Prompt>
+                          <Prompt.Root>
+                            <Prompt.Title>
+                              What's your gender identity?
+                            </Prompt.Title>
+                            <Prompt.Subtitle>
+                              {errors.gender?.message && (
+                                <Prompt.Subtitle>
+                                  <span className="text-red-600">
+                                    {errors.gender.message}
+                                  </span>
+                                </Prompt.Subtitle>
+                              )}
+                            </Prompt.Subtitle>
+                          </Prompt.Root>
+                        </Question.Prompt>
 
-                      <Controller
-                        name="gender"
-                        control={control}
-                        defaultValue={defaults?.["gender"]}
-                        rules={{ required: "Select an option" }}
-                        render={({ field }) => {
-                          return (
-                            <Question.Choices
-                              value={field.value}
-                              onValueChange={field.onChange}
-                            >
-                              <Question.Choice value="female">
-                                <Choice.Root>
-                                  <div className="flex flex-row gap-2 items-center justify-center">
-                                    <VenusIcon className="size-5" />
-                                    <Choice.Title>Female</Choice.Title>
-                                  </div>
-                                </Choice.Root>
-                              </Question.Choice>
+                        <Controller
+                          name="gender"
+                          control={control}
+                          defaultValue={defaults?.["gender"]}
+                          rules={{ required: "Select an option" }}
+                          render={({ field }) => {
+                            return (
+                              <Question.Choices
+                                value={field.value}
+                                onValueChange={field.onChange}
+                              >
+                                <Question.Choice value="female">
+                                  <Choice.Root>
+                                    <div className="flex flex-row gap-2 items-center justify-center">
+                                      <VenusIcon className="size-5" />
+                                      <Choice.Title>Female</Choice.Title>
+                                    </div>
+                                  </Choice.Root>
+                                </Question.Choice>
 
-                              <Question.Choice value="male">
-                                <Choice.Root>
-                                  <div className="flex flex-row gap-2 items-center justify-center">
-                                    <MarsIcon className="size-5" />
-                                    <Choice.Title>Male</Choice.Title>
-                                  </div>
-                                </Choice.Root>
-                              </Question.Choice>
-                            </Question.Choices>
-                          )
-                        }}
-                      />
-                    </Question.Content>
-                  </Question.Root>
+                                <Question.Choice value="male">
+                                  <Choice.Root>
+                                    <div className="flex flex-row gap-2 items-center justify-center">
+                                      <MarsIcon className="size-5" />
+                                      <Choice.Title>Male</Choice.Title>
+                                    </div>
+                                  </Choice.Root>
+                                </Question.Choice>
+                              </Question.Choices>
+                            )
+                          }}
+                        />
+                      </Question.Content>
+                    </Question.Root>
 
-                  <Question.Root name="city">
-                    <Question.Index index={3} />
+                    <Question.Root name="city">
+                      <Question.Index index={3} />
 
-                    <Question.Content>
-                      <Question.Prompt>
-                        <Prompt.Root>
-                          <Prompt.Title>What city do you live in?</Prompt.Title>
-                          <Prompt.Subtitle>
-                            {errors.city?.message && (
-                              <Prompt.Subtitle>
-                                <span className="text-red-600">
-                                  {errors.city.message}
-                                </span>
-                              </Prompt.Subtitle>
-                            )}
-                          </Prompt.Subtitle>
-                        </Prompt.Root>
-                      </Question.Prompt>
+                      <Question.Content>
+                        <Question.Prompt>
+                          <Prompt.Root>
+                            <Prompt.Title>
+                              What city do you live in?
+                            </Prompt.Title>
+                            <Prompt.Subtitle>
+                              {errors.city?.message && (
+                                <Prompt.Subtitle>
+                                  <span className="text-red-600">
+                                    {errors.city.message}
+                                  </span>
+                                </Prompt.Subtitle>
+                              )}
+                            </Prompt.Subtitle>
+                          </Prompt.Root>
+                        </Question.Prompt>
 
-                      <Controller
-                        name="city"
-                        control={control}
-                        defaultValue={defaults?.["city"]}
-                        rules={{ required: "Select an option" }}
-                        render={({ field }) => {
-                          return (
-                            <Question.Choices
-                              value={field.value}
-                              onValueChange={field.onChange}
-                            >
-                              <Question.Choice value="abuja">
-                                <Choice.Root>
-                                  <Choice.Title>Abuja</Choice.Title>
-                                </Choice.Root>
-                              </Question.Choice>
+                        <Controller
+                          name="city"
+                          control={control}
+                          defaultValue={defaults?.["city"]}
+                          rules={{ required: "Select an option" }}
+                          render={({ field }) => {
+                            return (
+                              <Question.Choices
+                                value={field.value}
+                                onValueChange={field.onChange}
+                              >
+                                <Question.Choice value="abuja">
+                                  <Choice.Root>
+                                    <Choice.Title>Abuja</Choice.Title>
+                                  </Choice.Root>
+                                </Question.Choice>
 
-                              <Question.Choice value="lagos">
-                                <Choice.Root>
-                                  <Choice.Title>Lagos</Choice.Title>
-                                </Choice.Root>
-                              </Question.Choice>
-                            </Question.Choices>
-                          )
-                        }}
-                      />
-                    </Question.Content>
-                  </Question.Root>
-                </div>
+                                <Question.Choice value="lagos">
+                                  <Choice.Root>
+                                    <Choice.Title>Lagos</Choice.Title>
+                                  </Choice.Root>
+                                </Question.Choice>
+                              </Question.Choices>
+                            )
+                          }}
+                        />
+                      </Question.Content>
+                    </Question.Root>
+                  </div>
+
+                  {RemoteData.fold(status, {
+                    onInitial: (): ReactNode => <Form.Button.Continue />,
+                    onPending: (): ReactNode => <Form.Button.Pending />,
+                    onFailure: (): ReactNode => <Form.Button.TryAgain />,
+                    onSuccess: (): ReactNode => <></>,
+                  })}
+                </>
               )
             },
-          })}
-
-          {RemoteData.fold(status, {
-            onInitial: (): ReactNode => <Form.Button.Continue />,
-            onPending: (): ReactNode => <Form.Button.Pending />,
-            onFailure: (): ReactNode => <Form.Button.TryAgain />,
-            onSuccess: (): ReactNode => <Form.Button.Continue />,
           })}
         </BaseUIForm>
       </section>
