@@ -201,3 +201,10 @@ export function Continue() {
     </ButtonBadge>
   )
 }
+export function Done() {
+  return (
+    <ButtonBadge type="submit" color="purple" size="lg">
+      Done
+    </ButtonBadge>
+  )
+}

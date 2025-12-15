@@ -121,6 +121,11 @@ export function Router() {
               component={User.Onboarding.Step1}
             />
 
+            <Route
+              path="/user/onboarding/step-2"
+              component={User.Onboarding.Step2}
+            />
+
             <Route>page not found</Route>
           </Switch>
         </WouterRouter>
