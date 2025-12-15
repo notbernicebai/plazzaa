@@ -115,6 +115,7 @@ export function Step1() {
 
               const newStore = {
                 ...store,
+                "user:onboarding:v0.0.0:completion_status": JSON.stringify(0.5),
                 ...Object.fromEntries(updates),
               }
 
