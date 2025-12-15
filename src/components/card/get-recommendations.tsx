@@ -47,8 +47,7 @@ export function RecommendationsMinimal() {
     <WouterLink href="/recommendations">
       <div className="rounded-xl p-4 border-1 border-neutral-100 bg-[#fffbed]">
         <h3 className="font-sora font-semibold text-neutral-700 leading-none">
-          Need a <br />
-          recommendation?
+          Need a recommendation?
         </h3>
 
         <div className="h-2" />

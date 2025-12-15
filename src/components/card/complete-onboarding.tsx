@@ -6,8 +6,7 @@ export function CompleteOnboarding() {
     <WouterLink href="/user/onboarding/step-1">
       <div className="bg-primary/5 border-1 border-primary/10 rounded-xl p-4">
         <h3 className="font-sora font-semibold text-neutral-700 leading-none">
-          Complete your <br />
-          onboarding
+          Complete your onboarding
         </h3>
         <div className="h-2" />
 
