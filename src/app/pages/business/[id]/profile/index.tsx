@@ -49,9 +49,9 @@ import {
   ButtonShare,
   ButtonSuccess,
 } from "@/components/button"
-import type { Promotion } from "@/types/promotion"
+import type { SpecialOffer } from "@/types/special-offer"
 import { useToken } from "@/stores/token"
-import { usePromotions } from "@/stores/promotions"
+import { useSpecialOffers } from "@/stores/special-offers"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -84,7 +84,7 @@ export function Business() {
   }
 
   const remoteDataMenu = useMenu(id)
-  const remotePromotions = usePromotions()
+  const remoteSpecialOffers = useSpecialOffers()
   const remoteDataBusiness = useBusinesses()
 
   const business = RemoteData.map(remoteDataBusiness, (businesses) => {
@@ -98,8 +98,8 @@ export function Business() {
     return business
   })
 
-  const promotions = RemoteData.map(remotePromotions, (promotions) => {
-    return promotions.filter((p) => p.offeredBy.id === id)
+  const specialOffers = RemoteData.map(remoteSpecialOffers, (specialOffers) => {
+    return specialOffers.filter((p) => p.offeredBy.id === id)
   })
 
   return (
@@ -142,13 +142,13 @@ export function Business() {
           })}
         </Tabs.Panel>
 
-        <Tabs.Panel value="promotions" className="contents">
-          {RemoteData.fold3Unsafe(promotions, {
-            onNone: (): ReactNode => <SkeletonPromotions />,
-            onSuccess: (promotions): ReactNode => (
-              <TabPromotions
+        <Tabs.Panel value="special-offers" className="contents">
+          {RemoteData.fold3Unsafe(specialOffers, {
+            onNone: (): ReactNode => <SkeletonSpecialOffers />,
+            onSuccess: (specialOffers): ReactNode => (
+              <TabSpecialOffers
                 businessId={id}
-                promotions={promotions}
+                specialOffers={specialOffers}
                 hidden={token === null}
               />
             ),
@@ -372,14 +372,14 @@ function Hero({ business }: HeroProps) {
   )
 }
 
-type BusinessTab = "home" | "menu" | "find-us" | "promotions"
+type BusinessTab = "home" | "menu" | "find-us" | "special-offers"
 
 function isBusinessTab(tab: unknown): tab is BusinessTab {
   const isHome = tab === "home"
   const isMenu = tab === "menu"
   const isFindUs = tab === "find-us"
-  const isPromotions = tab === "promotions"
-  return isHome || isMenu || isFindUs || isPromotions
+  const isSpecialOffers = tab === "special-offers"
+  return isHome || isMenu || isFindUs || isSpecialOffers
 }
 
 type BusinessTabsProp = { id: string; tab: BusinessTab }
@@ -423,10 +423,10 @@ function BusinessTabs({
           </Tabs.Tab>
 
           <Tabs.Tab
-            value="promotions"
-            className={`font-sora text-neutral-400 text-sm ${tab === "promotions" && "font-semibold text-neutral-700"}`}
+            value="special-offers"
+            className={`font-sora text-neutral-400 text-sm ${tab === "special-offers" && "font-semibold text-neutral-700"}`}
           >
-            Promotions
+            Special Offers
           </Tabs.Tab>
         </Tabs.List>
 
@@ -790,36 +790,40 @@ function CallUber({
   )
 }
 
-function SkeletonPromotions() {
+function SkeletonSpecialOffers() {
   return (
     <section className="grow px-8 py-6 flex flex-col items-center justify-center">
       <span className="font-sora text-netural-300 text-sm animate-pulse">
-        fetching promotions
+        fetching specialOffers
       </span>
     </section>
   )
 }
 
-type PromotionsTabProps = {
+type SpecialOffersTabProps = {
   businessId: string
-  promotions: readonly Promotion[]
+  specialOffers: readonly SpecialOffer[]
   hidden: boolean
 }
-function TabPromotions({ businessId, promotions, hidden }: PromotionsTabProps) {
+function TabSpecialOffers({
+  businessId,
+  specialOffers,
+  hidden,
+}: SpecialOffersTabProps) {
   return (
     <section className="grow relative">
       {hidden && <Overlay businessId={businessId} />}
       <div className="px-6 py-4 bg-primary/10 border-t-1 border-b-1 border-primary flex flex-col gap-2">
         <span className="font-sora text-base font-medium text-primary">
-          Active Promotions ({promotions.length})
+          Active Special Offers ({specialOffers.length})
         </span>
         <span className="font-sora text-sm text-primary">
-          Save more when you order on promotion days
+          Save more when you order on active days
         </span>
       </div>
 
-      {promotions.map((p) => (
-        <PromotionCard key={p.id} promotion={p} />
+      {specialOffers.map((p) => (
+        <SpecialOfferCard key={p.id} specialOffer={p} />
       ))}
     </section>
   )
@@ -830,7 +834,8 @@ function Overlay({ businessId }: { businessId: string }) {
     <div className="h-full w-full bg-black/10 backdrop-blur-[2px] z-5 absolute flex justify-center">
       <div className="bg-white rounded-4xl border-1 border-neutral-100 h-min sticky top-[35%] my-16 w-4/5 p-8 flex flex-col justify-center">
         <div className="font-sora font-bold text-xl text-neutral-700 text-center">
-          Want to access our Promotions?
+          Want to access our <br />
+          Special Offers?
         </div>
 
         <div className="h-2" />
@@ -842,7 +847,7 @@ function Overlay({ businessId }: { businessId: string }) {
         <div className="h-10" />
 
         <LinkWouter
-          href={`/auth/sign-up?redirect=/business/${businessId}/profile/promotions`}
+          href={`/auth/sign-up?redirect=/business/${businessId}/profile/special-offers`}
           className="bg-primary/90 p-4 rounded-2xl flex justify-center items-center"
         >
           <span className="font-sora font-medium text-white">
@@ -854,7 +859,11 @@ function Overlay({ businessId }: { businessId: string }) {
   )
 }
 
-function PromotionCard({ promotion: p }: { promotion: Promotion }) {
+function SpecialOfferCard({
+  specialOffer: offer,
+}: {
+  specialOffer: SpecialOffer
+}) {
   const mapping = [
     ["MONDAY", "M"],
     ["TUESDAY", "T"],
@@ -869,17 +878,17 @@ function PromotionCard({ promotion: p }: { promotion: Promotion }) {
     <article className="px-6 py-4 border-b-1 border-neutral-200">
       <header>
         <h2 className="font-sora text-sm text-neutral-700 font-medium capitalize">
-          {p.name}
+          {offer.name}
         </h2>
       </header>
 
       <div className="h-1" />
 
       <p className="font-sora text-sm text-neutral-400 font-light">
-        {p.description}
+        {offer.description}
       </p>
 
-      {p.discountPrice && (
+      {offer.discountPrice && (
         <>
           <div className="h-4" />
 
@@ -887,7 +896,7 @@ function PromotionCard({ promotion: p }: { promotion: Promotion }) {
             <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
             <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
               {Math.floor(
-                (p.discountPrice.price * 100) / p.originalPrice.price,
+                (offer.discountPrice.price * 100) / offer.originalPrice.price,
               )}
               % off
             </span>
@@ -899,16 +908,16 @@ function PromotionCard({ promotion: p }: { promotion: Promotion }) {
 
       <div className="flex flex-row gap-2">
         <span className="font-sora font-medium text-neutral-300 text-sm line-through">
-          N{p.originalPrice.price}
+          N{offer.originalPrice.price}
         </span>
-        {p.discountPrice && (
+        {offer.discountPrice && (
           <span className="font-sora font-medium text-neutral-600 text-sm">
-            N{p.discountPrice.price}
+            N{offer.discountPrice.price}
           </span>
         )}
       </div>
 
-      {p.recurrentDaysOfWeek.length !== 0 && (
+      {offer.recurrentDaysOfWeek.length !== 0 && (
         <>
           <div className="h-4" />
 
@@ -923,7 +932,7 @@ function PromotionCard({ promotion: p }: { promotion: Promotion }) {
 
           <div className="flex flex-row gap-2">
             {mapping.map(([long, short]) => {
-              const active = p.recurrentDaysOfWeek.includes(long)
+              const active = offer.recurrentDaysOfWeek.includes(long)
               return (
                 <div
                   key={long}

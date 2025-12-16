@@ -1,9 +1,9 @@
-import { BadgePercentIcon, MapPinIcon, StarIcon } from "lucide-react"
+import { BadgeCheckIcon, MapPinIcon, StarIcon } from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
 import type { Business } from "@/features/business/types"
 import { analytics } from "@/api/analytics"
-import { usePromotions } from "@/stores/promotions"
+import { useSpecialOffers } from "@/stores/special-offers"
 
 import * as RemoteData from "@/lib/remote-data"
 
@@ -22,11 +22,16 @@ export function Card({ business }: SmallProps) {
     })
   }
 
-  const remotePromotions = usePromotions()
-  const hasPromotion = RemoteData.map(remotePromotions, (promotions) => {
-    const index = promotions.findIndex((p) => p.offeredBy.id === business.id)
-    return -1 < index
-  })
+  const remoteSpecialOffers = useSpecialOffers()
+  const hasSpecialOffer = RemoteData.map(
+    remoteSpecialOffers,
+    (specialOffers) => {
+      const index = specialOffers.findIndex(
+        (o) => o.offeredBy.id === business.id,
+      )
+      return -1 < index
+    },
+  )
 
   return (
     <article
@@ -36,18 +41,18 @@ export function Card({ business }: SmallProps) {
       <div className="w-full absolute top-0 left-0 p-2 rounded-xl flex flex-row justify-between items-center">
         <div></div>
 
-        {RemoteData.fold3Unsafe(hasPromotion, {
+        {RemoteData.fold3Unsafe(hasSpecialOffer, {
           onNone: () => <></>,
-          onSuccess: (hasPromotion) => {
-            if (hasPromotion)
+          onSuccess: (hasSpecialOffer) => {
+            if (hasSpecialOffer)
               return (
                 <LinkWouter
-                  href={`/business/${business.id}/profile/promotions`}
+                  href={`/business/${business.id}/profile/specialOffers`}
                 >
                   <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
-                    <BadgePercentIcon className="stroke-secondary fill-primary size-4" />
+                    <BadgeCheckIcon className="stroke-secondary fill-primary size-4" />
                     <span className="font-sora font-medium font-neutral-700 text-xxs whitespace-nowrap">
-                      Discounts Available
+                      Special Offers Available
                     </span>
                   </div>
                 </LinkWouter>

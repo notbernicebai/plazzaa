@@ -1,29 +1,31 @@
 import React from "react"
 
 import * as RemoteData from "@/lib/remote-data"
-import type { Promotion } from "@/types/promotion"
+import type { SpecialOffer } from "@/types/special-offer"
 import { useEnv } from "@/stores/env"
-import fetchPromotions from "@/api/endpoints/catalog/promotions"
+import fetchSpecialOffers from "@/api/endpoints/catalog/promotions"
 
-type R = RemoteData.RemoteData<unknown, readonly Promotion[]>
+type R = RemoteData.RemoteData<unknown, readonly SpecialOffer[]>
 const Context = React.createContext<R>(RemoteData.initial)
 
 export function Provider({ children }: React.PropsWithChildren<{}>) {
   const env = useEnv()
-  const [promotions, setPromotions] = React.useState<R>(RemoteData.initial)
+  const [specialOffers, setSpecialOffers] = React.useState<R>(
+    RemoteData.initial,
+  )
 
   React.useEffect(() => {
     let discard = false
 
     RemoteData.map(env, ({ API_URL }) => {
-      fetchPromotions(API_URL)
+      fetchSpecialOffers(API_URL)
         .then((value) => {
           if (discard) return
-          setPromotions(RemoteData.success(value))
+          setSpecialOffers(RemoteData.success(value))
         })
         .catch((error) => {
           if (discard) return
-          setPromotions(RemoteData.failure(error))
+          setSpecialOffers(RemoteData.failure(error))
         })
 
       return () => {
@@ -32,10 +34,10 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
     })
   }, [JSON.stringify(env)])
 
-  return <Context.Provider value={promotions}>{children}</Context.Provider>
+  return <Context.Provider value={specialOffers}>{children}</Context.Provider>
 }
 
-export function usePromotions() {
+export function useSpecialOffers() {
   const context = React.useContext(Context)
   return context
 }

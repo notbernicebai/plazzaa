@@ -1,11 +1,11 @@
 import * as RemoteData from "@/lib/remote-data"
 import React from "react"
-import * as Promotion from "@/types/promotion"
-import fetchPromotions from "@/api/endpoints/catalog/promotions"
+import * as SpecialOffer from "@/types/special-offer"
+import fetchSpecialOffers from "@/api/endpoints/catalog/promotions"
 
 const KEEP_ALIVE = 2 * 60 * 1000
-const EXP = "plazzaa:promotions:exp"
-const DATA = "plazzaa:promotions:data"
+const EXP = "plazzaa:special_offers:exp"
+const DATA = "plazzaa:special_offers:data"
 
 function clear() {
   localStorage.removeItem(DATA)
@@ -14,7 +14,7 @@ function clear() {
 
 export function usePromotions(
   api: string,
-): RemoteData.RemoteData<unknown, readonly Promotion.Promotion[]> {
+): RemoteData.RemoteData<unknown, readonly SpecialOffer.SpecialOffer[]> {
   const [exp, setExp] = React.useState<number>(() => {
     const cached = localStorage.getItem(EXP)
 
@@ -30,7 +30,7 @@ export function usePromotions(
     }
   })
 
-  type R = RemoteData.RemoteData<unknown, Promotion.Promotion[]>
+  type R = RemoteData.RemoteData<unknown, SpecialOffer.SpecialOffer[]>
   const [data, setData] = React.useState<R>(() => {
     if (exp < Date.now()) {
       return RemoteData.initial
@@ -43,7 +43,7 @@ export function usePromotions(
       return RemoteData.initial
     }
 
-    const parsed = Promotion.Schema.array().safeParse(JSON.parse(cachedData))
+    const parsed = SpecialOffer.Schema.array().safeParse(JSON.parse(cachedData))
     if (parsed.success) {
       return RemoteData.success(parsed.data)
     }
@@ -61,16 +61,16 @@ export function usePromotions(
 
     setData(RemoteData.pending)
 
-    fetchPromotions(api)
-      .then((promotions) => {
+    fetchSpecialOffers(api)
+      .then((specialOffers) => {
         if (discard) return
         const newExp = Date.now() + KEEP_ALIVE
 
         localStorage.setItem(EXP, newExp.toString())
-        localStorage.setItem(DATA, JSON.stringify(promotions))
+        localStorage.setItem(DATA, JSON.stringify(specialOffers))
 
         setExp(newExp)
-        setData(RemoteData.success(promotions))
+        setData(RemoteData.success(specialOffers))
       })
       .catch((error) => {
         if (discard) return

@@ -46,8 +46,8 @@ export function Router() {
             <Route path="/discover/:city" component={Discover.Discover} />
 
             <Route
-              path="/discover/:city/promotions"
-              component={Discover.Promotions}
+              path="/discover/:city/special-offers"
+              component={Discover.SpecialOffers}
             />
 
             <Route path="/discover/:city/tags" component={Discover.Tags} />
