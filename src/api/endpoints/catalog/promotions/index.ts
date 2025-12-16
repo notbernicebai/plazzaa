@@ -68,20 +68,22 @@ const ResponseSchema = Zod.object({
       id: Zod.uuid(),
       name: Zod.string(),
       description: Zod.string(),
-      originalPrice: Zod.object({
-        price: Zod.number(),
-        priceCurrency: Zod.string(),
-      }),
-      discountPrice: Zod.object({
-        price: Zod.number(),
-        priceCurrency: Zod.string(),
-      }),
-      endDate: validateTimeString,
-      startDate: validateTimeString,
       offeredBy: Zod.object({
         id: Zod.uuid(),
         name: Zod.string(),
       }),
+      endDate: Zod.optional(validateTimeString),
+      startDate: Zod.optional(validateTimeString),
+      originalPrice: Zod.object({
+        price: Zod.number(),
+        priceCurrency: Zod.string(),
+      }),
+      discountPrice: Zod.optional(
+        Zod.object({
+          price: Zod.number(),
+          priceCurrency: Zod.string(),
+        }),
+      ),
       recurrentDaysOfWeek: Zod.array(
         Zod.union([
           Zod.literal("MONDAY"),
