@@ -13,7 +13,7 @@ import * as Form from "@/components/form"
 import { Form as BaseUIForm } from "@base-ui-components/react/form"
 import { MarsIcon, VenusIcon } from "lucide-react"
 import { useToken } from "@/stores/token"
-import { Redirect } from "wouter"
+import { Redirect, useSearchParams } from "wouter"
 import { useEffect, useState, type ReactNode } from "react"
 import { useEnvUnsafe } from "@/stores/env"
 import type { Deserialized } from "@/utils/kv"
@@ -37,6 +37,8 @@ type OnboardingData = Zod.infer<typeof Schema>
 type FormValues = OnboardingData["formValues"]
 
 export function Step1() {
+  const [params] = useSearchParams()
+  const redirect = params.get("redirect") ?? "/discover/"
   const { API_URL } = useEnvUnsafe()
   const [token, setToken] = useToken()
 
@@ -99,7 +101,7 @@ export function Step1() {
   }
 
   if (RemoteData.isSuccess(status)) {
-    return <Redirect to="/user/onboarding/step-2" />
+    return <Redirect to={`/user/onboarding/step-2?redirect=${redirect}`} />
   }
 
   return (

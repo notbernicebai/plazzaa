@@ -12,7 +12,7 @@ import { Question, Prompt, Choice } from "@/components/recommendations"
 import * as Form from "@/components/form"
 import { Form as BaseUIForm } from "@base-ui-components/react/form"
 import { useToken } from "@/stores/token"
-import { Link, Redirect } from "wouter"
+import { Link, Redirect, useSearchParams } from "wouter"
 import { useEffect, useState, type ReactNode } from "react"
 import { useEnvUnsafe } from "@/stores/env"
 import type { Deserialized } from "@/utils/kv"
@@ -68,6 +68,8 @@ type OnboardingData = Zod.infer<typeof Schema>
 type FormValues = OnboardingData["formValues"]
 
 export function Step2() {
+  const [params] = useSearchParams()
+  const redirect = params.get("redirect") ?? "/discover/"
   const { API_URL } = useEnvUnsafe()
   const [token, setToken] = useToken()
 
@@ -130,7 +132,7 @@ export function Step2() {
   }
 
   if (RemoteData.isSuccess(status)) {
-    return <Redirect to="/discover/" />
+    return <Redirect to={redirect} />
   }
 
   return (
