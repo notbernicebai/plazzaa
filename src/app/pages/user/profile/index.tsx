@@ -2,6 +2,7 @@ import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
 import {
   ChevronRightIcon,
+  ClockIcon,
   LockIcon,
   MapPinned,
   StarIcon,
@@ -16,6 +17,7 @@ import { useUserProfile } from "@/hooks/user/profile"
 import { useEnvUnsafe } from "@/stores/env"
 import * as RemoteData from "@/lib/remote-data"
 import * as ProblemDetail from "@/lib/http-problem-detail"
+import { CompleteOnboardingMinimal } from "@/components/card/complete-onboarding"
 
 export function Profile() {
   const { API_URL } = useEnvUnsafe()
@@ -41,7 +43,7 @@ export function Profile() {
       <Scroll.Auto.Top />
       <Scroll.Button.Top />
 
-      <div className="p-6 grow flex flex-col gap-16">
+      <div className="p-6 grow flex flex-col">
         <Hero>
           <HeroAvatar />
           <HeroContent>
@@ -55,10 +57,24 @@ export function Profile() {
           </HeroContent>
         </Hero>
 
+        <div className="h-8" />
+
+        <CompleteOnboardingMinimal redirect="/user/profile" />
+
+        <div className="h-8" />
+
         <ul className="flex flex-col gap-8">
           <li>
             <ShowLocation
               location={localStorage.getItem("discover_city") ?? "Lagos"}
+            />
+          </li>
+
+          <li>
+            <Item
+              icon={ClockIcon}
+              text="Update Preferences"
+              href="/user/onboarding/step-1?redirect=/user/profile"
             />
           </li>
 
