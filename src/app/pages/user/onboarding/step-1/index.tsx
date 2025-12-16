@@ -17,6 +17,7 @@ import { Redirect, useSearchParams } from "wouter"
 import { useEffect, useState, type ReactNode } from "react"
 import { useEnvUnsafe } from "@/stores/env"
 import type { Deserialized } from "@/utils/kv"
+import { LinkText } from "@/components/link"
 
 const Schema = Zod.object({
   completion: Zod.number().min(0).max(1),
@@ -343,12 +344,21 @@ export function Step1() {
                     </Question.Root>
                   </div>
 
-                  {RemoteData.fold(status, {
-                    onInitial: (): ReactNode => <Form.Button.Continue />,
-                    onPending: (): ReactNode => <Form.Button.Pending />,
-                    onFailure: (): ReactNode => <Form.Button.TryAgain />,
-                    onSuccess: (): ReactNode => <></>,
-                  })}
+                  <div className="flex flex-col gap-4 items-center">
+                    {RemoteData.fold(status, {
+                      onInitial: (): ReactNode => <Form.Button.Continue />,
+                      onPending: (): ReactNode => <Form.Button.Pending />,
+                      onFailure: (): ReactNode => <Form.Button.TryAgain />,
+                      onSuccess: (): ReactNode => <></>,
+                    })}
+                    <div className="flex items-center justify-center gap-1">
+                      <span className="font-sora text-sm text-neutral-400">
+                        Want to explore first?
+                      </span>
+
+                      <LinkText href={redirect}>Skip for now.</LinkText>
+                    </div>
+                  </div>
                 </>
               )
             },

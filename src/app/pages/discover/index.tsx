@@ -179,7 +179,7 @@ export function Discover() {
           <div className="grid grid-cols-2 gap-2">
             <RecommendationsMinimal />
 
-            <CompleteOnboarding />
+            <CompleteOnboarding redirect="/discover/" />
           </div>
 
           {RemoteData.fold3Unsafe(businessesWithPromotions, {
