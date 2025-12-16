@@ -879,15 +879,21 @@ function PromotionCard({ promotion: p }: { promotion: Promotion }) {
         {p.description}
       </p>
 
-      <div className="h-4" />
+      {p.discountPrice && (
+        <>
+          <div className="h-4" />
 
-      <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
-        <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
-        <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
-          {Math.floor((p.discountPrice.price * 100) / p.originalPrice.price)}%
-          off
-        </span>
-      </div>
+          <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
+            <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
+            <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
+              {Math.floor(
+                (p.discountPrice.price * 100) / p.originalPrice.price,
+              )}
+              % off
+            </span>
+          </div>
+        </>
+      )}
 
       <div className="h-4" />
 
@@ -895,39 +901,45 @@ function PromotionCard({ promotion: p }: { promotion: Promotion }) {
         <span className="font-sora font-medium text-neutral-300 text-sm line-through">
           N{p.originalPrice.price}
         </span>
-        <span className="font-sora font-medium text-neutral-600 text-sm">
-          N{p.discountPrice.price}
-        </span>
+        {p.discountPrice && (
+          <span className="font-sora font-medium text-neutral-600 text-sm">
+            N{p.discountPrice.price}
+          </span>
+        )}
       </div>
 
-      <div className="h-4" />
+      {p.recurrentDaysOfWeek.length !== 0 && (
+        <>
+          <div className="h-4" />
 
-      <div className="flex flex-row gap-1 justify-start items-center">
-        <CalendarIcon className="text-neutral-400 size-4" />
-        <span className="font-sora font-medium text-xs text-neutral-400">
-          Active Days
-        </span>
-      </div>
+          <div className="flex flex-row gap-1 justify-start items-center">
+            <CalendarIcon className="text-neutral-400 size-4" />
+            <span className="font-sora font-medium text-xs text-neutral-400">
+              Active Days
+            </span>
+          </div>
 
-      <div className="h-2" />
+          <div className="h-2" />
 
-      <div className="flex flex-row gap-2">
-        {mapping.map(([long, short]) => {
-          const active = p.recurrentDaysOfWeek.includes(long)
-          return (
-            <div
-              key={long}
-              className={`flex justify-center items-center rounded-full ${active ? "bg-primary" : "bg-neutral-50 border-1 border-neutral-100"} h-6 w-6`}
-            >
-              <span
-                className={`font-sora text-xs ${active ? "text-white" : "text-neutral-300"}`}
-              >
-                {short}
-              </span>
-            </div>
-          )
-        })}
-      </div>
+          <div className="flex flex-row gap-2">
+            {mapping.map(([long, short]) => {
+              const active = p.recurrentDaysOfWeek.includes(long)
+              return (
+                <div
+                  key={long}
+                  className={`flex justify-center items-center rounded-full ${active ? "bg-primary" : "bg-neutral-50 border-1 border-neutral-100"} h-6 w-6`}
+                >
+                  <span
+                    className={`font-sora text-xs ${active ? "text-white" : "text-neutral-300"}`}
+                  >
+                    {short}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </>
+      )}
     </article>
   )
 }
