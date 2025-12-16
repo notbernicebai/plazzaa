@@ -5,7 +5,7 @@ export function Root({ children }: React.PropsWithChildren<RootProps>) {
   return (
     <div
       className="
-        bg-neutral-50 border-1 border-neutral-100 rounded-2xl px-8 py-4 text-neutral-400
+        bg-neutral-50 border-1 border-neutral-100 rounded-2xl px-6 py-4 text-neutral-400
         group-data-checked:bg-primary/5 group-data-checked:border-primary group-data-checked:text-primary 
       "
     >

@@ -116,6 +116,15 @@ export function Router() {
             <Route path="/user" component={User} />
             <Route path="/user/profile" component={User.Profile} />
             <Route path="/user/profile/edit" component={User.Profile.Edit} />
+            <Route
+              path="/user/onboarding/step-1"
+              component={User.Onboarding.Step1}
+            />
+
+            <Route
+              path="/user/onboarding/step-2"
+              component={User.Onboarding.Step2}
+            />
 
             <Route>page not found</Route>
           </Switch>

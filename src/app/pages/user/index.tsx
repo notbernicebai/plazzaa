@@ -1,4 +1,5 @@
 import { Profile } from "./profile"
+import { Onboarding } from "./onboarding"
 
 import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
@@ -22,3 +23,4 @@ export function User() {
 }
 
 User.Profile = Profile
+User.Onboarding = Onboarding
