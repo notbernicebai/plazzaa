@@ -130,7 +130,7 @@ export function Discover() {
                           <div key={index}>
                             <div className="flex gap-2 items-center p-4 bg-neutral-50 border-1 border-neutral-100 rounded-lg">
                               <div className="text-transparent size-4" />
-                              <div className="capitalize font-sora text-xs text-transparent">
+                              <div className="whitespace-nowrap capitalize font-sora text-xs text-transparent">
                                 {text}
                               </div>
                             </div>
@@ -162,7 +162,7 @@ export function Discover() {
                           >
                             <div className="flex gap-2 items-center p-4 bg-neutral-50 border-1 border-neutral-100 rounded-lg">
                               <Icon className="text-neutral-400 size-4" />
-                              <div className="capitalize font-sora text-xs text-neutral-400">
+                              <div className="whitespace-nowrap capitalize font-sora text-xs text-neutral-400">
                                 {name}
                               </div>
                             </div>
