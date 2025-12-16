@@ -16,14 +16,14 @@ import { Chips } from "@/features/business/components/filter"
 import { Url, Filter } from "@/features/business/lib"
 import { Empty } from "@/components/empty"
 import { useCity } from "@/hooks"
-import { usePromotions } from "@/stores/promotions"
+import { useSpecialOffers } from "@/stores/special-offers"
 
-export function Promotions() {
+export function SpecialOffers() {
   const city = useCity()
   const [params] = useSearchParams()
 
   const remoteData = useBusinesses()
-  const remotePromotions = usePromotions()
+  const remoteSpecialOffers = useSpecialOffers()
 
   const businesses = RemoteData.map(remoteData, (businesses) => {
     const inCity = Filter.byCity(city, businesses)
@@ -32,16 +32,16 @@ export function Promotions() {
   })
 
   const inspect = RemoteData.bind(remoteData, (businesses) => {
-    return RemoteData.bind(remotePromotions, (promotions) => {
+    return RemoteData.bind(remoteSpecialOffers, (specialOffers) => {
       const inCity = Filter.byCity(city, businesses)
       const filter = Filter.fromParams(params)
 
-      const businessToPromotions = Object.fromEntries(
-        promotions.map((p) => [p.offeredBy.id, p.id]),
+      const businessToSpecialOffers = Object.fromEntries(
+        specialOffers.map((p) => [p.offeredBy.id, p.id]),
       )
 
       const final = Filter.apply(filter, inCity).filter((b) => {
-        return businessToPromotions[b.id] !== undefined
+        return businessToSpecialOffers[b.id] !== undefined
       })
 
       return RemoteData.of(final)
@@ -64,14 +64,14 @@ export function Promotions() {
               {city}
             </Breadcrumbs.Crumb>
             <Breadcrumbs.Divider />
-            <Breadcrumbs.Crumb href={`/discover/${city}/promotions`} active>
-              Promotions
+            <Breadcrumbs.Crumb href={`/discover/${city}/special-offers`} active>
+              Special Offers
             </Breadcrumbs.Crumb>
           </Breadcrumbs.Root>
 
           <Header.Root>
             <Header.Content>
-              <Header.Title>Promotions</Header.Title>
+              <Header.Title>Special Offers</Header.Title>
               <Header.Subtitle>
                 {RemoteData.fold3Unsafe(businesses, {
                   onNone: (): ReactNode => <Header.Skeleton.Subtitle />,
@@ -81,20 +81,13 @@ export function Promotions() {
                         <span className="font-semibold">
                           {businesses.length}
                         </span>
-                        <span> businesses with promotions available </span>
+                        <span> businesses with special offers available </span>
                       </>
                     )
                   },
                 })}
               </Header.Subtitle>
             </Header.Content>
-            {/**/}
-            {/* <Header.Control.Root> */}
-            {/*   <Header.Control.Filters */}
-            {/*     href={`/discover/${city}/promotions/filters?${params.toString()}`} */}
-            {/*   /> */}
-            {/*   <Header.Control.Sort href="#" /> */}
-            {/* </Header.Control.Root> */}
           </Header.Root>
         </div>
 

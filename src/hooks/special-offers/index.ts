@@ -1,22 +1,22 @@
 import * as RemoteData from "@/lib/remote-data"
 import React from "react"
-import * as Promotion from "@/types/promotion"
-import fetchPromotions from "@/api/endpoints/catalog/promotions"
+import * as SpecialOffer from "@/types/special-offer"
+import fetchSpecialOffers from "@/api/endpoints/catalog/promotions"
 
-export function usePromotions(
+export function useSpecialOffers(
   api: string,
-): RemoteData.RemoteData<unknown, readonly Promotion.Promotion[]> {
-  type R = RemoteData.RemoteData<unknown, Promotion.Promotion[]>
+): RemoteData.RemoteData<unknown, readonly SpecialOffer.SpecialOffer[]> {
+  type R = RemoteData.RemoteData<unknown, SpecialOffer.SpecialOffer[]>
   const [data, setData] = React.useState<R>(RemoteData.initial)
 
   React.useEffect(() => {
     let discard = false
     setData(RemoteData.pending)
 
-    fetchPromotions(api)
-      .then((promotions) => {
+    fetchSpecialOffers(api)
+      .then((specialOffers) => {
         if (discard) return
-        setData(RemoteData.success(promotions))
+        setData(RemoteData.success(specialOffers))
       })
       .catch((error) => {
         if (discard) return

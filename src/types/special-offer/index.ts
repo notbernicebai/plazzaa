@@ -49,4 +49,4 @@ export const Schema = Zod.object({
   ),
 })
 
-export type Promotion = Zod.infer<typeof Schema>
+export type SpecialOffer = Zod.infer<typeof Schema>

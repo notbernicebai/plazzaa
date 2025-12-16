@@ -18,9 +18,9 @@ import { CompleteOnboarding, RecommendationsMinimal } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
-import { usePromotions } from "@/stores/promotions"
+import { useSpecialOffers } from "@/stores/special-offers"
 
-export { Promotions } from "./promotions"
+export { SpecialOffers } from "./special-offers"
 
 export { Tags } from "./tags"
 export { Tag } from "./tags/[name]"
@@ -33,7 +33,7 @@ export { Filters as CategoryFilters } from "./categories/[name]/filters"
 export function Discover() {
   const [, setLocation] = useLocation()
   const remoteData = useBusinesses()
-  const remotePromotions = usePromotions()
+  const remoteSpecialOffers = useSpecialOffers()
 
   const city = useCity()
 
@@ -53,19 +53,22 @@ export function Discover() {
     return { categories, cities, groups: sorted }
   })
 
-  const businessesWithPromotions = RemoteData.bind(remoteData, (businesses) => {
-    return RemoteData.bind(remotePromotions, (promotions) => {
-      const businessToPromotions = Object.fromEntries(
-        promotions.map((p) => [p.offeredBy.id, p.id]),
-      )
+  const businessesWithSpecialOffers = RemoteData.bind(
+    remoteData,
+    (businesses) => {
+      return RemoteData.bind(remoteSpecialOffers, (specialOffers) => {
+        const businessToSpecialOffers = Object.fromEntries(
+          specialOffers.map((o) => [o.offeredBy.id, o.id]),
+        )
 
-      const final = Filter.byCity(city, businesses).filter((b) => {
-        return businessToPromotions[b.id] !== undefined
+        const final = Filter.byCity(city, businesses).filter((b) => {
+          return businessToSpecialOffers[b.id] !== undefined
+        })
+
+        return RemoteData.of(final)
       })
-
-      return RemoteData.of(final)
-    })
-  })
+    },
+  )
 
   return (
     <section className="relative flex flex-col">
@@ -182,7 +185,7 @@ export function Discover() {
             <CompleteOnboarding redirect="/discover/" />
           </div>
 
-          {RemoteData.fold3Unsafe(businessesWithPromotions, {
+          {RemoteData.fold3Unsafe(businessesWithSpecialOffers, {
             onNone: (): ReactNode => {
               return <Business.Skeleton.Group />
             },
@@ -190,8 +193,8 @@ export function Discover() {
               return (
                 <Business.Group
                   businesses={businesses}
-                  href={`/discover/${city}/promotions`}
-                  name="Promotions"
+                  href={`/discover/${city}/special-offers`}
+                  name="Special Offers"
                 />
               )
             },
