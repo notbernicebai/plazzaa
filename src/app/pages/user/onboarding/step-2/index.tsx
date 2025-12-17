@@ -2,7 +2,6 @@ import Zod from "zod/v4"
 import { Controller, useForm } from "react-hook-form"
 
 import * as RemoteData from "@/lib/remote-data"
-import * as ProblemDetail from "@/lib/http-problem-detail"
 import * as UserStore from "@/api/endpoints/core/userstores/me"
 
 import { Centered as Header } from "@/components/header"
@@ -13,9 +12,9 @@ import * as Form from "@/components/form"
 import { Form as BaseUIForm } from "@base-ui-components/react/form"
 import { useToken } from "@/stores/token"
 import { Link, Redirect, useSearchParams } from "wouter"
-import { useEffect, useState, type ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import { useEnvUnsafe } from "@/stores/env"
-import type { Deserialized } from "@/utils/kv"
+import { useStore } from "@/stores/user/store"
 
 const Schema = Zod.object({
   completion: Zod.number().min(0).max(1),
@@ -70,11 +69,11 @@ type FormValues = OnboardingData["formValues"]
 export function Step2() {
   const [params] = useSearchParams()
   const redirect = params.get("redirect") ?? "/discover/"
-  const { API_URL } = useEnvUnsafe()
-  const [token, setToken] = useToken()
 
-  type S = RemoteData.RemoteData<unknown, Partial<Deserialized>>
-  const [store, setStore] = useState<S>(RemoteData.initial)
+  const { API_URL } = useEnvUnsafe()
+  const [token] = useToken()
+
+  const [store, setStore] = useStore()
 
   type Status = RemoteData.RemoteData<unknown, unknown>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
@@ -102,29 +101,6 @@ export function Step2() {
     reValidateMode: "onSubmit",
   })
 
-  useEffect(() => {
-    if (token === null) return
-
-    let discard = false
-
-    UserStore.get(API_URL, token)
-      .then((store) => {
-        if (discard) return
-        setStore(RemoteData.success(store))
-      })
-      .catch((error) => {
-        if (discard) return
-
-        if (ProblemDetail.isProblemDetail(error) && error.status === 401) {
-          setToken(null)
-        }
-      })
-
-    return () => {
-      discard = true
-    }
-  }, [API_URL, token])
-
   if (token === null) {
     return (
       <Redirect to="/auth/sign-in?redirect=/user/onboarding/step-2" replace />
@@ -141,6 +117,8 @@ export function Step2() {
         <BaseUIForm
           className="grow flex flex-col gap-16"
           onSubmit={handleSubmit((formValues) => {
+            setStatus(RemoteData.pending)
+
             RemoteData.map(store, (store) => {
               const updates = Object.entries(formValues).map(([key, value]) => {
                 return [
@@ -155,7 +133,13 @@ export function Step2() {
                 ...Object.fromEntries(updates),
               }
 
-              setStatus(RemoteData.pending)
+              if (JSON.stringify(newStore) === JSON.stringify(store)) {
+                console.log("no change")
+                setStatus(RemoteData.success(null))
+                return
+              } else {
+                console.log(store, newStore)
+              }
 
               UserStore.post(API_URL, token, newStore)
                 .then(() => {

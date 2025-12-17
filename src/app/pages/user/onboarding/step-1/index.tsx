@@ -50,13 +50,13 @@ export function Step1() {
 
   const defaults = RemoteData.map(store, (store) => {
     return Object.entries(store)
-      .filter(([key]) => key.startsWith("user:onboarding:v0.0.0"))
+      .filter(([key]) => key.startsWith("user:onboarding:v0.0.0:step_1"))
       .reduce((prev, [key, value]) => {
         if (value === undefined || value === "false") {
           return prev
         }
 
-        const question = key.replace("user:onboarding:v0.0.0:", "")
+        const question = key.replace("user:onboarding:v0.0.0:step_1:", "")
 
         return { ...prev, [question as keyof FormValues]: JSON.parse(value) }
       }, {} as Partial<FormValues>)
@@ -91,12 +91,21 @@ export function Step1() {
 
             RemoteData.map(store, (store) => {
               const updates = Object.entries(formValues).map(([key, value]) => {
-                return [`user:onboarding:v0.0.0:${key}`, JSON.stringify(value)]
+                return [
+                  `user:onboarding:v0.0.0:step_1:${key}`,
+                  JSON.stringify(value),
+                ]
               })
+
+              const completionStatus = parseFloat(
+                store["user:onboarding:v0.0.0:completion_status"],
+              )
 
               const newStore = {
                 ...store,
-                "user:onboarding:v0.0.0:completion_status": JSON.stringify(0.5),
+                "user:onboarding:v0.0.0:completion_status": JSON.stringify(
+                  completionStatus === 1 ? 1 : 0.5,
+                ),
                 ...Object.fromEntries(updates),
               }
 
