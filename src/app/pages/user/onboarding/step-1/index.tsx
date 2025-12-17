@@ -100,6 +100,11 @@ export function Step1() {
                 ...Object.fromEntries(updates),
               }
 
+              if (JSON.stringify(newStore) === JSON.stringify(store)) {
+                setStatus(RemoteData.success(null))
+                return
+              }
+
               UserStore.post(API_URL, token, newStore)
                 .then(() => {
                   setStore(newStore)
