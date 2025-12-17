@@ -14,7 +14,7 @@ import { Menu } from "@/components/menu"
 import { Extract, Filter, Group } from "@/features/business/lib"
 import { SearchIcon, UserRoundIcon } from "lucide-react"
 import { ICONS } from "@/config"
-import { CompleteOnboarding, RecommendationsMinimal } from "@/components/card"
+import { Recommendations } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
@@ -179,11 +179,7 @@ export function Discover() {
             },
           })}
 
-          <div className="grid grid-cols-2 gap-2">
-            <RecommendationsMinimal />
-
-            <CompleteOnboarding redirect="/discover/" />
-          </div>
+          <Recommendations />
 
           {RemoteData.fold3Unsafe(businessesWithSpecialOffers, {
             onNone: (): ReactNode => {
