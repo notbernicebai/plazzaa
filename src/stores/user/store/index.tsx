@@ -2,6 +2,7 @@ import React from "react"
 
 import type { Store } from "@/types/user/store"
 import * as RemoteData from "@/lib/remote-data"
+import * as ProblemDetail from "@/lib/http-problem-detail"
 
 import * as ApiUserStore from "@/api/endpoints/core/userstores/me"
 import { useEnv } from "@/stores/env"
@@ -11,32 +12,45 @@ type RemoteStore = RemoteData.RemoteData<unknown, Store>
 type Context = {
   getStore: () => RemoteStore
   setStore: (store: Store) => void
+  updateStore: (store: Store) => void
 }
 
 const Context = React.createContext<null | Context>(null)
 
 export function Provider({ children }: React.PropsWithChildren<{}>) {
   const env = useEnv()
-  const [token] = useToken()
+  const [token, setToken] = useToken()
   const [data, setData] = React.useState<RemoteStore>(RemoteData.initial)
 
   function getStore(): RemoteStore {
     return data
   }
 
-  function setStore(store: Store): void {
+  function setStore(updates: Store): void {
+    RemoteData.map(data, (current) => {
+      const updated = { ...current, ...updates }
+      setData(RemoteData.success(updated))
+    })
+  }
+
+  function updateStore(updates: Store): void {
     if (token === null) return
 
-    RemoteData.map(env, ({ API_URL }) => {
-      ApiUserStore.post(API_URL, token, store)
-        .then((updated) => {
-          console.log("[user store]: updated")
-          setData(RemoteData.success(updated))
-        })
-        .catch((error) => {
-          console.error("[user store]", error)
-          setData(RemoteData.failure(error))
-        })
+    RemoteData.bind(env, ({ API_URL }) => {
+      return RemoteData.bind(data, (current) => {
+        const updated = { ...current, ...updates }
+        ApiUserStore.post(API_URL, token, updated)
+          .then((updated) => {
+            setData(RemoteData.success(updated as Store))
+          })
+          .catch((error) => {
+            setData(RemoteData.failure(error))
+            if (ProblemDetail.isProblemDetail(error) && error.status === 401) {
+              setToken(null)
+            }
+          })
+        return RemoteData.of(null)
+      })
     })
   }
 
@@ -49,10 +63,13 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
       ApiUserStore.get(API_URL, token)
         .then((store) => {
           if (discard) return
-          setData(RemoteData.success(store))
+          setData(RemoteData.success(store as Store))
         })
         .catch((error) => {
           if (discard) return
+          if (ProblemDetail.isProblemDetail(error) && error.status === 401) {
+            setToken(null)
+          }
           setData(RemoteData.failure(error))
         })
     })
@@ -63,13 +80,17 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   }, [JSON.stringify(env), token])
 
   return (
-    <Context.Provider value={{ getStore, setStore }}>
+    <Context.Provider value={{ getStore, setStore, updateStore }}>
       {children}
     </Context.Provider>
   )
 }
 
-export function useStore(): readonly [RemoteStore, (store: Store) => void] {
+export function useStore(): readonly [
+  RemoteStore,
+  (store: Store) => void,
+  (store: Store) => void,
+] {
   const context = React.useContext(Context)
 
   if (context === null) {
@@ -77,5 +98,5 @@ export function useStore(): readonly [RemoteStore, (store: Store) => void] {
     throw new Error(message)
   }
 
-  return [context.getStore(), context.setStore]
+  return [context.getStore(), context.setStore, context.updateStore]
 }
