@@ -13,14 +13,14 @@ import * as Scroll from "@/components/scroll"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
 import { UserRoundIcon } from "lucide-react"
-import { useUserProfile } from "@/hooks/user/profile"
 
 import updateUserProfile from "@/api/endpoints/core/userprofiles/[id]"
+import { useProfile } from "@/stores/user/profile"
 
 export function Edit() {
   const { API_URL } = useEnvUnsafe()
   const [token, setToken] = useToken()
-  const profile = useUserProfile(API_URL, token)
+  const [profile, setProfile] = useProfile()
 
   type Status = RemoteData.RemoteData<ProblemDetail.ProblemDetail, null>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
@@ -42,7 +42,10 @@ export function Edit() {
       setStatus(RemoteData.pending)
 
       updateUserProfile(API_URL, formValues.token, profile.id, formValues)
-        .then(() => setStatus(RemoteData.success(null)))
+        .then(() => {
+          setStatus(RemoteData.success(null))
+          setProfile(formValues)
+        })
         .catch((error) => setStatus(RemoteData.failure(error)))
     })
   }
