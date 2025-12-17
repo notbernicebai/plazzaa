@@ -13,16 +13,14 @@ import {
 import { Link, Redirect } from "wouter"
 import { Edit } from "./edit"
 import { useToken } from "@/stores/token"
-import { useUserProfile } from "@/hooks/user/profile"
-import { useEnvUnsafe } from "@/stores/env"
 import * as RemoteData from "@/lib/remote-data"
 import * as ProblemDetail from "@/lib/http-problem-detail"
 import { CompleteOnboardingMinimal } from "@/components/card/complete-onboarding"
+import { useProfile } from "@/stores/user/profile"
 
 export function Profile() {
-  const { API_URL } = useEnvUnsafe()
   const [token, setToken] = useToken()
-  const profile = useUserProfile(API_URL, token)
+  const [profile] = useProfile()
 
   if (token === null) {
     return <Redirect to="/auth/sign-in" replace />
