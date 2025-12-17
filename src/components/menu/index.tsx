@@ -3,8 +3,6 @@ import { Dialog } from "@base-ui-components/react"
 import {
   ChartNoAxesGanttIcon,
   CompassIcon,
-  ExternalLinkIcon,
-  HeartIcon,
   SearchIcon,
   StarIcon,
   UserRoundIcon,
