@@ -4,7 +4,7 @@ import type { Profile } from "@/types/user/profile"
 import * as RemoteData from "@/lib/remote-data"
 
 import fetchProfile from "@/api/endpoints/core/userprofiles/me"
-import updateProfile from "@/api/endpoints/core/userprofiles/[id]"
+import fetchUpdateProfile from "@/api/endpoints/core/userprofiles/[id]"
 
 import { useEnv } from "@/stores/env"
 import { useToken } from "@/stores/token"
@@ -14,6 +14,7 @@ type RemoteProfile = RemoteData.RemoteData<unknown, Profile>
 type Context = {
   getProfile: () => RemoteProfile
   setProfile: (profile: Partial<Profile>) => void
+  updateProfile: (profile: Partial<Profile>) => void
 }
 
 const Context = React.createContext<Context | null>(null)
@@ -28,6 +29,13 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   }
 
   function setProfile(updates: Partial<Profile>): void {
+    RemoteData.map(data, (current) => {
+      const updated = { ...current, ...updates }
+      setData(RemoteData.success(updated))
+    })
+  }
+
+  function updateProfile(updates: Partial<Profile>): void {
     if (token === null) return
 
     setData(RemoteData.pending)
@@ -36,7 +44,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
       return RemoteData.bind(data, (current) => {
         const updated = { ...current, ...updates }
 
-        updateProfile(API_URL, token, current.id, updated)
+        fetchUpdateProfile(API_URL, token, current.id, updated)
           .then(() => setData(RemoteData.success(updated)))
           .catch((error) => setData(RemoteData.failure(error)))
 
@@ -68,13 +76,17 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   }, [JSON.stringify(env), token])
 
   return (
-    <Context.Provider value={{ getProfile, setProfile }}>
+    <Context.Provider value={{ getProfile, setProfile, updateProfile }}>
       {children}
     </Context.Provider>
   )
 }
 
-export function useProfile(): readonly [RemoteProfile, Context["setProfile"]] {
+export function useProfile(): readonly [
+  RemoteProfile,
+  Context["setProfile"],
+  Context["updateProfile"],
+] {
   const context = React.useContext(Context)
 
   if (context === null) {
@@ -82,5 +94,5 @@ export function useProfile(): readonly [RemoteProfile, Context["setProfile"]] {
     throw new Error(message)
   }
 
-  return [context.getProfile(), context.setProfile]
+  return [context.getProfile(), context.setProfile, context.updateProfile]
 }
