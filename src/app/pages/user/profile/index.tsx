@@ -17,10 +17,17 @@ import * as RemoteData from "@/lib/remote-data"
 import * as ProblemDetail from "@/lib/http-problem-detail"
 import { CompleteOnboardingMinimal } from "@/components/card/complete-onboarding"
 import { useProfile } from "@/stores/user/profile"
+import { useStore } from "@/stores/user/store"
 
 export function Profile() {
   const [token, setToken] = useToken()
   const [profile] = useProfile()
+  const [store] = useStore()
+
+  const completedOnboarding = RemoteData.map(store, (store) => {
+    const completionStatus = store["user:onboarding:v0.0.0:completion_status"]
+    return completionStatus === "1"
+  })
 
   if (token === null) {
     return <Redirect to="/auth/sign-in" replace />
@@ -57,7 +64,9 @@ export function Profile() {
 
         <div className="h-8" />
 
-        <CompleteOnboardingMinimal redirect="/user/profile" />
+        {!completedOnboarding && (
+          <CompleteOnboardingMinimal redirect="/user/profile" />
+        )}
 
         <div className="h-8" />
 
