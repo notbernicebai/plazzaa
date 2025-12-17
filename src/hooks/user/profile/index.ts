@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react"
 
 import * as RemoteData from "@/lib/remote-data"
-import type { User } from "@/types/user/profile"
+import type { Profile } from "@/types/user/profile"
 
 import fetchUserProfile from "@/api/endpoints/core/userprofiles/me"
 
 export function useUserProfile(
   api: string,
   token: string | null,
-): RemoteData.RemoteData<unknown, User> {
-  type Status = RemoteData.RemoteData<unknown, User>
+): RemoteData.RemoteData<unknown, Profile> {
+  type Status = RemoteData.RemoteData<unknown, Profile>
   const [status, setStatus] = useState<Status>(RemoteData.initial)
 
   useEffect(() => {

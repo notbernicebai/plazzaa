@@ -1,17 +1,17 @@
 import React from "react"
 
-import type { User } from "@/types/user/profile"
+import type { Profile } from "@/types/user/profile"
 import * as RemoteData from "@/lib/remote-data"
 
-import fetchUserProfile from "@/api/endpoints/core/userprofiles/me"
+import fetchProfile from "@/api/endpoints/core/userprofiles/me"
 
 import { useEnv } from "@/stores/env"
 import { useToken } from "@/stores/token"
 
-type RemoteUser = RemoteData.RemoteData<unknown, User>
+type RemoteProfile = RemoteData.RemoteData<unknown, Profile>
 
 type Context = {
-  getUser: () => RemoteUser
+  getProfile: () => RemoteProfile
 }
 
 const Context = React.createContext<Context | null>(null)
@@ -19,9 +19,9 @@ const Context = React.createContext<Context | null>(null)
 export function Provider({ children }: React.PropsWithChildren<{}>) {
   const env = useEnv()
   const [token] = useToken()
-  const [data, setData] = React.useState<RemoteUser>(RemoteData.initial)
+  const [data, setData] = React.useState<RemoteProfile>(RemoteData.initial)
 
-  function getUser(): RemoteUser {
+  function getProfile(): RemoteProfile {
     return data
   }
 
@@ -31,7 +31,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
     let discard = false
 
     RemoteData.map(env, ({ API_URL }) => {
-      fetchUserProfile(API_URL, token)
+      fetchProfile(API_URL, token)
         .then((data) => {
           if (discard) return
           setData(RemoteData.success(data))
@@ -47,10 +47,10 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
     }
   }, [JSON.stringify(env), token])
 
-  return <Context.Provider value={{ getUser }}>{children}</Context.Provider>
+  return <Context.Provider value={{ getProfile }}>{children}</Context.Provider>
 }
 
-export function useUser(): readonly [RemoteUser] {
+export function useProfile(): readonly [RemoteProfile] {
   const context = React.useContext(Context)
 
   if (context === null) {
@@ -58,5 +58,5 @@ export function useUser(): readonly [RemoteUser] {
     throw new Error(message)
   }
 
-  return [context.getUser()]
+  return [context.getProfile()]
 }
