@@ -1,14 +1,14 @@
-import * as Clickable from "@/components/clickable"
+import { Badge } from "@/components/badge"
 import { ChevronRightIcon } from "lucide-react"
 
 export * as Skeleton from "./skeleton"
 
-type ViewMoreProps = Record<"href", string>
-
-export function ViewMore({ href }: ViewMoreProps) {
+export function ViewMore() {
   return (
-    <Clickable.Badge as="link" color="neutral" href={href} size="md">
-      <ChevronRightIcon className="text-neutral-400 size-4" />
-    </Clickable.Badge>
+    <div>
+      <Badge color="neutral" size="md">
+        <ChevronRightIcon className="text-neutral-400 size-4" />
+      </Badge>
+    </div>
   )
 }
