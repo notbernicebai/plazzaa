@@ -162,7 +162,13 @@ export function SignIn() {
           <div className="flex flex-col gap-2">
             {RemoteData.fold3(status, {
               onNone: (): ReactNode => <></>,
-              onFailure: (): ReactNode => <Form.Toast.SignInFailure />,
+              onFailure: (error): ReactNode => {
+                if (error.status === 404) {
+                  return <Form.Toast.SignInFailureEmailNotFound />
+                }
+
+                return <Form.Toast.SignInFailure />
+              },
               onSuccess: (): ReactNode => <Form.Toast.SignInSuccess />,
             })}
 
