@@ -241,7 +241,7 @@ function Hero({ business }: HeroProps) {
           >
             <div className="w-min flex gap-2 items-center p-2 bg-white/10 backdrop-blur-sm rounded-lg">
               <Icon className="text-white size-4" />
-              <div className="capitalize font-sora text-xs text-white font-semibold">
+              <div className="whitespace-nowrap capitalize font-sora text-xs text-white font-semibold">
                 {business.category}
               </div>
             </div>
