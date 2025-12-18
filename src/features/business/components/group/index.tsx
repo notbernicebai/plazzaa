@@ -2,6 +2,7 @@ import * as G from "@/components/group"
 
 import { Card } from "@/features/business/components"
 import type { Business } from "@/features/business/types"
+import { Link } from "wouter"
 
 type GroupProps = {
   businesses: readonly Business[]
@@ -12,10 +13,12 @@ type GroupProps = {
 export function Group({ businesses, href, name }: GroupProps) {
   return (
     <G.Root>
-      <G.Header>
-        <G.Title title={name} />
-        <G.Control.ViewMore href={href} />
-      </G.Header>
+      <Link href={href}>
+        <G.Header>
+          <G.Title title={name} />
+          <G.Control.ViewMore />
+        </G.Header>
+      </Link>
 
       <G.List>
         {businesses.slice(0, 5).map((b) => (
