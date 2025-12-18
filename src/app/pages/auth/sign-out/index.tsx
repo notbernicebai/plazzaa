@@ -94,8 +94,8 @@ export function SignOut() {
               onInitial: (): ReactNode => {
                 return (
                   <>
-                    <Form.Button.SignOut />
                     <Form.Button.SignOutAbort />
+                    <Form.Button.SignOut />
                   </>
                 )
               },
