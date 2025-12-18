@@ -960,16 +960,19 @@ function SpecialOfferCard({
         {offer.description}
       </p>
 
-      {offer.discountPrice && (
+      {offer.discountPrice && 0 < offer.originalPrice.price && (
         <>
           <div className="h-4" />
 
           <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
             <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
             <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
-              {Math.floor(
-                (offer.discountPrice.price * 100) / offer.originalPrice.price,
-              )}
+              {offer.discountPrice.price === 0
+                ? 100
+                : Math.floor(
+                    (offer.discountPrice.price * 100) /
+                      offer.originalPrice.price,
+                  )}
               % off
             </span>
           </div>
@@ -979,9 +982,11 @@ function SpecialOfferCard({
       <div className="h-4" />
 
       <div className="flex flex-row gap-2">
-        <span className="font-sora font-medium text-neutral-300 text-sm line-through">
-          N{offer.originalPrice.price}
-        </span>
+        {0 < offer.originalPrice.price && (
+          <span className="font-sora font-medium text-neutral-300 text-sm line-through">
+            N{offer.originalPrice.price}
+          </span>
+        )}
         {offer.discountPrice && (
           <span className="font-sora font-medium text-neutral-600 text-sm">
             N{offer.discountPrice.price}
