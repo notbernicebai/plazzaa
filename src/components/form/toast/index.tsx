@@ -63,6 +63,18 @@ export function SignUpSuccess() {
   )
 }
 
+export function SignInFailureEmailNotFound() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Account Not Found.</Information.Title>
+      <Information.Content>
+        We couldn't find an account with that email address. Please check for
+        typos or create a new account.
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
 export function SignInFailure() {
   return (
     <Information.Root color="red">
