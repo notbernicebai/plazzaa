@@ -824,7 +824,7 @@ function SkeletonSpecialOffers() {
   return (
     <section className="grow px-8 py-6 flex flex-col items-center justify-center">
       <span className="font-sora text-netural-300 text-sm animate-pulse">
-        fetching specialOffers
+        Getting Special Offers
       </span>
     </section>
   )
@@ -840,6 +840,9 @@ function TabSpecialOffers({
   specialOffers,
   hidden,
 }: SpecialOffersTabProps) {
+  if (specialOffers.length === 0) {
+    return <NoOffers />
+  }
   return (
     <section className="grow relative">
       {hidden && <Overlay businessId={businessId} />}
@@ -855,6 +858,21 @@ function TabSpecialOffers({
       {specialOffers.map((p) => (
         <SpecialOfferCard key={p.id} specialOffer={p} />
       ))}
+    </section>
+  )
+}
+
+function NoOffers() {
+  return (
+    <section className="grow px-8 py-6 flex flex-col items-center justify-center gap-2">
+      <XIcon className="text-neutral-500 size-8" />
+      <h3 className="font-sora font-semibold text-lg text-neutral-600">
+        No offers at the moment
+      </h3>
+      <span className="font-sora text-netural-300 text-sm text-center text-neutral-500">
+        Unfortunately this business is not running any special offers at the
+        moment. Check back later
+      </span>
     </section>
   )
 }

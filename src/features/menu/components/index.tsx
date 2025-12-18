@@ -1,6 +1,6 @@
 import React from "react"
 import type { Menu as MenuT, MenuItem } from "../types"
-import { Empty } from "@/components/empty"
+import { XIcon } from "lucide-react"
 
 type ItemProps = { item: MenuItem }
 export function Item({ item }: ItemProps) {
@@ -51,7 +51,7 @@ export function Menu({ menu }: MenuProps) {
     <>
       <List>
         {menu.length === 0 ? (
-          <Empty>No items on offer</Empty>
+          <NoItems />
         ) : (
           <>
             {menu.slice(0, count).map((item) => {
@@ -90,5 +90,20 @@ export function Skeleton() {
         <div className="w-16 h-4 bg-neutral-100 border-neutral-200 border-1 rounded-xs animate-pulse" />
       </div>
     </>
+  )
+}
+
+function NoItems() {
+  return (
+    <section className="grow px-8 py-6 flex flex-col items-center justify-center gap-2">
+      <XIcon className="text-neutral-500 size-8" />
+      <h3 className="font-sora font-semibold text-lg text-neutral-600">
+        No Menu Items
+      </h3>
+      <span className="font-sora text-netural-300 text-sm text-center text-neutral-500">
+        Unfortunately this business does not currently have any menu items
+        listed. Check back later.
+      </span>
+    </section>
   )
 }
