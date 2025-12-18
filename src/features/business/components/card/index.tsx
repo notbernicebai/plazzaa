@@ -6,6 +6,8 @@ import { analytics } from "@/api/analytics"
 import { useSpecialOffers } from "@/stores/special-offers"
 
 import * as RemoteData from "@/lib/remote-data"
+import { useSavedBusiness } from "@/stores/user/saved/business"
+import { ButtonFailure, ButtonLike, ButtonLoading } from "@/components/button"
 
 type SmallProps = { business: Business }
 
@@ -33,13 +35,24 @@ export function Card({ business }: SmallProps) {
     },
   )
 
+  const [status, setStatus] = useSavedBusiness(business.id)
+
   return (
     <article
       className="w-full h-full relative rounded-xl border border-neutral-100"
       onClick={trackCardClick}
     >
-      <div className="w-full absolute top-0 left-0 p-2 rounded-xl flex flex-row justify-between items-center">
-        <div></div>
+      <div className="w-full absolute top-0 left-0 p-2 rounded-xl flex flex-row-reverse justify-between items-center">
+        {RemoteData.fold(status, {
+          onInitial: () => <></>,
+          onPending: () => <ButtonLoading />,
+          onFailure: () => <ButtonFailure />,
+          onSuccess: (status) => {
+            return (
+              <ButtonLike active={status} onClick={() => setStatus(!status)} />
+            )
+          },
+        })}
 
         {RemoteData.fold3Unsafe(hasSpecialOffer, {
           onNone: () => <></>,
@@ -57,6 +70,8 @@ export function Card({ business }: SmallProps) {
                   </div>
                 </LinkWouter>
               )
+
+            return <></>
           },
         })}
       </div>

@@ -5,6 +5,7 @@ import {
   HeartIcon,
   LoaderCircleIcon,
   Share2Icon,
+  XIcon,
 } from "lucide-react"
 
 import { Badge, type BadgeVariantProps } from "@/components/badge"
@@ -108,7 +109,7 @@ export function ButtonFailure({
 }: PropsWithChildren<ButtonFailureProps>) {
   return (
     <button type="button" className="rounded-full bg-[#FF6B6B] p-2" {...props}>
-      <CheckCheckIcon className="size-4 fill-none stroke-white" />
+      <XIcon className="size-4 fill-none stroke-white" />
     </button>
   )
 }

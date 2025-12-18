@@ -16,7 +16,9 @@ export function App() {
               <Menu.Provider>
                 <User.Store.Provider>
                   <User.Profile.Provider>
-                    <Router />
+                    <User.Saved.Business.Provider>
+                      <Router />
+                    </User.Saved.Business.Provider>
                   </User.Profile.Provider>
                 </User.Store.Provider>
               </Menu.Provider>
