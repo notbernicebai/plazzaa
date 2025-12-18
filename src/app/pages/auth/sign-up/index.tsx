@@ -73,7 +73,9 @@ export function SignUp() {
   }
 
   if (token !== null) {
-    return <Redirect to={`/user/onboarding/step-1/${redirect}`} replace />
+    return (
+      <Redirect to={`/user/onboarding/step-1?redirect=${redirect}`} replace />
+    )
   }
 
   return (
