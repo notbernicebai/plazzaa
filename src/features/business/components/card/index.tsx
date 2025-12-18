@@ -63,8 +63,8 @@ export function Card({ business }: SmallProps) {
                   href={`/business/${business.id}/profile/special-offers`}
                 >
                   <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
-                    <BadgeCheckIcon className="stroke-secondary fill-primary size-4" />
-                    <span className="font-sora font-medium font-neutral-700 text-xxs whitespace-nowrap">
+                    <BadgeCheckIcon className="stroke-secondary fill-primary size-4.5" />
+                    <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
                       Offers Available
                     </span>
                   </div>
