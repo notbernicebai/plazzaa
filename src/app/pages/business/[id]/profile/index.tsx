@@ -1,5 +1,6 @@
 import {
   ArrowLeftRightIcon,
+  BadgeCheckIcon,
   BadgePercentIcon,
   BanknoteIcon,
   CalendarIcon,
@@ -114,7 +115,15 @@ export function Business() {
       <div className="flex flex-col gap-4">
         {RemoteData.fold3Unsafe(business, {
           onNone: (): ReactNode => <SkeletonHero />,
-          onSuccess: (business): ReactNode => <Hero business={business} />,
+          onSuccess: (business): ReactNode => (
+            <Hero
+              business={business}
+              offers={RemoteData.fold3Unsafe(specialOffers, {
+                onNone: () => 0,
+                onSuccess: (offers) => offers.length,
+              })}
+            />
+          ),
         })}
       </div>
 
@@ -215,8 +224,8 @@ function SkeletonHero() {
   )
 }
 
-type HeroProps = { business: B }
-function Hero({ business }: HeroProps) {
+type HeroProps = { business: B; offers: number }
+function Hero({ business, offers }: HeroProps) {
   const Icon = ICONS[business.category] ?? ICONS.default
 
   type ShareStatus = RemoteData.RemoteData<string, null>
@@ -234,7 +243,22 @@ function Hero({ business }: HeroProps) {
           alt={`cover photo of ${business.name}`}
           className="object-cover w-full h-full rounded-xl border-1 border-neutral-300 -z-10"
         />
-        <div className="w-full absolute bottom-0 left-0 p-2 flex flex-row justify-between items-center">
+        <div className="w-full absolute bottom-0 left-0 p-2 flex flex-row justify-end items-center">
+          {0 < offers && (
+            <LinkWouter
+              href={`/business/${business.id}/profile/special-offers`}
+            >
+              <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
+                <BadgeCheckIcon className="stroke-secondary fill-primary size-4.5" />
+                <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
+                  {offers} {1 < offers ? "Offers" : "Offers"} Available
+                </span>
+              </div>
+            </LinkWouter>
+          )}
+        </div>
+
+        <div className="w-full absolute top-0 left-0 p-2 flex flex-row justify-between items-center">
           <LinkWouter
             href={`/discover/${business.city}/categories/${business.category}`}
             className="contents"

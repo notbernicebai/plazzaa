@@ -25,15 +25,9 @@ export function Card({ business }: SmallProps) {
   }
 
   const remoteSpecialOffers = useSpecialOffers()
-  const hasSpecialOffer = RemoteData.map(
-    remoteSpecialOffers,
-    (specialOffers) => {
-      const index = specialOffers.findIndex(
-        (o) => o.offeredBy.id === business.id,
-      )
-      return -1 < index
-    },
-  )
+  const specialOfferCount = RemoteData.map(remoteSpecialOffers, (offers) => {
+    return offers.filter((o) => o.offeredBy.id === business.id).length
+  })
 
   const [status, setStatus] = useSavedBusiness(business.id)
 
@@ -54,17 +48,17 @@ export function Card({ business }: SmallProps) {
           },
         })}
 
-        {RemoteData.fold3Unsafe(hasSpecialOffer, {
+        {RemoteData.fold3Unsafe(specialOfferCount, {
           onNone: () => <></>,
-          onSuccess: (hasSpecialOffer) => {
-            if (hasSpecialOffer)
+          onSuccess: (count) => {
+            if (0 < count)
               return (
                 <LinkWouter
                   href={`/business/${business.id}/profile/special-offers`}
                 >
                   <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
-                    <BadgeCheckIcon className="stroke-secondary fill-primary size-4" />
-                    <span className="font-sora font-medium font-neutral-700 text-xxs whitespace-nowrap">
+                    <BadgeCheckIcon className="stroke-secondary fill-primary size-4.5" />
+                    <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
                       Offers Available
                     </span>
                   </div>
