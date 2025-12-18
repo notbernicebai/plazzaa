@@ -29,6 +29,8 @@ export function Profile() {
     return completionStatus === "1"
   })
 
+  console.log(completedOnboarding)
+
   if (token === null) {
     return <Redirect to="/auth/sign-in" replace />
   }
@@ -64,9 +66,13 @@ export function Profile() {
 
         <div className="h-8" />
 
-        {!completedOnboarding && (
-          <CompleteOnboardingMinimal redirect="/user/profile" />
-        )}
+        {RemoteData.fold3Unsafe(completedOnboarding, {
+          onNone: () => <></>,
+          onSuccess: (status) => {
+            if (status) return <></>
+            return <CompleteOnboardingMinimal redirect="/user/profile" />
+          },
+        })}
 
         <div className="h-8" />
 
