@@ -25,15 +25,9 @@ export function Card({ business }: SmallProps) {
   }
 
   const remoteSpecialOffers = useSpecialOffers()
-  const hasSpecialOffer = RemoteData.map(
-    remoteSpecialOffers,
-    (specialOffers) => {
-      const index = specialOffers.findIndex(
-        (o) => o.offeredBy.id === business.id,
-      )
-      return -1 < index
-    },
-  )
+  const specialOfferCount = RemoteData.map(remoteSpecialOffers, (offers) => {
+    return offers.filter((o) => o.offeredBy.id === business.id).length
+  })
 
   const [status, setStatus] = useSavedBusiness(business.id)
 
@@ -54,10 +48,10 @@ export function Card({ business }: SmallProps) {
           },
         })}
 
-        {RemoteData.fold3Unsafe(hasSpecialOffer, {
+        {RemoteData.fold3Unsafe(specialOfferCount, {
           onNone: () => <></>,
-          onSuccess: (hasSpecialOffer) => {
-            if (hasSpecialOffer)
+          onSuccess: (count) => {
+            if (0 < count)
               return (
                 <LinkWouter
                   href={`/business/${business.id}/profile/special-offers`}
