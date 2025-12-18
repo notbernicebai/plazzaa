@@ -45,6 +45,7 @@ import React from "react"
 import {
   ButtonCopy,
   ButtonFailure,
+  ButtonLike,
   ButtonLoading,
   ButtonShare,
   ButtonSuccess,
@@ -52,6 +53,7 @@ import {
 import type { SpecialOffer } from "@/types/special-offer"
 import { useToken } from "@/stores/token"
 import { useSpecialOffers } from "@/stores/special-offers"
+import { useSavedBusiness } from "@/stores/user/saved/business"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -217,8 +219,12 @@ type HeroProps = { business: B }
 function Hero({ business }: HeroProps) {
   const Icon = ICONS[business.category] ?? ICONS.default
 
-  type Status = RemoteData.RemoteData<string, null>
-  const [status, setStatus] = React.useState<Status>(RemoteData.initial)
+  type ShareStatus = RemoteData.RemoteData<string, null>
+  const [shareStatus, setShareStatus] = React.useState<ShareStatus>(
+    RemoteData.initial,
+  )
+
+  const [saveStatus, setSaveStatus] = useSavedBusiness(business.id)
 
   return (
     <section className="flex flex-col gap-2 px-6">
@@ -241,67 +247,91 @@ function Hero({ business }: HeroProps) {
             </div>
           </LinkWouter>
 
-          {/* @ts-ignore */}
-          {navigator.canShare && navigator.share ? (
-            <ButtonShare
-              onClick={() => {
-                const url = `${location.origin}/business/${business.id}/profile/home`
-                const title = `Check out ${business.name} on Plazzaa!`
-                const text =
-                  `Found this awesome spot on Plazzaa!` +
-                  `Its called ${business.name} in ${business.town}, ${business.city}.\n`
+          <div className="flex flex-row gap-2 items-center justify-center">
+            {/* @ts-ignore */}
+            {navigator.canShare && navigator.share ? (
+              <ButtonShare
+                onClick={() => {
+                  const url = `${location.origin}/business/${business.id}/profile/home`
+                  const title = `Check out ${business.name} on Plazzaa!`
+                  const text =
+                    `Found this awesome spot on Plazzaa!` +
+                    `Its called ${business.name} in ${business.town}, ${business.city}.\n`
 
-                const shareData = { url, title, text }
+                  const shareData = { url, title, text }
 
-                if (navigator.canShare(shareData)) {
-                  navigator.share(shareData)
-                  return
-                }
+                  if (navigator.canShare(shareData)) {
+                    navigator.share(shareData)
+                    return
+                  }
 
-                console.error(`[navigator]: unable to share ${shareData}`)
-              }}
-            />
-          ) : (
-            <>
-              {RemoteData.fold(status, {
-                onInitial: () => (
-                  <ButtonCopy
-                    onClick={() => {
-                      const url = `${location.origin}/business/${business.id}/profile/home`
-                      const title = `Check out ${business.name} on Plazzaa!\n`
-                      const text =
-                        `Found this awesome spot on Plazzaa!` +
-                        `Its called ${business.name} in ${business.town}, ${business.city}.\n`
-                      const link = `check it out here ${url}`
+                  console.error(`[navigator]: unable to share ${shareData}`)
+                }}
+              />
+            ) : (
+              <>
+                {RemoteData.fold(shareStatus, {
+                  onInitial: () => (
+                    <ButtonCopy
+                      onClick={() => {
+                        const url = `${location.origin}/business/${business.id}/profile/home`
+                        const title = `Check out ${business.name} on Plazzaa!\n`
+                        const text =
+                          `Found this awesome spot on Plazzaa!` +
+                          `Its called ${business.name} in ${business.town}, ${business.city}.\n`
+                        const link = `check it out here ${url}`
 
-                      const message = `${title}\n${text}\n\n${link}`
-                      const notallowed = "[clipboard]: not allowed"
-                      const unsupported = "[clipboard]: not supported"
+                        const message = `${title}\n${text}\n\n${link}`
+                        const notallowed = "[clipboard]: not allowed"
+                        const unsupported = "[clipboard]: not supported"
 
-                      if (!navigator?.clipboard) {
-                        setStatus(RemoteData.failure(unsupported))
-                        setTimeout(() => setStatus(RemoteData.initial), 2000)
-                        return
-                      }
+                        if (!navigator?.clipboard) {
+                          setShareStatus(RemoteData.failure(unsupported))
+                          setTimeout(
+                            () => setShareStatus(RemoteData.initial),
+                            2000,
+                          )
+                          return
+                        }
 
-                      setStatus(RemoteData.pending)
+                        setShareStatus(RemoteData.pending)
 
-                      navigator.clipboard
-                        .writeText(message)
-                        .then(() => setStatus(RemoteData.success(null)))
-                        .catch(() => setStatus(RemoteData.failure(notallowed)))
-                        .finally(() =>
-                          setTimeout(() => setStatus(RemoteData.initial), 2000),
-                        )
-                    }}
+                        navigator.clipboard
+                          .writeText(message)
+                          .then(() => setShareStatus(RemoteData.success(null)))
+                          .catch(() =>
+                            setShareStatus(RemoteData.failure(notallowed)),
+                          )
+                          .finally(() =>
+                            setTimeout(
+                              () => setShareStatus(RemoteData.initial),
+                              2000,
+                            ),
+                          )
+                      }}
+                    />
+                  ),
+                  onPending: () => <ButtonLoading />,
+                  onFailure: () => <ButtonFailure />,
+                  onSuccess: () => <ButtonSuccess />,
+                })}
+              </>
+            )}
+
+            {RemoteData.fold(saveStatus, {
+              onInitial: () => <></>,
+              onPending: () => <ButtonLoading />,
+              onFailure: () => <ButtonFailure />,
+              onSuccess: (status) => {
+                return (
+                  <ButtonLike
+                    active={status}
+                    onClick={() => setSaveStatus(!status)}
                   />
-                ),
-                onPending: () => <ButtonLoading />,
-                onFailure: () => <ButtonFailure />,
-                onSuccess: () => <ButtonSuccess />,
-              })}
-            </>
-          )}
+                )
+              },
+            })}
+          </div>
         </div>
       </div>
 
