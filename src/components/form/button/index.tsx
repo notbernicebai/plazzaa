@@ -59,7 +59,7 @@ export function ShareYourExperience() {
 
 export function SignOut() {
   return (
-    <ButtonBadge type="submit" color="white" size="lg">
+    <ButtonBadge type="submit" color="purple" size="lg">
       Yes, Sign Out
     </ButtonBadge>
   )
@@ -67,7 +67,7 @@ export function SignOut() {
 
 export function SignOutAbort() {
   return (
-    <LinkBadge href="/user/profile" color="purple" size="lg">
+    <LinkBadge href="/user/profile" color="neutral" size="lg">
       No, Stay Signed In
     </LinkBadge>
   )
