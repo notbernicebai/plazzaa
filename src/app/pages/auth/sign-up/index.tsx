@@ -65,6 +65,9 @@ export function SignUp() {
       setStatus(RemoteData.success(null))
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
+        if (error.status === 409) {
+          console.log("conflicting email")
+        }
         setStatus(RemoteData.failure(error))
       }
 
@@ -278,7 +281,13 @@ export function SignUp() {
           <div className="flex flex-col gap-2">
             {RemoteData.fold3(status, {
               onNone: (): ReactNode => <></>,
-              onFailure: (): ReactNode => <Form.Toast.SignUpFailure />,
+              onFailure: (error): ReactNode => {
+                if (error.status === 409) {
+                  return <Form.Toast.SignUpFailureEmailTaken />
+                }
+
+                return <Form.Toast.SignUpFailure />
+              },
               onSuccess: (): ReactNode => <Form.Toast.SignUpSuccess />,
             })}
 
