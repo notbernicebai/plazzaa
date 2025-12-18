@@ -30,6 +30,19 @@ export default async function (
 
   if (response.ok) return details
 
+  const text = await response.text()
+
+  if (/Email already taken/.test(text)) {
+    const problem = ProblemDetail.create({
+      status: 409,
+      title: "Conflict",
+      instance: endpoint,
+      detail: `Email already taken`,
+    })
+
+    throw problem
+  }
+
   const problem = ProblemDetail.create({
     status: response.status,
     title: response.statusText,

@@ -24,6 +24,18 @@ export function FeedbackFailure() {
   )
 }
 
+export function SignUpFailureEmailTaken() {
+  return (
+    <Information.Root color="red">
+      <Information.Title>Account Already Exists</Information.Title>
+      <Information.Content>
+        This email is already registered. Please sign in or use a different
+        email address.
+      </Information.Content>
+    </Information.Root>
+  )
+}
+
 export function SignUpFailure() {
   return (
     <Information.Root color="red">
