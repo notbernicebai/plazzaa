@@ -14,9 +14,9 @@ import { WithControls as Header } from "@/components/header"
 
 import { Chips } from "@/features/business/components/filter"
 import { Url, Filter } from "@/features/business/lib"
-import { Empty } from "@/components/empty"
 import { useCity } from "@/hooks"
 import { useSpecialOffers } from "@/stores/special-offers"
+import { XIcon } from "lucide-react"
 
 export function SpecialOffers() {
   const city = useCity()
@@ -25,13 +25,7 @@ export function SpecialOffers() {
   const remoteData = useBusinesses()
   const remoteSpecialOffers = useSpecialOffers()
 
-  const businesses = RemoteData.map(remoteData, (businesses) => {
-    const inCity = Filter.byCity(city, businesses)
-    const filter = Filter.fromParams(params)
-    return Filter.apply(filter, inCity)
-  })
-
-  const inspect = RemoteData.bind(remoteData, (businesses) => {
+  const businessesWithOffers = RemoteData.bind(remoteData, (businesses) => {
     return RemoteData.bind(remoteSpecialOffers, (specialOffers) => {
       const inCity = Filter.byCity(city, businesses)
       const filter = Filter.fromParams(params)
@@ -73,7 +67,7 @@ export function SpecialOffers() {
             <Header.Content>
               <Header.Title>Special Offers</Header.Title>
               <Header.Subtitle>
-                {RemoteData.fold3Unsafe(businesses, {
+                {RemoteData.fold3Unsafe(businessesWithOffers, {
                   onNone: (): ReactNode => <Header.Skeleton.Subtitle />,
                   onSuccess: (businesses): ReactNode => {
                     return (
@@ -93,13 +87,25 @@ export function SpecialOffers() {
 
         <Chips chips={chips} />
 
-        {RemoteData.fold3Unsafe(inspect, {
+        {RemoteData.fold3Unsafe(businessesWithOffers, {
           onNone: (): React.ReactNode => {
             return <Business.Skeleton.CardGrid />
           },
           onSuccess: (businesses): React.ReactNode => {
             if (businesses.length === 0) {
-              return <Empty>No businesses under this tag</Empty>
+              return (
+                <section className="grow px-8 py-6 flex flex-col items-center justify-center gap-2">
+                  <XIcon className="text-neutral-500 size-8" />
+                  <h3 className="font-sora font-semibold text-lg text-neutral-600">
+                    No offers at the moment
+                  </h3>
+                  <span className="font-sora text-netural-300 text-sm text-center text-neutral-500">
+                    Unfortunately there are no businesses currently running
+                    offers at this time. <br />
+                    Check back later
+                  </span>
+                </section>
+              )
             }
 
             return <Business.CardGrid businesses={businesses} />
