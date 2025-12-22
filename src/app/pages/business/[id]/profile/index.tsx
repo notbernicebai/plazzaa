@@ -985,11 +985,16 @@ function SpecialOfferCard({
       <div className="h-4" />
 
       <div className="flex flex-row gap-2">
-        {0 < originalPrice && (
-          <span className="font-sora font-medium text-neutral-300 text-sm line-through">
-            N{originalPrice}
-          </span>
-        )}
+        {0 < originalPrice &&
+          (discountPrice === undefined ? (
+            <span className="font-sora font-medium text-neutral-600 text-sm">
+              N{originalPrice}
+            </span>
+          ) : (
+            <span className="font-sora font-medium text-neutral-300 text-sm line-through">
+              N{originalPrice}
+            </span>
+          ))}
         {discountPrice !== undefined && (
           <span className="font-sora font-medium text-neutral-600 text-sm">
             N{discountPrice}
