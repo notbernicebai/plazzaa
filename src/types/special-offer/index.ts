@@ -32,8 +32,8 @@ export const Schema = Zod.object({
   }),
   discountPrice: Zod.optional(
     Zod.object({
-      price: Zod.number(),
-      priceCurrency: Zod.string(),
+      price: Zod.optional(Zod.number()),
+      priceCurrency: Zod.optional(Zod.string()),
     }),
   ),
   recurrentDaysOfWeek: Zod.array(

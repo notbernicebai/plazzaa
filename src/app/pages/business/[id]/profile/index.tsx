@@ -946,6 +946,15 @@ function SpecialOfferCard({
     ["SUNDAY", "S"],
   ] as const
 
+  const originalPrice = offer.originalPrice.price
+  const discountPrice = offer.discountPrice?.price
+  const discountPercent =
+    discountPrice === undefined
+      ? undefined
+      : discountPrice === 0
+        ? 100
+        : Math.floor((discountPrice * 100) / originalPrice)
+
   return (
     <article className="px-6 py-4 border-b-1 border-neutral-200">
       <header>
@@ -960,20 +969,14 @@ function SpecialOfferCard({
         {offer.description}
       </p>
 
-      {offer.discountPrice && 0 < offer.originalPrice.price && (
+      {discountPercent !== undefined && 0 < originalPrice && (
         <>
           <div className="h-4" />
 
           <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
             <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
             <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
-              {offer.discountPrice.price === 0
-                ? 100
-                : Math.floor(
-                    (offer.discountPrice.price * 100) /
-                      offer.originalPrice.price,
-                  )}
-              % off
+              {discountPercent}% off
             </span>
           </div>
         </>
@@ -982,14 +985,14 @@ function SpecialOfferCard({
       <div className="h-4" />
 
       <div className="flex flex-row gap-2">
-        {0 < offer.originalPrice.price && (
+        {0 < originalPrice && (
           <span className="font-sora font-medium text-neutral-300 text-sm line-through">
-            N{offer.originalPrice.price}
+            N{originalPrice}
           </span>
         )}
-        {offer.discountPrice && (
+        {discountPrice !== undefined && (
           <span className="font-sora font-medium text-neutral-600 text-sm">
-            N{offer.discountPrice.price}
+            N{discountPrice}
           </span>
         )}
       </div>
