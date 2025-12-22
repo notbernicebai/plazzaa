@@ -1,7 +1,7 @@
 import Zod from "zod/v4"
 import * as ProblemDetail from "@/lib/http-problem-detail"
 
-export default async function (api: string): Promise<ResponseSchema["data"]> {
+export default async function (api: string): Promise<Promotion[]> {
   const startAt = 0
   const pageSize = 300
 
@@ -70,8 +70,8 @@ const PromotionSchema = Zod.object({
   }),
   discountPrice: Zod.optional(
     Zod.object({
-      price: Zod.number(),
-      priceCurrency: Zod.string(),
+      price: Zod.optional(Zod.number()),
+      priceCurrency: Zod.optional(Zod.string()),
     }),
   ),
   recurrentDaysOfWeek: Zod.array(
@@ -92,3 +92,4 @@ const ResponseSchema = Zod.object({
 })
 
 type ResponseSchema = Zod.infer<typeof ResponseSchema>
+type Promotion = Zod.infer<typeof PromotionSchema>
