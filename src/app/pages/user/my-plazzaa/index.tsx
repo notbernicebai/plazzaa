@@ -60,7 +60,7 @@ export function MyPlazzaa() {
             onNone: () => <></>,
             onSuccess: (status) => {
               if (status) return <></>
-              return <CompleteOnboardingMinimal redirect="/user/profile" />
+              return <CompleteOnboardingMinimal redirect="/user/my-plazzaa" />
             },
           })}
 
