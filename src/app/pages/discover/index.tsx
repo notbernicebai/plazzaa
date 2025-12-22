@@ -183,6 +183,10 @@ export function Discover() {
               return <Business.Skeleton.Group />
             },
             onSuccess: (businesses): ReactNode => {
+              if (businesses.length === 0) {
+                return <></>
+              }
+
               return (
                 <Business.Group
                   businesses={businesses}
