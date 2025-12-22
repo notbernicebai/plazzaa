@@ -454,33 +454,33 @@ function BusinessTabs({
         }}
         className="contents"
       >
-        <Tabs.List className="px-6 py-4 border-b-1 border-neutral-100 flex justify-start gap-12">
+        <Tabs.List className="px-6 py-4 border-b-1 border-neutral-100 flex justify-start gap-12 overflow-x-scroll no-scrollbar">
           <Tabs.Tab
             value="home"
-            className={`font-sora text-neutral-400 text-sm ${tab === "home" && "font-semibold text-neutral-700"}`}
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "home" && "font-semibold text-neutral-700"}`}
           >
             Home
           </Tabs.Tab>
 
           <Tabs.Tab
             value="menu"
-            className={`font-sora text-neutral-400 text-sm ${tab === "menu" && "font-semibold text-neutral-700"}`}
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "menu" && "font-semibold text-neutral-700"}`}
           >
             Menu
           </Tabs.Tab>
 
           <Tabs.Tab
-            value="find-us"
-            className={`font-sora text-neutral-400 text-sm ${tab === "find-us" && "font-semibold text-neutral-700"}`}
+            value="special-offers"
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "special-offers" && "font-semibold text-neutral-700"}`}
           >
-            Find Us
+            Special Offers
           </Tabs.Tab>
 
           <Tabs.Tab
-            value="special-offers"
-            className={`font-sora text-neutral-400 text-sm ${tab === "special-offers" && "font-semibold text-neutral-700"}`}
+            value="find-us"
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "find-us" && "font-semibold text-neutral-700"}`}
           >
-            Special Offers
+            Find Us
           </Tabs.Tab>
         </Tabs.List>
 
@@ -529,7 +529,7 @@ function SkeletonTabHome() {
 function SkeletonFindUs() {
   return (
     <section className="px-8 py-6 flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
             Location Information
@@ -539,12 +539,14 @@ function SkeletonFindUs() {
           </p>
         </div>
 
-        <CopyAddressSkeleton />
-
         <div className="grid grid-cols-2 gap-2">
           <IconCardSkeleton />
           <IconCardSkeleton />
         </div>
+
+        <div className="flex flex-col rounded-4xl bg-neutral-50 aspect-[1.25] border-2 border-neutral-100"></div>
+
+        <CopyAddressSkeleton />
       </div>
     </section>
   )
@@ -574,24 +576,43 @@ function IconCardSkeleton() {
 
 type TabFindUsProps = { business: B }
 function TabFindUs({ business }: TabFindUsProps) {
+  const name: string = encodeURIComponent(business.name)
+  const address: string = encodeURIComponent(
+    `${name}, ${business.street}, ${business.town} ${business.city}`,
+  )
+  const apiKey: string = "AIzaSyBrz6B9dpe6eDvFL1u60FTogOeqOknozYU"
+
+  const mapsUrl: string = `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${address}`
+
   return (
     <section className="px-8 py-6 flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6" id="location-information">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
             Location Information
           </h2>
-          <p className="font-sora text-neutral-400 text-xs">
-            See where we are and find your way here.
+          <p className="font-sora text-neutral-400 text-sm">
+            See where we are and find your way here
           </p>
         </div>
-
-        <CopyAddress address={business.street} />
 
         <div className="grid grid-cols-2 gap-2">
           <OpenGoogleMaps address={business.street} name={business.name} />
           <CallUber address={business.street} name={business.name} />
         </div>
+
+        <div className="flex flex-col rounded-4xl bg-neutral-50 aspect-[1.25] border-2 border-primary/10">
+          <iframe
+            src={`${mapsUrl}`}
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="border-none w-full h-full rounded-4xl"
+          ></iframe>
+        </div>
+
+        <CopyAddress address={business.street} />
+
+        <div className="h-4" />
       </div>
     </section>
   )
@@ -608,13 +629,13 @@ function TabHome({ business }: TabHomeProps) {
   const whatsappUrl: string = `https://wa.me/${formattedTelephone}?text=${encodedMessage}`
 
   return (
-    <section className="px-8 py-6 flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
+    <section className="px-8 pt-6 pb-12 flex flex-col gap-8">
+      <div className="flex flex-col gap-6">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
             Contact Information
           </h2>
-          <p className="font-sora text-neutral-400 text-xs">
+          <p className="font-sora text-neutral-400 text-sm">
             Get in touch or connect with us online
           </p>
         </div>
@@ -655,12 +676,13 @@ function TabHome({ business }: TabHomeProps) {
           </a>
         </div>
       </div>
+
       <div className="flex flex-col gap-1">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium ">About Us</h2>
         </div>
 
-        <p className="font-sora text-neutral-500 text-sm">
+        <p className="font-sora text-neutral-500 text-base">
           {business.description}
         </p>
       </div>
@@ -784,7 +806,7 @@ function OpenGoogleMaps({
         </div>
         <div className="flex flex-col gap-1 grow-1">
           <span className="font-sora text-sm font-medium text-neutral-700">
-            Maps
+            Directions
           </span>
           <span className="font-sora text-neutral-400 text-xs">
             Open in maps
