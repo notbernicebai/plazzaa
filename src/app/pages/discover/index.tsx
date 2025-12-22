@@ -12,7 +12,7 @@ import * as Hero from "./hero"
 import { Menu } from "@/components/menu"
 
 import { Extract, Filter, Group } from "@/features/business/lib"
-import { SearchIcon, UserRoundIcon } from "lucide-react"
+import { SearchIcon } from "lucide-react"
 import { ICONS } from "@/config"
 import { Recommendations } from "@/components/card"
 import { analytics } from "@/api/analytics"
@@ -89,10 +89,7 @@ export function Discover() {
             ),
           })}
 
-          <div className="place-self-end flex flex-row gap-4 justify-between items-center">
-            <LinkWouter href="/user/profile">
-              <UserRoundIcon className="size-6 text-white" />
-            </LinkWouter>
+          <div className="place-self-end">
             <Menu color="white" />
           </div>
         </div>
