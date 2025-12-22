@@ -12,9 +12,12 @@ import { useToken } from "@/stores/token"
 import { useSavedBusinesses } from "@/stores/user/saved/business"
 import { useBusinesses } from "@/features/business/stores"
 import { Saved } from "./saved"
+import { useStore } from "@/stores/user/store"
+import { CompleteOnboardingMinimal } from "@/components/card/complete-onboarding"
 
 export function MyPlazzaa() {
   const [token] = useToken()
+  const [store] = useStore()
 
   const businesses = useBusinesses()
   const savedIds = useSavedBusinesses()
@@ -23,6 +26,11 @@ export function MyPlazzaa() {
     return RemoteData.bind(businesses, (businesses) => {
       return RemoteData.of(businesses.filter((b) => ids.includes(b.id)))
     })
+  })
+
+  const completedOnboarding = RemoteData.map(store, (store) => {
+    const completionStatus = store["user:onboarding:v0.0.0:completion_status"]
+    return completionStatus === "1"
   })
 
   if (token === null) {
@@ -48,6 +56,14 @@ export function MyPlazzaa() {
         <div className="h-4" />
 
         <div className="flex flex-col gap-6">
+          {RemoteData.fold3Unsafe(completedOnboarding, {
+            onNone: () => <></>,
+            onSuccess: (status) => {
+              if (status) return <></>
+              return <CompleteOnboardingMinimal redirect="/user/profile" />
+            },
+          })}
+
           {RemoteData.fold3Unsafe(savedBusinesses, {
             onNone: (): ReactNode => <Business.Skeleton.GroupList />,
             onSuccess: (saved): ReactNode => {
