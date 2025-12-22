@@ -53,7 +53,7 @@ import {
 } from "@/components/button"
 import type { SpecialOffer } from "@/types/special-offer"
 import { useToken } from "@/stores/token"
-import { useSpecialOffers } from "@/stores/special-offers"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 
 export function Business() {
@@ -87,7 +87,7 @@ export function Business() {
   }
 
   const remoteDataMenu = useMenu(id)
-  const remoteSpecialOffers = useSpecialOffers()
+  const remoteSpecialOffers = useActiveSpecialOffers()
   const remoteDataBusiness = useBusinesses()
 
   const business = RemoteData.map(remoteDataBusiness, (businesses) => {

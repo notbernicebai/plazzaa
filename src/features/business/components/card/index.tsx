@@ -3,7 +3,7 @@ import { Link as LinkWouter } from "wouter"
 
 import type { Business } from "@/features/business/types"
 import { analytics } from "@/api/analytics"
-import { useSpecialOffers } from "@/stores/special-offers"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
 
 import * as RemoteData from "@/lib/remote-data"
 import { useSavedBusiness } from "@/stores/user/saved/business"
@@ -24,7 +24,7 @@ export function Card({ business }: SmallProps) {
     })
   }
 
-  const remoteSpecialOffers = useSpecialOffers()
+  const remoteSpecialOffers = useActiveSpecialOffers()
   const specialOfferCount = RemoteData.map(remoteSpecialOffers, (offers) => {
     return offers.filter((o) => o.offeredBy.id === business.id).length
   })

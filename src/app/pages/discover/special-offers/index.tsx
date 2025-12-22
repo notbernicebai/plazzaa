@@ -15,7 +15,7 @@ import { WithControls as Header } from "@/components/header"
 import { Chips } from "@/features/business/components/filter"
 import { Url, Filter } from "@/features/business/lib"
 import { useCity } from "@/hooks"
-import { useSpecialOffers } from "@/stores/special-offers"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
 import { XIcon } from "lucide-react"
 
 export function SpecialOffers() {
@@ -23,7 +23,7 @@ export function SpecialOffers() {
   const [params] = useSearchParams()
 
   const remoteData = useBusinesses()
-  const remoteSpecialOffers = useSpecialOffers()
+  const remoteSpecialOffers = useActiveSpecialOffers()
 
   const businessesWithOffers = RemoteData.bind(remoteData, (businesses) => {
     return RemoteData.bind(remoteSpecialOffers, (specialOffers) => {

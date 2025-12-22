@@ -37,7 +37,23 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   return <Context.Provider value={specialOffers}>{children}</Context.Provider>
 }
 
-export function useSpecialOffers() {
+export function useActiveSpecialOffers() {
   const context = React.useContext(Context)
-  return context
+  return RemoteData.map(context, (offers) => {
+    const now = Date.now()
+
+    return offers.filter((offer) => {
+      let isActive = true
+
+      if (offer.startDate !== undefined && now < offer.startDate.getTime()) {
+        isActive = false
+      }
+
+      if (offer.endDate !== undefined && offer.endDate.getTime() < now) {
+        isActive = false
+      }
+
+      return isActive
+    })
+  })
 }

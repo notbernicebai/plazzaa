@@ -18,7 +18,7 @@ import { Recommendations } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
-import { useSpecialOffers } from "@/stores/special-offers"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
 
 export { SpecialOffers } from "./special-offers"
 
@@ -33,7 +33,7 @@ export { Filters as CategoryFilters } from "./categories/[name]/filters"
 export function Discover() {
   const [, setLocation] = useLocation()
   const remoteData = useBusinesses()
-  const remoteSpecialOffers = useSpecialOffers()
+  const remoteSpecialOffers = useActiveSpecialOffers()
 
   const city = useCity()
 
