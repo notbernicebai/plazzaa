@@ -16,6 +16,7 @@ type Saved = RemoteData.RemoteData<
 >
 
 type Context = Readonly<{
+  getSaved: () => RemoteData.RemoteData<unknown, readonly string[]>
   getStatus: (id: string) => Status
   setStatus: (id: string, status: boolean) => void
 }>
@@ -31,6 +32,23 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
     return RemoteData.bind(saved, (saved) => {
       const status = saved[id]
       return status === undefined ? RemoteData.success(false) : status
+    })
+  }
+
+  function getSaved(): RemoteData.RemoteData<unknown, readonly string[]> {
+    return RemoteData.map(saved, (saved) => {
+      return Object.entries(saved)
+        .filter(
+          ([_, v]) =>
+            v &&
+            RemoteData.fold(v, {
+              onInitial: () => false,
+              onPending: () => true,
+              onFailure: () => false,
+              onSuccess: (isSaved) => isSaved,
+            }),
+        )
+        .map(([k]) => k)
     })
   }
 
@@ -123,7 +141,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   }, [JSON.stringify(env), token])
 
   return (
-    <Context.Provider value={{ getStatus, setStatus }}>
+    <Context.Provider value={{ getStatus, setStatus, getSaved }}>
       {children}
     </Context.Provider>
   )
@@ -143,4 +161,18 @@ export function useSavedBusiness(
     context.getStatus(id),
     (status: boolean) => context.setStatus(id, status),
   ]
+}
+
+export function useSavedBusinesses(): RemoteData.RemoteData<
+  unknown,
+  readonly string[]
+> {
+  const context = React.useContext(Context)
+
+  if (context === null) {
+    const message = "[user saved business]: provider not mounted"
+    throw new Error(message)
+  }
+
+  return context.getSaved()
 }
