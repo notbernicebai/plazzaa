@@ -126,6 +126,12 @@ export function Router() {
               component={User.Onboarding.Step2}
             />
 
+            <Route path="/user/my-plazzaa" component={User.MyPlazzaa} />
+            <Route
+              path="/user/my-plazzaa/saved"
+              component={User.MyPlazzaa.Saved}
+            />
+
             <Route>page not found</Route>
           </Switch>
         </WouterRouter>

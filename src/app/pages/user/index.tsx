@@ -5,6 +5,7 @@ import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
 import { Redirect } from "wouter"
 import { useToken } from "@/stores/token"
+import { MyPlazzaa } from "./my-plazzaa"
 
 export function User() {
   const [token] = useToken()
@@ -24,3 +25,4 @@ export function User() {
 
 User.Profile = Profile
 User.Onboarding = Onboarding
+User.MyPlazzaa = MyPlazzaa

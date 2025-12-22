@@ -3,6 +3,7 @@ import { Dialog } from "@base-ui-components/react"
 import {
   ChartNoAxesGanttIcon,
   CompassIcon,
+  HeartIcon,
   SearchIcon,
   StarIcon,
   UserRoundIcon,
@@ -41,6 +42,13 @@ export function Menu({ color }: MenuProps) {
               </div>
 
               <Navigation>
+                <NavigationItem
+                  active={wouterLocation.startsWith(`/user/my-plazzaa`)}
+                  icon={HeartIcon}
+                  text="My Plazzaa"
+                  href={`/user/my-plazzaa`}
+                />
+
                 <NavigationItem
                   active={
                     wouterLocation.startsWith(`/discover`) &&
