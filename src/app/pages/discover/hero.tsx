@@ -86,7 +86,7 @@ export function SelectCity({
   )
 }
 
-export function Preface() {
+export function Preface({ city }: { city: string }) {
   return (
     <div>
       <Logo.Root>
@@ -97,19 +97,17 @@ export function Preface() {
       <div className="h-4" />
 
       <h1 className="font-sora text-white font-bold text-3xl text-center">
-        Best of the city, <br />
-        Curated just for you.
+        Find where to go
       </h1>
 
       <div className="h-4" />
 
-      <p className="font-sora text-white text-center text-sm">
-        Enjoy instant, personalized recommendations for places to eat, chill,
-        date, or explore &mdash; right in your city.
+      <p className="font-sora text-white text-center text-base">
+        Discover, compare, and explore the best places to eat, relax, and have
+        fun in and around {city}
       </p>
 
       <div className="h-6" />
-
       <div className="flex justify-center items-center">
         <span className="text-base text-white font-sora font-medium">
           Ready to find your Next Spot?

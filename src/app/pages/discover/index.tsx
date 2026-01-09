@@ -73,7 +73,7 @@ export function Discover() {
 
         <div className="h-8" />
 
-        <Hero.Preface />
+        <Hero.Preface city={city} />
 
         <div className="h-6" />
 
