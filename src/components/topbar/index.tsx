@@ -19,6 +19,7 @@ export function Topbar({}: TopbarProps) {
         >
           <ChevronLeftIcon className="text-neutral-400 size-6" />
         </button>
+
         <div className="place-self-center">
           <LinkWouter href={`/discover/${city}`}>
             <Logo.Root>
@@ -26,6 +27,7 @@ export function Topbar({}: TopbarProps) {
             </Logo.Root>
           </LinkWouter>
         </div>
+
         <div className="place-self-end">
           <Menu color="neutral" />
         </div>

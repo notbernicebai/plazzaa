@@ -4,7 +4,9 @@ import type { Business as BusinessApi } from "@/features/business/api/types"
 export function toBusiness(business: BusinessApi): Business {
   const amenities = business.amenities.map((item) => item.name.trim())
   const [category] = business.businessCategory.map((item) => item.trim())
-  const tags = business.themes.map((item) => item.name.trim())
+  const tags = business.themes
+    .map((item) => item.name.trim())
+    .filter((item) => !/discounts/i.test(item))
   const logo = business.logo.contentUrl.url
 
   const subcategories = business.businessSubCategory.map((item) => item.trim())

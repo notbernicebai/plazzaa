@@ -4,6 +4,8 @@ import * as RemoteData from "@/lib/remote-data"
 
 import { useEnv } from "@/stores/env"
 
+import * as Auth from "@/app/pages/auth"
+import { User } from "@/app/pages/user"
 import * as Discover from "@/app/pages/discover"
 import * as Business from "@/app/pages/business/[id]/profile/index.tsx"
 import * as Search from "@/app/pages/search"
@@ -42,6 +44,11 @@ export function Router() {
             />
 
             <Route path="/discover/:city" component={Discover.Discover} />
+
+            <Route
+              path="/discover/:city/special-offers"
+              component={Discover.SpecialOffers}
+            />
 
             <Route path="/discover/:city/tags" component={Discover.Tags} />
             <Route path="/discover/:city/tags/:name" component={Discover.Tag} />
@@ -91,6 +98,39 @@ export function Router() {
             />
 
             <Route path="/rate-us" component={RateUs} />
+
+            <Route path="/auth/sign-up" component={Auth.SignUp} />
+            <Route path="/auth/sign-in" component={Auth.SignIn} />
+            <Route path="/auth/sign-out" component={Auth.SignOut} />
+
+            <Route
+              path="/auth/password/forgot"
+              component={Auth.Password.Forgot}
+            />
+
+            <Route
+              path="/auth/password/reset"
+              component={Auth.Password.Reset}
+            />
+
+            <Route path="/user" component={User} />
+            <Route path="/user/profile" component={User.Profile} />
+            <Route path="/user/profile/edit" component={User.Profile.Edit} />
+            <Route
+              path="/user/onboarding/step-1"
+              component={User.Onboarding.Step1}
+            />
+
+            <Route
+              path="/user/onboarding/step-2"
+              component={User.Onboarding.Step2}
+            />
+
+            <Route path="/user/my-plazzaa" component={User.MyPlazzaa} />
+            <Route
+              path="/user/my-plazzaa/saved"
+              component={User.MyPlazzaa.Saved}
+            />
 
             <Route>page not found</Route>
           </Switch>

@@ -1,6 +1,9 @@
 import {
   ArrowLeftRightIcon,
+  BadgeCheckIcon,
+  BadgePercentIcon,
   BanknoteIcon,
+  CalendarIcon,
   CheckCheckIcon,
   CreditCardIcon,
   ExternalLinkIcon,
@@ -43,13 +46,20 @@ import React from "react"
 import {
   ButtonCopy,
   ButtonFailure,
+  ButtonLike,
   ButtonLoading,
   ButtonShare,
   ButtonSuccess,
 } from "@/components/button"
+import type { SpecialOffer } from "@/types/special-offer"
+import { useToken } from "@/stores/token"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
+import { useSavedBusiness } from "@/stores/user/saved/business"
 
 export function Business() {
   const { id, tab } = useParams()
+
+  const [token] = useToken()
 
   if (id === undefined) {
     const tag = "missing"
@@ -77,6 +87,7 @@ export function Business() {
   }
 
   const remoteDataMenu = useMenu(id)
+  const remoteSpecialOffers = useActiveSpecialOffers()
   const remoteDataBusiness = useBusinesses()
 
   const business = RemoteData.map(remoteDataBusiness, (businesses) => {
@@ -90,6 +101,10 @@ export function Business() {
     return business
   })
 
+  const specialOffers = RemoteData.map(remoteSpecialOffers, (specialOffers) => {
+    return specialOffers.filter((p) => p.offeredBy.id === id)
+  })
+
   return (
     <section className="min-h-screen flex flex-col">
       <Scroll.Auto.Top />
@@ -100,7 +115,15 @@ export function Business() {
       <div className="flex flex-col gap-4">
         {RemoteData.fold3Unsafe(business, {
           onNone: (): ReactNode => <SkeletonHero />,
-          onSuccess: (business): ReactNode => <Hero business={business} />,
+          onSuccess: (business): ReactNode => (
+            <Hero
+              business={business}
+              offers={RemoteData.fold3Unsafe(specialOffers, {
+                onNone: () => 0,
+                onSuccess: (offers) => offers.length,
+              })}
+            />
+          ),
         })}
       </div>
 
@@ -126,6 +149,19 @@ export function Business() {
             onNone: (): ReactNode => <SkeletonFindUs />,
             onSuccess: (business): ReactNode => (
               <TabFindUs business={business} />
+            ),
+          })}
+        </Tabs.Panel>
+
+        <Tabs.Panel value="special-offers" className="contents">
+          {RemoteData.fold3Unsafe(specialOffers, {
+            onNone: (): ReactNode => <SkeletonSpecialOffers />,
+            onSuccess: (specialOffers): ReactNode => (
+              <TabSpecialOffers
+                businessId={id}
+                specialOffers={specialOffers}
+                hidden={token === null}
+              />
             ),
           })}
         </Tabs.Panel>
@@ -188,12 +224,16 @@ function SkeletonHero() {
   )
 }
 
-type HeroProps = { business: B }
-function Hero({ business }: HeroProps) {
+type HeroProps = { business: B; offers: number }
+function Hero({ business, offers }: HeroProps) {
   const Icon = ICONS[business.category] ?? ICONS.default
 
-  type Status = RemoteData.RemoteData<string, null>
-  const [status, setStatus] = React.useState<Status>(RemoteData.initial)
+  type ShareStatus = RemoteData.RemoteData<string, null>
+  const [shareStatus, setShareStatus] = React.useState<ShareStatus>(
+    RemoteData.initial,
+  )
+
+  const [saveStatus, setSaveStatus] = useSavedBusiness(business.id)
 
   return (
     <section className="flex flex-col gap-2 px-6">
@@ -203,80 +243,119 @@ function Hero({ business }: HeroProps) {
           alt={`cover photo of ${business.name}`}
           className="object-cover w-full h-full rounded-xl border-1 border-neutral-300 -z-10"
         />
-        <div className="w-full absolute bottom-0 left-0 p-2 flex flex-row justify-between items-center">
+        <div className="w-full absolute bottom-0 left-0 p-2 flex flex-row justify-end items-center">
+          {0 < offers && (
+            <LinkWouter
+              href={`/business/${business.id}/profile/special-offers`}
+            >
+              <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
+                <BadgeCheckIcon className="stroke-secondary fill-primary size-4.5" />
+                <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
+                  {offers} {1 < offers ? "Offers" : "Offers"} Available
+                </span>
+              </div>
+            </LinkWouter>
+          )}
+        </div>
+
+        <div className="w-full absolute top-0 left-0 p-2 flex flex-row justify-between items-center">
           <LinkWouter
             href={`/discover/${business.city}/categories/${business.category}`}
             className="contents"
           >
             <div className="w-min flex gap-2 items-center p-2 bg-white/10 backdrop-blur-sm rounded-lg">
               <Icon className="text-white size-4" />
-              <div className="capitalize font-sora text-xs text-white font-semibold">
+              <div className="whitespace-nowrap capitalize font-sora text-xs text-white font-semibold">
                 {business.category}
               </div>
             </div>
           </LinkWouter>
 
-          {/* @ts-ignore */}
-          {navigator.canShare && navigator.share ? (
-            <ButtonShare
-              onClick={() => {
-                const url = `${location.origin}/business/${business.id}/profile/home`
-                const title = `Check out ${business.name} on Plazzaa!`
-                const text =
-                  `Found this awesome spot on Plazzaa!` +
-                  `Its called ${business.name} in ${business.town}, ${business.city}.\n`
+          <div className="flex flex-row gap-2 items-center justify-center">
+            {/* @ts-ignore */}
+            {navigator.canShare && navigator.share ? (
+              <ButtonShare
+                onClick={() => {
+                  const url = `${location.origin}/business/${business.id}/profile/home`
+                  const title = `Check out ${business.name} on Plazzaa!`
+                  const text =
+                    `Found this awesome spot on Plazzaa!` +
+                    `Its called ${business.name} in ${business.town}, ${business.city}.\n`
 
-                const shareData = { url, title, text }
+                  const shareData = { url, title, text }
 
-                if (navigator.canShare(shareData)) {
-                  navigator.share(shareData)
-                  return
-                }
+                  if (navigator.canShare(shareData)) {
+                    navigator.share(shareData)
+                    return
+                  }
 
-                console.error(`[navigator]: unable to share ${shareData}`)
-              }}
-            />
-          ) : (
-            <>
-              {RemoteData.fold(status, {
-                onInitial: () => (
-                  <ButtonCopy
-                    onClick={() => {
-                      const url = `${location.origin}/business/${business.id}/profile/home`
-                      const title = `Check out ${business.name} on Plazzaa!\n`
-                      const text =
-                        `Found this awesome spot on Plazzaa!` +
-                        `Its called ${business.name} in ${business.town}, ${business.city}.\n`
-                      const link = `check it out here ${url}`
+                  console.error(`[navigator]: unable to share ${shareData}`)
+                }}
+              />
+            ) : (
+              <>
+                {RemoteData.fold(shareStatus, {
+                  onInitial: () => (
+                    <ButtonCopy
+                      onClick={() => {
+                        const url = `${location.origin}/business/${business.id}/profile/home`
+                        const title = `Check out ${business.name} on Plazzaa!\n`
+                        const text =
+                          `Found this awesome spot on Plazzaa!` +
+                          `Its called ${business.name} in ${business.town}, ${business.city}.\n`
+                        const link = `check it out here ${url}`
 
-                      const message = `${title}\n${text}\n\n${link}`
-                      const notallowed = "[clipboard]: not allowed"
-                      const unsupported = "[clipboard]: not supported"
+                        const message = `${title}\n${text}\n\n${link}`
+                        const notallowed = "[clipboard]: not allowed"
+                        const unsupported = "[clipboard]: not supported"
 
-                      if (!navigator?.clipboard) {
-                        setStatus(RemoteData.failure(unsupported))
-                        setTimeout(() => setStatus(RemoteData.initial), 2000)
-                        return
-                      }
+                        if (!navigator?.clipboard) {
+                          setShareStatus(RemoteData.failure(unsupported))
+                          setTimeout(
+                            () => setShareStatus(RemoteData.initial),
+                            2000,
+                          )
+                          return
+                        }
 
-                      setStatus(RemoteData.pending)
+                        setShareStatus(RemoteData.pending)
 
-                      navigator.clipboard
-                        .writeText(message)
-                        .then(() => setStatus(RemoteData.success(null)))
-                        .catch(() => setStatus(RemoteData.failure(notallowed)))
-                        .finally(() =>
-                          setTimeout(() => setStatus(RemoteData.initial), 2000),
-                        )
-                    }}
+                        navigator.clipboard
+                          .writeText(message)
+                          .then(() => setShareStatus(RemoteData.success(null)))
+                          .catch(() =>
+                            setShareStatus(RemoteData.failure(notallowed)),
+                          )
+                          .finally(() =>
+                            setTimeout(
+                              () => setShareStatus(RemoteData.initial),
+                              2000,
+                            ),
+                          )
+                      }}
+                    />
+                  ),
+                  onPending: () => <ButtonLoading />,
+                  onFailure: () => <ButtonFailure />,
+                  onSuccess: () => <ButtonSuccess />,
+                })}
+              </>
+            )}
+
+            {RemoteData.fold(saveStatus, {
+              onInitial: () => <></>,
+              onPending: () => <ButtonLoading />,
+              onFailure: () => <ButtonFailure />,
+              onSuccess: (status) => {
+                return (
+                  <ButtonLike
+                    active={status}
+                    onClick={() => setSaveStatus(!status)}
                   />
-                ),
-                onPending: () => <ButtonLoading />,
-                onFailure: () => <ButtonFailure />,
-                onSuccess: () => <ButtonSuccess />,
-              })}
-            </>
-          )}
+                )
+              },
+            })}
+          </div>
         </div>
       </div>
 
@@ -347,13 +426,14 @@ function Hero({ business }: HeroProps) {
   )
 }
 
-type BusinessTab = "home" | "menu" | "find-us"
+type BusinessTab = "home" | "menu" | "find-us" | "special-offers"
 
 function isBusinessTab(tab: unknown): tab is BusinessTab {
   const isHome = tab === "home"
   const isMenu = tab === "menu"
   const isFindUs = tab === "find-us"
-  return isHome || isMenu || isFindUs
+  const isSpecialOffers = tab === "special-offers"
+  return isHome || isMenu || isFindUs || isSpecialOffers
 }
 
 type BusinessTabsProp = { id: string; tab: BusinessTab }
@@ -374,24 +454,31 @@ function BusinessTabs({
         }}
         className="contents"
       >
-        <Tabs.List className="px-6 py-4 border-b-1 border-neutral-100 flex justify-start gap-12">
+        <Tabs.List className="px-6 py-4 border-b-1 border-neutral-100 flex justify-start gap-12 overflow-x-scroll no-scrollbar">
           <Tabs.Tab
             value="home"
-            className={`font-sora text-neutral-400 text-sm ${tab === "home" && "font-semibold text-neutral-700"}`}
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "home" && "font-semibold text-neutral-700"}`}
           >
             Home
           </Tabs.Tab>
 
           <Tabs.Tab
             value="menu"
-            className={`font-sora text-neutral-400 text-sm ${tab === "menu" && "font-semibold text-neutral-700"}`}
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "menu" && "font-semibold text-neutral-700"}`}
           >
             Menu
           </Tabs.Tab>
 
           <Tabs.Tab
+            value="special-offers"
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "special-offers" && "font-semibold text-neutral-700"}`}
+          >
+            Special Offers
+          </Tabs.Tab>
+
+          <Tabs.Tab
             value="find-us"
-            className={`font-sora text-neutral-400 text-sm ${tab === "find-us" && "font-semibold text-neutral-700"}`}
+            className={`whitespace-nowrap font-sora text-neutral-400 text-sm ${tab === "find-us" && "font-semibold text-neutral-700"}`}
           >
             Find Us
           </Tabs.Tab>
@@ -442,7 +529,7 @@ function SkeletonTabHome() {
 function SkeletonFindUs() {
   return (
     <section className="px-8 py-6 flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
             Location Information
@@ -452,12 +539,14 @@ function SkeletonFindUs() {
           </p>
         </div>
 
-        <CopyAddressSkeleton />
-
         <div className="grid grid-cols-2 gap-2">
           <IconCardSkeleton />
           <IconCardSkeleton />
         </div>
+
+        <div className="flex flex-col rounded-4xl bg-neutral-50 aspect-[1.25] border-2 border-neutral-100"></div>
+
+        <CopyAddressSkeleton />
       </div>
     </section>
   )
@@ -487,24 +576,43 @@ function IconCardSkeleton() {
 
 type TabFindUsProps = { business: B }
 function TabFindUs({ business }: TabFindUsProps) {
+  const name: string = encodeURIComponent(business.name)
+  const address: string = encodeURIComponent(
+    `${name}, ${business.street}, ${business.town} ${business.city}`,
+  )
+  const apiKey: string = "AIzaSyBrz6B9dpe6eDvFL1u60FTogOeqOknozYU"
+
+  const mapsUrl: string = `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${address}`
+
   return (
     <section className="px-8 py-6 flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-6" id="location-information">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
             Location Information
           </h2>
-          <p className="font-sora text-neutral-400 text-xs">
-            See where we are and find your way here.
+          <p className="font-sora text-neutral-400 text-sm">
+            See where we are and find your way here
           </p>
         </div>
-
-        <CopyAddress address={business.street} />
 
         <div className="grid grid-cols-2 gap-2">
           <OpenGoogleMaps address={business.street} name={business.name} />
           <CallUber address={business.street} name={business.name} />
         </div>
+
+        <div className="flex flex-col rounded-4xl bg-neutral-50 aspect-[1.25] border-2 border-primary/10">
+          <iframe
+            src={`${mapsUrl}`}
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+            className="border-none w-full h-full rounded-4xl"
+          ></iframe>
+        </div>
+
+        <CopyAddress address={business.street} />
+
+        <div className="h-4" />
       </div>
     </section>
   )
@@ -521,13 +629,13 @@ function TabHome({ business }: TabHomeProps) {
   const whatsappUrl: string = `https://wa.me/${formattedTelephone}?text=${encodedMessage}`
 
   return (
-    <section className="px-8 py-6 flex flex-col gap-8">
-      <div className="flex flex-col gap-4">
+    <section className="px-8 pt-6 pb-12 flex flex-col gap-8">
+      <div className="flex flex-col gap-6">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium">
             Contact Information
           </h2>
-          <p className="font-sora text-neutral-400 text-xs">
+          <p className="font-sora text-neutral-400 text-sm">
             Get in touch or connect with us online
           </p>
         </div>
@@ -568,12 +676,13 @@ function TabHome({ business }: TabHomeProps) {
           </a>
         </div>
       </div>
+
       <div className="flex flex-col gap-1">
         <div>
           <h2 className="font-sora text-neutral-600 font-medium ">About Us</h2>
         </div>
 
-        <p className="font-sora text-neutral-500 text-sm">
+        <p className="font-sora text-neutral-500 text-base">
           {business.description}
         </p>
       </div>
@@ -697,7 +806,7 @@ function OpenGoogleMaps({
         </div>
         <div className="flex flex-col gap-1 grow-1">
           <span className="font-sora text-sm font-medium text-neutral-700">
-            Maps
+            Directions
           </span>
           <span className="font-sora text-neutral-400 text-xs">
             Open in maps
@@ -754,5 +863,199 @@ function CallUber({
         </div>
       </div>
     </a>
+  )
+}
+
+function SkeletonSpecialOffers() {
+  return (
+    <section className="grow px-8 py-6 flex flex-col items-center justify-center">
+      <span className="font-sora text-netural-300 text-sm animate-pulse">
+        Getting Special Offers
+      </span>
+    </section>
+  )
+}
+
+type SpecialOffersTabProps = {
+  businessId: string
+  specialOffers: readonly SpecialOffer[]
+  hidden: boolean
+}
+function TabSpecialOffers({
+  businessId,
+  specialOffers,
+  hidden,
+}: SpecialOffersTabProps) {
+  if (specialOffers.length === 0) {
+    return <NoOffers />
+  }
+  return (
+    <section className="grow relative">
+      {hidden && <Overlay businessId={businessId} />}
+      <div className="px-6 py-4 bg-primary/10 border-t-1 border-b-1 border-primary flex flex-col gap-2">
+        <span className="font-sora text-base font-medium text-primary">
+          Active Special Offers ({specialOffers.length})
+        </span>
+        <span className="font-sora text-sm text-primary">
+          Save more when you order on active days
+        </span>
+      </div>
+
+      {specialOffers.map((p) => (
+        <SpecialOfferCard key={p.id} specialOffer={p} />
+      ))}
+    </section>
+  )
+}
+
+function NoOffers() {
+  return (
+    <section className="grow px-8 py-6 flex flex-col items-center justify-center gap-2">
+      <XIcon className="text-neutral-500 size-8" />
+      <h3 className="font-sora font-semibold text-lg text-neutral-600">
+        No offers at the moment
+      </h3>
+      <span className="font-sora text-netural-300 text-sm text-center text-neutral-500">
+        Unfortunately this business is not running any special offers at the
+        moment. Check back later
+      </span>
+    </section>
+  )
+}
+
+function Overlay({ businessId }: { businessId: string }) {
+  return (
+    <div className="h-full w-full bg-black/10 backdrop-blur-[2px] z-5 absolute flex justify-center">
+      <div className="bg-white rounded-4xl border-1 border-neutral-100 h-min sticky top-[35%] my-16 w-4/5 p-8 flex flex-col justify-center">
+        <div className="font-sora font-bold text-xl text-neutral-700 text-center">
+          Want to access our <br />
+          Special Offers?
+        </div>
+
+        <div className="h-2" />
+
+        <div className="font-sora text-neutral-400 text-base text-center">
+          Create an account to view amazing discounts and offers
+        </div>
+
+        <div className="h-10" />
+
+        <LinkWouter
+          href={`/auth/sign-up?redirect=/business/${businessId}/profile/special-offers`}
+          className="bg-primary/90 p-4 rounded-2xl flex justify-center items-center"
+        >
+          <span className="font-sora font-medium text-white">
+            Create an account
+          </span>
+        </LinkWouter>
+      </div>
+    </div>
+  )
+}
+
+function SpecialOfferCard({
+  specialOffer: offer,
+}: {
+  specialOffer: SpecialOffer
+}) {
+  const mapping = [
+    ["MONDAY", "M"],
+    ["TUESDAY", "T"],
+    ["WEDNESDAY", "W"],
+    ["THURSDAY", "T"],
+    ["FRIDAY", "F"],
+    ["SATURDAY", "S"],
+    ["SUNDAY", "S"],
+  ] as const
+
+  const originalPrice = offer.originalPrice.price
+  const discountPrice = offer.discountPrice?.price
+  const discountPercent =
+    discountPrice === undefined
+      ? undefined
+      : discountPrice === 0
+        ? 100
+        : Math.floor((discountPrice * 100) / originalPrice)
+
+  return (
+    <article className="px-6 py-4 border-b-1 border-neutral-200">
+      <header>
+        <h2 className="font-sora text-sm text-neutral-700 font-medium capitalize">
+          {offer.name}
+        </h2>
+      </header>
+
+      <div className="h-1" />
+
+      <p className="font-sora text-sm text-neutral-400 font-light">
+        {offer.description}
+      </p>
+
+      {discountPercent !== undefined && 0 < originalPrice && (
+        <>
+          <div className="h-4" />
+
+          <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
+            <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
+            <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
+              {discountPercent}% off
+            </span>
+          </div>
+        </>
+      )}
+
+      <div className="h-4" />
+
+      <div className="flex flex-row gap-2">
+        {0 < originalPrice &&
+          (discountPrice === undefined ? (
+            <span className="font-sora font-medium text-neutral-600 text-sm">
+              N{originalPrice}
+            </span>
+          ) : (
+            <span className="font-sora font-medium text-neutral-300 text-sm line-through">
+              N{originalPrice}
+            </span>
+          ))}
+        {discountPrice !== undefined && (
+          <span className="font-sora font-medium text-neutral-600 text-sm">
+            N{discountPrice}
+          </span>
+        )}
+      </div>
+
+      {offer.recurrentDaysOfWeek.length !== 0 && (
+        <>
+          <div className="h-4" />
+
+          <div className="flex flex-row gap-1 justify-start items-center">
+            <CalendarIcon className="text-neutral-400 size-4" />
+            <span className="font-sora font-medium text-xs text-neutral-400">
+              Active Days
+            </span>
+          </div>
+
+          <div className="h-2" />
+
+          <div className="flex flex-row gap-2">
+            {mapping.map(([long, short]) => {
+              const active = offer.recurrentDaysOfWeek.includes(long)
+              return (
+                <div
+                  key={long}
+                  className={`flex justify-center items-center rounded-full ${active ? "bg-primary" : "bg-neutral-50 border-1 border-neutral-100"} h-6 w-6`}
+                >
+                  <span
+                    className={`font-sora text-xs ${active ? "text-white" : "text-neutral-300"}`}
+                  >
+                    {short}
+                  </span>
+                </div>
+              )
+            })}
+          </div>
+        </>
+      )}
+    </article>
   )
 }

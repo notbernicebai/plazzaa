@@ -1,0 +1,55 @@
+import Zod from "zod/v4"
+import * as ProblemDetail from "@/lib/http-problem-detail"
+import { deserialize, type Deserialized } from "@/utils/kv"
+
+export async function get(
+  api: string,
+  token: string,
+): Promise<Partial<Deserialized>> {
+  const endpoint = `${api}/core/userstores/me`
+
+  const response = await fetch(endpoint, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${token}`,
+    },
+  })
+
+  if (!response.ok) {
+    const problem = ProblemDetail.create({
+      status: response.status,
+      title: response.statusText,
+      instance: endpoint,
+      detail: "Something unexpected happened",
+    })
+
+    throw problem
+  }
+
+  try {
+    const json = await response.json()
+    const { data } = GetResponseSchema.parse(json)
+    return deserialize(data[0]?.userData ?? [])
+  } catch (error) {
+    const message = "Response validation error at /core/userstores/me"
+    throw new Error(message, { cause: error })
+  }
+}
+
+const GetResponseSchema = Zod.object({
+  data: Zod.tuple([
+    Zod.nullable(
+      Zod.object({
+        userData: Zod.array(
+          Zod.object({
+            key: Zod.string(),
+            value: Zod.string(),
+          }),
+        ),
+      }),
+    ),
+  ]),
+})
+
+type GetResponseSchema = Zod.infer<typeof GetResponseSchema>

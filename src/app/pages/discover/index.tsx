@@ -14,10 +14,13 @@ import { Menu } from "@/components/menu"
 import { Extract, Filter, Group } from "@/features/business/lib"
 import { SearchIcon } from "lucide-react"
 import { ICONS } from "@/config"
-import { GetRecommendations } from "@/components/card"
+import { Recommendations } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
+
+export { SpecialOffers } from "./special-offers"
 
 export { Tags } from "./tags"
 export { Tag } from "./tags/[name]"
@@ -30,6 +33,7 @@ export { Filters as CategoryFilters } from "./categories/[name]/filters"
 export function Discover() {
   const [, setLocation] = useLocation()
   const remoteData = useBusinesses()
+  const remoteSpecialOffers = useActiveSpecialOffers()
 
   const city = useCity()
 
@@ -48,6 +52,23 @@ export function Discover() {
     )
     return { categories, cities, groups: sorted }
   })
+
+  const businessesWithSpecialOffers = RemoteData.bind(
+    remoteData,
+    (businesses) => {
+      return RemoteData.bind(remoteSpecialOffers, (specialOffers) => {
+        const businessToSpecialOffers = Object.fromEntries(
+          specialOffers.map((o) => [o.offeredBy.id, o.id]),
+        )
+
+        const final = Filter.byCity(city, businesses).filter((b) => {
+          return businessToSpecialOffers[b.id] !== undefined
+        })
+
+        return RemoteData.of(final)
+      })
+    },
+  )
 
   return (
     <section className="relative flex flex-col">
@@ -68,7 +89,9 @@ export function Discover() {
             ),
           })}
 
-          <Menu color="white" />
+          <div className="place-self-end">
+            <Menu color="white" />
+          </div>
         </div>
 
         <div className="h-8" />
@@ -107,7 +130,7 @@ export function Discover() {
                           <div key={index}>
                             <div className="flex gap-2 items-center p-4 bg-neutral-50 border-1 border-neutral-100 rounded-lg">
                               <div className="text-transparent size-4" />
-                              <div className="capitalize font-sora text-xs text-transparent">
+                              <div className="whitespace-nowrap capitalize font-sora text-xs text-transparent">
                                 {text}
                               </div>
                             </div>
@@ -139,7 +162,7 @@ export function Discover() {
                           >
                             <div className="flex gap-2 items-center p-4 bg-neutral-50 border-1 border-neutral-100 rounded-lg">
                               <Icon className="text-neutral-400 size-4" />
-                              <div className="capitalize font-sora text-xs text-neutral-400">
+                              <div className="whitespace-nowrap capitalize font-sora text-xs text-neutral-400">
                                 {name}
                               </div>
                             </div>
@@ -153,7 +176,26 @@ export function Discover() {
             },
           })}
 
-          <GetRecommendations />
+          <Recommendations />
+
+          {RemoteData.fold3Unsafe(businessesWithSpecialOffers, {
+            onNone: (): ReactNode => {
+              return <Business.Skeleton.Group />
+            },
+            onSuccess: (businesses): ReactNode => {
+              if (businesses.length === 0) {
+                return <></>
+              }
+
+              return (
+                <Business.Group
+                  businesses={businesses}
+                  href={`/discover/${city}/special-offers`}
+                  name="Special Offers"
+                />
+              )
+            },
+          })}
 
           {RemoteData.fold3Unsafe(data, {
             onNone: (): ReactNode => {

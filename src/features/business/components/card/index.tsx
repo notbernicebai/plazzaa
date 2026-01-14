@@ -1,8 +1,13 @@
-import { MapPinIcon, StarIcon } from "lucide-react"
+import { BadgeCheckIcon, MapPinIcon, StarIcon } from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
 import type { Business } from "@/features/business/types"
 import { analytics } from "@/api/analytics"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
+
+import * as RemoteData from "@/lib/remote-data"
+import { useSavedBusiness } from "@/stores/user/saved/business"
+import { ButtonFailure, ButtonLike, ButtonLoading } from "@/components/button"
 
 type SmallProps = { business: Business }
 
@@ -19,11 +24,52 @@ export function Card({ business }: SmallProps) {
     })
   }
 
+  const remoteSpecialOffers = useActiveSpecialOffers()
+  const specialOfferCount = RemoteData.map(remoteSpecialOffers, (offers) => {
+    return offers.filter((o) => o.offeredBy.id === business.id).length
+  })
+
+  const [status, setStatus] = useSavedBusiness(business.id)
+
   return (
     <article
       className="w-full h-full relative rounded-xl border border-neutral-100"
       onClick={trackCardClick}
     >
+      <div className="w-full absolute top-0 left-0 p-2 rounded-xl flex flex-row-reverse justify-between items-center">
+        {RemoteData.fold(status, {
+          onInitial: () => <></>,
+          onPending: () => <ButtonLoading />,
+          onFailure: () => <ButtonFailure />,
+          onSuccess: (status) => {
+            return (
+              <ButtonLike active={status} onClick={() => setStatus(!status)} />
+            )
+          },
+        })}
+
+        {RemoteData.fold3Unsafe(specialOfferCount, {
+          onNone: () => <></>,
+          onSuccess: (count) => {
+            if (0 < count)
+              return (
+                <LinkWouter
+                  href={`/business/${business.id}/profile/special-offers`}
+                >
+                  <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
+                    <BadgeCheckIcon className="stroke-secondary fill-primary size-4.5" />
+                    <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
+                      Offers Available
+                    </span>
+                  </div>
+                </LinkWouter>
+              )
+
+            return <></>
+          },
+        })}
+      </div>
+
       <LinkWouter href={`/business/${business.id}/profile/home`}>
         <div className="flex flex-col h-full w-full">
           <div className="rounded-t-xl grow-1 min-h-0 w-full bg-neutral-50">
