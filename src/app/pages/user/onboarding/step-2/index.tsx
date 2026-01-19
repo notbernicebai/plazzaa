@@ -153,7 +153,7 @@ export function Step2() {
           })}
         >
           <div className="grid grid-cols-2 gap-2">
-            <Link href="/user/onboarding/step-1">
+            <Link href={`/user/onboarding/step-1?redirect=${redirect}`}>
               <div className="flex flex-col items-stretch gap-2">
                 <span className="font-sora text-xs text-neutral-400 font-normal text-left">
                   Step 1
