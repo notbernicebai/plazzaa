@@ -360,7 +360,20 @@ function Hero({ business, offers }: HeroProps) {
       </div>
 
       <div />
-      <div />
+
+      <ul className="flex flex-row gap-x-2 gap-y-1 justify-start items-center flex-wrap">
+        {business.tags.map((tag) => {
+          return (
+            <li key={tag} className="flex flex-row gap-1 items-center">
+              <LinkWouter href={`/discover/${business.city}/tags/${tag}`}>
+                <span className="font-sora leading-none text-xs font-medium text-neutral-400 whitespace-nowrap flex flex-row gap-0 items-center">
+                  #{tag}
+                </span>
+              </LinkWouter>
+            </li>
+          )
+        })}
+      </ul>
 
       <div className="flex flex-col gap-4">
         <header className="flex justify-between items-start gap-2">

@@ -132,6 +132,11 @@ export function Router() {
               component={User.MyPlazzaa.Saved}
             />
 
+            <Route
+              path="/user/my-plazzaa/recommendations"
+              component={User.MyPlazzaa.Recommendations}
+            />
+
             <Route>page not found</Route>
           </Switch>
         </WouterRouter>

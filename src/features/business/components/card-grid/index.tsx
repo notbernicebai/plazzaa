@@ -12,7 +12,7 @@ import type { Business } from "@/features/business/types/"
 type GridProps = { businesses: readonly Business[] }
 
 export function CardGrid({ businesses }: GridProps) {
-  const increment = 4
+  const increment = 16
   const [show, setShow] = useState(16)
 
   return (
