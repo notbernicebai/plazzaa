@@ -25,3 +25,34 @@ export function getRecommendedTagsFromStore(
 
   return [...new Set(tags)]
 }
+
+export function getRecommendedCityFromStore(
+  store: Readonly<Record<string, string>>,
+): string | null {
+  const key = "user:onboarding:v0.0.0:step_1:city"
+  const json = store[key]
+
+  if (json === undefined) return null
+
+  const __ = Zod.string().safeParse(JSON.parse(json))
+
+  if (__.success === false) return null
+
+  const city = __.data
+
+  return city[0].toUpperCase() + city.slice(1)
+}
+
+export function getRecommendedSettingsFromStore(
+  store: Readonly<Record<string, string>>,
+): {
+  city: string
+  tags: readonly string[]
+} | null {
+  const city = getRecommendedCityFromStore(store)
+  const tags = getRecommendedTagsFromStore(store)
+
+  if (tags === null || city === null) return null
+
+  return { city, tags }
+}
