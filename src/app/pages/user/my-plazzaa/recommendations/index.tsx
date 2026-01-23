@@ -13,27 +13,34 @@ import { WithControls as Header } from "@/components/header"
 
 import { XIcon } from "lucide-react"
 import { useStore } from "@/stores/user/store"
-import { getRecommendedTagsFromStore } from "@/utils/recommendations"
+import { getRecommendedSettingsFromStore } from "@/utils/recommendations"
 import { CompleteOnboardingMinimal } from "@/components/card/complete-onboarding"
 
 export function Recommendations() {
   const [store] = useStore()
   const businesses = useBusinesses()
 
-  const recommendedTags = RemoteData.map(store, getRecommendedTagsFromStore)
+  const recommendedSettings = RemoteData.map(
+    store,
+    getRecommendedSettingsFromStore,
+  )
 
-  console.log(recommendedTags)
-  const recommendedBusinesses = RemoteData.bind(recommendedTags, (tags) => {
-    if (tags === null) return RemoteData.of(null)
+  const recommendedBusinesses = RemoteData.bind(
+    recommendedSettings,
+    (settings) => {
+      if (settings === null) return RemoteData.of(null)
 
-    return RemoteData.bind(businesses, (businesses) => {
-      const filtered = businesses.filter((b) => {
-        return b.tags.some((tag) => tags.includes(tag))
+      return RemoteData.bind(businesses, (businesses) => {
+        const filtered = businesses
+          .filter((b) => b.city === settings.city)
+          .filter((b) => {
+            return b.tags.some((tag) => settings.tags.includes(tag))
+          })
+
+        return RemoteData.of(filtered)
       })
-
-      return RemoteData.of(filtered)
-    })
-  })
+    },
+  )
 
   const completedOnboarding = RemoteData.map(store, (store) => {
     const completionStatus = store["user:onboarding:v0.0.0:completion_status"]
