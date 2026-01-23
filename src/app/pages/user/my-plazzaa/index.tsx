@@ -14,7 +14,7 @@ import { useBusinesses } from "@/features/business/stores"
 import { Saved } from "./saved"
 import { useStore } from "@/stores/user/store"
 import { CompleteOnboardingMinimal } from "@/components/card/complete-onboarding"
-import { getRecommendedTagsFromStore } from "@/utils/recommendations"
+import { getRecommendedSettingsFromStore } from "@/utils/recommendations"
 import { Recommendations } from "./recommendations"
 
 export function MyPlazzaa() {
@@ -35,18 +35,27 @@ export function MyPlazzaa() {
     return completionStatus === "1"
   })
 
-  const recommendedTags = RemoteData.map(store, getRecommendedTagsFromStore)
-  const recommendedBusinesses = RemoteData.bind(recommendedTags, (tags) => {
-    if (tags === null) return RemoteData.of(null)
+  const recommendedSettings = RemoteData.map(
+    store,
+    getRecommendedSettingsFromStore,
+  )
 
-    return RemoteData.bind(businesses, (businesses) => {
-      const filtered = businesses.filter((b) => {
-        return b.tags.some((tag) => tags.includes(tag))
+  const recommendedBusinesses = RemoteData.bind(
+    recommendedSettings,
+    (settings) => {
+      if (settings === null) return RemoteData.of(null)
+
+      return RemoteData.bind(businesses, (businesses) => {
+        const filtered = businesses
+          .filter((b) => b.city === settings.city)
+          .filter((b) => {
+            return b.tags.some((tag) => settings.tags.includes(tag))
+          })
+
+        return RemoteData.of(filtered)
       })
-
-      return RemoteData.of(filtered)
-    })
-  })
+    },
+  )
 
   if (token === null) {
     return <Redirect to="/auth/sign-in?redirect=/user/my-plazzaa" replace />
