@@ -1,4 +1,9 @@
-import { FunnelPlusIcon, ListFilterIcon, XIcon } from "lucide-react"
+import {
+  FunnelPlusIcon,
+  ListFilterIcon,
+  SettingsIcon,
+  XIcon,
+} from "lucide-react"
 
 import * as Clickable from "@/components/clickable"
 import type { PropsWithChildren } from "react"
@@ -21,6 +26,15 @@ export function Sort({}: SortProps) {
   //     <ArrowUpAZIcon className="size-3" />
   //   </Clickable.Badge>
   // )
+}
+
+export function Settings({ href }: { href: string }) {
+  return (
+    <Clickable.Badge as="link" href={href} size="sm" color="white">
+      <SettingsIcon className="size-3.5" />
+      <span>Settings</span>
+    </Clickable.Badge>
+  )
 }
 
 type FiltersProps = { href: string }

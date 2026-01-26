@@ -14,6 +14,8 @@ import { useBusinesses } from "@/features/business/stores"
 import { Saved } from "./saved"
 import { useStore } from "@/stores/user/store"
 import { CompleteOnboardingMinimal } from "@/components/card/complete-onboarding"
+import { getRecommendedSettingsFromStore } from "@/utils/recommendations"
+import { Recommendations } from "./recommendations"
 
 export function MyPlazzaa() {
   const [token] = useToken()
@@ -32,6 +34,28 @@ export function MyPlazzaa() {
     const completionStatus = store["user:onboarding:v0.0.0:completion_status"]
     return completionStatus === "1"
   })
+
+  const recommendedSettings = RemoteData.map(
+    store,
+    getRecommendedSettingsFromStore,
+  )
+
+  const recommendedBusinesses = RemoteData.bind(
+    recommendedSettings,
+    (settings) => {
+      if (settings === null) return RemoteData.of(null)
+
+      return RemoteData.bind(businesses, (businesses) => {
+        const filtered = businesses
+          .filter((b) => b.city === settings.city)
+          .filter((b) => {
+            return b.tags.some((tag) => settings.tags.includes(tag))
+          })
+
+        return RemoteData.of(filtered)
+      })
+    },
+  )
 
   if (token === null) {
     return <Redirect to="/auth/sign-in?redirect=/user/my-plazzaa" replace />
@@ -60,7 +84,26 @@ export function MyPlazzaa() {
             onNone: () => <></>,
             onSuccess: (status) => {
               if (status) return <></>
-              return <CompleteOnboardingMinimal redirect="/user/my-plazzaa" />
+              return (
+                <>
+                  <CompleteOnboardingMinimal redirect="/user/my-plazzaa" />
+                </>
+              )
+            },
+          })}
+
+          {RemoteData.fold3Unsafe(recommendedBusinesses, {
+            onNone: (): ReactNode => <Business.Skeleton.GroupList />,
+            onSuccess: (recommended): ReactNode => {
+              if (recommended === null || recommended.length === 0) return <></>
+
+              return (
+                <Business.Group
+                  name="Recommendations"
+                  businesses={recommended.slice(0, 5)}
+                  href="/user/my-plazzaa/recommendations"
+                />
+              )
             },
           })}
 
@@ -85,3 +128,4 @@ export function MyPlazzaa() {
 }
 
 MyPlazzaa.Saved = Saved
+MyPlazzaa.Recommendations = Recommendations
