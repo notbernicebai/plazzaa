@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 
 import type { PropsWithChildren } from "react"
 
-const base = tw`whitespace-nowrap w-full flex items-center justify-center gap-1 font-sora font-semibold capitalize cursor-pointer border-1 border-transparent`
+const base = tw`whitespace-nowrap w-full flex items-center justify-center gap-1 font-sora font-medium capitalize cursor-pointer border-1 border-transparent`
 
 const red = tw`bg-red-600 text-white`
 const purple = tw`bg-primary text-white`
@@ -14,7 +14,7 @@ const transparent = tw`bg-transparent text-white !border-white`
 const light = tw`bg-white text-neutral-400 !border-neutral-300`
 const black = tw`bg-black text-white !border-black`
 
-const xs = tw`rounded-sm p-1 text-xxs`
+const xs = tw`rounded-sm p-1 text-xs`
 const sm = tw`rounded-md px-1.5 py-1 text-xs`
 const md = tw`rounded-lg p-2 text-xs`
 const lg = tw`rounded-xl p-4 text-base !font-medium !gap-2`

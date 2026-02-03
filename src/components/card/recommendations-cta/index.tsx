@@ -11,7 +11,7 @@ export function RecommendationsCta() {
       <div className="rounded-xl p-4 border border-neutral-100 bg-[#fffbed] w-80">
         <div className="flex gap-1">
           <div className="grow">
-            <h3 className="font-sora font-semibold text-neutral-700 leading-none">
+            <h3 className="font-sora font-medium text-neutral-700 leading-none">
               Need a <br />
               recommendation?
             </h3>
