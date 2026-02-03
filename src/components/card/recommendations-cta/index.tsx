@@ -3,7 +3,7 @@ import * as Wouter from "wouter"
 import { useEnvUnsafe } from "@/stores/env"
 import { Badge } from "@/components/badge"
 
-export function Recommendations() {
+export function RecommendationsCta() {
   const { APP_ROOT } = useEnvUnsafe()
 
   return (
