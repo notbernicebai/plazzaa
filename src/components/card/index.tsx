@@ -1,2 +1,2 @@
-export { Recommendations, RecommendationsMinimal } from "./get-recommendations"
+export { Recommendations } from "./get-recommendations"
 export { CompleteOnboarding } from "./complete-onboarding"
