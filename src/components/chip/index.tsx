@@ -55,7 +55,7 @@ const compoundVariants = [
   {
     color: "neutral",
     fill: "light",
-    className: tw`border-neutral-100 bg-neutral-50 text-neutral-500`,
+    className: tw`border-neutral-100 bg-neutral-50 text-neutral-400`,
   } as const,
 
   {

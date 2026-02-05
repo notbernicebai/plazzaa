@@ -62,4 +62,4 @@ export const OfferSchema = Zod.object({
   ),
 })
 
-export type SpecialOffer = Zod.infer<typeof OfferSchema>
+export type SpecialOffer = Readonly<Zod.infer<typeof OfferSchema>>
