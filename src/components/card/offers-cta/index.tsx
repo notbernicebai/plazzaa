@@ -36,7 +36,7 @@ export function OffersCta() {
 
         <div className="w-min">
           <Badge color="black" size="md">
-            See Promotions
+            See Offers
           </Badge>
         </div>
       </div>
