@@ -138,7 +138,10 @@ export function Router() {
               component={User.MyPlazzaa.Recommendations}
             />
 
-            <Route path="/offers-marketplace" component={OffersMarketplace} />
+            <Route
+              path="/offers-marketplace/:offersTab"
+              component={OffersMarketplace}
+            />
 
             <Route>page not found</Route>
           </Switch>

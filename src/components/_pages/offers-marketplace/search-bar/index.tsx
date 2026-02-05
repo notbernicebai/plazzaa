@@ -1,19 +1,31 @@
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
+import React from "react"
+
+export function Search() {
+  const [params, setParams] = Wouter.useSearchParams()
+
+  function handleInput(value: string) {
+    const clone = new URLSearchParams(params)
+    clone.set("search", value)
+    setParams(clone)
+  }
+
+  return <SearchBar handleInput={handleInput} />
+}
 
 export function SearchBar({
-  filterPage,
-  handleChange,
-  handleSubmit,
+  handleInput,
 }: {
-  filterPage: string
-  handleChange?: (value: string) => void
-  handleSubmit?: (value: string) => void
+  handleInput: (value: string) => void
 }) {
+  const ref = React.useRef<HTMLInputElement | null>(null)
+
   return (
     <form
       onSubmit={(event) => {
         event.preventDefault()
+        ref.current?.blur()
 
         const formData = new FormData(event.currentTarget)
         const value = formData.get("value")
@@ -23,7 +35,7 @@ export function SearchBar({
           return
         }
 
-        handleSubmit?.(value.toString())
+        handleInput(value.toString())
       }}
       className="bg-neutral-50 border-neutral-100 transition-all rounded-s-full rounded-e-full border-2 has-focus:border-neutral-300 flex flex-row gap-0 items-center justify-center"
     >
@@ -32,18 +44,19 @@ export function SearchBar({
       </button>
 
       <input
+        ref={ref}
         className="outline-none text-neutral-600 grow"
         type="text"
         placeholder="Search offers..."
         name="value"
         id="value"
         onChange={(event) => {
-          handleChange?.(event.target.value)
+          handleInput(event.target.value)
         }}
       />
 
       <Wouter.Link
-        href={filterPage}
+        href="#"
         className="m-1 h-full rounded-full aspect-square  p-2 flex items-center justify-center"
       >
         <Lucide.SlidersHorizontalIcon className="size-5 text-primary stroke-3" />

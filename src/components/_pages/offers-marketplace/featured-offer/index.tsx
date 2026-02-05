@@ -1,13 +1,46 @@
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
 
+import * as RD from "@/lib/remote-data"
+
 import type { Business } from "@/features/business/types"
 import type { SpecialOffer } from "@/types/special-offer"
 import { Chip } from "@/components/chip"
 
-import { calculateOfferDiscountPercentage } from "@/utils/offer"
+import {
+  calculateOfferDiscountPercentage,
+  getFeaturedOffer,
+} from "@/utils/offer"
+import { useActiveSpecialOffers } from "@/stores/special-offers"
+import { useBusinessesMap } from "@/features/business/stores"
 
-export function FeaturedOffer({
+export function FeaturedOffer() {
+  const remoteOffers = useActiveSpecialOffers()
+  const remoteBusinesses = useBusinessesMap()
+
+  const featuredOffer = RD.bind(remoteOffers, (offers) => {
+    return RD.bind(remoteBusinesses, (businesses) => {
+      const offer = getFeaturedOffer(offers)
+      if (offer === undefined) return RD.of(undefined)
+
+      const business = businesses[offer.offeredBy.id]
+      return RD.of({ offer, business })
+    })
+  })
+
+  return RD.fold3Unsafe(featuredOffer, {
+    onNone: (): React.ReactNode => {
+      return <FeaturedOfferCardSkeleton />
+    },
+    onSuccess: (featured): React.ReactNode => {
+      if (featured === undefined) return undefined
+      const { offer, business } = featured
+      return <FeaturedOfferCard offer={offer} business={business} />
+    },
+  })
+}
+
+export function FeaturedOfferCard({
   offer,
   business,
 }: {
@@ -46,7 +79,7 @@ export function FeaturedOffer({
   )
 }
 
-export function FeaturedOfferSkeleton() {
+export function FeaturedOfferCardSkeleton() {
   return (
     <article className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-200 h-40 p-4 animate-pulse"></article>
   )

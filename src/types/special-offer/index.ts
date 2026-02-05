@@ -16,6 +16,22 @@ const validateTimeString = Zod.string().transform((str, ctx) => {
   return date
 })
 
+const WeekdaySchema = Zod.union([
+  Zod.literal("MONDAY"),
+  Zod.literal("TUESDAY"),
+  Zod.literal("WEDNESDAY"),
+  Zod.literal("THURSDAY"),
+  Zod.literal("FRIDAY"),
+  Zod.literal("SATURDAY"),
+  Zod.literal("SUNDAY"),
+])
+
+export type Weekday = Zod.infer<typeof WeekdaySchema>
+
+export function isWeekday(value: unknown): value is Weekday {
+  return WeekdaySchema.safeParse(value).success
+}
+
 export const OfferSchema = Zod.object({
   id: Zod.uuid(),
   name: Zod.string(),
@@ -49,17 +65,7 @@ export const OfferSchema = Zod.object({
 
     return { price, priceCurrency }
   }),
-  recurrentDaysOfWeek: Zod.array(
-    Zod.union([
-      Zod.literal("MONDAY"),
-      Zod.literal("TUESDAY"),
-      Zod.literal("WEDNESDAY"),
-      Zod.literal("THURSDAY"),
-      Zod.literal("FRIDAY"),
-      Zod.literal("SATURDAY"),
-      Zod.literal("SUNDAY"),
-    ]),
-  ),
+  recurrentDaysOfWeek: Zod.array(WeekdaySchema),
 })
 
 export type SpecialOffer = Readonly<Zod.infer<typeof OfferSchema>>
