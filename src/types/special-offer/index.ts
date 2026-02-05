@@ -16,10 +16,11 @@ const validateTimeString = Zod.string().transform((str, ctx) => {
   return date
 })
 
-export const Schema = Zod.object({
+export const OfferSchema = Zod.object({
   id: Zod.uuid(),
   name: Zod.string(),
   description: Zod.string(),
+  category: Zod.optional(Zod.string()),
   offeredBy: Zod.object({
     id: Zod.uuid(),
     name: Zod.string(),
@@ -35,7 +36,19 @@ export const Schema = Zod.object({
       price: Zod.optional(Zod.number()),
       priceCurrency: Zod.optional(Zod.string()),
     }),
-  ),
+  ).transform((value) => {
+    if (value === undefined) {
+      return undefined
+    }
+
+    const { price, priceCurrency } = value
+
+    if (price === undefined || priceCurrency === undefined) {
+      return undefined
+    }
+
+    return { price, priceCurrency }
+  }),
   recurrentDaysOfWeek: Zod.array(
     Zod.union([
       Zod.literal("MONDAY"),
@@ -49,4 +62,4 @@ export const Schema = Zod.object({
   ),
 })
 
-export type SpecialOffer = Zod.infer<typeof Schema>
+export type SpecialOffer = Zod.infer<typeof OfferSchema>
