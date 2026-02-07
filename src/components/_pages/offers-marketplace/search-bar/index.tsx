@@ -11,12 +11,19 @@ export function Search() {
     setParams(clone)
   }
 
-  return <SearchBar handleInput={handleInput} />
+  return (
+    <SearchBar
+      defaultValue={params.get("search") ?? ""}
+      handleInput={handleInput}
+    />
+  )
 }
 
 export function SearchBar({
+  defaultValue,
   handleInput,
 }: {
+  defaultValue: string
   handleInput: (value: string) => void
 }) {
   const ref = React.useRef<HTMLInputElement | null>(null)
@@ -50,6 +57,7 @@ export function SearchBar({
         placeholder="Search offers..."
         name="value"
         id="value"
+        defaultValue={defaultValue}
         onChange={(event) => {
           handleInput(event.target.value)
         }}

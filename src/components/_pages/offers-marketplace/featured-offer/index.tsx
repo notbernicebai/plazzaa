@@ -3,7 +3,6 @@ import * as Lucide from "lucide-react"
 
 import * as RD from "@/lib/remote-data"
 
-import type { Business } from "@/features/business/types"
 import type { SpecialOffer } from "@/types/special-offer"
 import { Chip } from "@/components/chip"
 
@@ -11,50 +10,33 @@ import {
   calculateOfferDiscountPercentage,
   getFeaturedOffer,
 } from "@/utils/offer"
-import { useActiveSpecialOffers } from "@/stores/special-offers"
-import { useBusinessesMap } from "@/features/business/stores"
+import { useOffers } from "@/stores/special-offers"
 
 export function FeaturedOffer() {
-  const remoteOffers = useActiveSpecialOffers()
-  const remoteBusinesses = useBusinessesMap()
+  const offers = useOffers()
 
-  const featuredOffer = RD.bind(remoteOffers, (offers) => {
-    return RD.bind(remoteBusinesses, (businesses) => {
-      const offer = getFeaturedOffer(offers)
-      if (offer === undefined) return RD.of(undefined)
-
-      const business = businesses[offer.offeredBy.id]
-      return RD.of({ offer, business })
-    })
-  })
+  const featuredOffer = RD.map(offers, getFeaturedOffer)
 
   return RD.fold3Unsafe(featuredOffer, {
     onNone: (): React.ReactNode => {
       return <FeaturedOfferCardSkeleton />
     },
-    onSuccess: (featured): React.ReactNode => {
-      if (featured === undefined) return undefined
-      const { offer, business } = featured
-      return <FeaturedOfferCard offer={offer} business={business} />
+    onSuccess: (featuredOffer): React.ReactNode => {
+      if (featuredOffer === undefined) return undefined
+      return <FeaturedOfferCard offer={featuredOffer} />
     },
   })
 }
 
-export function FeaturedOfferCard({
-  offer,
-  business,
-}: {
-  offer: SpecialOffer
-  business: Business
-}) {
+export function FeaturedOfferCard({ offer }: { offer: SpecialOffer }) {
   const discountPercentage = calculateOfferDiscountPercentage(offer)
 
   return (
-    <Wouter.Link href="#">
+    <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
       <article className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-100 h-40 p-4">
         <img
           className="object-cover rounded-2xl absolute h-full w-full inset-0"
-          src={business.logo}
+          src={offer.offeredBy.logo}
         />
 
         <div className="absolute inset-0 top-0 left-0 h-full w-full rounded-xl bg-linear-to-b from-black/0 from-10% to-black/75" />
@@ -72,7 +54,9 @@ export function FeaturedOfferCard({
           <h2 className="text-lg text-white font-semibold leading-none">
             {offer.name}
           </h2>
-          <p className="text-sm text-white font-normal">At {business.name}</p>
+          <p className="text-sm text-white font-normal">
+            At {offer.offeredBy.name}
+          </p>
         </header>
       </article>
     </Wouter.Link>

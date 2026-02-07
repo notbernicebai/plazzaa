@@ -1,10 +1,11 @@
 import { Chip } from "@/components/chip"
-import { useOffersTab } from "@/hooks/offers"
+import { useOffersTab, useSearchTerm } from "@/hooks/offers"
 import { ScrollArea } from "@base-ui-components/react/scroll-area"
 import * as Wouter from "wouter"
 
 export function Navigation() {
   const tab = useOffersTab()
+  const searchTerm = useSearchTerm()
 
   if (tab === null) {
     return <></>
@@ -16,12 +17,18 @@ export function Navigation() {
         <ScrollArea.Content className="contents">
           <ul className="contents">
             <li className="snap-start">
-              <Wouter.Link href="/offers-marketplace/all">
+              <Wouter.Link
+                replace={true}
+                href={`/offers-marketplace/all?search=${searchTerm}`}
+              >
                 <NavigationItem active={tab === "all"} text="All Offers" />
               </Wouter.Link>
             </li>
             <li className="snap-start">
-              <Wouter.Link href="/offers-marketplace/today">
+              <Wouter.Link
+                replace={true}
+                href={`/offers-marketplace/today?search=${searchTerm}`}
+              >
                 <NavigationItem
                   active={tab === "today"}
                   text="Available Today"
@@ -29,7 +36,10 @@ export function Navigation() {
               </Wouter.Link>
             </li>
             <li className="snap-start">
-              <Wouter.Link href="/offers-marketplace/weekend">
+              <Wouter.Link
+                replace={true}
+                href={`/offers-marketplace/weekend?search=${searchTerm}`}
+              >
                 <NavigationItem
                   active={tab === "weekend"}
                   text="Weekend Offers"
@@ -37,7 +47,10 @@ export function Navigation() {
               </Wouter.Link>
             </li>
             <li className="snap-start">
-              <Wouter.Link href="/offers-marketplace/expiring-soon">
+              <Wouter.Link
+                replace={true}
+                href={`/offers-marketplace/expiring-soon?search=${searchTerm}`}
+              >
                 <NavigationItem
                   active={tab === "expiring-soon"}
                   text="Expiring Soon"

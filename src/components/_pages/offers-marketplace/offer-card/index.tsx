@@ -1,17 +1,10 @@
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
 
-import type { Business } from "@/features/business/types"
 import type { SpecialOffer } from "@/types/special-offer"
 import { Chip } from "@/components/chip"
 
-export function OfferCard({
-  offer,
-  business,
-}: {
-  offer: SpecialOffer
-  business: Business
-}) {
+export function OfferCard({ offer }: { offer: SpecialOffer }) {
   const formatter = new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: offer.originalPrice.priceCurrency,
@@ -26,13 +19,13 @@ export function OfferCard({
   )
 
   return (
-    <Wouter.Link href="#">
+    <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
       <article className="p-3 rounded-xl border-1 border-neutral-100 grid grid-cols-[4fr_6fr] gap-4">
         <div className="rounded-xl bg-neutral-50 border-neutral-100 border-1 relative">
           <img
             className="object-cover h-full w-full inset-0 aspect-square rounded-lg absolute"
-            src={business.logo}
-            alt="business"
+            src={offer.offeredBy.logo}
+            alt="offer.offeredBy"
           />
         </div>
         <div className="grow flex flex-col gap-2">
@@ -41,14 +34,14 @@ export function OfferCard({
               {offer.name}
             </h3>
             <p className="flex flex-row gap-2 items-center justify-start text-neutral-400 text-sm truncate ellipis">
-              {business.name}
+              {offer.offeredBy.name}
             </p>
           </header>
 
           <div className="flex flex-row items-center justify-start">
             <Lucide.MapPin className="size-3.5 text-neutral-400" />
             <p className="flex flex-row gap-2 items-center justify-start text-neutral-400 text-xs">
-              {business.town}
+              {offer.offeredBy.town}
             </p>
           </div>
 

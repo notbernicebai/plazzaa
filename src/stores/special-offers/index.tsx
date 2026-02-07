@@ -1,45 +1,62 @@
 import React from "react"
 
-import * as RemoteData from "@/lib/remote-data"
+import * as RD from "@/lib/remote-data"
 import type { SpecialOffer } from "@/types/special-offer"
 import { useEnv } from "@/stores/env"
 import fetchSpecialOffers from "@/api/endpoints/catalog/promotions"
+import { useBusinesses } from "@/features/business/stores"
 
-type R = RemoteData.RemoteData<unknown, readonly SpecialOffer[]>
-const Context = React.createContext<R>(RemoteData.initial)
+type R = RD.RemoteData<unknown, readonly SpecialOffer[]>
+const Context = React.createContext<R>(RD.initial)
 
 export function Provider({ children }: React.PropsWithChildren<{}>) {
   const env = useEnv()
-  const [specialOffers, setSpecialOffers] = React.useState<R>(
-    RemoteData.initial,
-  )
+  const businesses = useBusinesses()
+
+  const [specialOffers, setSpecialOffers] = React.useState<R>(RD.initial)
 
   React.useEffect(() => {
     let discard = false
 
-    RemoteData.map(env, ({ API_URL }) => {
-      fetchSpecialOffers(API_URL)
-        .then((value) => {
-          if (discard) return
-          setSpecialOffers(RemoteData.success(value))
-        })
-        .catch((error) => {
-          if (discard) return
-          setSpecialOffers(RemoteData.failure(error))
-        })
+    RD.bind(env, ({ API_URL }) => {
+      return RD.bind(businesses, (businesses) => {
+        const map = Object.fromEntries(
+          businesses.map((b) => [b.id, b] as const),
+        )
 
-      return () => {
-        discard = true
-      }
+        fetchSpecialOffers(API_URL)
+          .then((offers) => {
+            if (discard) return
+
+            const offersWithBusinesses: readonly SpecialOffer[] = offers.map(
+              (offer) => {
+                const business = map[offer.offeredBy.id]
+                return { ...offer, offeredBy: business }
+              },
+            )
+
+            setSpecialOffers(RD.success(offersWithBusinesses))
+          })
+          .catch((error) => {
+            if (discard) return
+            setSpecialOffers(RD.failure(error))
+          })
+
+        return RD.of(null)
+      })
     })
-  }, [JSON.stringify(env)])
+
+    return () => {
+      discard = true
+    }
+  }, [JSON.stringify(env), businesses])
 
   return <Context.Provider value={specialOffers}>{children}</Context.Provider>
 }
 
 export function useActiveSpecialOffers() {
   const context = React.useContext(Context)
-  return RemoteData.map(context, (offers) => {
+  return RD.map(context, (offers) => {
     const now = Date.now()
 
     return offers.filter((offer) => {
@@ -56,4 +73,33 @@ export function useActiveSpecialOffers() {
       return isActive
     })
   })
+}
+
+export function useOffers() {
+  const context = React.useContext(Context)
+  return context
+}
+
+export function useOffer(id: string) {
+  const context = React.useContext(Context)
+  return React.useMemo(() => {
+    return RD.map(context, (offers) => {
+      const offer = offers.find((offer) => offer.id === id)
+
+      if (offer === undefined) {
+        throw new Error(`[offer not found]: ${id}`)
+      }
+
+      return offer
+    })
+  }, [context, id])
+}
+
+export function useOffersFromBusiness(id: string) {
+  const context = React.useContext(Context)
+  return React.useMemo(() => {
+    return RD.map(context, (offers) => {
+      return offers.filter((offer) => offer.offeredBy.id === id)
+    })
+  }, [context, id])
 }

@@ -5,9 +5,8 @@ import * as RD from "@/lib/remote-data"
 import { OfferCard } from "../offer-card"
 import { OffersLoading } from "../offers-loading"
 
-import { useBusinessesMap } from "@/features/business/stores"
 import { useSearchTerm, useOffersTab } from "@/hooks/offers"
-import { useActiveSpecialOffers } from "@/stores/special-offers"
+import { useOffers } from "@/stores/special-offers"
 import {
   searchOffers,
   isOfferToday,
@@ -17,12 +16,11 @@ import {
 } from "@/utils/offer"
 
 export function OffersList() {
-  const remoteOffers = useActiveSpecialOffers()
-  const remoteBusinesses = useBusinessesMap()
+  const offers = useOffers()
   const searchTerm = useSearchTerm()
   const offersTab = useOffersTab()
 
-  const searchedOffers = RD.map(remoteOffers, (offers) => {
+  const searchedOffers = RD.map(offers, (offers) => {
     const searched = searchOffers(searchTerm, offers)
 
     switch (offersTab) {
@@ -43,32 +41,21 @@ export function OffersList() {
     }
   })
 
-  const offersWithBusinesses = RD.bind(searchedOffers, (offers) => {
-    return RD.bind(remoteBusinesses, (businesses) => {
-      return RD.of(
-        offers.map((offer) => {
-          const business = businesses[offer.offeredBy.id]
-          return { id: offer.id, offer, business }
-        }),
-      )
-    })
-  })
-
   if (offersTab === null) {
     return <Wouter.Redirect to="/page-not-found" replace={true} />
   }
 
   return (
     <ul className="flex flex-col gap-4 grow">
-      {RD.fold3Unsafe(offersWithBusinesses, {
+      {RD.fold3Unsafe(searchedOffers, {
         onNone: (): React.ReactNode => {
           return <OffersLoading />
         },
-        onSuccess: (offersWithBusinesses): React.ReactNode => {
-          return offersWithBusinesses.map(({ offer, business }) => {
+        onSuccess: (offers): React.ReactNode => {
+          return offers.map((offer) => {
             return (
               <li key={offer.id}>
-                <OfferCard offer={offer} business={business} />
+                <OfferCard offer={offer} />
               </li>
             )
           })

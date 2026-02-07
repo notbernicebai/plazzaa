@@ -15,6 +15,7 @@ import * as Logo from "@/components/logo"
 import { useTrackSessionDuration } from "@/utils/hooks"
 import { useCity } from "@/hooks"
 import { OffersMarketplace } from "@/app/pages/offers-marketplace"
+import { OfferProfile } from "@/app/pages/offers-marketplace/offer/:id"
 
 export function Router() {
   const env = useEnv()
@@ -136,6 +137,11 @@ export function Router() {
             <Route
               path="/user/my-plazzaa/recommendations"
               component={User.MyPlazzaa.Recommendations}
+            />
+
+            <Route
+              path="/offers-marketplace/offer/:id"
+              component={OfferProfile}
             />
 
             <Route

@@ -1,5 +1,6 @@
 import Fuse from "fuse.js"
-import type { SpecialOffer, Weekday } from "@/types/special-offer"
+import type { SpecialOffer } from "@/types/special-offer"
+import type { Weekday } from "@/types/weekday"
 
 export function calculateOfferDiscountPercentage(
   offer: SpecialOffer,
