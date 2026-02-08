@@ -1,53 +1,43 @@
 import * as Wouter from "wouter"
-
 import * as RD from "@/lib/remote-data"
 
 import { OfferCard } from "../offer-card"
 import { OffersLoading } from "../offers-loading"
 
-import { useSearchTerm, useOffersTab } from "@/hooks/offers"
+import { useSearchTerm } from "@/hooks/offers"
 import { useOffers } from "@/stores/special-offers"
-import {
-  searchOffers,
-  isOfferToday,
-  isOfferWeekend,
-  isOfferComingSoon,
-  isOfferExpiringSoon,
-} from "@/utils/offer"
+import { searchOffers } from "@/utils/offer"
+import type { Weekday } from "@/types/weekday"
 
 export function OffersList() {
   const offers = useOffers()
   const searchTerm = useSearchTerm()
-  const offersTab = useOffersTab()
+  const filters = useOfferFilters()
 
-  const searchedOffers = RD.map(offers, (offers) => {
+  const filteredOffers = RD.map(offers, (offers) => {
     const searched = searchOffers(searchTerm, offers)
+    return searched.filter((offer) => {
+      const price = offer.discountPrice?.price ?? offer.originalPrice.price
+      const city = offer.offeredBy.city
+      const category = offer.category
 
-    switch (offersTab) {
-      case "all":
-        return searched
-      case "today":
-        return searched.filter(isOfferToday)
-      case "weekend":
-        return searched.filter(isOfferWeekend)
-      case "coming-soon":
-        return searched.filter(isOfferComingSoon)
-      case "expiring-soon":
-        return searched.filter(isOfferExpiringSoon)
-      case null:
-        return []
-      default:
-        return offersTab satisfies never
-    }
+      const hasCategory =
+        filters.category === null || category === undefined
+          ? true
+          : category === filters.category
+      const isInCity = filters.city === null ? true : city === filters.city
+      const isBelowPriceMax = price < (filters.priceMax ?? Infinity)
+      const isOnDay = filters.days.some((day) =>
+        offer.recurrentDaysOfWeek.includes(day),
+      )
+
+      return isInCity && isBelowPriceMax && isOnDay && hasCategory
+    })
   })
-
-  if (offersTab === null) {
-    return <Wouter.Redirect to="/page-not-found" replace={true} />
-  }
 
   return (
     <ul className="flex flex-col gap-4 grow">
-      {RD.fold3Unsafe(searchedOffers, {
+      {RD.fold3Unsafe(filteredOffers, {
         onNone: (): React.ReactNode => {
           return <OffersLoading />
         },
@@ -63,4 +53,17 @@ export function OffersList() {
       })}
     </ul>
   )
+}
+
+function useOfferFilters() {
+  const [params] = Wouter.useSearchParams()
+
+  const priceMax = params.get("price_max")
+
+  return {
+    days: params.getAll("day").map((_) => _.toUpperCase()) as Weekday[],
+    city: params.get("city"),
+    category: params.get("category"),
+    priceMax: priceMax ? parseInt(priceMax) : null,
+  }
 }

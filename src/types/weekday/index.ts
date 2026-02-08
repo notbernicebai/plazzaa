@@ -1,15 +1,7 @@
-const WEEKDAY = [
-  "MONDAY",
-  "TUESDAY",
-  "WEDNESDAY",
-  "THURSDAY",
-  "FRIDAY",
-  "SATURDAY",
-  "SUNDAY",
-]
+import { WEEKDAYS } from "@/config"
 
-export type Weekday = (typeof WEEKDAY)[number]
+export type Weekday = (typeof WEEKDAYS)[number]
 
 export function isWeekday(value: unknown): value is Weekday {
-  return WEEKDAY.includes(value as Weekday)
+  return WEEKDAYS.includes(value as Weekday)
 }

@@ -82,3 +82,13 @@ export const RECOMMENDATION_MAPPINGS = {
     "Local Favourites",
   ],
 } as const
+
+export const WEEKDAYS = [
+  "MONDAY",
+  "TUESDAY",
+  "WEDNESDAY",
+  "THURSDAY",
+  "FRIDAY",
+  "SATURDAY",
+  "SUNDAY",
+]

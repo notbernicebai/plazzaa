@@ -16,6 +16,7 @@ import { useTrackSessionDuration } from "@/utils/hooks"
 import { useCity } from "@/hooks"
 import { OffersMarketplace } from "@/app/pages/offers-marketplace"
 import { OfferProfile } from "@/app/pages/offers-marketplace/offer/:id"
+import { OffersFilters } from "@/app/pages/offers-marketplace/filters"
 
 export function Router() {
   const env = useEnv()
@@ -144,9 +145,10 @@ export function Router() {
               component={OfferProfile}
             />
 
+            <Route path="/offers-marketplace/" component={OffersMarketplace} />
             <Route
-              path="/offers-marketplace/:offersTab"
-              component={OffersMarketplace}
+              path="/offers-marketplace/filters"
+              component={OffersFilters}
             />
 
             <Route>page not found</Route>

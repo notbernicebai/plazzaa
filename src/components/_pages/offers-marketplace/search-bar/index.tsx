@@ -4,28 +4,34 @@ import React from "react"
 
 export function Search() {
   const [params, setParams] = Wouter.useSearchParams()
+  const search = params.get("search") ?? ""
 
   function handleInput(value: string) {
     const clone = new URLSearchParams(params)
-    clone.set("search", value)
+    value === "" ? clone.delete("search") : clone.set("search", value)
     setParams(clone)
   }
 
   return (
-    <SearchBar
-      defaultValue={params.get("search") ?? ""}
-      handleInput={handleInput}
-    />
+    <SearchBar defaultValue={search} handleInput={handleInput}>
+      <Wouter.Link
+        href={`/offers-marketplace/filters?${params.toString()}`}
+        className="m-1 h-full rounded-full aspect-square p-2 flex items-center justify-center"
+      >
+        <Lucide.SlidersHorizontalIcon className="size-5 text-primary stroke-3" />
+      </Wouter.Link>
+    </SearchBar>
   )
 }
 
 export function SearchBar({
   defaultValue,
   handleInput,
-}: {
+  children,
+}: React.PropsWithChildren<{
   defaultValue: string
   handleInput: (value: string) => void
-}) {
+}>) {
   const ref = React.useRef<HTMLInputElement | null>(null)
 
   return (
@@ -63,12 +69,7 @@ export function SearchBar({
         }}
       />
 
-      <Wouter.Link
-        href="#"
-        className="m-1 h-full rounded-full aspect-square  p-2 flex items-center justify-center"
-      >
-        <Lucide.SlidersHorizontalIcon className="size-5 text-primary stroke-3" />
-      </Wouter.Link>
+      {children}
     </form>
   )
 }

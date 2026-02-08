@@ -3,7 +3,6 @@ import * as Scroll from "@/components/scroll"
 
 import { Search } from "@/components/_pages/offers-marketplace/search-bar"
 import { FeaturedOffer } from "@/components/_pages/offers-marketplace/featured-offer"
-import { Navigation } from "@/components/_pages/offers-marketplace/navigation"
 
 import { OffersList } from "@/components/_pages/offers-marketplace/offers-list"
 
@@ -24,7 +23,6 @@ export function OffersMarketplace() {
 
         <FeaturedOffer />
         <Search />
-        <Navigation />
         <OffersList />
       </div>
     </section>
