@@ -35,9 +35,6 @@ export function OffersFilters() {
           <Filters.Header.Back />
           <Filters.Header.Content.Root>
             <Filters.Header.Content.Title>Filters</Filters.Header.Content.Title>
-            <Filters.Header.Content.Subtitle>
-              6 Filters Applied
-            </Filters.Header.Content.Subtitle>
           </Filters.Header.Content.Root>
           <Filters.Header.Apply href={`${base}/?${params.toString()}`} />
         </Filters.Header.Root>
