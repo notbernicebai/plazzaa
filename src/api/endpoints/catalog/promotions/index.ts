@@ -75,6 +75,7 @@ export const OfferSchema = Zod.object({
   name: Zod.string(),
   description: Zod.string(),
   category: Zod.optional(Zod.string()),
+  createdOn: validateTimeString,
   offeredBy: Zod.object({
     id: Zod.uuid(),
     name: Zod.string(),

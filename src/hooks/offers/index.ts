@@ -7,6 +7,7 @@ export function useSearchTerm() {
 
 const OFFERS_TABS = [
   "all",
+  "new",
   "today",
   "weekend",
   "coming-soon",
@@ -19,11 +20,15 @@ function isOffersTab(value: unknown): value is OffersTab {
 }
 
 export function useOffersTab(): OffersTab | null {
-  const { offersTab } = Wouter.useParams()
+  const { tab } = Wouter.useParams()
 
-  if (!isOffersTab(offersTab)) {
+  if (tab === undefined) {
+    return "all"
+  }
+
+  if (!isOffersTab(tab)) {
     return null
   }
 
-  return offersTab
+  return tab
 }

@@ -1,14 +1,15 @@
 import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
 
-import { Search } from "@/components/_pages/offers-marketplace/search-bar"
 import { FeaturedOffer } from "@/components/_pages/offers-marketplace/featured-offer"
 
 import { OffersList } from "@/components/_pages/offers-marketplace/offers-list"
+import { Navigation } from "@/components/_pages/offers-marketplace/navigation"
+import { Search } from "@/components/_pages/offers-marketplace/search-bar"
 
 export function OffersMarketplace() {
   return (
-    <section className="min-h-screen flex flex-col">
+    <section className="min-h-svh flex flex-col">
       <Scroll.Auto.Top />
       <Scroll.Button.Top />
 
@@ -23,6 +24,7 @@ export function OffersMarketplace() {
 
         <FeaturedOffer />
         <Search />
+        <Navigation />
         <OffersList />
       </div>
     </section>

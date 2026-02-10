@@ -6,7 +6,7 @@ export function OffersCta() {
   const { APP_ROOT } = useEnvUnsafe()
 
   return (
-    <Wouter.Link href="/offers-marketplace/">
+    <Wouter.Link href="/offers-marketplace/all">
       <div className="rounded-xl p-4 border border-neutral-100 bg-neutral-50 w-80">
         <div className="flex gap-1">
           <div className="grow">

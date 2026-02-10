@@ -6,6 +6,7 @@ export type SpecialOffer = Readonly<{
   name: string
   description: string
   category?: string
+  createdOn: Date
   offeredBy: Readonly<{
     id: string
     name: string
