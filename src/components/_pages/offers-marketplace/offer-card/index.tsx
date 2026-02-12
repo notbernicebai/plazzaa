@@ -3,6 +3,7 @@ import * as Lucide from "lucide-react"
 
 import type { SpecialOffer } from "@/types/special-offer"
 import { Chip } from "@/components/chip"
+import { analytics } from "@/api/analytics"
 
 export function OfferCard({ offer }: { offer: SpecialOffer }) {
   const formatter = new Intl.NumberFormat("en-NG", {
@@ -34,7 +35,19 @@ export function OfferCard({ offer }: { offer: SpecialOffer }) {
   }
 
   return (
-    <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
+    <Wouter.Link
+      onClick={() => {
+        analytics.trackEvent("#OfferCardClicked", {
+          id: offer.id,
+          name: offer.name,
+          city: offer.offeredBy.city,
+          town: offer.offeredBy.town,
+          businessId: offer.offeredBy.id,
+          businessName: offer.offeredBy.name,
+        })
+      }}
+      href={`/offers-marketplace/offer/${offer.id}`}
+    >
       <article className="p-3 rounded-xl border-1 border-neutral-100 grid grid-cols-[4fr_6fr] gap-4">
         <div className="items-center flex flex-col gap-2">
           <div className="w-full aspect-square rounded-xl bg-neutral-50 border-neutral-100 border-1 relative">

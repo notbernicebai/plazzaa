@@ -13,6 +13,7 @@ import * as Form from "@/components/form"
 import { LinkText } from "@/components/link"
 import { useToken } from "@/stores/token"
 import { Redirect, useSearchParams } from "wouter"
+import { analytics } from "@/api/analytics"
 
 type FormValues = {
   email: string
@@ -49,6 +50,10 @@ export function SignIn() {
       const token = await login(API_URL, formValues)
       setToken(token)
       setStatus(RemoteData.success(null))
+
+      analytics.trackEvent("#LoginSuccessful", {
+        email: formValues.email,
+      })
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
         setStatus(RemoteData.failure(error))

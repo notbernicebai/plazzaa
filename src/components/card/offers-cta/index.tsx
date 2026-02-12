@@ -1,12 +1,18 @@
 import * as Wouter from "wouter"
 import { Badge } from "@/components/badge"
 import { useEnvUnsafe } from "@/stores/env"
+import { analytics } from "@/api/analytics"
 
 export function OffersCta() {
   const { APP_ROOT } = useEnvUnsafe()
 
   return (
-    <Wouter.Link href="/offers-marketplace/all">
+    <Wouter.Link
+      onClick={() => {
+        analytics.trackEvent("#OffersCtaClicked")
+      }}
+      href="/offers-marketplace/all"
+    >
       <div className="rounded-xl p-4 border border-neutral-100 bg-neutral-50 w-80">
         <div className="flex gap-1">
           <div className="grow">

@@ -11,6 +11,7 @@ import logout from "@/api/endpoints/auth/logout"
 import { useEnvUnsafe } from "@/stores/env"
 import { useToken } from "@/stores/token"
 import { Redirect } from "wouter"
+import { analytics } from "@/api/analytics"
 
 type FormValues = { token: string }
 
@@ -34,6 +35,7 @@ export function SignOut() {
       await logout(API_URL, formValues.token)
       setToken(null)
       setStatus(RemoteData.success(null))
+      analytics.trackEvent("#LogoutSuccessful", {})
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
         setStatus(RemoteData.failure(error))

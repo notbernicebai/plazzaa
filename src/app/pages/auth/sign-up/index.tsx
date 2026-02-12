@@ -13,6 +13,7 @@ import { LinkText } from "@/components/link"
 import { useToken } from "@/stores/token"
 import { Redirect, useSearchParams } from "wouter"
 import login from "@/api/endpoints/auth/login"
+import { analytics } from "@/api/analytics"
 
 type FormValues = {
   name: string
@@ -61,6 +62,11 @@ export function SignUp() {
       })
       setToken(token)
       setStatus(RemoteData.success(null))
+
+      analytics.trackEvent("#SignupCompleted", {
+        email: formValues.email,
+        name: formValues.name,
+      })
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
         if (error.status === 409) {

@@ -18,9 +18,12 @@ export function Card({ business }: SmallProps) {
   })
 
   const trackCardClick = () => {
-    analytics.trackEvent("Business Card Clicked", {
+    analytics.trackEvent("#BusinessCardClicked", {
       id: business.id,
+      name: business.name,
       category: business.category,
+      town: business.town,
+      city: business.city,
     })
   }
 
@@ -29,7 +32,17 @@ export function Card({ business }: SmallProps) {
     return offers.filter((o) => o.offeredBy.id === business.id).length
   })
 
-  const [status, setStatus] = useSavedBusiness(business.id)
+  const [status, setStatus] = useSavedBusiness(business.id, {
+    onSuccess: (status) => {
+      const event = status ? "#BusinessCardSaved" : "#BusinessCardUnsaved"
+      analytics.trackEvent(event, {
+        id: business.id,
+        name: business.name,
+        city: business.city,
+        town: business.town,
+      })
+    },
+  })
 
   return (
     <article
