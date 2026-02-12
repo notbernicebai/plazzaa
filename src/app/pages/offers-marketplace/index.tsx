@@ -1,3 +1,5 @@
+import * as Wouter from "wouter"
+
 import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
 
@@ -6,8 +8,20 @@ import { FeaturedOffer } from "@/components/_pages/offers-marketplace/featured-o
 import { OffersList } from "@/components/_pages/offers-marketplace/offers-list"
 import { Navigation } from "@/components/_pages/offers-marketplace/navigation"
 import { Search } from "@/components/_pages/offers-marketplace/search-bar"
+import { useToken } from "@/stores/token"
 
 export function OffersMarketplace() {
+  const [token] = useToken()
+
+  if (token === null) {
+    return (
+      <Wouter.Redirect
+        to="/auth/sign-in?redirect=/offers-marketplace/all"
+        replace
+      />
+    )
+  }
+
   return (
     <section className="min-h-svh flex flex-col">
       <Scroll.Auto.Top />

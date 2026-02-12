@@ -16,7 +16,6 @@ import { useTrackSessionDuration } from "@/utils/hooks"
 import { useCity } from "@/hooks"
 import { OffersMarketplace } from "@/app/pages/offers-marketplace"
 import { OfferProfile } from "@/app/pages/offers-marketplace/offer/:id"
-import { OffersSearch } from "@/app/pages/offers-marketplace/search"
 import { OffersFilters } from "@/app/pages/offers-marketplace/search/results/filters"
 import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/results"
 
@@ -146,10 +145,6 @@ export function Router() {
               path="/offers-marketplace/offer/:id"
               component={OfferProfile}
             />
-
-            <Route path="/offers-marketplace/search">
-              <OffersSearch />
-            </Route>
 
             <Route path="/offers-marketplace/search/results">
               <OffersSearchResults />

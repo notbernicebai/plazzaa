@@ -7,8 +7,10 @@ import * as Filters from "@/components/filter"
 import * as Scroll from "@/components/scroll"
 import { useOffers } from "@/stores/special-offers"
 import { WEEKDAYS } from "@/config"
+import { useToken } from "@/stores/token"
 
 export function OffersFilters() {
+  const [token] = useToken()
   const [params, setParams] = Wouter.useSearchParams()
   const [, navigate] = Wouter.useLocation()
   const searchTerm = params.get("search") ?? ""
@@ -25,6 +27,15 @@ export function OffersFilters() {
 
     return { cities, categories }
   })
+
+  if (token === null) {
+    return (
+      <Wouter.Redirect
+        to="/auth/sign-in?redirect=/offers-marketplace/all"
+        replace
+      />
+    )
+  }
 
   return (
     <section className="min-h-svh">

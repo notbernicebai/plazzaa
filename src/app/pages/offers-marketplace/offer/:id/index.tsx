@@ -11,12 +11,23 @@ import { Chip } from "@/components/chip"
 import { DiscountChip } from "@/components/chip-discount"
 import { OfferCard } from "@/components/_pages/offers-marketplace/offer-card"
 import React from "react"
+import { useToken } from "@/stores/token"
 
 export function OfferProfile() {
+  const [token] = useToken()
   const { id } = Wouter.useParams()
 
   if (id === undefined) {
     return "missing paramter :id"
+  }
+
+  if (token === null) {
+    return (
+      <Wouter.Redirect
+        to="/auth/sign-in?redirect=/offers-marketplace/all"
+        replace
+      />
+    )
   }
 
   return <Page id={id} />

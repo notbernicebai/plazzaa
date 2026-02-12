@@ -15,11 +15,23 @@ import * as AppliedFilters from "@/components/applied-filters"
 import { searchOffers } from "@/utils/offer"
 import React from "react"
 import { useOffersFilters } from "@/hooks/offers"
+import { useToken } from "@/stores/token"
 
 export function OffersSearchResults() {
   const offers = useOffers()
   const [filters] = useOffersFilters()
   const [params] = Wouter.useSearchParams()
+
+  const [token] = useToken()
+
+  if (token === null) {
+    return (
+      <Wouter.Redirect
+        to="/auth/sign-in?redirect=/offers-marketplace/all"
+        replace
+      />
+    )
+  }
 
   const search = params.get("search") ?? ""
 
