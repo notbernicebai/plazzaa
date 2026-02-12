@@ -9,7 +9,7 @@ type LinkTextProps = Record<"children" | "href", string>
 
 export function LinkText({ children, href }: LinkTextProps) {
   return (
-    <LinkWouter href={href}>
+    <LinkWouter href={href} replace>
       <span className="block text-primary font-sora text-sm font-bold underline">
         {children}
       </span>
