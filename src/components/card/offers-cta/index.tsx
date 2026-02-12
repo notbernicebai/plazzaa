@@ -33,7 +33,7 @@ export function OffersCta() {
             <img
               src={`${APP_ROOT}/images/offers-cta-graphic.jpg`}
               alt="see our offers"
-              className="size-24 object-cover"
+              className="size-20 object-cover"
             />
           </div>
         </div>

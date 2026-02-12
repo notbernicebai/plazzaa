@@ -173,9 +173,25 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
     maximumFractionDigits: 0,
   })
 
+  const dateFormatter = new Intl.DateTimeFormat("en-NG", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  })
+
   const displayPrice = Math.min(
     offer.discountPrice?.price ?? offer.originalPrice.price,
   )
+
+  const mapping: Record<string, string> = {
+    MONDAY: "mon",
+    TUESDAY: "tue",
+    WEDNESDAY: "wed",
+    THURSDAY: "thu",
+    FRIDAY: "fri",
+    SATURDAY: "sat",
+    SUNDAY: "sun",
+  }
 
   return (
     <section className="flex flex-col gap-6">
@@ -219,6 +235,25 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
               <DiscountChip offer={offer} />
             </div>
           )}
+
+          <div className="flex flex-row gap-1 justify-start items-center">
+            <Lucide.CalendarIcon className="text-neutral-400 size-4" />
+            <span className="font-sora font-medium text-sm text-neutral-400">
+              {offer.startDate && dateFormatter.format(offer.startDate)}
+              {offer.endDate && <span> &mdash; </span>}
+              {offer.endDate && dateFormatter.format(offer.endDate)}
+            </span>
+          </div>
+
+          <div className="flex flex-row flex-wrap gap-1 mt-1">
+            {offer.recurrentDaysOfWeek.map((day) => {
+              return (
+                <Chip key={day} size="xs" fill="light" color="neutral">
+                  {mapping[day]}
+                </Chip>
+              )
+            })}
+          </div>
         </div>
 
         <div className="flex flex-col gap-2 items-center justify-end">

@@ -159,7 +159,7 @@ export function Discover() {
           })}
 
           <ScrollArea.Root>
-            <ScrollArea.Viewport className="snap-x snap-mandatory flex gap-4">
+            <ScrollArea.Viewport className="snap-x snap-mandatory flex gap-2">
               <ScrollArea.Content className="contents">
                 <ul className="contents">
                   <li className="snap-start">
