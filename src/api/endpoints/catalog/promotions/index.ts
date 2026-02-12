@@ -80,7 +80,10 @@ export const OfferSchema = Zod.object({
     id: Zod.uuid(),
     name: Zod.string(),
   }),
-  endDate: Zod.optional(validateTimeString),
+  endDate: Zod.optional(validateTimeString).transform((value) => {
+    if (value?.getFullYear() === 2030) return undefined
+    return value
+  }),
   startDate: Zod.optional(validateTimeString),
   originalPrice: Zod.object({
     price: Zod.number(),
