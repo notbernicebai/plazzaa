@@ -32,7 +32,7 @@ export default async function (
 
   const text = await response.text()
 
-  if (/Email already taken/.test(text)) {
+  if (/Email already taken/.test(text) || /409/.test(text)) {
     const problem = ProblemDetail.create({
       status: 409,
       title: "Conflict",
