@@ -83,17 +83,17 @@ export function OffersSearchResults() {
               <AppliedFilters.Chip name="category" value={filters.category} />
             )}
 
-            {filters.price.max && (
-              <AppliedFilters.Chip
-                name="price"
-                value={`below ${formatter.format(filters.price.max)}`}
-              />
-            )}
-
             {filters.price.min && (
               <AppliedFilters.Chip
                 name="price"
                 value={`above ${formatter.format(filters.price.min)}`}
+              />
+            )}
+
+            {filters.price.max && (
+              <AppliedFilters.Chip
+                name="price"
+                value={`below ${formatter.format(filters.price.max)}`}
               />
             )}
 

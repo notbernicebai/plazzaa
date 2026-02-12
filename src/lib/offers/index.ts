@@ -26,13 +26,16 @@ export function fromParams(params: URLSearchParams): OffersFilters {
   const priceMin = params.get("price_min")
   const priceMax = params.get("price_max")
 
+  const parsedMin = priceMin === null ? null : parseInt(priceMin)
+  const parsedMax = priceMax === null ? null : parseInt(priceMax)
+
   return {
     days,
     city,
     category,
     price: {
-      min: priceMin === null ? null : parseInt(priceMin),
-      max: priceMax === null ? null : parseInt(priceMax),
+      min: parsedMin === null || Number.isNaN(parsedMin) ? null : parsedMin,
+      max: parsedMax === null || Number.isNaN(parsedMax) ? null : parsedMax,
     },
   }
 }

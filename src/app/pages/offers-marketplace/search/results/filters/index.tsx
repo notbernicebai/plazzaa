@@ -83,24 +83,43 @@ export function OffersFilters() {
             />
           </Filters.Field.Header.Root>
 
-          <label htmlFor="price_max" className="flex flex-row items-center">
-            <div className="grow">
-              <span className="text-neutral-500">Offers less than</span>
-            </div>
-            <div className="items-center flex flex-row gap-2 text-neutral-600 font-medium">
+          <div className="flex flex-row gap-2 items-center">
+            <label
+              htmlFor="price_min"
+              className="grow flex flex-row items-center justify-center"
+            >
+              <input
+                type="number"
+                id="price_min"
+                name="price_min"
+                value={params.get("price_min") ?? ""}
+                className="placeholder:text-neutral-300 focus:border-primary transition-all text-center rounded-md outline-none border-2 border-neutral-100 py-2 px-4 text-base text-neutral-600 w-full user-invalid:border-red-600"
+                placeholder="Min"
+                onChange={(event) => {
+                  params.set("price_min", event.target.value)
+                  setParams(params, { replace: true })
+                }}
+              />
+            </label>
+            <span className="text-neutral-400">&mdash;</span>
+            <label
+              htmlFor="price_max"
+              className="flex grow flex-row items-center"
+            >
               <input
                 type="number"
                 id="price_max"
                 name="price_max"
                 value={params.get("price_max") ?? ""}
-                className="font-medium focus:border-neutral-200 transition-all text-center rounded-xl outline-none border-2 border-neutral-100 py-2 px-4 text-base text-neutral-600 w-28 user-invalid:border-red-600"
+                className="placeholder:text-neutral-300 focus:border-primary transition-all text-center rounded-md outline-none border-2 border-neutral-100 py-2 px-4 text-base text-neutral-600 w-full user-invalid:border-red-600"
+                placeholder="Max"
                 onChange={(event) => {
                   params.set("price_max", event.target.value)
                   setParams(params, { replace: true })
                 }}
               />
-            </div>
-          </label>
+            </label>
+          </div>
         </Filters.Field.Root>
 
         <div className="h-6" />
