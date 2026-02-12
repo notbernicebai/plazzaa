@@ -1,3 +1,4 @@
+import { fromParams, isEmpty, removeParams } from "@/lib/offers"
 import * as Wouter from "wouter"
 
 export function useSearchTerm() {
@@ -31,4 +32,15 @@ export function useOffersTab(): OffersTab | null {
   }
 
   return tab
+}
+
+export function useOffersFilters() {
+  const [params, setParams] = Wouter.useSearchParams()
+
+  const filters = fromParams(params)
+
+  return [
+    isEmpty(filters) ? null : filters,
+    () => setParams(removeParams(params)),
+  ] as const
 }

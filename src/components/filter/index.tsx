@@ -7,9 +7,13 @@ export * as Field from "./field"
 export * as Header from "./header"
 export * as Skeleton from "./skeleton"
 
-type FormProps = {}
-export function Form({ children }: PropsWithChildren<FormProps>) {
-  return <form className="p-6 flex flex-col gap-8">{children}</form>
+type FormProps = {} & React.ComponentProps<"form">
+export function Form({ children, ...props }: PropsWithChildren<FormProps>) {
+  return (
+    <form className="p-6 flex flex-col gap-8" {...props}>
+      {children}
+    </form>
+  )
 }
 
 type ResetProps = { href: string }

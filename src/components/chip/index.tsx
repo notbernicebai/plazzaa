@@ -1,8 +1,9 @@
 import { cva, type VariantProps } from "class-variance-authority"
 import { tw } from "@/utils/tailwind"
 
-const base = tw`w-min flex flex-row items-center justify-between gap-1 border-1 whitespace-nowrap`
+const base = tw`capitalize w-min flex flex-row items-center justify-between gap-1 border-1 whitespace-nowrap`
 
+const xxs = tw`px-1 py-0.5 text-xs rounded-md`
 const xs = tw`px-2 py-1 text-xs rounded-md`
 const sm = tw`px-3 py-1.5 text-sm rounded-lg`
 const md = tw`px-4 py-2 text-md rounded-lg`
@@ -23,7 +24,7 @@ const light = tw``
 const variants = {
   color: { neutral, secondary, blue, green, plain, red, clear },
   fill: { dark, light },
-  size: { xs, sm, md },
+  size: { xxs, xs, sm, md },
 } as const
 
 const compoundVariants = [

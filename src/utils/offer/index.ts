@@ -19,7 +19,14 @@ export function searchOffers(
 ): readonly SpecialOffer[] {
   if (value.trim() === "") return offers
 
-  const keys = ["name", "description", "categories", "offeredBy.name"]
+  const keys = [
+    "name",
+    "description",
+    "categories",
+    "offeredBy.name",
+    "offeredBy.city",
+    "offeredBy.town",
+  ]
 
   const threshold = 0.4
   const fuse = new Fuse(offers, { keys, threshold })
@@ -112,8 +119,6 @@ export function isOfferRecentlyCreated(offer: SpecialOffer): boolean {
   const createdOn = offer.createdOn.getTime()
 
   const difference = (createdOn - today) / (24 * 60 * 60 * 1000)
-
-  console.log(difference, offer.createdOn)
 
   if (difference <= 0) return false
   if (7 < difference) return false

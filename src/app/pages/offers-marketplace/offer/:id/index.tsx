@@ -110,7 +110,9 @@ function Gojo({
 }) {
   const [expand, setExpand] = React.useState(false)
 
-  console.log(expand)
+  if (offers.length === 0) {
+    return
+  }
 
   return (
     <article className="flex flex-col gap-4">
@@ -126,13 +128,15 @@ function Gojo({
           </h2>
         </header>
 
-        <div className="p-2 rounded-lg bg-neutral-100">
-          {expand ? (
-            <Lucide.ChevronUp className="text-neutral-400 size-5" />
-          ) : (
-            <Lucide.ChevronRight className="text-neutral-400 size-5" />
-          )}
-        </div>
+        {1 < offers.length && (
+          <div className="p-2 rounded-lg bg-neutral-100">
+            {expand ? (
+              <Lucide.ChevronUp className="text-neutral-400 size-5" />
+            ) : (
+              <Lucide.ChevronRight className="text-neutral-400 size-5" />
+            )}
+          </div>
+        )}
       </button>
 
       <ul className="flex flex-col gap-4 grow">
