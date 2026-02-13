@@ -1,7 +1,7 @@
 import Zod from "zod/v4"
 import * as ProblemDetail from "@/lib/http-problem-detail"
 
-export default async function (api: string): Promise<Promotion[]> {
+export default async function (api: string): Promise<Offer[]> {
   const startAt = 0
   const pageSize = 300
 
@@ -28,7 +28,7 @@ export default async function (api: string): Promise<Promotion[]> {
     const json = await response.json()
     const { data } = ResponseSchema.parse(json)
     const _ = data
-      .map((item) => PromotionSchema.safeParse(item))
+      .map((item) => OfferSchema.safeParse(item))
       .filter((item) => item.success)
       .map((item) => item.data)
     return _
@@ -54,15 +54,36 @@ const validateTimeString = Zod.string().transform((str, ctx) => {
   return date
 })
 
-const PromotionSchema = Zod.object({
+const WeekdaySchema = Zod.union([
+  Zod.literal("MONDAY"),
+  Zod.literal("TUESDAY"),
+  Zod.literal("WEDNESDAY"),
+  Zod.literal("THURSDAY"),
+  Zod.literal("FRIDAY"),
+  Zod.literal("SATURDAY"),
+  Zod.literal("SUNDAY"),
+])
+
+export type Weekday = Zod.infer<typeof WeekdaySchema>
+
+export function isWeekday(value: unknown): value is Weekday {
+  return WeekdaySchema.safeParse(value).success
+}
+
+export const OfferSchema = Zod.object({
   id: Zod.uuid(),
   name: Zod.string(),
   description: Zod.string(),
+  category: Zod.optional(Zod.string()),
+  createdOn: validateTimeString,
   offeredBy: Zod.object({
     id: Zod.uuid(),
     name: Zod.string(),
   }),
-  endDate: Zod.optional(validateTimeString),
+  endDate: Zod.optional(validateTimeString).transform((value) => {
+    if (value?.getFullYear() === 2030) return undefined
+    return value
+  }),
   startDate: Zod.optional(validateTimeString),
   originalPrice: Zod.object({
     price: Zod.number(),
@@ -73,18 +94,32 @@ const PromotionSchema = Zod.object({
       price: Zod.optional(Zod.number()),
       priceCurrency: Zod.optional(Zod.string()),
     }),
-  ),
-  recurrentDaysOfWeek: Zod.array(
-    Zod.union([
-      Zod.literal("MONDAY"),
-      Zod.literal("TUESDAY"),
-      Zod.literal("WEDNESDAY"),
-      Zod.literal("THURSDAY"),
-      Zod.literal("FRIDAY"),
-      Zod.literal("SATURDAY"),
-      Zod.literal("SUNDAY"),
-    ]),
-  ),
+  ).transform((value) => {
+    if (value === undefined) {
+      return undefined
+    }
+
+    const { price, priceCurrency } = value
+
+    if (price === undefined || priceCurrency === undefined) {
+      return undefined
+    }
+
+    return { price, priceCurrency }
+  }),
+  recurrentDaysOfWeek: Zod.array(WeekdaySchema).transform((value) => {
+    const order: Record<Weekday, number> = {
+      MONDAY: 0,
+      TUESDAY: 1,
+      WEDNESDAY: 2,
+      THURSDAY: 3,
+      FRIDAY: 4,
+      SATURDAY: 5,
+      SUNDAY: 6,
+    }
+
+    return [...value].sort((a, b) => order[a] - order[b])
+  }),
 })
 
 const ResponseSchema = Zod.object({
@@ -92,4 +127,4 @@ const ResponseSchema = Zod.object({
 })
 
 type ResponseSchema = Zod.infer<typeof ResponseSchema>
-type Promotion = Zod.infer<typeof PromotionSchema>
+type Offer = Zod.infer<typeof OfferSchema>

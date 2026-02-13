@@ -17,6 +17,7 @@ import { useState, type ReactNode } from "react"
 import { useEnvUnsafe } from "@/stores/env"
 import { LinkText } from "@/components/link"
 import { useStore } from "@/stores/user/store"
+import { analytics } from "@/api/analytics"
 
 const Schema = Zod.object({
   completion: Zod.number().min(0).max(1),
@@ -116,6 +117,7 @@ export function Step1() {
 
               UserStore.post(API_URL, token, newStore)
                 .then(() => {
+                  analytics.trackEvent("#OnboardingCompletedStep1", formValues)
                   setStore(newStore)
                   setStatus(RemoteData.success(null))
                 })

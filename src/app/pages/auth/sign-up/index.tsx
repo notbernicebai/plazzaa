@@ -6,15 +6,14 @@ import * as RemoteData from "@/lib/remote-data"
 import { Topbar } from "@/components/topbar"
 import { Centered as Header } from "@/components/header"
 import * as Form from "@/components/form"
-import NigeriaIcon from "@/assets/icons/nigeria.svg?react"
 import * as ProblemDetail from "@/lib/http-problem-detail"
 import register from "@/api/endpoints/auth/register"
 import { useEnvUnsafe } from "@/stores/env"
-import { Badge } from "@/components/badge"
 import { LinkText } from "@/components/link"
 import { useToken } from "@/stores/token"
 import { Redirect, useSearchParams } from "wouter"
 import login from "@/api/endpoints/auth/login"
+import { analytics } from "@/api/analytics"
 
 type FormValues = {
   name: string
@@ -26,7 +25,7 @@ type FormValues = {
 const defaultValues: FormValues = {
   name: "",
   email: "",
-  telephone: "",
+  telephone: "08111386111",
   password: "",
 }
 
@@ -63,6 +62,11 @@ export function SignUp() {
       })
       setToken(token)
       setStatus(RemoteData.success(null))
+
+      analytics.trackEvent("#SignupCompleted", {
+        email: formValues.email,
+        name: formValues.name,
+      })
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
         if (error.status === 409) {
@@ -170,48 +174,48 @@ export function SignUp() {
               }}
             />
 
-            <Controller
-              name="telephone"
-              control={control}
-              rules={{
-                required: {
-                  value: true,
-                  message: "Required",
-                },
-                pattern: {
-                  value: /^0?(7|8|9)\d{9}$/,
-                  message: "Invalid phone number",
-                },
-              }}
-              render={({ field, fieldState }) => {
-                const errorMap = Object.values(fieldState.error?.types ?? {})
-                const errors = errorMap.filter((e) => typeof e === "string")
-
-                return (
-                  <Form.Field.Root>
-                    <Form.Field.Label htmlFor={field.name}>
-                      Phone Number
-                    </Form.Field.Label>
-
-                    <Form.Control.Input
-                      {...field}
-                      id={field.name}
-                      autoComplete="tel-national"
-                      color={fieldState.invalid ? "red" : "neutral"}
-                      type="tel"
-                      placeholder="Enter your phone number"
-                      disabled={RemoteData.isSuccess(status)}
-                    >
-                      <Badge color="neutral" size="xs">
-                        <NigeriaIcon className="size-4" />
-                        <span>+234</span>
-                      </Badge>
-                    </Form.Control.Input>
-                    <Form.Field.Errors errors={errors} />
-                  </Form.Field.Root>
-                )
-              }}
-            />
+            {/* <Controller */}
+            {/*   name="telephone" */}
+            {/*   control={control} */}
+            {/*   rules={{ */}
+            {/*     required: { */}
+            {/*       value: true, */}
+            {/*       message: "Required", */}
+            {/*     }, */}
+            {/*     pattern: { */}
+            {/*       value: /^0?(7|8|9)\d{9}$/, */}
+            {/*       message: "Invalid phone number", */}
+            {/*     }, */}
+            {/*   }} */}
+            {/*   render={({ field, fieldState }) => { */}
+            {/*     const errorMap = Object.values(fieldState.error?.types ?? {}) */}
+            {/*     const errors = errorMap.filter((e) => typeof e === "string") */}
+            {/**/}
+            {/*     return ( */}
+            {/*       <Form.Field.Root> */}
+            {/*         <Form.Field.Label htmlFor={field.name}> */}
+            {/*           Phone Number */}
+            {/*         </Form.Field.Label> */}
+            {/**/}
+            {/*         <Form.Control.Input */}
+            {/*           {...field} */}
+            {/*           id={field.name} */}
+            {/*           autoComplete="tel-national" */}
+            {/*           color={fieldState.invalid ? "red" : "neutral"} */}
+            {/*           type="tel" */}
+            {/*           placeholder="Enter your phone number" */}
+            {/*           disabled={RemoteData.isSuccess(status)} */}
+            {/*         > */}
+            {/*           <Badge color="neutral" size="xs"> */}
+            {/*             <NigeriaIcon className="size-4" /> */}
+            {/*             <span>+234</span> */}
+            {/*           </Badge> */}
+            {/*         </Form.Control.Input> */}
+            {/*         <Form.Field.Errors errors={errors} /> */}
+            {/*       </Form.Field.Root> */}
+            {/*     ) */}
+            {/*   }} */}
+            {/* /> */}
 
             <Controller
               name="password"

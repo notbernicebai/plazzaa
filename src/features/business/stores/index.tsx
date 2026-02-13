@@ -33,3 +33,30 @@ export function useBusinesses() {
   const context = React.useContext(Context)
   return context
 }
+
+export function useBusinessesMap() {
+  const context = React.useContext(Context)
+
+  return React.useMemo(() => {
+    return RemoteData.map(context, (businesses) => {
+      const entries = businesses.map((b) => [b.id, b] as const)
+      return Object.fromEntries(entries)
+    })
+  }, [context])
+}
+
+export function useBusiness(id: string) {
+  const context = React.useContext(Context)
+
+  return React.useMemo(() => {
+    return RemoteData.map(context, (businesses) => {
+      const target = businesses.find((b) => b.id === id)
+
+      if (target === undefined) {
+        throw new Error(`[business not found]: ${id}`)
+      }
+
+      return target
+    })
+  }, [id])
+}

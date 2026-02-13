@@ -7,15 +7,15 @@ import * as Schemas from "@/features/business/api/schemas"
 export async function fetchBusinesses(
   api: string,
 ): Promise<readonly Business[]> {
-  const pageSize = 100
+  const pageSize = 500
   const endpoint = `/catalog/externalorganisation`
 
   const headers = { "Content-Type": "application/json" }
 
-  const responsesPending = Array(6)
+  const responsesPending = Array(2)
     .fill(0)
     .map((_, startAt) => {
-      const query = `startAt=${startAt * pageSize}&pageSize=${pageSize}`
+      const query = `startAt=${startAt * pageSize}&pageSize=${pageSize}&maxPageSize=${pageSize}`
       const path = `${api}${endpoint}?${query}`
       return fetch(path, { headers })
     })

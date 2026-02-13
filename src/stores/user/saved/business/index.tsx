@@ -15,10 +15,15 @@ type Saved = RemoteData.RemoteData<
   Readonly<Record<string, undefined | Status>>
 >
 
+type SetStatusCallback = {
+  onSuccess?: (status: boolean) => void
+  onFailure?: (error: unknown) => void
+}
+
 type Context = Readonly<{
   getSaved: () => RemoteData.RemoteData<unknown, readonly string[]>
   getStatus: (id: string) => Status
-  setStatus: (id: string, status: boolean) => void
+  setStatus: (id: string, status: boolean, callback: SetStatusCallback) => void
 }>
 
 const Context = React.createContext<null | Context>(null)
@@ -52,7 +57,11 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
     })
   }
 
-  function setStatus(id: string, status: boolean): void {
+  function setStatus(
+    id: string,
+    status: boolean,
+    callback?: SetStatusCallback,
+  ): void {
     if (token === null) {
       setSaved(RemoteData.initial)
       return
@@ -74,6 +83,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
           return ApiUserStore.post(API_URL, token, updated as Deserialized)
         })
         .then(() => {
+          callback?.onSuccess?.(status)
           setSaved((current) => {
             return RemoteData.map(current, (saved) => {
               return { ...saved, [id]: RemoteData.success(status) }
@@ -81,6 +91,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
           })
         })
         .catch((error) => {
+          callback?.onFailure?.(error)
           setSaved((current) => {
             return RemoteData.map(current, (saved) => {
               return { ...saved, [id]: RemoteData.failure(error) }
@@ -149,6 +160,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
 
 export function useSavedBusiness(
   id: string,
+  callback: SetStatusCallback = {},
 ): readonly [Status, (status: boolean) => void] {
   const context = React.useContext(Context)
 
@@ -159,7 +171,7 @@ export function useSavedBusiness(
 
   return [
     context.getStatus(id),
-    (status: boolean) => context.setStatus(id, status),
+    (status: boolean) => context.setStatus(id, status, callback),
   ]
 }
 

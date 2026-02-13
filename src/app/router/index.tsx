@@ -14,6 +14,10 @@ import * as Recommendations from "@/app/pages/recommendations"
 import * as Logo from "@/components/logo"
 import { useTrackSessionDuration } from "@/utils/hooks"
 import { useCity } from "@/hooks"
+import { OffersMarketplace } from "@/app/pages/offers-marketplace"
+import { OfferProfile } from "@/app/pages/offers-marketplace/offer/:id"
+import { OffersFilters } from "@/app/pages/offers-marketplace/search/results/filters"
+import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/results"
 
 export function Router() {
   const env = useEnv()
@@ -135,6 +139,24 @@ export function Router() {
             <Route
               path="/user/my-plazzaa/recommendations"
               component={User.MyPlazzaa.Recommendations}
+            />
+
+            <Route
+              path="/offers-marketplace/offer/:id"
+              component={OfferProfile}
+            />
+
+            <Route path="/offers-marketplace/search/results">
+              <OffersSearchResults />
+            </Route>
+
+            <Route path="/offers-marketplace/search/results/filters">
+              <OffersFilters />
+            </Route>
+
+            <Route
+              path="/offers-marketplace/:tab"
+              component={OffersMarketplace}
             />
 
             <Route>page not found</Route>

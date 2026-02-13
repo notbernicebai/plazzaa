@@ -14,11 +14,11 @@ import { Menu } from "@/components/menu"
 import { Extract, Filter, Group } from "@/features/business/lib"
 import { SearchIcon } from "lucide-react"
 import { ICONS } from "@/config"
-import { Recommendations } from "@/components/card"
+import { RecommendationsCta, OffersCta } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
-import { useActiveSpecialOffers } from "@/stores/special-offers"
+import { ScrollArea } from "@base-ui-components/react/scroll-area"
 
 export { SpecialOffers } from "./special-offers"
 
@@ -33,7 +33,6 @@ export { Filters as CategoryFilters } from "./categories/[name]/filters"
 export function Discover() {
   const [, setLocation] = useLocation()
   const remoteData = useBusinesses()
-  const remoteSpecialOffers = useActiveSpecialOffers()
 
   const city = useCity()
 
@@ -52,23 +51,6 @@ export function Discover() {
     )
     return { categories, cities, groups: sorted }
   })
-
-  const businessesWithSpecialOffers = RemoteData.bind(
-    remoteData,
-    (businesses) => {
-      return RemoteData.bind(remoteSpecialOffers, (specialOffers) => {
-        const businessToSpecialOffers = Object.fromEntries(
-          specialOffers.map((o) => [o.offeredBy.id, o.id]),
-        )
-
-        const final = Filter.byCity(city, businesses).filter((b) => {
-          return businessToSpecialOffers[b.id] !== undefined
-        })
-
-        return RemoteData.of(final)
-      })
-    },
-  )
 
   return (
     <section className="relative flex flex-col">
@@ -176,26 +158,20 @@ export function Discover() {
             },
           })}
 
-          <Recommendations />
-
-          {RemoteData.fold3Unsafe(businessesWithSpecialOffers, {
-            onNone: (): ReactNode => {
-              return <Business.Skeleton.Group />
-            },
-            onSuccess: (businesses): ReactNode => {
-              if (businesses.length === 0) {
-                return <></>
-              }
-
-              return (
-                <Business.Group
-                  businesses={businesses}
-                  href={`/discover/${city}/special-offers`}
-                  name="Special Offers"
-                />
-              )
-            },
-          })}
+          <ScrollArea.Root>
+            <ScrollArea.Viewport className="snap-x snap-mandatory flex gap-2">
+              <ScrollArea.Content className="contents">
+                <ul className="contents">
+                  <li className="snap-start">
+                    <RecommendationsCta />
+                  </li>
+                  <li className="snap-start">
+                    <OffersCta />
+                  </li>
+                </ul>
+              </ScrollArea.Content>
+            </ScrollArea.Viewport>
+          </ScrollArea.Root>
 
           {RemoteData.fold3Unsafe(data, {
             onNone: (): ReactNode => {
