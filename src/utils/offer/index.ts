@@ -111,16 +111,16 @@ export function isOfferExpiringSoon(offer: SpecialOffer): boolean {
 
   const daysTillExpiry = (endDate - today) / (24 * 60 * 60 * 1000)
 
-  return daysTillExpiry < 1000
+  return daysTillExpiry < 7
 }
 
 export function isOfferRecentlyCreated(offer: SpecialOffer): boolean {
   const today = new Date().getTime()
   const createdOn = offer.createdOn.getTime()
 
-  const difference = (createdOn - today) / (24 * 60 * 60 * 1000)
+  const difference = (today - createdOn) / (24 * 60 * 60 * 1000)
 
-  if (difference <= 0) return false
+  if (difference < 0) return false // technically impossible
   if (7 < difference) return false
 
   return true
