@@ -125,3 +125,12 @@ export function isOfferRecentlyCreated(offer: SpecialOffer): boolean {
 
   return true
 }
+
+export function isOfferExpired(offer: SpecialOffer): boolean {
+  const today = new Date().getTime()
+  const endDate = offer.endDate?.getTime()
+
+  if (endDate === undefined) return false
+
+  return endDate < today
+}

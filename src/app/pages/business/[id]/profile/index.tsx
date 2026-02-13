@@ -1,7 +1,6 @@
 import {
   ArrowLeftRightIcon,
   BadgeCheckIcon,
-  BadgePercentIcon,
   BanknoteIcon,
   CalendarIcon,
   CheckCheckIcon,
@@ -53,8 +52,10 @@ import {
 } from "@/components/button"
 import type { SpecialOffer } from "@/types/special-offer"
 import { useToken } from "@/stores/token"
-import { useActiveSpecialOffers } from "@/stores/special-offers"
+import { useOffers } from "@/stores/special-offers"
 import { useSavedBusiness } from "@/stores/user/saved/business"
+import { Chip } from "@/components/chip"
+import { isOfferExpired } from "@/utils/offer"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -87,7 +88,7 @@ export function Business() {
   }
 
   const remoteDataMenu = useMenu(id)
-  const remoteSpecialOffers = useActiveSpecialOffers()
+  const remoteSpecialOffers = useOffers()
   const remoteDataBusiness = useBusinesses()
 
   const business = RemoteData.map(remoteDataBusiness, (businesses) => {
@@ -102,7 +103,9 @@ export function Business() {
   })
 
   const specialOffers = RemoteData.map(remoteSpecialOffers, (specialOffers) => {
-    return specialOffers.filter((p) => p.offeredBy.id === id)
+    return specialOffers.filter(
+      (p) => p.offeredBy.id === id && !isOfferExpired(p),
+    )
   })
 
   return (
@@ -903,7 +906,7 @@ function TabSpecialOffers({
     return <NoOffers />
   }
   return (
-    <section className="grow relative">
+    <section className="mb-16 grow relative">
       {hidden && <Overlay businessId={businessId} />}
       <div className="px-6 py-4 bg-primary/10 border-t-1 border-b-1 border-primary flex flex-col gap-2">
         <span className="font-sora text-base font-medium text-primary">
@@ -981,19 +984,29 @@ function SpecialOfferCard({
     ["SUNDAY", "S"],
   ] as const
 
-  const originalPrice = offer.originalPrice.price
-  const discountPrice = offer.discountPrice?.price
-  const discountPercent =
-    discountPrice === undefined
-      ? undefined
-      : discountPrice === 0
-        ? 100
-        : Math.floor((discountPrice * 100) / originalPrice)
+  const dateFormatter = new Intl.DateTimeFormat("en-NG", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  })
+
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: offer.originalPrice.priceCurrency,
+    currencyDisplay: "narrowSymbol",
+    roundingMode: "ceil",
+    roundingIncrement: 1000,
+    maximumFractionDigits: 0,
+  })
+
+  const displayPrice = Math.min(
+    offer.discountPrice?.price ?? offer.originalPrice.price,
+  )
 
   return (
     <article className="px-6 py-4 border-b-1 border-neutral-200">
       <header>
-        <h2 className="font-sora text-sm text-neutral-700 font-medium capitalize">
+        <h2 className="font-sora text-base text-neutral-700 font-medium capitalize">
           {offer.name}
         </h2>
       </header>
@@ -1004,50 +1017,19 @@ function SpecialOfferCard({
         {offer.description}
       </p>
 
-      {discountPercent !== undefined && 0 < originalPrice && (
-        <>
-          <div className="h-4" />
-
-          <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-1 justify-center items-center">
-            <BadgePercentIcon className="stroke-secondary fill-primary size-5" />
-            <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
-              {discountPercent}% off
-            </span>
-          </div>
-        </>
-      )}
-
       <div className="h-4" />
 
-      <div className="flex flex-row gap-2">
-        {0 < originalPrice &&
-          (discountPrice === undefined ? (
-            <span className="font-sora font-medium text-neutral-600 text-sm">
-              N{originalPrice}
-            </span>
-          ) : (
-            <span className="font-sora font-medium text-neutral-300 text-sm line-through">
-              N{originalPrice}
-            </span>
-          ))}
-        {discountPrice !== undefined && (
-          <span className="font-sora font-medium text-neutral-600 text-sm">
-            N{discountPrice}
-          </span>
-        )}
+      <div className="flex flex-row gap-1 justify-start items-center">
+        <CalendarIcon className="text-neutral-400 size-3.5" />
+        <span className="font-sora font-medium text-xs text-neutral-400">
+          {offer.startDate && dateFormatter.format(offer.startDate)}
+          {offer.endDate && <span> &mdash; </span>}
+          {offer.endDate && dateFormatter.format(offer.endDate)}
+        </span>
       </div>
 
       {offer.recurrentDaysOfWeek.length !== 0 && (
         <>
-          <div className="h-4" />
-
-          <div className="flex flex-row gap-1 justify-start items-center">
-            <CalendarIcon className="text-neutral-400 size-4" />
-            <span className="font-sora font-medium text-xs text-neutral-400">
-              Active Days
-            </span>
-          </div>
-
           <div className="h-2" />
 
           <div className="flex flex-row gap-2">
@@ -1069,6 +1051,20 @@ function SpecialOfferCard({
           </div>
         </>
       )}
+
+      <div className="h-4" />
+
+      <div className="flex flex-row gap-2 items-center justify-end">
+        {offer.discountPrice && (
+          <span className="font-sora text-neutral-400 text-xs line-through">
+            {formatter.format(offer.originalPrice.price)}
+          </span>
+        )}
+
+        <Chip size="xs" color="blue" fill="light">
+          {formatter.format(displayPrice)}
+        </Chip>
+      </div>
     </article>
   )
 }

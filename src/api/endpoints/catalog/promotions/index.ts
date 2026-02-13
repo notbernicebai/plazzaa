@@ -107,7 +107,19 @@ export const OfferSchema = Zod.object({
 
     return { price, priceCurrency }
   }),
-  recurrentDaysOfWeek: Zod.array(WeekdaySchema),
+  recurrentDaysOfWeek: Zod.array(WeekdaySchema).transform((value) => {
+    const order: Record<Weekday, number> = {
+      MONDAY: 0,
+      TUESDAY: 1,
+      WEDNESDAY: 2,
+      THURSDAY: 3,
+      FRIDAY: 4,
+      SATURDAY: 5,
+      SUNDAY: 6,
+    }
+
+    return [...value].sort((a, b) => order[a] - order[b])
+  }),
 })
 
 const ResponseSchema = Zod.object({
