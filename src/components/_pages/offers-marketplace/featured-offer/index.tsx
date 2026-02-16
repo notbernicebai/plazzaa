@@ -33,7 +33,7 @@ export function FeaturedOfferCard({ offer }: { offer: SpecialOffer }) {
 
   return (
     <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
-      <article className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-100 h-40 p-4">
+      <article className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-100 h-60 p-4">
         <img
           className="object-cover rounded-2xl absolute h-full w-full inset-0"
           src={offer.offeredBy.logo}
@@ -65,6 +65,6 @@ export function FeaturedOfferCard({ offer }: { offer: SpecialOffer }) {
 
 export function FeaturedOfferCardSkeleton() {
   return (
-    <article className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-200 h-40 p-4 animate-pulse"></article>
+    <article className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-200 h-60 p-4 animate-pulse"></article>
   )
 }

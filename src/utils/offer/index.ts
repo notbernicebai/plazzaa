@@ -39,11 +39,7 @@ export function getFeaturedOffer(
   offers: readonly SpecialOffer[],
 ): SpecialOffer | undefined {
   const filtered = offers.filter((offer) => {
-    return (
-      offer.discountPrice !== undefined &&
-      offer.discountPrice.price !== 0 &&
-      offer.originalPrice.price !== 0
-    )
+    return offer.id === "ea1b1638-334c-4391-8401-a6122963b686"
   })
 
   return filtered[0] ?? offers[0]

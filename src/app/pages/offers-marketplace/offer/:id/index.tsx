@@ -62,7 +62,7 @@ function Page({ id }: { id: string }) {
           onSuccess: (offer): React.ReactNode => {
             return (
               <>
-                <section className="flex flex-col gap-12">
+                <section className="flex flex-col gap-8">
                   <OfferDetails offer={offer} />
 
                   {RD.fold3Unsafe(allOffers, {
@@ -194,8 +194,8 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
   }
 
   return (
-    <section className="flex flex-col gap-6">
-      <div className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-100 h-40 p-4">
+    <section className="flex flex-col gap-2">
+      <div className="relative flex flex-col justify-end rounded-2xl bg-neutral-50 border-1 border-neutral-100 h-60 p-4">
         <img
           className="object-cover rounded-2xl absolute h-full w-full inset-0"
           alt={`${offer.offeredBy.name} cover image`}
@@ -203,6 +203,25 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
         />
       </div>
 
+      <div className="flex flex-row justify-between items-center">
+        <div className="flex flex-row flex-wrap gap-1 mt-1">
+          {offer.recurrentDaysOfWeek.map((day) => {
+            return (
+              <Chip key={day} size="xxs" fill="light" color="neutral">
+                {mapping[day]}
+              </Chip>
+            )
+          })}
+        </div>
+        <div className="flex flex-row gap-1 justify-start items-center">
+          <Lucide.CalendarIcon className="text-neutral-400 size-3.5" />
+          <span className="font-sora font-medium text-xs text-neutral-400">
+            {offer.startDate && dateFormatter.format(offer.startDate)}
+            {offer.endDate && <span> &mdash; </span>}
+            {offer.endDate && dateFormatter.format(offer.endDate)}
+          </span>
+        </div>
+      </div>
       <div className="flex items-start">
         <div className="grow flex flex-col gap-3">
           <header className="">
@@ -235,25 +254,6 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
               <DiscountChip offer={offer} />
             </div>
           )}
-
-          <div className="flex flex-row gap-1 justify-start items-center">
-            <Lucide.CalendarIcon className="text-neutral-400 size-4" />
-            <span className="font-sora font-medium text-sm text-neutral-400">
-              {offer.startDate && dateFormatter.format(offer.startDate)}
-              {offer.endDate && <span> &mdash; </span>}
-              {offer.endDate && dateFormatter.format(offer.endDate)}
-            </span>
-          </div>
-
-          <div className="flex flex-row flex-wrap gap-1 mt-1">
-            {offer.recurrentDaysOfWeek.map((day) => {
-              return (
-                <Chip key={day} size="xs" fill="light" color="neutral">
-                  {mapping[day]}
-                </Chip>
-              )
-            })}
-          </div>
         </div>
 
         <div className="flex flex-col gap-2 items-center justify-end">
@@ -270,6 +270,8 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
       </div>
 
       <p className="text-sm text-neutral-600">{offer.description}</p>
+
+      <div className="h-2" />
 
       <Wouter.Link href={`/business/${offer.offeredBy.id}/profile/menu`}>
         <div className="bg-primary p-4 rounded-xl flex gap-4 items-center justify-center">

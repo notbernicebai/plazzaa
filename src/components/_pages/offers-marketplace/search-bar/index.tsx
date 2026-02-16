@@ -35,7 +35,7 @@ export function Search() {
         navigate(`/offers-marketplace/search/results?${params.toString()}`)
       }}
     >
-      <div className="p-1 h-14 outline-2 flex items-center transition-all rounded-s-full rounded-e-full border-neutral-100 outline-transparent border-1 has-focus:outline-primary bg-neutral-50/50 has-focus:border-primary gap-1">
+      <div className="p-1 h-14 outline-2 flex items-center transition-all rounded-s-full rounded-e-full border-neutral-200 outline-transparent border-1 has-focus:outline-primary bg-neutral-50/50 has-focus:border-primary gap-1">
         <button type="submit" className="px-3">
           <Lucide.Search className="stroke-neutral-400 size-6" />
         </button>

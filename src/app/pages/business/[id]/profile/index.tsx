@@ -2,7 +2,6 @@ import {
   ArrowLeftRightIcon,
   BadgeCheckIcon,
   BanknoteIcon,
-  CalendarIcon,
   CheckCheckIcon,
   CreditCardIcon,
   ExternalLinkIcon,
@@ -54,8 +53,8 @@ import type { SpecialOffer } from "@/types/special-offer"
 import { useToken } from "@/stores/token"
 import { useOffers } from "@/stores/special-offers"
 import { useSavedBusiness } from "@/stores/user/saved/business"
-import { Chip } from "@/components/chip"
 import { isOfferExpired } from "@/utils/offer"
+import { OfferCard } from "@/components/_pages/offers-marketplace/offer-card"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -906,19 +905,10 @@ function TabSpecialOffers({
     return <NoOffers />
   }
   return (
-    <section className="mb-16 grow relative">
+    <section className="mb-16 grow relative p-4 flex flex-col gap-4">
       {hidden && <Overlay businessId={businessId} />}
-      <div className="px-6 py-4 bg-primary/10 border-t-1 border-b-1 border-primary flex flex-col gap-2">
-        <span className="font-sora text-base font-medium text-primary">
-          Active Special Offers ({specialOffers.length})
-        </span>
-        <span className="font-sora text-sm text-primary">
-          Save more when you order on active days
-        </span>
-      </div>
-
-      {specialOffers.map((p) => (
-        <SpecialOfferCard key={p.id} specialOffer={p} />
+      {specialOffers.map((offer) => (
+        <OfferCard key={offer.id} offer={offer} />
       ))}
     </section>
   )
@@ -969,102 +959,102 @@ function Overlay({ businessId }: { businessId: string }) {
   )
 }
 
-function SpecialOfferCard({
-  specialOffer: offer,
-}: {
-  specialOffer: SpecialOffer
-}) {
-  const mapping = [
-    ["MONDAY", "M"],
-    ["TUESDAY", "T"],
-    ["WEDNESDAY", "W"],
-    ["THURSDAY", "T"],
-    ["FRIDAY", "F"],
-    ["SATURDAY", "S"],
-    ["SUNDAY", "S"],
-  ] as const
-
-  const dateFormatter = new Intl.DateTimeFormat("en-NG", {
-    month: "short",
-    day: "2-digit",
-    year: "numeric",
-  })
-
-  const formatter = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency: offer.originalPrice.priceCurrency,
-    currencyDisplay: "narrowSymbol",
-    roundingMode: "ceil",
-    roundingIncrement: 1000,
-    maximumFractionDigits: 0,
-  })
-
-  const displayPrice = Math.min(
-    offer.discountPrice?.price ?? offer.originalPrice.price,
-  )
-
-  return (
-    <article className="px-6 py-4 border-b-1 border-neutral-200">
-      <header>
-        <h2 className="font-sora text-base text-neutral-700 font-medium capitalize">
-          {offer.name}
-        </h2>
-      </header>
-
-      <div className="h-1" />
-
-      <p className="font-sora text-sm text-neutral-400 font-light">
-        {offer.description}
-      </p>
-
-      <div className="h-4" />
-
-      <div className="flex flex-row gap-1 justify-start items-center">
-        <CalendarIcon className="text-neutral-400 size-3.5" />
-        <span className="font-sora font-medium text-xs text-neutral-400">
-          {offer.startDate && dateFormatter.format(offer.startDate)}
-          {offer.endDate && <span> &mdash; </span>}
-          {offer.endDate && dateFormatter.format(offer.endDate)}
-        </span>
-      </div>
-
-      {offer.recurrentDaysOfWeek.length !== 0 && (
-        <>
-          <div className="h-2" />
-
-          <div className="flex flex-row gap-2">
-            {mapping.map(([long, short]) => {
-              const active = offer.recurrentDaysOfWeek.includes(long)
-              return (
-                <div
-                  key={long}
-                  className={`flex justify-center items-center rounded-full ${active ? "bg-primary" : "bg-neutral-50 border-1 border-neutral-100"} h-6 w-6`}
-                >
-                  <span
-                    className={`font-sora text-xs ${active ? "text-white" : "text-neutral-300"}`}
-                  >
-                    {short}
-                  </span>
-                </div>
-              )
-            })}
-          </div>
-        </>
-      )}
-
-      <div className="h-4" />
-
-      <div className="flex flex-row gap-2 items-center justify-end">
-        {offer.discountPrice && (
-          <span className="font-sora text-neutral-400 text-xs line-through">
-            {formatter.format(offer.originalPrice.price)}
-          </span>
-        )}
-
-        <Chip size="xs" color="blue" fill="light">
-          {formatter.format(displayPrice)}
-        </Chip>
-      </div>
-    </article>
-  )
-}
+// function SpecialOfferCard({
+//   specialOffer: offer,
+// }: {
+//   specialOffer: SpecialOffer
+// }) {
+//   const mapping = [
+//     ["MONDAY", "M"],
+//     ["TUESDAY", "T"],
+//     ["WEDNESDAY", "W"],
+//     ["THURSDAY", "T"],
+//     ["FRIDAY", "F"],
+//     ["SATURDAY", "S"],
+//     ["SUNDAY", "S"],
+//   ] as const
+//
+//   const dateFormatter = new Intl.DateTimeFormat("en-NG", {
+//     month: "short",
+//     day: "2-digit",
+//     year: "numeric",
+//   })
+//
+//   const formatter = new Intl.NumberFormat("en-US", {
+//     style: "currency",
+//     currency: offer.originalPrice.priceCurrency,
+//     currencyDisplay: "narrowSymbol",
+//     roundingMode: "ceil",
+//     roundingIncrement: 1000,
+//     maximumFractionDigits: 0,
+//   })
+//
+//   const displayPrice = Math.min(
+//     offer.discountPrice?.price ?? offer.originalPrice.price,
+//   )
+//
+//   return (
+//     <article className="px-6 py-4 border-b-1 border-neutral-200">
+//       <header>
+//         <h2 className="font-sora text-base text-neutral-700 font-medium capitalize">
+//           {offer.name}
+//         </h2>
+//       </header>
+//
+//       <div className="h-1" />
+//
+//       <p className="font-sora text-sm text-neutral-400 font-light">
+//         {offer.description}
+//       </p>
+//
+//       <div className="h-4" />
+//
+//       <div className="flex flex-row gap-1 justify-start items-center">
+//         <CalendarIcon className="text-neutral-400 size-3.5" />
+//         <span className="font-sora font-medium text-xs text-neutral-400">
+//           {offer.startDate && dateFormatter.format(offer.startDate)}
+//           {offer.endDate && <span> &mdash; </span>}
+//           {offer.endDate && dateFormatter.format(offer.endDate)}
+//         </span>
+//       </div>
+//
+//       {offer.recurrentDaysOfWeek.length !== 0 && (
+//         <>
+//           <div className="h-2" />
+//
+//           <div className="flex flex-row gap-2">
+//             {mapping.map(([long, short]) => {
+//               const active = offer.recurrentDaysOfWeek.includes(long)
+//               return (
+//                 <div
+//                   key={long}
+//                   className={`flex justify-center items-center rounded-full ${active ? "bg-primary" : "bg-neutral-50 border-1 border-neutral-100"} h-6 w-6`}
+//                 >
+//                   <span
+//                     className={`font-sora text-xs ${active ? "text-white" : "text-neutral-300"}`}
+//                   >
+//                     {short}
+//                   </span>
+//                 </div>
+//               )
+//             })}
+//           </div>
+//         </>
+//       )}
+//
+//       <div className="h-4" />
+//
+//       <div className="flex flex-row gap-2 items-center justify-end">
+//         {offer.discountPrice && (
+//           <span className="font-sora text-neutral-400 text-xs line-through">
+//             {formatter.format(offer.originalPrice.price)}
+//           </span>
+//         )}
+//
+//         <Chip size="xs" color="blue" fill="light">
+//           {formatter.format(displayPrice)}
+//         </Chip>
+//       </div>
+//     </article>
+//   )
+// }
