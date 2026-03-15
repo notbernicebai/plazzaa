@@ -1,7 +1,7 @@
-import { Checkbox } from "@base-ui-components/react/checkbox"
-import { CheckboxGroup } from "@base-ui-components/react/checkbox-group"
-import { Field } from "@base-ui-components/react/field"
-import { Fieldset } from "@base-ui-components/react/fieldset"
+import { Checkbox } from "@base-ui/react/checkbox"
+import { CheckboxGroup } from "@base-ui/react/checkbox-group"
+import { Field } from "@base-ui/react/field"
+import { Fieldset } from "@base-ui/react/fieldset"
 
 type RootProps = { name: string }
 export function Root({ children, name }: React.PropsWithChildren<RootProps>) {

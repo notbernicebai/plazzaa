@@ -15,7 +15,7 @@ import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
 import UberIcon from "@/assets/icons/uber.svg?react"
 
 import { useLocation, useParams, Link as LinkWouter } from "wouter"
-import { Tabs } from "@base-ui-components/react/tabs"
+import { Tabs } from "@base-ui/react/tabs"
 
 import type { Business as B } from "@/features/business/types"
 

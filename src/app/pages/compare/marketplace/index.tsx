@@ -13,6 +13,7 @@ import { Card } from "@/components/_pages/compare/card"
 import { Pagination } from "@/components/_pages/compare/pagination"
 
 import * as BusinessUtils from "@/utils/business"
+import { Preview } from "@/components/_pages/compare/preview"
 
 export function Marketplace() {
   const { page: pageParam = "1" } = Wouter.useParams()
@@ -127,6 +128,7 @@ export function Marketplace() {
       </div>
 
       <Comparebar />
+      <Preview />
     </section>
   )
 }

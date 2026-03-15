@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { Link, Link as LinkWouter, useLocation, useSearchParams } from "wouter"
-import { Form } from "@base-ui-components/react/form"
-import { Field } from "@base-ui-components/react/field"
-import { Input } from "@base-ui-components/react/input"
+import { Form } from "@base-ui/react/form"
+import { Field } from "@base-ui/react/field"
+import { Input } from "@base-ui/react/input"
 import { Controller, useForm } from "react-hook-form"
 import {
   MapPinIcon,

@@ -9,7 +9,7 @@ import { Centered as Header } from "@/components/header"
 import { Question, Prompt, Choice } from "@/components/recommendations"
 
 import * as Form from "@/components/form"
-import { Form as BaseUIForm } from "@base-ui-components/react/form"
+import { Form as BaseUIForm } from "@base-ui/react/form"
 import { useToken } from "@/stores/token"
 import { Link, Redirect, useSearchParams } from "wouter"
 import { useState, type ReactNode } from "react"

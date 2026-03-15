@@ -1,16 +1,16 @@
 import * as Lucide from "lucide-react"
 
-import { Select } from "@base-ui-components/react/select"
+import { Select } from "@base-ui/react/select"
 
 import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
 
 export function SideBySide() {
   const items = [
-    { label: "Price", value: "price" },
-    { label: "Location", value: "location" },
+    { label: "Menu", value: "price" },
+    { label: "Offers", value: "location" },
     { label: "Amenities", value: "amenities" },
-    { label: "Offers Available", value: "offers" },
+    { label: "Location", value: "offers" },
   ]
 
   return (

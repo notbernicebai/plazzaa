@@ -1,9 +1,9 @@
 import { type PropsWithChildren } from "react"
 
-import { Field } from "@base-ui-components/react/field"
-import { Fieldset } from "@base-ui-components/react/fieldset"
-import { Checkbox } from "@base-ui-components/react/checkbox"
-import { CheckboxGroup } from "@base-ui-components/react/checkbox-group"
+import { Field } from "@base-ui/react/field"
+import { Fieldset } from "@base-ui/react/fieldset"
+import { Checkbox } from "@base-ui/react/checkbox"
+import { CheckboxGroup } from "@base-ui/react/checkbox-group"
 
 export * as Header from "./header"
 export * as Skeleton from "./skeleton"

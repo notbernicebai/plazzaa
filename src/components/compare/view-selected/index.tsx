@@ -1,7 +1,7 @@
 import * as Lucide from "lucide-react"
 import * as Wouter from "wouter"
 
-import { Dialog } from "@base-ui-components/react"
+import { Dialog } from "@base-ui/react"
 
 import { useCompare } from "@/stores/compare"
 

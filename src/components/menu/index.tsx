@@ -1,5 +1,5 @@
 import { Link as LinkWouter, useLocation } from "wouter"
-import { Dialog } from "@base-ui-components/react"
+import { Dialog } from "@base-ui/react"
 import {
   ChartNoAxesGanttIcon,
   CompassIcon,

@@ -1,7 +1,7 @@
 import * as Wouter from "wouter"
 
 import { Chip } from "@/components/chip"
-import { ScrollArea } from "@base-ui-components/react/scroll-area"
+import { ScrollArea } from "@base-ui/react/scroll-area"
 import React from "react"
 
 export function QuickFilters() {

@@ -1,4 +1,4 @@
-import { Form } from "@base-ui-components/react/form"
+import { Form } from "@base-ui/react/form"
 import {
   BabyIcon,
   BrainIcon,

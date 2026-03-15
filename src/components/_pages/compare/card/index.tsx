@@ -3,8 +3,8 @@ import * as Lucide from "lucide-react"
 import type { Business } from "@/features/business/types"
 import { Chip } from "@/components/chip"
 import { useCompare } from "@/stores/compare"
-import { ScrollArea } from "@base-ui-components/react"
-import { Preview } from "../preview"
+import { Dialog, ScrollArea } from "@base-ui/react"
+import { handle } from "../preview"
 import { LimitReached } from "../limit-reached"
 
 export function Card({ business }: { business: Business }) {
@@ -96,11 +96,11 @@ export function Card({ business }: { business: Business }) {
           </div>
 
           <div className="flex flex-row gap-1 items-center justify-end">
-            <Preview business={business}>
+            <Dialog.Trigger handle={handle} payload={business}>
               <Chip size="xs" color="plain" fill="light">
                 View More
               </Chip>
-            </Preview>
+            </Dialog.Trigger>
 
             {included ? (
               <button onClick={() => compare.toggle(business)}>

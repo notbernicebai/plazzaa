@@ -1,10 +1,10 @@
-import { Popover } from "@base-ui-components/react"
+import { Dialog, Popover } from "@base-ui/react"
 
 import * as React from "react"
 import * as Lucide from "lucide-react"
 
 import type { Business } from "@/features/business/types"
-import { Preview } from "../../preview"
+import { handle } from "../../preview"
 
 export function Shortlist({
   businesses,
@@ -117,9 +117,9 @@ function Item({
   handleDelete: () => void
 }) {
   return (
-    <article className="flex flex-row gap-4 justify-between items-center overflow-hidden">
-      <Preview business={business}>
-        <div className="flex flex-row gap-4 justify-center items-center">
+    <article className="flex flex-row gap-4 justify-between items-center">
+      <Dialog.Trigger handle={handle} payload={business}>
+        <div className="grid grid-cols-[min-content_auto] gap-4">
           <div
             key={business.id}
             className="aspect-square relative size-14 rounded-full border-2 border-primary"
@@ -134,12 +134,12 @@ function Item({
             <h3 className="text-left text-neutral-600 text-sm font-medium whitespace-nowrap truncate">
               {business.name}
             </h3>
-            <p className="w-64 whitespace-nowrap text-left text-xs text-neutral-400 truncate">
+            <p className="whitespace-nowrap text-left text-xs text-neutral-400 truncate">
               {business.street} {business.town}
             </p>
           </div>
         </div>
-      </Preview>
+      </Dialog.Trigger>
 
       <button onClick={handleDelete}>
         <Lucide.Trash2 className="size-5 stroke-red-400" />

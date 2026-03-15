@@ -18,7 +18,7 @@ import { RecommendationsCta, OffersCta } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
-import { ScrollArea } from "@base-ui-components/react/scroll-area"
+import { ScrollArea } from "@base-ui/react/scroll-area"
 import { CompareCta } from "@/components/compare/cta"
 
 export { SpecialOffers } from "./special-offers"

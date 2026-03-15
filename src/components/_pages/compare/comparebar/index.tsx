@@ -4,7 +4,8 @@ import * as Wouter from "wouter"
 import { useCompare } from "@/stores/compare"
 
 import { Shortlist } from "./shortlist"
-import { Preview } from "../preview"
+import { handle } from "../preview"
+import { Dialog } from "@base-ui/react"
 
 export function Comparebar() {
   const compare = useCompare()
@@ -14,9 +15,7 @@ export function Comparebar() {
   }
 
   return (
-    <div
-      className={`z-1 p-2 flex flex-col gap-2 fixed bottom-0 justify-end w-screen`}
-    >
+    <div className="z-1 p-2 flex flex-col gap-2 fixed bottom-0 justify-end w-screen">
       <div
         data-compare-bar
         className={`border ${true ? "border-neutral-200" : "border-primary"}  rounded-e-full rounded-s-full p-4 bg-white backdrop-blur-md`}
@@ -29,13 +28,13 @@ export function Comparebar() {
                   key={business.id}
                   className="aspect-square relative size-12 rounded-full border-2 border-primary"
                 >
-                  <Preview business={business}>
+                  <Dialog.Trigger handle={handle} payload={business}>
                     <img
                       className="absolute inset-0 rounded-full h-full w-full object-cover"
                       src={business.logo}
                       alt={business.name}
                     />
-                  </Preview>
+                  </Dialog.Trigger>
                   <button
                     type="button"
                     onClick={(event) => {
