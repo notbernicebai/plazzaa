@@ -19,6 +19,7 @@ import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
 import { ScrollArea } from "@base-ui-components/react/scroll-area"
+import { CompareCta } from "@/components/compare/cta"
 
 export { SpecialOffers } from "./special-offers"
 
@@ -159,14 +160,17 @@ export function Discover() {
           })}
 
           <ScrollArea.Root>
-            <ScrollArea.Viewport className="snap-x snap-mandatory flex gap-2">
-              <ScrollArea.Content className="contents">
+            <ScrollArea.Viewport className="">
+              <ScrollArea.Content className="flex flex-row gap-2">
                 <ul className="contents">
                   <li className="snap-start">
-                    <RecommendationsCta />
+                    <CompareCta />
                   </li>
                   <li className="snap-start">
                     <OffersCta />
+                  </li>
+                  <li className="snap-start">
+                    <RecommendationsCta />
                   </li>
                 </ul>
               </ScrollArea.Content>

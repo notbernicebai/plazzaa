@@ -1,9 +1,6 @@
 import {
-  ArrowLeftRightIcon,
   BadgeCheckIcon,
-  BanknoteIcon,
   CheckCheckIcon,
-  CreditCardIcon,
   ExternalLinkIcon,
   LandmarkIcon,
   LoaderCircle,
@@ -12,7 +9,6 @@ import {
   RabbitIcon,
   StarIcon,
   XIcon,
-  type LucideIcon,
 } from "lucide-react"
 import WhatsAppIcon from "@/assets/icons/whatsapp.svg?react"
 import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
@@ -42,6 +38,7 @@ import type { ReactNode } from "react"
 import { Pill } from "@/components/pill"
 import React from "react"
 import {
+  ButtonCompare,
   ButtonCopy,
   ButtonFailure,
   ButtonLike,
@@ -55,6 +52,7 @@ import { useOffers } from "@/stores/special-offers"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { isOfferExpired } from "@/utils/offer"
 import { OfferCard } from "@/components/_pages/offers-marketplace/offer-card"
+import { useCompare } from "@/stores/compare"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -236,6 +234,7 @@ function Hero({ business, offers }: HeroProps) {
   )
 
   const [saveStatus, setSaveStatus] = useSavedBusiness(business.id)
+  const compare = useCompare()
 
   return (
     <section className="flex flex-col gap-2 px-6">
@@ -260,7 +259,7 @@ function Hero({ business, offers }: HeroProps) {
           )}
         </div>
 
-        <div className="w-full absolute top-0 left-0 p-2 flex flex-row justify-between items-center">
+        <div className="w-full absolute top-0 left-0 p-3 flex flex-row justify-between items-center">
           <LinkWouter
             href={`/discover/${business.city}/categories/${business.category}`}
             className="contents"
@@ -273,7 +272,12 @@ function Hero({ business, offers }: HeroProps) {
             </div>
           </LinkWouter>
 
-          <div className="flex flex-row gap-2 items-center justify-center">
+          <div className="flex flex-row gap-1 items-center justify-center">
+            <ButtonCompare
+              selected={compare.includes(business.id)}
+              onClick={() => compare.toggle(business)}
+            />
+
             {/* @ts-ignore */}
             {navigator.canShare && navigator.share ? (
               <ButtonShare
@@ -377,7 +381,7 @@ function Hero({ business, offers }: HeroProps) {
         })}
       </ul>
 
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-2">
         <header className="flex justify-between items-start gap-2">
           <h1 className="font-sora text-xl text-neutral-700 font-bold">
             {business.name}
@@ -413,29 +417,29 @@ function Hero({ business, offers }: HeroProps) {
           </li>
         </ul>
 
-        <ul className="flex flex-row item-center gap-2">
-          {business.payments.map((method) => {
-            const ICONS: Readonly<Record<string, LucideIcon>> = {
-              CARD: CreditCardIcon,
-              CASH: BanknoteIcon,
-              TRANSFER: ArrowLeftRightIcon,
-              default: LandmarkIcon,
-            }
-
-            const Icon = ICONS[method] ?? ICONS.default
-
-            return (
-              <li key={method}>
-                <div className="bg-neutral-50 border-1 border-neutral-100 rounded-md flex flex-row gap-2 items-center p-1 px-2">
-                  <Icon className="text-neutral-400 size-4" />
-                  <span className="font-sora text-xs font-medium text-neutral-400">
-                    {method}
-                  </span>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+        {/* <ul className="flex flex-row flex-wrap item-center gap-2"> */}
+        {/*   {business.payments.map((method) => { */}
+        {/*     const ICONS: Readonly<Record<string, LucideIcon>> = { */}
+        {/*       CARD: CreditCardIcon, */}
+        {/*       CASH: BanknoteIcon, */}
+        {/*       TRANSFER: ArrowLeftRightIcon, */}
+        {/*       default: LandmarkIcon, */}
+        {/*     } */}
+        {/**/}
+        {/*     const Icon = ICONS[method] ?? ICONS.default */}
+        {/**/}
+        {/*     return ( */}
+        {/*       <li key={method}> */}
+        {/*         <div className="bg-neutral-50 border-1 border-neutral-100 rounded-md flex flex-row gap-2 items-center p-1 px-2"> */}
+        {/*           <Icon className="text-neutral-400 size-4" /> */}
+        {/*           <span className="font-sora text-xs font-medium text-neutral-400"> */}
+        {/*             {method} */}
+        {/*           </span> */}
+        {/*         </div> */}
+        {/*       </li> */}
+        {/*     ) */}
+        {/*   })} */}
+        {/* </ul> */}
       </div>
     </section>
   )
@@ -905,7 +909,7 @@ function TabSpecialOffers({
     return <NoOffers />
   }
   return (
-    <section className="mb-16 grow relative p-4 flex flex-col gap-4">
+    <section className="grow relative p-4 flex flex-col gap-4">
       {hidden && <Overlay businessId={businessId} />}
       {specialOffers.map((offer) => (
         <OfferCard key={offer.id} offer={offer} />
@@ -931,7 +935,7 @@ function NoOffers() {
 
 function Overlay({ businessId }: { businessId: string }) {
   return (
-    <div className="h-full w-full bg-black/10 backdrop-blur-[2px] z-5 absolute flex justify-center">
+    <div className="h-full w-full bg-black/10 top-0 left-0 backdrop-blur-[2px] z-5 absolute flex justify-center">
       <div className="bg-white rounded-4xl border-1 border-neutral-100 h-min sticky top-[35%] my-16 w-4/5 p-8 flex flex-col justify-center">
         <div className="font-sora font-bold text-xl text-neutral-700 text-center">
           Want to access our <br />

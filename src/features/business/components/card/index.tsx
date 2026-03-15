@@ -1,4 +1,10 @@
-import { BadgeCheckIcon, MapPinIcon, StarIcon } from "lucide-react"
+import {
+  BadgeCheckIcon,
+  CheckIcon,
+  CirclePlusIcon,
+  MapPinIcon,
+  StarIcon,
+} from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
 import type { Business } from "@/features/business/types"
@@ -8,6 +14,7 @@ import { useActiveSpecialOffers } from "@/stores/special-offers"
 import * as RemoteData from "@/lib/remote-data"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { ButtonFailure, ButtonLike, ButtonLoading } from "@/components/button"
+import { useCompare } from "@/stores/compare"
 
 type SmallProps = { business: Business }
 
@@ -43,6 +50,8 @@ export function Card({ business }: SmallProps) {
       })
     },
   })
+
+  const compare = useCompare()
 
   return (
     <article
@@ -94,12 +103,47 @@ export function Card({ business }: SmallProps) {
           </div>
 
           <div className="p-4 pt-2">
-            <div className="flex flex-row justify-between items-center gap-2">
+            <div className="flex flex-row justify-between items-center">
               <header className="truncate">
-                <h2 className="text-sm font-sora font-medium text-neutral-700 truncate">
+                <h2 className="text-sm font-sora font-medium text-neutral-700 truncate max-w-40">
                   {business.name}
                 </h2>
               </header>
+
+              {compare.includes(business.id) ? (
+                <button
+                  className="rounded-full bg-primary h-6 w-6 flex items-center justify-center"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    event.preventDefault()
+                    compare.toggle(business)
+                  }}
+                >
+                  <CheckIcon className="stroke-white size-4" />
+                </button>
+              ) : (
+                <button
+                  className="rounded-full bg-white h-6 w-6 flex items-center justify-center"
+                  onClick={(event) => {
+                    event.stopPropagation()
+                    event.preventDefault()
+                    compare.toggle(business)
+                  }}
+                >
+                  <CirclePlusIcon className="stroke-primary size-full" />
+                </button>
+              )}
+            </div>
+
+            <div className="h-4" />
+
+            <div className="flex flex-row justify-between items-center gap-1">
+              <address className="flex justify-start items-center gap-1 truncate">
+                <MapPinIcon className="text-neutral-400 size-4" />
+                <span className="text-xs font-sora  text-neutral-400 font-light not-italic truncate">
+                  {business.town}, {business.city}
+                </span>
+              </address>
 
               <div className="flex gap-1 items-center justify-center">
                 <StarIcon className="size-3 stroke-secondary fill-secondary" />
@@ -108,15 +152,6 @@ export function Card({ business }: SmallProps) {
                 </span>
               </div>
             </div>
-
-            <div className="h-4" />
-
-            <address className="flex justify-start items-center gap-1">
-              <MapPinIcon className="text-neutral-400 size-4" />
-              <span className="text-xs font-sora  text-neutral-400 font-light not-italic truncate">
-                {business.town}, {business.city}
-              </span>
-            </address>
           </div>
         </div>
       </LinkWouter>

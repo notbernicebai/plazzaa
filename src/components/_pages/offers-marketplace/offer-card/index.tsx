@@ -48,8 +48,8 @@ export function OfferCard({ offer }: { offer: SpecialOffer }) {
       }}
       href={`/offers-marketplace/offer/${offer.id}`}
     >
-      <article className="flex flex-col rounded-xl border-1 border-neutral-200">
-        <div className="bg-neutral-50/50 border-b-1 flex flex-row justify-between items-center border-neutral-200 rounded-t-xl">
+      <article className="flex flex-col rounded-xl border border-neutral-200">
+        <div className="bg-neutral-50/50 border-b flex flex-row justify-between items-center border-neutral-200 rounded-t-xl">
           <div className="py-1.5 px-3 flex flex-row flex-wrap gap-1">
             {offer.recurrentDaysOfWeek.length === 7 ? (
               <Chip size="xxs" fill="light" color="neutral">
@@ -94,7 +94,7 @@ export function OfferCard({ offer }: { offer: SpecialOffer }) {
         </div>
         <div className="p-3 grid grid-cols-[4fr_6fr] gap-2">
           <div className="items-center flex flex-col gap-2">
-            <div className="w-full h-40 rounded-xl bg-neutral-50 border-neutral-200 border-1 relative">
+            <div className="w-full h-40 rounded-xl bg-neutral-50 border-neutral-200 border relative">
               <img
                 loading="lazy"
                 className="object-cover w-full inset-0 h-40 rounded-lg absolute"

@@ -55,6 +55,11 @@ export function SelectCity({
       value={city}
       onValueChange={(value) => {
         analytics.trackEvent("Location Changed", { city })
+        if (value === null) {
+          throw new Error(
+            "[component:SelectCity]: onValueChange 'value' is null",
+          )
+        }
         handleCityChange(value)
       }}
     >

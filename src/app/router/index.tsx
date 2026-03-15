@@ -18,6 +18,8 @@ import { OffersMarketplace } from "@/app/pages/offers-marketplace"
 import { OfferProfile } from "@/app/pages/offers-marketplace/offer/:id"
 import { OffersFilters } from "@/app/pages/offers-marketplace/search/results/filters"
 import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/results"
+import { ViewSelected } from "@/components/compare"
+import * as Compare from "../pages/compare"
 
 export function Router() {
   const env = useEnv()
@@ -159,8 +161,22 @@ export function Router() {
               component={OffersMarketplace}
             />
 
+            <Route path="/compare">
+              <Redirect to="/compare/marketplace" />
+            </Route>
+
+            <Route path="/compare/marketplace/:page?">
+              <Compare.Marketplace />
+            </Route>
+
+            <Route path="/compare/side-by-side/:by?">
+              <Compare.SideBySide />
+            </Route>
+
             <Route>page not found</Route>
           </Switch>
+
+          <ViewSelected />
         </WouterRouter>
       )
     },

@@ -14,6 +14,7 @@ const green = tw``
 const neutral = tw``
 const red = tw``
 const plain = tw``
+const yellow = tw``
 
 const secondary = tw``
 const clear = tw``
@@ -21,10 +22,23 @@ const clear = tw``
 const dark = tw``
 const light = tw``
 
+const primary = tw``
+
 const variants = {
-  color: { neutral, secondary, blue, green, plain, red, clear },
+  color: {
+    neutral,
+    secondary,
+    blue,
+    green,
+    plain,
+    red,
+    clear,
+    primary,
+    yellow,
+  },
   fill: { dark, light },
   size: { xxs, xs, sm, md },
+  disabled: { true: tw`border-dashed opacity-50`, false: tw`` },
 } as const
 
 const compoundVariants = [
@@ -56,7 +70,7 @@ const compoundVariants = [
   {
     color: "neutral",
     fill: "light",
-    className: tw`border-neutral-100 bg-neutral-50 text-neutral-400`,
+    className: tw`border-neutral-200 bg-neutral-50 text-neutral-400`,
   } as const,
 
   {
@@ -73,7 +87,7 @@ const compoundVariants = [
   {
     color: "blue",
     fill: "dark",
-    className: tw`bg-blue-500 text-white`,
+    className: tw`bg-blue-500 text-white border-blue-500`,
   } as const,
 
   {
@@ -101,6 +115,21 @@ const compoundVariants = [
     fill: "light",
     className: tw`bg-red-100 text-red-600`,
   } as const,
+  {
+    color: "yellow",
+    fill: "dark",
+    className: tw`bg-yellow-500 text-white border-yellow-500`,
+  } as const,
+
+  {
+    color: "yellow",
+    fill: "light",
+    className: tw`border-yellow-100 bg-yellow-50 text-yellow-500`,
+  } as const,
+  {
+    color: "primary",
+    className: tw`bg-primary text-white border-primary`,
+  } as const,
 ]
 
 const cn = cva(base, { variants, compoundVariants })
@@ -109,10 +138,12 @@ type RemoveNullish<T> = {
   [K in keyof T]: NonNullable<T[K]>
 }
 
-type Variants = Required<VariantProps<typeof cn>>
+type Variants = Omit<Required<VariantProps<typeof cn>>, "disabled"> & {
+  disabled?: boolean
+}
 
 type Props = React.PropsWithChildren<RemoveNullish<Variants>>
 
-export function Chip({ children, size, color, fill }: Props) {
-  return <div className={cn({ size, color, fill })}>{children}</div>
+export function Chip({ children, size, color, fill, disabled }: Props) {
+  return <div className={cn({ size, color, fill, disabled })}>{children}</div>
 }

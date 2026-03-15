@@ -1,51 +1,36 @@
 import * as Wouter from "wouter"
-import { Badge } from "@/components/badge"
-import { useEnvUnsafe } from "@/stores/env"
-import { analytics } from "@/api/analytics"
+
+import { Chip } from "@/components/chip"
 
 export function OffersCta() {
-  const { APP_ROOT } = useEnvUnsafe()
-
   return (
-    <Wouter.Link
-      onClick={() => {
-        analytics.trackEvent("#OffersCtaClicked")
-      }}
-      href="/offers-marketplace/all"
-    >
-      <div className="rounded-xl p-4 border border-neutral-100 bg-neutral-50 w-80">
-        <div className="flex gap-1">
-          <div className="grow">
-            <h3 className="font-sora font-medium text-neutral-700 leading-none">
-              Hot Deals <br />
-              in Town
-            </h3>
-
-            <div className="h-2" />
-
-            <p className="font-sora text-neutral-400 text-xs">
-              From restaurants to spas — enjoy special offers happening near you
-              right now.
-            </p>
-          </div>
-
-          <div className="shrink-0 flex justify-center items-center">
-            <img
-              src={`${APP_ROOT}/images/offers-cta-graphic.jpg`}
-              alt="see our offers"
-              className="size-20 object-cover"
-            />
-          </div>
+    <Wouter.Link href="/offers-marketplace/all">
+      <article className="rounded-xl p-4 border border-neutral-200 bg-white w-72 flex flex-col gap-3">
+        <div className="flex justify-center items-center basis-1/3">
+          <img
+            src="/graphics/dafjrzhb.png"
+            alt="special offers and deals"
+            className="h-28 object-cover rounded-2xl"
+          />
         </div>
 
-        <div className="h-2" />
+        <header className="flex flex-col gap-2 basis-2/3 items-center text-center">
+          <h3 className="capitalize font-sora font-medium text-neutral-600 leading-none">
+            hot deals in town
+          </h3>
 
-        <div className="w-min">
-          <Badge color="black" size="md">
-            See Offers
-          </Badge>
-        </div>
-      </div>
+          <p className="font-sora text-neutral-400 text-sm">
+            From restaurants to spas &mdash; enjoy special offers happening near
+            you right now.
+          </p>
+
+          <div className="" />
+
+          <Chip color="plain" size="sm" fill="dark">
+            <span className="px-2">See Offers</span>
+          </Chip>
+        </header>
+      </article>
     </Wouter.Link>
   )
 }
