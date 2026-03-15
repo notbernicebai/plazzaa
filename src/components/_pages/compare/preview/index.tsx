@@ -7,10 +7,13 @@ import type { Business } from "@/features/business/types"
 import { useMenu } from "@/features/menu/stores"
 import { Chip } from "@/components/chip"
 
-import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useCompare } from "@/stores/compare"
 import { LimitReached } from "../limit-reached"
+
+import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
+import { Offer } from "@/components/card/offer"
+import { MenuItem } from "@/components/card/menu-item/menu"
 
 export const handle = Dialog.createHandle<Business>()
 
@@ -226,29 +229,9 @@ function Menu({ business }: { business: Business }) {
             return (
               <>
                 {menu.slice(0, 6).map((item) => {
-                  const formatter = new Intl.NumberFormat("en-NG", {
-                    style: "currency",
-                    currency: item.priceSpecification.priceCurrency,
-                    currencyDisplay: "narrowSymbol",
-                    roundingMode: "ceil",
-                    roundingIncrement: 1000,
-                    maximumFractionDigits: 0,
-                  })
                   return (
                     <li key={item.id} className="">
-                      <div className="flex flex-col gap-2 border border-neutral-200 p-4 rounded-xl">
-                        <p className="grow text-sm text-neutral-600 font-medium">
-                          {item.name}
-                        </p>
-                        {40 < (item.description?.length ?? 0) && (
-                          <p className="grow text-sm text-neutral-400">
-                            {item.description}
-                          </p>
-                        )}
-                        <Chip size="xs" color="blue" fill="light">
-                          {formatter.format(item.priceSpecification.price)}
-                        </Chip>
-                      </div>
+                      <MenuItem item={item} />
                     </li>
                   )
                 })}
@@ -263,22 +246,6 @@ function Menu({ business }: { business: Business }) {
 
 function Offers({ business }: { business: Business }) {
   const offers = useOffersFromBusiness(business.id)
-
-  const dateFormatter = new Intl.DateTimeFormat("en-NG", {
-    month: "short",
-    day: "2-digit",
-  })
-
-  const mapping: Record<string, string> = {
-    MONDAY: "mon",
-    TUESDAY: "tue",
-    WEDNESDAY: "wed",
-    THURSDAY: "thu",
-    FRIDAY: "fri",
-    SATURDAY: "sat",
-    SUNDAY: "sun",
-  }
-
   return (
     <div className="flex flex-col gap-2">
       <p className="text-base font-medium text-neutral-600">Offers</p>
@@ -314,78 +281,9 @@ function Offers({ business }: { business: Business }) {
                 </div>
               )
             }
-            return (
-              <>
-                {offers.slice(0, 6).map((offer) => {
-                  const displayPrice = Math.min(
-                    offer.discountPrice?.price ?? offer.originalPrice.price,
-                  )
-
-                  const formatter = new Intl.NumberFormat("en-NG", {
-                    style: "currency",
-                    currency: offer.originalPrice.priceCurrency,
-                    currencyDisplay: "narrowSymbol",
-                    roundingMode: "ceil",
-                    roundingIncrement: 1000,
-                    maximumFractionDigits: 0,
-                  })
-
-                  return (
-                    <li key={offer.id} className="">
-                      <div className="border border-neutral-200 rounded-xl">
-                        <div className="flex justify-between bg-neutral-50 border-b border-neutral-200 rounded-t-xl py-1 px-4">
-                          <div className="flex flex-row gap-1">
-                            {offer.recurrentDaysOfWeek.map((day) => {
-                              return (
-                                <Chip
-                                  key={day}
-                                  size="xxs"
-                                  fill="light"
-                                  color="neutral"
-                                >
-                                  {mapping[day]}
-                                </Chip>
-                              )
-                            })}
-                          </div>
-
-                          <div className="flex flex-row gap-1 justify-start items-center">
-                            <Lucide.CalendarIcon className="text-neutral-400 size-3.5" />
-                            <span className="font-sora font-medium text-xs text-neutral-400">
-                              {offer.startDate &&
-                                dateFormatter.format(offer.startDate)}
-                              {offer.endDate && <span> &mdash; </span>}
-                              {offer.endDate &&
-                                dateFormatter.format(offer.endDate)}
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="p-4 flex flex-col gap-2">
-                          <p className="grow text-sm text-neutral-600 font-medium">
-                            {offer.name}
-                          </p>
-                          <p className="grow text-sm text-neutral-400">
-                            {offer.description}
-                          </p>
-                          <div className="flex flex-row gap-2 items-center justify-end">
-                            {offer.discountPrice && (
-                              <span className="font-sora text-neutral-400 text-xs line-through">
-                                {formatter.format(offer.originalPrice.price)}
-                              </span>
-                            )}
-
-                            <Chip size="xs" color="blue" fill="light">
-                              {formatter.format(displayPrice)}
-                            </Chip>
-                          </div>
-                        </div>
-                      </div>
-                    </li>
-                  )
-                })}
-              </>
-            )
+            return offers
+              .slice(0, 6)
+              .map((offer) => <Offer key={offer.id} offer={offer} />)
           },
         })}
       </ul>

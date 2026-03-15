@@ -27,16 +27,22 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
       let ignore = false
 
       RemoteData.map(env, ({ API_URL }) => {
-        setCache({ ...cache, [id]: RemoteData.pending })
+        setCache((cache) => {
+          return { ...cache, [id]: RemoteData.pending }
+        })
 
         fetchMenu(API_URL, id)
           .then((menu) => {
             if (ignore) return
-            setCache({ ...cache, [id]: RemoteData.success(menu) })
+            setCache((cache) => {
+              return { ...cache, [id]: RemoteData.success(menu) }
+            })
           })
           .catch((error) => {
             if (ignore) return
-            setCache({ ...cache, [id]: RemoteData.failure(error) })
+            setCache((cache) => {
+              return { ...cache, [id]: RemoteData.failure(error) }
+            })
           })
       })
 
