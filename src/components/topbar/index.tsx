@@ -2,7 +2,7 @@ import { Link as LinkWouter } from "wouter"
 import { ChevronLeftIcon } from "lucide-react"
 
 import * as Logo from "@/components/logo"
-import { Menu } from "@/components/menu"
+import { NavigationMenu } from "@/components/nav-menu"
 import { useCity } from "@/hooks"
 
 type TopbarProps = {}
@@ -29,7 +29,7 @@ export function Topbar({}: TopbarProps) {
         </div>
 
         <div className="place-self-end">
-          <Menu color="neutral" />
+          <NavigationMenu color="neutral" />
         </div>
       </section>
     </div>

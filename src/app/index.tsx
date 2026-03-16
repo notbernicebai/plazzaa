@@ -1,6 +1,6 @@
 import { Compare, Env, SpecialOffers, Token, User } from "@/stores"
 import * as Business from "@/features/business/stores"
-import * as Menu from "@/features/menu/stores"
+import * as Menu from "@/stores/menu"
 import "@/api/analytics"
 
 import { Router } from "./router"

@@ -1,6 +1,7 @@
-import type { Menu } from "@/features/menu/types"
+import Zod from "zod/v4"
+
+import type { Menu } from "@/types/menu"
 import type { ApiError } from "@/lib/errors-v2/api"
-import { Schema } from "@/features/menu/api/schemas"
 
 export async function fetchMenu(api: string, id: string): Promise<Menu> {
   const endpoint = `/catalog/externalorganisation`
@@ -31,3 +32,21 @@ export async function fetchMenu(api: string, id: string): Promise<Menu> {
 
   return inspect.data
 }
+
+export const Schema = Zod.object({
+  data: Zod.tuple([
+    Zod.object({
+      services: Zod.array(
+        Zod.object({
+          id: Zod.string(),
+          name: Zod.string(),
+          description: Zod.string().optional(),
+          priceSpecification: Zod.object({
+            price: Zod.number(),
+            priceCurrency: Zod.string(),
+          }),
+        }),
+      ) satisfies Zod.ZodType<Menu>,
+    }).transform((value) => value.services),
+  ]).transform(([value]) => value),
+}).transform((value) => value.data)

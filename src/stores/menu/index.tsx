@@ -2,9 +2,9 @@ import React from "react"
 
 import * as RemoteData from "@/lib/remote-data"
 
-import type { Menu } from "@/features/menu/types"
+import type { Menu } from "@/types/menu"
 import { useEnv } from "@/stores/env"
-import { fetchMenu } from "../api/endpoints/catalog/externalorganisations/[id]/offerings"
+import { fetchMenu } from "@/api/endpoints/catalog/externalorganisations/:id/offerings"
 
 type T = RemoteData.RemoteData<unknown, Menu>
 type Cache = Readonly<Record<string, T | undefined>>

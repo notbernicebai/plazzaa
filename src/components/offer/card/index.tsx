@@ -1,10 +1,11 @@
 import * as React from "react"
 import * as Lucide from "lucide-react"
+import * as Wouter from "wouter"
 
 import type { SpecialOffer } from "@/types/special-offer"
 import { Chip } from "@/components/chip"
 
-export function Offer({ offer }: { offer: SpecialOffer }) {
+export function Card({ offer }: { offer: SpecialOffer }) {
   const mapping: Record<string, string> = {
     MONDAY: "mon",
     TUESDAY: "tue",
@@ -34,8 +35,8 @@ export function Offer({ offer }: { offer: SpecialOffer }) {
   }, [offer.id])
 
   return (
-    <li key={offer.id} className="">
-      <div className="border border-neutral-200 rounded-xl">
+    <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
+      <article className="border border-neutral-200 rounded-xl">
         <div className="flex justify-between bg-neutral-50 border-b border-neutral-200 rounded-t-xl py-1 px-4">
           <div className="flex flex-row gap-1">
             {offer.recurrentDaysOfWeek.map((day) => {
@@ -78,12 +79,12 @@ export function Offer({ offer }: { offer: SpecialOffer }) {
             </Chip>
           </div>
         </div>
-      </div>
-    </li>
+      </article>
+    </Wouter.Link>
   )
 }
 
-export function OfferLight({ offer }: { offer: SpecialOffer }) {
+export function CardLite({ offer }: { offer: SpecialOffer }) {
   const formatter = React.useMemo(() => {
     return {
       date: new Intl.DateTimeFormat("en-NG", {
@@ -103,8 +104,8 @@ export function OfferLight({ offer }: { offer: SpecialOffer }) {
   }, [offer.id])
 
   return (
-    <li>
-      <div className="border border-neutral-200 rounded-xl">
+    <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
+      <article className="border border-neutral-200 rounded-xl">
         <div className="p-4 flex flex-col gap-2">
           <p className="grow text-sm text-neutral-600 font-medium">
             {offer.name}
@@ -125,7 +126,7 @@ export function OfferLight({ offer }: { offer: SpecialOffer }) {
             </Chip>
           </div>
         </div>
-      </div>
-    </li>
+      </article>
+    </Wouter.Link>
   )
 }

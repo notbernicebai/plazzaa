@@ -3,18 +3,15 @@ import * as Lucide from "lucide-react"
 import * as React from "react"
 import { ScrollArea, Select } from "@base-ui/react"
 
-import * as RemoteData from "@/lib/remote-data"
-
 import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
 import type { Business } from "@/features/business/types"
 import { useCompare } from "@/stores/compare"
 
-import { useOffersFromBusiness } from "@/stores/special-offers"
-import { OfferLight } from "@/components/card/offer"
+import * as Offer from "@/components/offer"
+import * as Menu from "@/components/menu"
+
 import { Chip } from "@/components/chip"
-import { MenuItem } from "@/components/card/menu-item/menu"
-import { useMenu } from "@/features/menu/stores"
 
 type Point = "menu" | "offers" | "location" | "overview" | "amenities"
 
@@ -149,17 +146,14 @@ function Card({ point, business }: { point: Point; business: Business }) {
             <span className="whitespace-nowrap text-blue-500 text-sm font-medium">
               View Business
             </span>
-            {/* <Chip color="blue" fill="light" size="xs"> */}
-            {/*   View More */}
-            {/* </Chip> */}
           </Wouter.Link>
         </header>
 
         <div className="grow flex flex-col">
           {point === "overview" && <Overview business={business} />}
           {point === "location" && <Location business={business} />}
-          {point === "offers" && <Offers business={business} />}
-          {point === "menu" && <Menu business={business} />}
+          {point === "offers" && <Offer.List business={business} lite />}
+          {point === "menu" && <Menu.List business={business} />}
           {point === "amenities" && <Amenities business={business} />}
         </div>
       </div>
@@ -202,117 +196,6 @@ function Location({ business }: { business: Business }) {
         </Chip>
       </div>
     </a>
-  )
-}
-
-function Offers({ business }: { business: Business }) {
-  const offers = useOffersFromBusiness(business.id)
-  return (
-    <ul className="grid grid-cols-1 gap-2">
-      {RemoteData.fold3Unsafe(offers, {
-        onNone: () => {
-          return (
-            <>
-              {Array(3)
-                .fill(0)
-                .map((_, i) => {
-                  return (
-                    <div
-                      key={`empty-${i}`}
-                      className="h-28 animate-pulse border border-neutral-200 bg-neutral-50 rounded-xl"
-                    ></div>
-                  )
-                })}
-            </>
-          )
-        },
-        onSuccess: (offers) => {
-          if (offers.length === 0) {
-            return (
-              <div className="flex justify-center items-center flex-col gap-2 pt-4">
-                <div className="flex justify-center items-center">
-                  <img
-                    src="/graphics/rsbckttu.png"
-                    alt="no items on offer"
-                    className="h-44 object-cover rounded-2xl"
-                  />
-                </div>
-                <span className="text-neutral-400 text-sm">
-                  No offers available
-                </span>
-              </div>
-            )
-          }
-
-          console.log(business.name, offers)
-
-          return offers.slice(0, 6).map((offer) => {
-            return (
-              <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
-                <OfferLight key={offer.id} offer={offer} />
-              </Wouter.Link>
-            )
-          })
-        },
-      })}
-    </ul>
-  )
-}
-
-function Menu({ business }: { business: Business }) {
-  const menu = useMenu(business.id)
-
-  return (
-    <ul className="grid grid-cols-1 gap-2">
-      {RemoteData.fold3Unsafe(menu, {
-        onNone: () => {
-          return (
-            <>
-              {Array(3)
-                .fill(0)
-                .map((_, i) => {
-                  return (
-                    <div
-                      key={`empty-${i}`}
-                      className="h-28 animate-pulse border border-neutral-200 bg-neutral-50/50 rounded-xl"
-                    ></div>
-                  )
-                })}
-            </>
-          )
-        },
-        onSuccess: (menu) => {
-          if (menu.length === 0) {
-            return (
-              <div className="flex justify-center items-center flex-col gap-2 pt-4">
-                <div className="flex justify-center items-center">
-                  <img
-                    src="/graphics/hnefyagp.png"
-                    alt="nothing on the menu"
-                    className="h-44 object-cover rounded-2xl"
-                  />
-                </div>
-                <span className="text-neutral-400 text-sm">
-                  Looks like nothings on the menu
-                </span>
-              </div>
-            )
-          }
-
-          return (
-            <>
-              {menu.slice(0, 6).map((item) => {
-                return (
-                  <li key={item.id} className="">
-                    <MenuItem item={item} />
-                  </li>
-                )
-              })}
-            </>
-          )
-        },
-      })}
-    </ul>
   )
 }
 

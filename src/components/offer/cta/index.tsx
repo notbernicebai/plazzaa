@@ -2,7 +2,7 @@ import * as Wouter from "wouter"
 
 import { Chip } from "@/components/chip"
 
-export function OffersCta() {
+export function Cta() {
   return (
     <Wouter.Link href="/offers-marketplace/all">
       <article className="rounded-xl p-4 border border-neutral-200 bg-white w-72 flex flex-col gap-3">

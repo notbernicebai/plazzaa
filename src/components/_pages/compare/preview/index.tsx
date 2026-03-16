@@ -1,19 +1,16 @@
 import * as Lucide from "lucide-react"
-import * as RemoteData from "@/lib/remote-data"
 
 import { Dialog, ScrollArea } from "@base-ui/react"
 
 import type { Business } from "@/features/business/types"
-import { useMenu } from "@/features/menu/stores"
 import { Chip } from "@/components/chip"
 
-import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useCompare } from "@/stores/compare"
 import { LimitReached } from "../limit-reached"
 
 import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
-import { Offer } from "@/components/card/offer"
-import { MenuItem } from "@/components/card/menu-item/menu"
+import * as Offer from "@/components/offer"
+import * as Menu from "@/components/menu"
 
 export const handle = Dialog.createHandle<Business>()
 
@@ -135,11 +132,23 @@ export function Preview() {
 
                         <div className="h-8" />
 
-                        <Menu business={business} />
+                        <div className="flex flex-col gap-4">
+                          <h3 className="text-xl font-medium text-neutral-600">
+                            Menu
+                          </h3>
+
+                          <Menu.List business={business} />
+                        </div>
 
                         <div className="h-8" />
 
-                        <Offers business={business} />
+                        <div className="flex flex-col gap-4">
+                          <h3 className="text-xl font-medium text-neutral-600">
+                            Special Offers
+                          </h3>
+
+                          <Offer.List business={business} />
+                        </div>
 
                         <div className="h-12" />
                       </div>
@@ -184,109 +193,5 @@ function OpenGoogleMaps({ business }: { business: Business }) {
         </div>
       </div>
     </a>
-  )
-}
-
-function Menu({ business }: { business: Business }) {
-  const menu = useMenu(business.id)
-
-  return (
-    <div className="flex flex-col gap-2">
-      <p className="text-base font-medium text-neutral-600">Menu</p>
-      <ul className="grid grid-cols-1 gap-2">
-        {RemoteData.fold3Unsafe(menu, {
-          onNone: () => {
-            return (
-              <>
-                {Array(3)
-                  .fill(0)
-                  .map((_, i) => {
-                    return (
-                      <div
-                        key={`empty-${i}`}
-                        className="h-28 animate-pulse border border-neutral-200 bg-neutral-50/50 rounded-xl"
-                      ></div>
-                    )
-                  })}
-              </>
-            )
-          },
-          onSuccess: (menu) => {
-            if (menu.length === 0) {
-              return (
-                <div className="flex justify-center items-center flex-col gap-2 pt-4">
-                  <div className="flex justify-center items-center">
-                    <img
-                      src="/graphics/hnefyagp.png"
-                      alt="nothing on the menu"
-                      className="h-44 object-cover rounded-2xl"
-                    />
-                  </div>
-                </div>
-              )
-            }
-
-            return (
-              <>
-                {menu.slice(0, 6).map((item) => {
-                  return (
-                    <li key={item.id} className="">
-                      <MenuItem item={item} />
-                    </li>
-                  )
-                })}
-              </>
-            )
-          },
-        })}
-      </ul>
-    </div>
-  )
-}
-
-function Offers({ business }: { business: Business }) {
-  const offers = useOffersFromBusiness(business.id)
-  return (
-    <div className="flex flex-col gap-2">
-      <p className="text-base font-medium text-neutral-600">Offers</p>
-      <ul className="grid grid-cols-1 gap-2">
-        {RemoteData.fold3Unsafe(offers, {
-          onNone: () => {
-            return (
-              <>
-                {Array(3)
-                  .fill(0)
-                  .map((_, i) => {
-                    return (
-                      <div
-                        key={`empty-${i}`}
-                        className="h-28 animate-pulse border border-neutral-200 bg-neutral-50 rounded-xl"
-                      ></div>
-                    )
-                  })}
-              </>
-            )
-          },
-          onSuccess: (offers) => {
-            if (offers.length === 0) {
-              return (
-                <div className="flex justify-center items-center flex-col gap-2 pt-4">
-                  <div className="flex justify-center items-center">
-                    <img
-                      src="/graphics/rsbckttu.png"
-                      alt="no items on offer"
-                      className="h-44 object-cover rounded-2xl"
-                    />
-                  </div>
-                </div>
-              )
-            }
-            return offers
-              .slice(0, 6)
-              .map((offer) => <Offer key={offer.id} offer={offer} />)
-          },
-        })}
-      </ul>
-    </div>
   )
 }
