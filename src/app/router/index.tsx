@@ -20,6 +20,7 @@ import { OffersFilters } from "@/app/pages/offers-marketplace/search/results/fil
 import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/results"
 import { ViewSelected } from "@/components/compare"
 import * as Compare from "../pages/compare"
+import { Footer } from "@/components/footer"
 
 export function Router() {
   const env = useEnv()
@@ -177,6 +178,8 @@ export function Router() {
           </Switch>
 
           <ViewSelected />
+
+          <Footer city={city} />
         </WouterRouter>
       )
     },

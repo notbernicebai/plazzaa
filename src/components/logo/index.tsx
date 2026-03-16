@@ -47,7 +47,7 @@ const text = (function () {
   const color = { white, primary, light, black } as const
 
   const sm = tw`text-xs`
-  const md = tw`text-xl`
+  const md = tw`text-base`
   const lg = tw`text-2xl`
   const xl = tw`text-4xl`
 
