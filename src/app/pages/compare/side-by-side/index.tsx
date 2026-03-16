@@ -109,7 +109,28 @@ export function SideBySide() {
 }
 
 function NoItems() {
-  return <div>no businesses selected</div>
+  return (
+    <Wouter.Link href="/compare/marketplace" className="contents">
+      <div className="grow gap-4 flex flex-col items-center justify-center pb-28">
+        <div className="flex justify-center items-center flex-col gap-2 pt-4">
+          <div className="flex justify-center items-center">
+            <img
+              src="/graphics/rsbckttu.png"
+              alt="no items on offer"
+              className="h-60 object-cover rounded-2xl"
+            />
+          </div>
+          <span className="text-neutral-400 text-lg font-medium">
+            Nothing to compare
+          </span>
+          <Chip color="neutral" fill="light" size="sm">
+            <Lucide.Plus className="size-4.5 stroke-3" />
+            Add
+          </Chip>
+        </div>
+      </div>
+    </Wouter.Link>
+  )
 }
 
 function CompareList({ children }: React.PropsWithChildren<{}>) {
