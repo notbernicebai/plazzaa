@@ -11,7 +11,7 @@ export function ViewSelected() {
   const [location] = Wouter.useLocation()
   const { items, clear, toggle } = useCompare()
 
-  const exclude = [/^\/compare/, /^\/user(?!\/my-plazzaa)/, /^\/auth/]
+  const exclude = [/^\/user(?!\/my-plazzaa)/, /^\/auth/]
 
   if (exclude.some((item) => item.test(location))) {
     return null
@@ -100,9 +100,9 @@ export function ViewSelected() {
             </ul>
           )}
 
-          <div className="flex flex-col gap-3">
+          <Dialog.Close className="flex flex-col gap-3">
             <Wouter.Link
-              href="/compare/marketplace"
+              href="/search/results"
               className="flex flex-row items-center justify-center gap-2 bg-white rounded-xl border border-dashed border-primary/30 p-4 text-neutral-400 text-sm font-medium capitalize w-full"
             >
               <Lucide.Plus className="size-5" />
@@ -115,7 +115,7 @@ export function ViewSelected() {
             >
               compare businesses
             </Wouter.Link>
-          </div>
+          </Dialog.Close>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>

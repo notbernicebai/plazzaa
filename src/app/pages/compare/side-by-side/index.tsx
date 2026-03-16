@@ -110,7 +110,7 @@ export function SideBySide() {
 
 function NoItems() {
   return (
-    <Wouter.Link href="/compare/marketplace" className="contents">
+    <Wouter.Link href="/search/results" className="contents">
       <div className="grow gap-4 flex flex-col items-center justify-center pb-28">
         <div className="flex justify-center items-center flex-col gap-2 pt-4">
           <div className="flex justify-center items-center">

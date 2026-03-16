@@ -4,7 +4,7 @@ import { Chip } from "@/components/chip"
 
 export function CompareCta() {
   return (
-    <Wouter.Link href="/compare/marketplace">
+    <Wouter.Link href="/search/results">
       <article className="rounded-xl p-4 border border-neutral-200 bg-white w-72 flex flex-col gap-3">
         <div className="flex justify-center items-center basis-1/3">
           <img
