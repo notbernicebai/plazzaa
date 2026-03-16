@@ -21,6 +21,7 @@ import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/resul
 import { ViewSelected } from "@/components/compare"
 import * as Compare from "../pages/compare"
 import { Footer } from "@/components/footer"
+import { CardRedesign } from "@/app/pages/redesign"
 
 export function Router() {
   const env = useEnv()
@@ -172,6 +173,10 @@ export function Router() {
 
             <Route path="/compare/side-by-side/:by?">
               <Compare.SideBySide />
+            </Route>
+
+            <Route path="/redesign">
+              <CardRedesign />
             </Route>
 
             <Route>page not found</Route>

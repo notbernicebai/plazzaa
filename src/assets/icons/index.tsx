@@ -1,7 +1,9 @@
 import _Facebook from "./facebook.svg?react"
 import _Twitter from "./twitter.svg?react"
 import _Linkedin from "./linkedin.svg?react"
+import _Compare from "./compare.svg?react"
 
 export const Facebook = _Facebook
 export const Twitter = _Twitter
 export const Linkedin = _Linkedin
+export const Compare = _Compare
