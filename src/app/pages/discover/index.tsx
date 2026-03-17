@@ -14,13 +14,11 @@ import { NavigationMenu } from "@/components/nav-menu"
 import { Extract, Filter, Group } from "@/features/business/lib"
 import { SearchIcon } from "lucide-react"
 import { ICONS } from "@/config"
-import { RecommendationsCta } from "@/components/card"
+import { RecommendationsCta, OffersCta, CompareCta } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
-import { ScrollArea } from "@base-ui/react/scroll-area"
-import { CompareCta } from "@/components/compare/cta"
-import * as Offer from "@/components/offer"
+import { ScrollArea } from "@base-ui/react"
 
 export { SpecialOffers } from "./special-offers"
 
@@ -144,7 +142,7 @@ export function Discover() {
                             onClick={trackCategoryClik}
                             href={`/discover/${city}/categories/${name}`}
                           >
-                            <div className="flex gap-2 items-center p-4 bg-neutral-50 border border-neutral-100 rounded-lg">
+                            <div className="flex gap-2 items-center p-4 bg-neutral-50 border-1 border-neutral-100 rounded-lg">
                               <Icon className="text-neutral-400 size-4" />
                               <div className="whitespace-nowrap capitalize font-sora text-xs text-neutral-400">
                                 {name}
@@ -161,14 +159,14 @@ export function Discover() {
           })}
 
           <ScrollArea.Root>
-            <ScrollArea.Viewport className="">
-              <ScrollArea.Content className="flex flex-row gap-2">
+            <ScrollArea.Viewport className="snap-x snap-mandatory flex gap-2">
+              <ScrollArea.Content className="contents">
                 <ul className="contents">
                   <li className="snap-start">
                     <CompareCta />
                   </li>
                   <li className="snap-start">
-                    <Offer.Cta />
+                    <OffersCta />
                   </li>
                   <li className="snap-start">
                     <RecommendationsCta />
