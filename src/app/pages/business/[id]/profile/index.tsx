@@ -43,6 +43,8 @@ import type { ReactNode } from "react"
 import { Pill } from "@/components/pill"
 import React from "react"
 import {
+  ButtonCompare,
+  ButtonCompareFull,
   ButtonCopy,
   ButtonFailure,
   ButtonLike,
@@ -56,6 +58,7 @@ import { useOffers } from "@/stores/special-offers"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { Chip } from "@/components/chip"
 import { isOfferExpired } from "@/utils/offer"
+import { useCompare } from "@/stores/compare"
 
 export function Business() {
   const { id, tab } = useParams()
@@ -237,6 +240,7 @@ function Hero({ business, offers }: HeroProps) {
   )
 
   const [saveStatus, setSaveStatus] = useSavedBusiness(business.id)
+  const compare = useCompare()
 
   return (
     <section className="flex flex-col gap-2 px-6">
@@ -275,6 +279,24 @@ function Hero({ business, offers }: HeroProps) {
           </LinkWouter>
 
           <div className="flex flex-row gap-2 items-center justify-center">
+            {compare.includes(business.id) ? (
+              <ButtonCompare
+                selected={true}
+                onClick={() => {
+                  compare.toggle(business)
+                }}
+              />
+            ) : compare.full ? (
+              <ButtonCompareFull />
+            ) : (
+              <ButtonCompare
+                selected={false}
+                onClick={() => {
+                  compare.toggle(business)
+                }}
+              />
+            )}
+
             {/* @ts-ignore */}
             {navigator.canShare && navigator.share ? (
               <ButtonShare

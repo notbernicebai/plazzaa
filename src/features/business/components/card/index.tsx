@@ -15,6 +15,7 @@ import * as RemoteData from "@/lib/remote-data"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { ButtonFailure, ButtonLike, ButtonLoading } from "@/components/button"
 import { useCompare } from "@/stores/compare"
+import { Full } from "@/components/compare/full"
 
 type SmallProps = { business: Business }
 
@@ -121,6 +122,12 @@ export function Card({ business }: SmallProps) {
                 >
                   <CheckIcon className="stroke-white size-4" />
                 </button>
+              ) : compare.full ? (
+                <Full>
+                  <div className="opacity-40 rounded-full bg-white h-6 w-6 flex items-center justify-center">
+                    <CirclePlusIcon className="stroke-primary size-full" />
+                  </div>
+                </Full>
               ) : (
                 <button
                   className="rounded-full bg-white h-6 w-6 flex items-center justify-center"
