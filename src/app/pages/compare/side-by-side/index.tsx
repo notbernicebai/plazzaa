@@ -82,8 +82,15 @@ export function SideBySide() {
           <NoItems />
         ) : (
           <CompareList>
-            {compare.items.map((item) => {
-              return <Card key={item.id} point={point} business={item} />
+            {compare.items.map((item, index) => {
+              return (
+                <Card
+                  key={item.id}
+                  point={point}
+                  business={item}
+                  index={index}
+                />
+              )
             })}
             {Array(compare.max - compare.items.length)
               .fill(0)
@@ -91,6 +98,7 @@ export function SideBySide() {
                 return (
                   <button
                     key={`empty-${i}`}
+                    data-slider-card={compare.items.length + i}
                     className="snap-start flex flex-col gap-2 items-center justify-center border border-dashed border-neutral-200 rounded-3xl"
                     onClick={() => {
                       history.back()
@@ -136,20 +144,95 @@ function NoItems() {
 }
 
 function CompareList({ children }: React.PropsWithChildren<{}>) {
+  const ref = React.useRef<HTMLDivElement>(null)
+  const [width, setWidth] = React.useState<number>(0)
+  const [currentIndex, setCurrentIndex] = React.useState(0)
+
+  React.useEffect(() => {
+    const viewport = ref?.current
+
+    if (viewport === null) {
+      return
+    }
+
+    const width = viewport.getBoundingClientRect().width
+    setWidth(width)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const target = entries.find((entry) => entry.isIntersecting)
+
+        if (target === undefined) {
+          return
+        }
+
+        const index = target.target.getAttribute("data-slider-card") ?? 0
+        setCurrentIndex(+index)
+      },
+      {
+        root: viewport,
+        threshold: 0.5,
+      },
+    )
+
+    const cards = viewport.querySelectorAll("[data-slider-card]")
+
+    Array.from(cards.entries()).forEach(([, card]) => {
+      observer.observe(card)
+    })
+  }, [])
+
+  React.useEffect(() => {}, [])
+
   return (
-    <ScrollArea.Root>
-      <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
-        <ScrollArea.Content className="grid grid-cols-[repeat(4,320px)] gap-2">
-          {children}
-        </ScrollArea.Content>
-      </ScrollArea.Viewport>
-    </ScrollArea.Root>
+    <>
+      <div className="flex flex-row gap-1 items-center justify-center">
+        {Array(4)
+          .fill(0)
+          .map((_, i) => {
+            if (currentIndex === i) {
+              return (
+                <div className="size-2 bg-primary border border-primary rounded-full transition-all"></div>
+              )
+            }
+
+            return (
+              <div className="size-2 bg-white border border-neutral-300 rounded-full transition-all"></div>
+            )
+          })}
+      </div>
+      <ScrollArea.Root>
+        <ScrollArea.Viewport
+          className="w-full snap-x snap-mandatory"
+          ref={ref}
+          data-slider-viewport
+        >
+          <ScrollArea.Content
+            className="grid grid-cols-4 gap-2"
+            style={{ width: `${width * 4 + 24}px` }}
+          >
+            {children}
+          </ScrollArea.Content>
+        </ScrollArea.Viewport>
+      </ScrollArea.Root>
+    </>
   )
 }
 
-function Card({ point, business }: { point: Point; business: Business }) {
+function Card({
+  point,
+  business,
+  index,
+}: {
+  point: Point
+  business: Business
+  index: number
+}) {
   return (
-    <article className="flex flex-col border border-neutral-200 rounded-3xl snap-start">
+    <article
+      data-slider-card={index}
+      className="flex flex-col border border-neutral-200 rounded-3xl snap-start"
+    >
       <div className="w-full h-40 relative rounded-t-3xl overflow-hidden">
         <img
           alt={business.name}
