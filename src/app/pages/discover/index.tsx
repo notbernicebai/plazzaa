@@ -163,13 +163,13 @@ export function Discover() {
               <ScrollArea.Content className="contents">
                 <ul className="contents">
                   <li className="snap-start">
-                    <CompareCta />
+                    <RecommendationsCta />
                   </li>
                   <li className="snap-start">
                     <OffersCta />
                   </li>
                   <li className="snap-start">
-                    <RecommendationsCta />
+                    <CompareCta />
                   </li>
                 </ul>
               </ScrollArea.Content>
