@@ -89,16 +89,18 @@ export function SideBySide() {
               .fill(0)
               .map((_, i) => {
                 return (
-                  <Wouter.Link
-                    href="/compare/marketplace"
+                  <button
                     key={`empty-${i}`}
                     className="snap-start flex flex-col gap-2 items-center justify-center border border-dashed border-neutral-200 rounded-3xl"
+                    onClick={() => {
+                      history.back()
+                    }}
                   >
                     <Lucide.Plus className="stroke-neutral-400 size-6" />
                     <span className="text-neutral-400 text-sm">
                       Add Another Business
                     </span>
-                  </Wouter.Link>
+                  </button>
                 )
               })}
           </CompareList>
