@@ -139,7 +139,7 @@ function CompareList({ children }: React.PropsWithChildren<{}>) {
   return (
     <ScrollArea.Root>
       <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
-        <ScrollArea.Content className="grid grid-cols-[repeat(4,360px)] gap-2">
+        <ScrollArea.Content className="grid grid-cols-[repeat(4,320px)] gap-2">
           {children}
         </ScrollArea.Content>
       </ScrollArea.Viewport>
