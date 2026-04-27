@@ -22,8 +22,9 @@ import { ICONS, PERFECT_FOR } from "@/config"
 
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useMenu } from "@/stores/menu"
-import { Progress } from "@base-ui/react/progress"
+import { useCompare } from "@/stores/compare"
 import { Book } from "@/components/_pages/business/book"
+import { Full } from "@/components/compare/full"
 
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
@@ -91,11 +92,14 @@ function Profile({
   menu: MenuT
 }) {
   const Icon = ICONS[business.category] ?? ICONS["default"]
+  const compare = useCompare()
 
   const formatter = new Intl.NumberFormat("en-NG", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   })
+
+  const isComparing = compare.includes(business.id)
 
   return (
     <section className="flex flex-col gap-0">
@@ -117,10 +121,13 @@ function Profile({
             </div>
 
             <div className="absolute top-2 left-2 flex flex-row gap-1.5 items-center justify-center">
-              <div className="bg-white py-2 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700">
+              <a
+                href="#gallery"
+                className="bg-white py-2 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700"
+              >
                 <Lucide.Image className="stroke-neutral-700 size-4.5 fill-white stroke-2" />
                 <span className="text-sm text-neutral-700 font-bold">2</span>
-              </div>
+              </a>
             </div>
           </div>
         </div>
@@ -135,19 +142,55 @@ function Profile({
               <Icon className="size-3 stroke-neutral-500" />
               {business.category}
             </Pill>
-            <Pill>
-              <Lucide.MapPinned className="size-3 stroke-neutral-500" />
-              {business.town}
-            </Pill>
+            <a href="#location">
+              <Pill>
+                <Lucide.MapPinned className="size-3 stroke-neutral-500" />
+                {business.town}
+              </Pill>
+            </a>
           </ul>
 
           <ul className="flex flex-row gap-2 items-center">
-            <div className="flex flex-row gap-1 items-center">
-              <Icons.Compare className="stroke-2 size-5 stroke-neutral-500 fill-white" />
-              <span className="text-neutral-500 text-sm font-medium leading-none underline">
-                Compare
-              </span>
-            </div>
+            {compare.full && !isComparing ? (
+              <Full>
+                <button
+                  type="button"
+                  onClick={() => {}}
+                  className="opacity-50 flex flex-row gap-1 items-center bg-white py-1 px-2 rounded-s-full rounded-e-full border border-neutral-200"
+                >
+                  <Icons.Compare className="stroke-2 size-4.5 stroke-neutral-500 fill-white" />
+                  <span className="text-neutral-500 text-sm font-medium leading-none ">
+                    Compare
+                  </span>
+                </button>
+              </Full>
+            ) : (
+              <>
+                {isComparing ? (
+                  <button
+                    type="button"
+                    onClick={() => compare.toggle(business)}
+                    className="flex flex-row gap-1 items-center bg-primary py-1 px-2 rounded-s-full rounded-e-full border border-primary"
+                  >
+                    <Lucide.Check className="stroke-2 size-4.5 stroke-white" />
+                    <span className="text-white text-sm font-medium leading-none ">
+                      Compare
+                    </span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => compare.toggle(business)}
+                    className="flex flex-row gap-1 items-center bg-white py-1 px-2 rounded-s-full rounded-e-full border border-neutral-200"
+                  >
+                    <Icons.Compare className="stroke-2 size-4.5 stroke-neutral-500 fill-white" />
+                    <span className="text-neutral-500 text-sm font-medium leading-none ">
+                      Compare
+                    </span>
+                  </button>
+                )}
+              </>
+            )}
           </ul>
         </div>
 
@@ -158,11 +201,14 @@ function Profile({
                 {business.name}
               </h2>
 
-              <p className="text-base font-semibold flex gap-1 items-center">
+              <a
+                href="#hours"
+                className="text-base font-semibold flex gap-1 items-center"
+              >
                 <span className="text-red-600">Closed</span>
                 <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
                 <span className="text-neutral-700">Opens at 12:00 AM</span>
-              </p>
+              </a>
 
               <p className="line-clamp-4 text-neutral-500 text-sm font-normal leading-[1.75]">
                 {business.description}
@@ -173,7 +219,10 @@ function Profile({
           {0 < offers.length && 0 < menu.length && (
             <div className="flex flex-row gap-1">
               {0 < offers.length && (
-                <div className="border border-neutral-400 bg-secondary w-min  rounded-s-full rounded-e-full  px-4 py-2 flex flex-row gap-1 items-center justify-center">
+                <a
+                  href="#offers"
+                  className="border border-neutral-400 bg-secondary w-min  rounded-s-full rounded-e-full  px-4 py-2 flex flex-row gap-1 items-center justify-center"
+                >
                   <Lucide.Tag className="stroke-neutral-700 size-4" />
                   <span className="whitespace-nowrap text-neutral-700 text-sm font-semibold  text-center">
                     Offers
@@ -184,16 +233,19 @@ function Profile({
                       {offers.length}
                     </span>
                   </span>
-                </div>
+                </a>
               )}
 
               {0 < menu.length && (
-                <div className="border border-neutral-200 bg-neutral-50 w-min  rounded-s-full rounded-e-full  px-4 py-2 flex flex-row gap-1 items-center justify-center">
+                <a
+                  href="#menu"
+                  className="border border-neutral-200 bg-neutral-50 w-min  rounded-s-full rounded-e-full  px-4 py-2 flex flex-row gap-1 items-center justify-center"
+                >
                   <Icon className="stroke-neutral-500 size-4" />
                   <span className="whitespace-nowrap text-neutral-500 text-sm font-semibold  text-center">
                     Menu
                   </span>
-                </div>
+                </a>
               )}
             </div>
           )}
@@ -223,7 +275,7 @@ function Profile({
               </a>
 
               <a
-                href={`tel:${business.telephone}`}
+                href={`tel:+2349073135013`} // call Felicity
                 className="text-white flex flex-row gap-1 justify-center items-center"
               >
                 <div className="tracking-tighter">&mdash;&mdash;</div>
@@ -405,7 +457,7 @@ function Location({ business }: { business: BusinessT }) {
         </div>
 
         <div className="mb-3 flex flex-row items-center justify-start gap-2">
-          <Lucide.Building2 className="size-5 stroke-neutral-600" />
+          <Lucide.Building2 className="shrink-0 size-5 stroke-neutral-600" />
 
           <span className="leading-none text-neutral-600 text-base font-semibold">
             {business.town}, {business.city}
@@ -413,7 +465,7 @@ function Location({ business }: { business: BusinessT }) {
         </div>
 
         <div className="mb-6 flex flex-row items-center justify-start gap-2">
-          <Lucide.MapPinned className="size-5 stroke-neutral-600" />
+          <Lucide.MapPinned className="shrink-0 size-5 stroke-neutral-600" />
 
           <span className="leading-none text-neutral-600 text-base font-semibold">
             {business.street.replace(/,$/, "")}
@@ -684,7 +736,7 @@ function Offers({
               return (
                 <article
                   key={offer.id}
-                  className="snap-start w-72 border border-neutral-200 rounded-xl"
+                  className="snap-start w-72 border border-neutral-200 rounded-xl h-100 flex flex-col"
                 >
                   <div className="relative h-48 rounded-xl rounded-bl-none rounded-br-none border border-neutral-100 bg-neutral-50 overflow-hidden mb-2">
                     <img
@@ -738,13 +790,17 @@ function Offers({
                     )}
                   </p>
 
+                  <div className="grow" />
+
                   <div className="mb-3 px-2">
-                    <button className="border border-neutral-400 bg-secondary w-full rounded-s-full rounded-e-full px-4 py-2 flex flex-row gap-1 items-center justify-center">
-                      <Lucide.Tag className="stroke-neutral-700 size-3.5" />
+                    <Wouter.Link
+                      href={`/offers-marketplace/offer/${offer.id}`}
+                      className="border border-neutral-400 bg-secondary w-full rounded-s-full rounded-e-full px-4 py-2 flex flex-row gap-1 items-center justify-center"
+                    >
                       <span className="whitespace-nowrap text-neutral-700 text-sm font-semibold  text-center">
-                        View offer
+                        View details
                       </span>
-                    </button>
+                    </Wouter.Link>
                   </div>
                 </article>
               )

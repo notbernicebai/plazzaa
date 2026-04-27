@@ -21,9 +21,9 @@ export function ViewSelected() {
       {0 < compare.items.length && (
         <Dialog.Trigger>
           <div className="fixed bottom-0 right-0 p-4 z-40">
-            <div className="p-4 rounded-full bg-primary  flex place-items-center">
+            <div className="border border-white p-4 rounded-full bg-primary  flex place-items-center">
               <div className="relative flex items-center justify-center">
-                <CompareIcon className="text-white size-5" />
+                <CompareIcon className="stroke-white size-5 fill-white" />
                 <span className="py-0.5 px-1 text-xs font-bold text-primary rounded-md border border-primary absolute bg-white top-0 right-0 -translate-y-full translate-x-4/5">
                   {compare.items.length}/4
                 </span>
