@@ -1,5 +1,5 @@
-import type { Business } from "@/features/business/types"
 import { get } from "@/lib/record"
+import type { Business } from "@/types/business"
 
 export function amenities(businesses: readonly Business[]): readonly string[] {
   return get("amenities", businesses).flat(1).sort()

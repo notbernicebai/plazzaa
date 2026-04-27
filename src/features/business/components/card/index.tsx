@@ -7,7 +7,7 @@ import {
 } from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business/"
 import { analytics } from "@/api/analytics"
 import { useActiveSpecialOffers } from "@/stores/special-offers"
 
@@ -76,9 +76,7 @@ export function Card({ business }: SmallProps) {
           onSuccess: (count) => {
             if (0 < count)
               return (
-                <LinkWouter
-                  href={`/business/${business.id}/profile/special-offers`}
-                >
+                <LinkWouter href={`/business/${business.id}`}>
                   <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
                     <BadgeCheckIcon className="stroke-secondary fill-primary size-4.5" />
                     <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
@@ -93,7 +91,7 @@ export function Card({ business }: SmallProps) {
         })}
       </div>
 
-      <LinkWouter href={`/business/${business.id}/profile/home`}>
+      <LinkWouter href={`/business/${business.id}`}>
         <div className="flex flex-col h-full w-full">
           <div className="rounded-t-xl grow-1 min-h-0 w-full bg-neutral-50">
             <img

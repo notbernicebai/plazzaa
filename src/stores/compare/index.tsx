@@ -1,6 +1,5 @@
+import type { Business } from "@/types/business"
 import * as React from "react"
-
-import type { Business } from "@/features/business/types"
 
 const max = 4
 

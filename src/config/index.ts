@@ -1,20 +1,84 @@
-import {
-  type LucideIcon,
-  BedDoubleIcon,
-  UtensilsCrossedIcon,
-  EyeClosedIcon,
-  MartiniIcon,
-  MountainIcon,
-  BadgeCheckIcon,
-} from "lucide-react"
+import * as Lucide from "lucide-react"
 
-export const ICONS: Record<string, LucideIcon> = {
-  Stays: BedDoubleIcon,
-  Food: UtensilsCrossedIcon,
-  Beauty: EyeClosedIcon,
-  Nightlife: MartiniIcon,
-  Activities: MountainIcon,
-  default: BadgeCheckIcon,
+export const ICONS: Record<string, Lucide.LucideIcon> = {
+  // categories
+  ["Stays"]: Lucide.BedDoubleIcon,
+  ["Food"]: Lucide.UtensilsCrossedIcon,
+  ["Beauty"]: Lucide.EyeClosedIcon,
+  ["Nightlife"]: Lucide.MartiniIcon,
+  ["Activities"]: Lucide.MountainIcon,
+
+  // amenities
+  ["Air Conditioning"]: Lucide.Snowflake,
+  ["Credit Card Accepted"]: Lucide.CreditCard,
+  ["Delivery"]: Lucide.Truck,
+  ["Live Music"]: Lucide.Music,
+  ["Outdoor Seating"]: Lucide.Trees,
+  ["Parking"]: Lucide.CircleParking,
+  ["Pet-Friendly"]: Lucide.Dog,
+  ["Reservations"]: Lucide.BookMarked,
+  ["Restrooms"]: Lucide.Toilet,
+  ["Rooftop"]: Lucide.Telescope,
+  ["Swimming Pool"]: Lucide.WavesLadder,
+  ["Televsions"]: Lucide.Tv,
+  ["Wi-Fi"]: Lucide.Wifi,
+
+  // tags
+  ["Afrobeats"]: Lucide.Music,
+  ["Arts and Culture"]: Lucide.Palette,
+  ["Boujee"]: Lucide.Gem,
+  ["Budget Friendly"]: Lucide.Banknote,
+  ["Celebration"]: Lucide.PartyPopper,
+  ["Chill and Casua"]: Lucide.Coffee,
+  ["Chill and Casual"]: Lucide.Coffee,
+  ["Chill and Casuall"]: Lucide.Coffee,
+  ["Date Night"]: Lucide.Heart,
+  ["Diverse Cuisine"]: Lucide.Utensils,
+  ["Family Fun"]: Lucide.Users,
+  ["Game"]: Lucide.Gamepad2,
+  ["Girls Night Out"]: Lucide.Wine,
+  ["Hidden Gems"]: Lucide.Diamond,
+  ["Instagram Worthy"]: Lucide.Camera,
+  ["International Cuisine"]: Lucide.Globe,
+  ["Local Favourites"]: Lucide.Star,
+  ["Outdoor Adventure"]: Lucide.Mountain,
+  ["Plazzaa Picks"]: Lucide.Sparkles,
+  ["Remote Work"]: Lucide.Laptop,
+  ["Scenic Views"]: Lucide.Image,
+  ["Self-Care"]: Lucide.Sparkles,
+  ["Singles and Mingling"]: Lucide.GlassWater,
+  ["Sports and Football"]: Lucide.Trophy,
+
+  // fallback
+  default: Lucide.BadgeCheckIcon,
+}
+
+export const PERFECT_FOR: Record<string, string | undefined> = {
+  ["Afrobeats"]: "Vibrant Afrobeats vibes",
+  ["Arts and Culture"]: "Immersive arts and culture",
+  ["Boujee"]: "A premium, boujee experience",
+  ["Budget Friendly"]: "Quality on a budget",
+  ["Celebration"]: "Birthdays and big occasions",
+  ["Chill and Casua"]: "Chill and casual hangouts",
+  ["Chill and Casual"]: "Chill and casual hangouts",
+  ["Chill and Casuall"]: "Chill and casual hangouts",
+  ["Date Night"]: "A romantic date night",
+  ["Diverse Cuisine"]: "Exploring diverse cuisines",
+  ["Family Fun"]: "Memorable family fun",
+  ["Game"]: "Gaming and good times",
+  ["Girls Night Out"]: "A girls night out",
+  ["Hidden Gems"]: "Discovering hidden gems",
+  ["Instagram Worthy"]: "Instagram-worthy moments",
+  // ["International Cuisine"]: "World-class international cuisine",
+  ["Live Music"]: "Energizing live music",
+  // ["Local Favourites"]: "Authentic local favourites",
+  ["Outdoor Adventure"]: "An outdoor adventure",
+  // ["Plazzaa Picks"]: "Our top Plazzaa picks",
+  ["Remote Work"]: "Productive remote work",
+  ["Scenic Views"]: "Breathtaking scenic views",
+  ["Self-Care"]: "Well-deserved self-care",
+  ["Singles and Mingling"]: "Singles and mingling",
+  ["Sports and Football"]: "Sporty activities",
 }
 
 export const RECOMMENDATION_MAPPINGS = {
@@ -84,11 +148,11 @@ export const RECOMMENDATION_MAPPINGS = {
 } as const
 
 export const WEEKDAYS = [
+  "SUNDAY",
   "MONDAY",
   "TUESDAY",
   "WEDNESDAY",
   "THURSDAY",
   "FRIDAY",
   "SATURDAY",
-  "SUNDAY",
-]
+] as const

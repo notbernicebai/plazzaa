@@ -7,7 +7,9 @@ import { useEnv } from "@/stores/env"
 import * as Auth from "@/app/pages/auth"
 import { User } from "@/app/pages/user"
 import * as Discover from "@/app/pages/discover"
-import * as Business from "@/app/pages/business/[id]/profile/index.tsx"
+
+import * as Business from "@/app/pages/business"
+
 import * as Search from "@/app/pages/search"
 import { RateUs } from "@/app/pages/rate-us"
 import * as Recommendations from "@/app/pages/recommendations"
@@ -91,10 +93,8 @@ export function Router() {
               component={Recommendations.PicksFilters}
             />
 
-            <Route
-              path="/business/:id/profile/:tab"
-              component={Business.Business}
-            />
+            <Route path="/business/:id" component={Business.Index} />
+
             <Route path="/search" component={Search.Search} />
             <Route path="/search/results" component={Search.Results} />
             <Route path="/search/filters" component={Search.Filters} />

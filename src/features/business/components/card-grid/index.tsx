@@ -7,7 +7,7 @@ import {
 import { ButtonBadge } from "@/components/button"
 
 import { Card } from "@/features/business/components"
-import type { Business } from "@/features/business/types/"
+import type { Business } from "@/types/business"
 
 type GridProps = { businesses: readonly Business[] }
 

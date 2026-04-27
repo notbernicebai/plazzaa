@@ -29,7 +29,10 @@ export function Filters() {
         : Extract.subcategories(F.byCategory(category, businesses))
 
     const city = params.get("city")
+
     const towns = city === null ? [] : Extract.towns(F.byCity(city, businesses))
+
+    console.log(tags)
 
     return {
       tags,

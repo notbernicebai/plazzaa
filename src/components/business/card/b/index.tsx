@@ -2,7 +2,7 @@ import * as Lucide from "lucide-react"
 import * as React from "react"
 import * as RemoteData from "@/lib/remote-data"
 
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business"
 import { ICONS } from "@/config"
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import * as Icon from "@/assets/icons"

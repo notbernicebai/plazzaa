@@ -1,6 +1,6 @@
 import * as Lucide from "lucide-react"
 
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business"
 import { Chip } from "@/components/chip"
 import { useCompare } from "@/stores/compare"
 import { Dialog, ScrollArea } from "@base-ui/react"

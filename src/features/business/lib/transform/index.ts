@@ -1,5 +1,5 @@
-import type { Business } from "@/features/business/types"
 import type { Business as BusinessApi } from "@/features/business/api/types"
+import type { Business } from "@/types/business"
 
 export function toBusiness(business: BusinessApi): Business {
   const amenities = business.amenities.map((item) => item.name.trim())
@@ -19,6 +19,11 @@ export function toBusiness(business: BusinessApi): Business {
   const telephone = business.telephone.trim()
   const description = business.description.trim()
   const street = business.street.trim()
+  const hours = business.openingHours.map((_) => ({
+    opens: _.opens,
+    closes: _.closes,
+    day: _.dayOfWeek,
+  }))
 
   return {
     amenities,
@@ -35,5 +40,6 @@ export function toBusiness(business: BusinessApi): Business {
     logo,
     description,
     street,
+    hours,
   }
 }

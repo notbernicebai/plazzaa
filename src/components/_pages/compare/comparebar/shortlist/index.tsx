@@ -3,7 +3,7 @@ import { Dialog, Popover } from "@base-ui/react"
 import * as React from "react"
 import * as Lucide from "lucide-react"
 
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business"
 import { handle } from "../../preview"
 
 export function Shortlist({

@@ -1,6 +1,7 @@
 import mixpanel from "mixpanel-browser"
 
-if (import.meta.env.PROD) {
+// if (import.meta.env.PROD) {
+if (true) {
   mixpanel.init("a6a4c7779dbf73353d5fd916865965e7", {
     debug: true,
     track_pageview: true,

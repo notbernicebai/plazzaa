@@ -1,7 +1,7 @@
 import * as G from "@/components/group"
 
 import { Card } from "@/features/business/components"
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business/"
 import { Link } from "wouter"
 
 type GroupProps = {

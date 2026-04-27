@@ -1,5 +1,5 @@
 import { groupBy, type Grouping } from "@/lib/record"
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business"
 
 export function byCity(businesses: readonly Business[]): Grouping<Business> {
   return groupBy(businesses, "city")

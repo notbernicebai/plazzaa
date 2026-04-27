@@ -5,7 +5,7 @@ import { ScrollArea, Select } from "@base-ui/react"
 
 import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business"
 import { useCompare } from "@/stores/compare"
 
 import * as Offer from "@/components/offer"
@@ -245,10 +245,7 @@ function Card({
           <h3 className="text-neutral-700 font-semibold text-xl leading-none">
             {business.name}
           </h3>
-          <Wouter.Link
-            href={`/business/${business.id}/profile/home`}
-            className="py-1"
-          >
+          <Wouter.Link href={`/business/${business.id}`} className="py-1">
             <span className="whitespace-nowrap text-blue-500 text-sm font-medium">
               View Business
             </span>

@@ -1,7 +1,7 @@
 import * as Lucide from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business"
 import { analytics } from "@/api/analytics"
 import { useActiveSpecialOffers } from "@/stores/special-offers"
 import * as RemoteData from "@/lib/remote-data"
@@ -110,7 +110,7 @@ export function Card({ business, variant = "default" }: BusinessCardProps) {
       <div className="p-4 flex flex-col gap-3">
         <header>
           <LinkWouter
-            href={`/business/${business.id}/profile/home`}
+            href={`/business/${business.id}`}
             onClick={() => trackClick("name_link")}
             className="group/link block"
           >
@@ -150,7 +150,7 @@ export function Card({ business, variant = "default" }: BusinessCardProps) {
 
         <div className="pt-2 mt-auto flex items-center justify-between gap-3">
           <LinkWouter
-            href={`/business/${business.id}/profile/home`}
+            href={`/business/${business.id}`}
             onClick={() => trackClick("cta_button")}
             className="flex items-center justify-center px-4 py-2 rounded-xl bg-primary/5 text-primary text-sm font-bold hover:bg-primary hover:text-white transition-all group/cta"
           >

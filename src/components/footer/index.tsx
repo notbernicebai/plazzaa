@@ -5,20 +5,25 @@ import * as Wouter from "wouter"
 import * as Logo from "@/components/logo"
 import * as Icon from "@/assets/icons"
 import { ICONS } from "@/config"
+import { useCity } from "@/hooks"
 
-export function Footer({ city }: { city: string }) {
+export function Footer() {
+  const city = useCity()
+
   const list = [
     {
       title: "Quick Links",
       links: [
         { href: "/discover", label: "Discover", icon: Lucide.Compass },
         { href: "/search", label: "Search", icon: Lucide.Search },
+
         {
           href: "/discover/Lagos/tags/Plazzaa%20Picks",
           label: "Picks",
           icon: Lucide.Star,
         },
         { href: "/compare", label: "Compare", icon: Lucide.Scale },
+
         {
           href: "/offers-marketplace",
           label: "Special Offers",
@@ -29,6 +34,7 @@ export function Footer({ city }: { city: string }) {
     {
       title: "Popular Categories",
       links: Object.entries(ICONS)
+        .slice(0, 5) // quick hack
         .filter(([label]) => label !== "default")
         .map(([label, icon]) => {
           return { href: `/discover/${city}/categories/${label}`, label, icon }
@@ -42,6 +48,7 @@ export function Footer({ city }: { city: string }) {
           label: "+234 817 891 7635",
           icon: Lucide.Phone,
         },
+
         {
           href: "mailto:hello@plazzaa.com",
           label: "hello@plazza.com",
@@ -52,7 +59,7 @@ export function Footer({ city }: { city: string }) {
   ]
 
   return (
-    <section className="bg-primary px-4 py-16 mt-12">
+    <section className="bg-primary px-4 py-16">
       <header className="flex flex-col gap-2">
         <h3>
           <Logo.Root>

@@ -1,4 +1,4 @@
-import type { Business } from "@/features/business/types"
+import type { Business } from "@/types/business"
 import Fuse from "fuse.js"
 
 export function search(

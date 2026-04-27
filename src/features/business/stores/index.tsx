@@ -2,10 +2,10 @@ import React from "react"
 
 import * as RemoteData from "@/lib/remote-data"
 
-import type { Business } from "@/features/business/types"
 import { fetchBusinesses } from "@/features/business/api/endpoints"
 import { toBusiness } from "@/features/business/lib/transform"
 import { useEnv } from "@/stores/env"
+import type { Business } from "@/types/business"
 
 type R = RemoteData.RemoteData<unknown, readonly Business[]>
 
@@ -58,5 +58,5 @@ export function useBusiness(id: string) {
 
       return target
     })
-  }, [id])
+  }, [id, context])
 }

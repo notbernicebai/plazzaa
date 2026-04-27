@@ -20,7 +20,7 @@ import * as RemoteData from "@/lib/remote-data"
 import { Extract, Search as BusinessSearch } from "@/features/business/lib"
 
 import { useBusinesses } from "@/features/business/stores"
-import type { Business as B } from "@/features/business/types"
+import type { Business as B } from "@/types/business"
 import { ICONS } from "@/config"
 import { useEnvUnsafe } from "@/stores/env"
 
@@ -236,10 +236,7 @@ function CompletionPreview({
                 key={business.id}
                 className="flex flex-row gap-4 items-stretch"
               >
-                <Link
-                  href={`/business/${business.id}/profile/home`}
-                  className="contents"
-                >
+                <Link href={`/business/${business.id}`} className="contents">
                   <div className="border-1 border-neutral-200 rounded-2xl h-24 w-30 shrink-0">
                     <img
                       className="rounded-2xl h-full  w-full object-cover block"

@@ -1,6 +1,5 @@
+import type { Business } from "@/types/business"
 import Fuse from "fuse.js"
-
-import type { Business } from "@/features/business/types"
 
 export function forTerm(
   term: string,

@@ -33,9 +33,11 @@ export function CardLite({ item }: { item: MenuItem }) {
   })
 
   return (
-    <div className="flex flex-col gap-2 border border-neutral-200 p-4 rounded-xl">
-      <p className="grow text-sm text-neutral-600 font-medium">{item.name}</p>
-      <Chip size="xs" color="blue" fill="light">
+    <div className="flex flex-row gap-2 px-2 py-4 rounded-xl justify-between">
+      <p className="grow text-sm text-neutral-600 font-medium">
+        {item.name.replace("[Discount]", "")}
+      </p>
+      <Chip size="xs" color="neutral" fill="light">
         {formatter.format(item.priceSpecification.price)}
       </Chip>
     </div>
