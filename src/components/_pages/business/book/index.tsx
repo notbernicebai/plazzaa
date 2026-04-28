@@ -76,7 +76,7 @@ export function Book({ business }: { business: BusinessT }) {
               Reservation confirmed
             </h3>
 
-            <p className="mb-6 text-sm text-neutral-600">
+            <p className="mb-6 text-base text-neutral-600">
               You will be contacted shortly to confirm your booking and finalize
               the arrangements.
             </p>
@@ -97,11 +97,17 @@ export function Book({ business }: { business: BusinessT }) {
 
         {!loading && step < 5 && (
           <>
-            <h3 className="mb-4 flex flex-row gap-4 items-center justify-start">
+            <h3 className="mb-2 flex flex-row gap-4 items-center justify-start">
               <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
                 Make a reservation
               </span>
             </h3>
+
+            <p className="mb-10 text-base text-neutral-600 ">
+              Our simple booking process helps the business set the perfect
+              stage for your visit.
+            </p>
+
             <Progress.Root
               value={step}
               min={0}

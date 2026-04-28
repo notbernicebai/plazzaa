@@ -9,13 +9,14 @@ import { Link as LinkWouter } from "wouter"
 
 import type { Business } from "@/types/business/"
 import { analytics } from "@/api/analytics"
-import { useActiveSpecialOffers } from "@/stores/special-offers"
+import { useOffersFromBusiness } from "@/stores/special-offers"
 
 import * as RemoteData from "@/lib/remote-data"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { ButtonFailure, ButtonLike, ButtonLoading } from "@/components/button"
 import { useCompare } from "@/stores/compare"
 import { Full } from "@/components/compare/full"
+import { isOfferExpired } from "@/utils/offer"
 
 type SmallProps = { business: Business }
 
@@ -35,9 +36,9 @@ export function Card({ business }: SmallProps) {
     })
   }
 
-  const remoteSpecialOffers = useActiveSpecialOffers()
+  const remoteSpecialOffers = useOffersFromBusiness(business.id)
   const specialOfferCount = RemoteData.map(remoteSpecialOffers, (offers) => {
-    return offers.filter((o) => o.offeredBy.id === business.id).length
+    return offers.filter(isOfferExpired).length
   })
 
   const [status, setStatus] = useSavedBusiness(business.id, {
@@ -93,7 +94,7 @@ export function Card({ business }: SmallProps) {
 
       <LinkWouter href={`/business/${business.id}`}>
         <div className="flex flex-col h-full w-full">
-          <div className="rounded-t-xl grow-1 min-h-0 w-full bg-neutral-50">
+          <div className="rounded-t-xl grow min-h-0 w-full bg-neutral-50">
             <img
               src={business.logo}
               alt={`cover photo of ${business.name}`}

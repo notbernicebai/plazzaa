@@ -30,9 +30,7 @@ export const Schema = Zod.object({
   ),
   openingHours: Zod.array(
     Zod.object({
-      closes: Zod.string().transform((value) => {
-        return value
-      }),
+      closes: Zod.string(),
       opens: Zod.string(),
       dayOfWeek: Zod.union([
         Zod.literal("MONDAY"),

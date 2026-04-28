@@ -23,7 +23,7 @@ export function NavigationMenu({ color }: MenuProps) {
     <Dialog.Root>
       <Dialog.Trigger className="flex gap-1 justify-center items-center">
         <ChartNoAxesGanttIcon
-          className={`size-6 ${color === "neutral" ? "text-neutral-400" : "text-white"}`}
+          className={`size-6 ${color === "neutral" ? "text-neutral-600" : "text-white"}`}
         />
       </Dialog.Trigger>
 

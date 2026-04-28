@@ -23,6 +23,8 @@ import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/resul
 import { ViewSelected } from "@/components/compare"
 import * as Compare from "../pages/compare"
 
+import { Home } from "../pages/home"
+
 export function Router() {
   const env = useEnv()
   const city = useCity()
@@ -42,10 +44,13 @@ export function Router() {
       return (
         <WouterRouter base={APP_ROOT}>
           <Switch>
+            <Route path="/home" component={Home} />
+
             <Route
               path="/"
               component={() => <Redirect to={`/discover/${city}`} />}
             />
+
             <Route
               path="/discover"
               component={() => <Redirect to={`/discover/${city}`} />}

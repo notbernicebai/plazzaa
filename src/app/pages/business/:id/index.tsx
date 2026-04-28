@@ -18,13 +18,20 @@ import { NotFound } from "@/components/_pages/business/not-found"
 import { Page } from "@/components/_pages/business/page"
 import { Pill } from "@/components/_pages/business/pill"
 
-import { ICONS, PERFECT_FOR } from "@/config"
+import { ICONS, PERFECT_FOR, WEEKDAYS } from "@/config"
 
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useMenu } from "@/stores/menu"
 import { useCompare } from "@/stores/compare"
 import { Book } from "@/components/_pages/business/book"
 import { Full } from "@/components/compare/full"
+import { Temporal } from "temporal-polyfill"
+import {
+  isOfferComingSoon,
+  isOfferExpired,
+  isOfferRecentlyCreated,
+  isOfferToday,
+} from "@/utils/offer"
 
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
@@ -52,7 +59,12 @@ export function Index() {
             return inTown && inCategory && notSelf
           })
 
-          return Rd.of({ business, nearby, offers, menu })
+          return Rd.of({
+            business,
+            nearby,
+            offers: offers.filter(isOfferExpired),
+            menu,
+          })
         })
       })
     })
@@ -94,6 +106,54 @@ function Profile({
   const Icon = ICONS[business.category] ?? ICONS["default"]
   const compare = useCompare()
 
+  const [shareStatus, setShareStatus] = React.useState<
+    Rd.RemoteData<string, null>
+  >(Rd.initial)
+
+  function share() {
+    const url = `${window.location.origin}/business/${business.id}`
+    const title = `Check out ${business.name} on Plazzaa!`
+    const text =
+      `Found this awesome spot on Plazzaa! ` +
+      `It's called ${business.name} in ${business.town}, ${business.city}.\n`
+
+    const shareData = { url, title, text }
+
+    // @ts-ignore
+    if (
+      navigator.canShare &&
+      navigator.share &&
+      navigator.canShare(shareData)
+    ) {
+      navigator.share(shareData).catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error(`[navigator.share]: ${error}`)
+        }
+      })
+      return
+    }
+
+    const message = `${title}\n${text}\nCheck it out here: ${url}`
+    const unsupported = "Clipboard not supported"
+    const fallbackDelay = 2000
+
+    if (!navigator?.clipboard) {
+      setShareStatus(Rd.failure(unsupported))
+      setTimeout(() => setShareStatus(Rd.initial), fallbackDelay)
+      return
+    }
+
+    setShareStatus(Rd.pending)
+
+    navigator.clipboard
+      .writeText(message)
+      .then(() => setShareStatus(Rd.success(null)))
+      .catch((error) => setShareStatus(Rd.failure(String(error))))
+      .finally(() => {
+        setTimeout(() => setShareStatus(Rd.initial), fallbackDelay)
+      })
+  }
+
   const formatter = new Intl.NumberFormat("en-NG", {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
@@ -112,12 +172,29 @@ function Profile({
             />
 
             <div className="absolute top-2 right-2 flex flex-row gap-1.5 items-center justify-center">
-              <div className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
-                <Lucide.Share2 className="stroke-neutral-700 size-5 fill-white" />
-              </div>
-              <div className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
-                <Lucide.Heart className="stroke-neutral-700 size-5 fill-red-500" />
-              </div>
+              <button
+                type="button"
+                onClick={share}
+                className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700"
+              >
+                {Rd.fold(shareStatus, {
+                  onInitial: () => (
+                    <Lucide.Share2 className="stroke-neutral-700 size-5 fill-white" />
+                  ),
+                  onPending: () => (
+                    <Lucide.Loader2 className="stroke-neutral-700 size-5 animate-spin" />
+                  ),
+                  onFailure: () => (
+                    <Lucide.X className="stroke-red-500 size-5" />
+                  ),
+                  onSuccess: () => (
+                    <Lucide.Check className="stroke-green-600 size-5" />
+                  ),
+                })}
+              </button>
+              {/* <button className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700"> */}
+              {/*   <Lucide.Heart className="stroke-neutral-700 size-5 fill-red-500" /> */}
+              {/* </button> */}
             </div>
 
             <div className="absolute top-2 left-2 flex flex-row gap-1.5 items-center justify-center">
@@ -197,19 +274,11 @@ function Profile({
         <div className="mb-2 px-6 flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <header className="flex flex-col gap-2">
-              <h2 className="text-2xl text-neutral-700 font-bold leading-none">
+              <h2 className="text-2xl text-neutral-800 font-bold leading-none">
                 {business.name}
               </h2>
 
-              <a
-                href="#hours"
-                className="text-base font-semibold flex gap-1 items-center"
-              >
-                <span className="text-red-600">Closed</span>
-                <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
-                <span className="text-neutral-700">Opens at 12:00 AM</span>
-              </a>
-
+              <Hours business={business} minimized />
               <p className="line-clamp-4 text-neutral-500 text-sm font-normal leading-[1.75]">
                 {business.description}
               </p>
@@ -252,13 +321,13 @@ function Profile({
         </div>
 
         <div className="p-4">
-          <article className="gap-4 p-6 rounded-xl bg-primary flex flex-col shadow-lg justify-between">
+          <article className="gap-4 p-6 rounded-xl bg-neutral-50 flex flex-col shadow-lg justify-between border border-neutral-400">
             <header className="flex flex-col gap-1">
-              <h3 className="text-xl text-white font-extrabold">
+              <h3 className="text-xl text-neutral-800 font-extrabold">
                 Make a reservation
               </h3>
 
-              <p className="text-white/80 font-normal text-sm line-clamp-4">
+              <p className="text-neutral-600 font-normal text-sm line-clamp-4">
                 Our simple booking process helps the business set the perfect
                 stage for your visit.
               </p>
@@ -266,9 +335,9 @@ function Profile({
 
             <div className="flex flex-row gap-4">
               <a href={`#book`}>
-                <div className="border border-neutral-400 bg-white w-min rounded-s-full rounded-e-full px-6 py-2 flex flex-row gap-1 items-center justify-center">
-                  <Lucide.Calendar className="stroke-neutral-700 size-4" />
-                  <span className="whitespace-nowrap text-neutral-700 text-sm font-semibold  text-center">
+                <div className="border border-neutral-400 bg-black w-min rounded-s-full rounded-e-full px-6 py-2 flex flex-row gap-1 items-center justify-center">
+                  <Lucide.Calendar className="stroke-white size-4" />
+                  <span className="whitespace-nowrap text-white text-sm font-medium  text-center">
                     Book Now
                   </span>
                 </div>
@@ -276,12 +345,12 @@ function Profile({
 
               <a
                 href={`tel:+2349073135013`} // call Felicity
-                className="text-white flex flex-row gap-1 justify-center items-center"
+                className="text-neutral-800 flex flex-row gap-1 justify-center items-center"
               >
                 <div className="tracking-tighter">&mdash;&mdash;</div>
                 <div />
-                <Lucide.Phone className="fill-white stroke-white size-3.5" />
-                <span className="capitalize text-white text-sm font-semibold">
+                <Lucide.Phone className="fill-neutral-800 stroke-neutral-800 size-3.5" />
+                <span className="capitalize text-neutral-800 text-sm font-semibold">
                   call us
                 </span>
               </a>
@@ -296,47 +365,86 @@ function Profile({
 
       <Features business={business} />
 
-      <Save business={business} />
+      {/* <Save business={business} /> */}
 
       <Gallery business={business} />
 
       <Menu business={business} menu={menu} />
 
-      <Offers business={business} offers={offers} />
+      <Offers offers={offers} />
 
       <Book business={business} />
 
       <Location business={business} />
 
+      {/* <section className="my-6"> */}
+      {/*   <div className="snap-start relative overflow-hidden"> */}
+      {/*     <img */}
+      {/*       alt="share your experience" */}
+      {/*       src="/public/images/share-your-experience-mobile-screen.png" */}
+      {/*       className="w-full object-center object-contain" */}
+      {/*     /> */}
+      {/*   </div> */}
+      {/* </section> */}
+
       <Nearby business={business} nearby={nearby} />
 
-      <Contact business={business} />
+      <Contact />
     </section>
   )
 }
 
-function Hours({ business }: { business: BusinessT }) {
-  const parse = (time: string) => {
-    const regexp = /^T(?<hours>\d\d):(?<minutes>\d\d):(?<seconds>\d\d)Z$/m
-    const match = time.match(regexp)
+function Hours({
+  business,
+  minimized,
+}: {
+  business: BusinessT
+  minimized?: boolean
+}) {
+  const format = (time: Temporal.PlainTime): string => {
+    const formattedHours = `${(time.hour % 12).toString().padStart(2, "0")}`
+    const formattedMinutes = `${time.minute.toString().padStart(2, "0")}`
+    return `${formattedHours}:${formattedMinutes} ${time.hour < 12 ? "AM" : "PM"}`
+  }
 
-    if (match === null || match.groups === undefined) {
-      return null
-    }
+  const now = Temporal.Now.plainDateTimeISO()
 
-    const hours = parseInt(match.groups.hours)
-    const minutes = parseInt(match.groups.minutes)
-    const seconds = parseInt(match.groups.seconds)
+  const { day, opens, closes } = business.hours.find((item) => {
+    return item.day === WEEKDAYS[now.dayOfWeek]
+  })!
 
-    const formattedHours = `${(hours % 12).toString().padStart(2, "0")}`
-    const formattedMinutes = `${minutes.toString().padStart(2, "0")}`
+  const compareOpen = Temporal.PlainTime.compare(opens, now.toPlainTime())
+  const compareClosed = Temporal.PlainTime.compare(now.toPlainTime(), closes)
 
-    return {
-      string: `${formattedHours}:${formattedMinutes} ${hours < 12 ? "AM" : "PM"}`,
-      hours: hours,
-      minutes: minutes,
-      seconds: seconds,
-    }
+  const isOpen = compareOpen < 1 && compareClosed < 0
+
+  if (minimized) {
+    return (
+      <a
+        href="#hours"
+        className="text-base font-semibold flex gap-1 items-center"
+      >
+        {isOpen && (
+          <div className="flex gap-1 items-center">
+            <span className="text-green-600 font-semibold">Open</span>
+            <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
+            <span className="text-neutral-700 font-semibold">
+              until {format(closes)}
+            </span>
+          </div>
+        )}
+
+        {!isOpen && (
+          <div className="flex gap-1 items-center">
+            <span className="text-red-600 font-semibold">Closed</span>
+            <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
+            <span className="text-neutral-700 font-semibold">
+              opens at {format(opens)}
+            </span>
+          </div>
+        )}
+      </a>
+    )
   }
 
   return (
@@ -350,38 +458,42 @@ function Hours({ business }: { business: BusinessT }) {
           <Lucide.Clock className="size-5 stroke-neutral-500 " />
         </div>
 
-        <div className="flex flex-row justify-start items-center gap-2">
-          <div className="text-green-600 text-base font-semibold">
-            Open until 12:00 AM
+        {isOpen && (
+          <div className="flex gap-1 items-center">
+            <span className="text-green-600 font-semibold">Open</span>
+            <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
+            <span className="text-neutral-700 font-semibold">
+              until {format(closes)}
+            </span>
           </div>
-          {/**/}
-          {/* <button */}
-          {/*   type="button" */}
-          {/*   className="text-sm text-neutral-500 font-medium" */}
-          {/* > */}
-          {/*   <Lucide.ChevronDown className="size-6 text-neutral-500" /> */}
-          {/* </button> */}
-        </div>
+        )}
+
+        {!isOpen && (
+          <div className="flex gap-1 items-center">
+            <span className="text-red-600 font-semibold">Closed</span>
+            <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
+            <span className="text-neutral-700 font-semibold">
+              opens at {format(opens)}
+            </span>
+          </div>
+        )}
 
         <div className="h-6" />
 
-        <ul className="flex flex-col gap-6">
+        <ul className="flex flex-col">
           {business.hours.map((item) => {
-            const opens = parse(item.opens)
-            const closes = parse(item.closes)
-
-            if (opens === null || closes === null) return
-
             return (
               <li
                 key={item.day}
-                className="flex flex-row justify-between items-center"
+                className={`flex flex-row justify-between items-center px-2 py-3 rounded-lg `}
               >
-                <span className="text-sm text-neutral-500 font-bold">
+                <span
+                  className={`text-sm text-neutral-600 font-bold ${day === item.day && "underline"}`}
+                >
                   {item.day}
                 </span>
                 <span className="text-sm text-neutral-500 font-normal">
-                  {opens.string} &mdash; {closes.string}
+                  {format(item.opens)} &mdash; {format(item.closes)}
                 </span>
               </li>
             )
@@ -480,7 +592,7 @@ function Location({ business }: { business: BusinessT }) {
   )
 }
 
-function Contact({ business }: { business: BusinessT }) {
+function Contact() {
   return (
     <section className="p-4 my-6" id="contact">
       <div className="px-2 mb-4 flex flex-row gap-4 items-center justify-start">
@@ -604,22 +716,22 @@ function PerfectFor({ business }: { business: BusinessT }) {
   )
 }
 
-function Save({ business }: { business: BusinessT }) {
-  return (
-    <section className="p-4 my-6" id="save">
-      <div className="rounded-xl border border-neutral-200 p-6">
-        <div className="text-neutral-700 group-data-active:text-primary text-xl font-bold mb-4">
-          Save {business.name}
-        </div>
-
-        <div className="bg-white py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center">
-          <Lucide.Heart className="stroke-neutral-700 size-5 fill-white stroke-2" />
-          <span className="text-base text-neutral-700 font-bold">Save</span>
-        </div>
-      </div>
-    </section>
-  )
-}
+// function Save({ business }: { business: BusinessT }) {
+//   return (
+//     <section className="p-4 my-6" id="save">
+//       <div className="bg-neutral-50 rounded-xl border border-neutral-200 p-6">
+//         <div className="text-neutral-700 group-data-active:text-primary text-xl font-bold mb-4">
+//           Save {business.name}
+//         </div>
+//
+//         <div className="bg-white py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center">
+//           <Lucide.Heart className="stroke-neutral-700 size-5 fill-white stroke-2" />
+//           <span className="text-base text-neutral-700 font-bold">Save</span>
+//         </div>
+//       </div>
+//     </section>
+//   )
+// }
 
 function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
   const Icon = ICONS[business.category] ?? ICONS["default"]
@@ -684,13 +796,7 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
   )
 }
 
-function Offers({
-  offers,
-  business,
-}: {
-  offers: readonly OfferT[]
-  business: BusinessT
-}) {
+function Offers({ offers }: { offers: readonly OfferT[] }) {
   if (offers.length === 0) return
 
   return (
@@ -706,13 +812,13 @@ function Offers({
           <ScrollArea.Content className="flex flex-row gap-4">
             {offers.map((offer) => {
               const mapping: Record<string, string> = {
+                SUNDAY: "sun",
                 MONDAY: "mon",
                 TUESDAY: "tue",
                 WEDNESDAY: "wed",
                 THURSDAY: "thu",
                 FRIDAY: "fri",
                 SATURDAY: "sat",
-                SUNDAY: "sun",
               }
 
               const formatter = React.useMemo(() => {
@@ -747,9 +853,23 @@ function Offers({
                   </div>
 
                   <div className="flex justify-between px-3 mb-2">
-                    <div className="text-green-600 text-sm font-medium">
-                      Available Today
-                    </div>
+                    {isOfferToday(offer) && (
+                      <div className="text-green-600 text-sm font-medium">
+                        Available Today
+                      </div>
+                    )}
+
+                    {isOfferComingSoon(offer) && (
+                      <div className="text-secondary text-sm font-medium">
+                        Coming Soon
+                      </div>
+                    )}
+
+                    {isOfferRecentlyCreated(offer) && (
+                      <div className="text-primary text-sm font-medium">
+                        New Offer
+                      </div>
+                    )}
 
                     <div className="flex flex-row gap-1 justify-start items-center">
                       <Lucide.CalendarIcon className="text-neutral-500 size-3.5" />
@@ -770,6 +890,11 @@ function Offers({
                   </header>
 
                   <div className="mb-2 px-3 flex flex-row gap-1 items-center flex-wrap">
+                    {offer.recurrentDaysOfWeek.length === 0 && (
+                      <div className="capitalize text-neutral-500 text-sm font-medium">
+                        All week
+                      </div>
+                    )}
                     {offer.recurrentDaysOfWeek.map((day) => {
                       return (
                         <React.Fragment key={day}>
@@ -824,9 +949,9 @@ function Nearby({
   return (
     <section className="p-4 my-6" id="nearby">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
-        <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
+        <h3 className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
           Other {business.subcategories[0].toLowerCase()} nearby
-        </span>
+        </h3>
       </div>
 
       <ScrollArea.Root className="px-2">

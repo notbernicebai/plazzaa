@@ -1,3 +1,4 @@
+import type { Temporal } from "temporal-polyfill"
 import type { Weekday } from "../weekday"
 
 export type Business = Readonly<{
@@ -15,5 +16,9 @@ export type Business = Readonly<{
   telephone: string
   tags: readonly string[]
   town: string
-  hours: readonly { opens: string; closes: string; day: Weekday }[]
+  hours: readonly {
+    day: Weekday
+    opens: Temporal.PlainTime
+    closes: Temporal.PlainTime
+  }[]
 }>
