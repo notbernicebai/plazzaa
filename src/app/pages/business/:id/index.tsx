@@ -192,9 +192,10 @@ function Profile({
                   ),
                 })}
               </button>
-              {/* <button className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700"> */}
-              {/*   <Lucide.Heart className="stroke-neutral-700 size-5 fill-red-500" /> */}
-              {/* </button> */}
+
+              <button className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
+                <Lucide.Heart className="stroke-neutral-700 size-5 fill-red-500" />
+              </button>
             </div>
 
             <div className="absolute top-2 left-2 flex flex-row gap-1.5 items-center justify-center">
@@ -212,16 +213,12 @@ function Profile({
         <div className="px-6 py-4 flex flex-row justify-between items-center">
           <ul className="flex flex-row gap-x-2 flex-wrap gap-y-1">
             <Pill>
-              <Lucide.Star className="size-3 fill-neutral-500 stroke-neutral-500" />
-              {formatter.format(business.rating)}
-            </Pill>
-            <Pill>
-              <Icon className="size-3 stroke-neutral-500" />
+              <Icon className="size-3 stroke-neutral-700" />
               {business.category}
             </Pill>
             <a href="#location">
               <Pill>
-                <Lucide.MapPinned className="size-3 stroke-neutral-500" />
+                <Lucide.MapPinned className="size-3 stroke-neutral-700" />
                 {business.town}
               </Pill>
             </a>
@@ -233,7 +230,7 @@ function Profile({
                 <button
                   type="button"
                   onClick={() => {}}
-                  className="opacity-50 flex flex-row gap-1 items-center bg-white py-1 px-2 rounded-s-full rounded-e-full border border-neutral-200"
+                  className="opacity-25 flex flex-row gap-1 items-center bg-white py-1 px-2 rounded-s-full rounded-e-full border border-neutral-200"
                 >
                   <Icons.Compare className="stroke-2 size-4.5 stroke-neutral-500 fill-white" />
                   <span className="text-neutral-500 text-sm font-medium leading-none ">
@@ -278,7 +275,28 @@ function Profile({
                 {business.name}
               </h2>
 
-              <Hours business={business} minimized />
+              <div className="flex flex-row justify-between items-center">
+                <Hours business={business} minimized />
+
+                <ul className="flex flex-row gap-0.5">
+                  <li>
+                    <Lucide.Star className="size-4 stroke-neutral-800 fill-neutral-800" />
+                  </li>
+                  <li>
+                    <Lucide.Star className="size-4 stroke-neutral-800 fill-neutral-800" />
+                  </li>
+                  <li>
+                    <Lucide.Star className="size-4 stroke-neutral-800 fill-neutral-800" />
+                  </li>
+                  <li>
+                    <Lucide.Star className="size-4 stroke-neutral-800 fill-white" />
+                  </li>
+                  <li>
+                    <Lucide.Star className="size-4 stroke-neutral-800 fill-white" />
+                  </li>
+                </ul>
+              </div>
+
               <p className="line-clamp-4 text-neutral-500 text-sm font-normal leading-[1.75]">
                 {business.description}
               </p>
@@ -310,8 +328,8 @@ function Profile({
                   href="#menu"
                   className="border border-neutral-200 bg-neutral-50 w-min  rounded-s-full rounded-e-full  px-4 py-2 flex flex-row gap-1 items-center justify-center"
                 >
-                  <Icon className="stroke-neutral-500 size-4" />
-                  <span className="whitespace-nowrap text-neutral-500 text-sm font-semibold  text-center">
+                  <Icon className="stroke-neutral-700 size-4" />
+                  <span className="whitespace-nowrap text-neutral-700 text-sm font-semibold  text-center">
                     Menu
                   </span>
                 </a>
@@ -365,7 +383,7 @@ function Profile({
 
       <Features business={business} />
 
-      {/* <Save business={business} /> */}
+      <Save business={business} />
 
       <Gallery business={business} />
 
@@ -659,7 +677,7 @@ function Contact() {
 function Features({ business }: { business: BusinessT }) {
   if (business.amenities.length === 0) return
   return (
-    <section className="p-4 my-6" id="features">
+    <section className="p-4 my-2" id="features">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
         <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
           Features
@@ -688,7 +706,7 @@ function Features({ business }: { business: BusinessT }) {
 function PerfectFor({ business }: { business: BusinessT }) {
   if (business.tags.length === 0) return
   return (
-    <section className="p-4 my-6" id="perfect-for">
+    <section className="p-4 my-2" id="perfect-for">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
         <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
           Perfect For
@@ -716,22 +734,22 @@ function PerfectFor({ business }: { business: BusinessT }) {
   )
 }
 
-// function Save({ business }: { business: BusinessT }) {
-//   return (
-//     <section className="p-4 my-6" id="save">
-//       <div className="bg-neutral-50 rounded-xl border border-neutral-200 p-6">
-//         <div className="text-neutral-700 group-data-active:text-primary text-xl font-bold mb-4">
-//           Save {business.name}
-//         </div>
-//
-//         <div className="bg-white py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center">
-//           <Lucide.Heart className="stroke-neutral-700 size-5 fill-white stroke-2" />
-//           <span className="text-base text-neutral-700 font-bold">Save</span>
-//         </div>
-//       </div>
-//     </section>
-//   )
-// }
+function Save({ business }: { business: BusinessT }) {
+  return (
+    <section className="p-4 my-4" id="save">
+      <div className="bg-neutral-50 rounded-xl border border-neutral-200 p-6">
+        <div className="text-neutral-700 group-data-active:text-primary text-xl font-bold mb-4">
+          Save this {business.subcategories[0]}
+        </div>
+
+        <div className="bg-white py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center">
+          <Lucide.Heart className="stroke-neutral-700 size-5 fill-white stroke-2" />
+          <span className="text-base text-neutral-700 font-bold">Save</span>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
   const Icon = ICONS[business.category] ?? ICONS["default"]

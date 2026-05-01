@@ -1,13 +1,16 @@
-import type { Business } from "@/types/business"
 import Fuse from "fuse.js"
+import { Temporal } from "temporal-polyfill"
+
+import { WEEKDAYS } from "@/config"
+import type { Business as BusinessT } from "@/types/business"
 
 export function search(
   value: string,
-  businesses: readonly Business[],
-): readonly Business[] {
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
   if (value.trim() === "") return businesses
 
-  const keys: (keyof Business)[] = [
+  const keys: (keyof BusinessT)[] = [
     "id",
     "name",
     "description",
@@ -23,4 +26,35 @@ export function search(
   const results = fuse.search(value)
 
   return results.map((result) => result.item)
+}
+
+export function formatHours(time: Temporal.PlainTime): string {
+  const formattedHours = `${(time.hour % 12).toString().padStart(2, "0")}`
+  const formattedMinutes = `${time.minute.toString().padStart(2, "0")}`
+  return `${formattedHours}:${formattedMinutes} ${time.hour < 12 ? "AM" : "PM"}`
+}
+
+export function isOpen(business: BusinessT): boolean {
+  const now = Temporal.Now.plainDateTimeISO()
+
+  const { opens, closes } = business.hours.find((item) => {
+    return item.day === WEEKDAYS[now.dayOfWeek]
+  })!
+
+  const compareOpen = Temporal.PlainTime.compare(opens, now.toPlainTime())
+  const compareClosed = Temporal.PlainTime.compare(now.toPlainTime(), closes)
+
+  return compareOpen < 1 && compareClosed < 0
+}
+
+export function getHours(business: BusinessT, day: "today") {
+  const now = Temporal.Now.plainDateTimeISO()
+
+  return business.hours.find((item) => {
+    switch (day) {
+      case "today": {
+        return item.day === WEEKDAYS[now.dayOfWeek]
+      }
+    }
+  })!
 }

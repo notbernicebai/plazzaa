@@ -44,12 +44,7 @@ export function Router() {
       return (
         <WouterRouter base={APP_ROOT}>
           <Switch>
-            <Route path="/home" component={Home} />
-
-            <Route
-              path="/"
-              component={() => <Redirect to={`/discover/${city}`} />}
-            />
+            <Route path="/" component={Home} />
 
             <Route
               path="/discover"
