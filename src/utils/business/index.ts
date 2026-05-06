@@ -37,8 +37,12 @@ export function formatHours(time: Temporal.PlainTime): string {
 export function isOpen(business: BusinessT): boolean {
   const now = Temporal.Now.plainDateTimeISO()
 
+  const weekday = now.toLocaleString("en-NG", {
+    weekday: "long",
+  })
+
   const { opens, closes } = business.hours.find((item) => {
-    return item.day === WEEKDAYS[now.dayOfWeek]
+    return item.day === weekday.toUpperCase()
   })!
 
   const compareOpen = Temporal.PlainTime.compare(opens, now.toPlainTime())
@@ -49,11 +53,14 @@ export function isOpen(business: BusinessT): boolean {
 
 export function getHours(business: BusinessT, day: "today") {
   const now = Temporal.Now.plainDateTimeISO()
+  const weekday = now.toLocaleString("en-NG", {
+    weekday: "long",
+  })
 
   return business.hours.find((item) => {
     switch (day) {
       case "today": {
-        return item.day === WEEKDAYS[now.dayOfWeek]
+        return item.day === weekday.toUpperCase()
       }
     }
   })!

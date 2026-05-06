@@ -32,6 +32,7 @@ import {
   isOfferRecentlyCreated,
   isOfferToday,
 } from "@/utils/offer"
+import { getHours, isOpen } from "@/utils/business"
 
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
@@ -393,17 +394,9 @@ function Profile({
 
       <Book business={business} />
 
-      <Location business={business} />
+      <ShareExperience />
 
-      {/* <section className="my-6"> */}
-      {/*   <div className="snap-start relative overflow-hidden"> */}
-      {/*     <img */}
-      {/*       alt="share your experience" */}
-      {/*       src="/public/images/share-your-experience-mobile-screen.png" */}
-      {/*       className="w-full object-center object-contain" */}
-      {/*     /> */}
-      {/*   </div> */}
-      {/* </section> */}
+      <Location business={business} />
 
       <Nearby business={business} nearby={nearby} />
 
@@ -427,14 +420,11 @@ function Hours({
 
   const now = Temporal.Now.plainDateTimeISO()
 
-  const { day, opens, closes } = business.hours.find((item) => {
-    return item.day === WEEKDAYS[now.dayOfWeek]
-  })!
+  const weekday = now.toLocaleString("en-NG", {
+    weekday: "long",
+  })
 
-  const compareOpen = Temporal.PlainTime.compare(opens, now.toPlainTime())
-  const compareClosed = Temporal.PlainTime.compare(now.toPlainTime(), closes)
-
-  const isOpen = compareOpen < 1 && compareClosed < 0
+  const { opens, closes } = getHours(business, "today")
 
   if (minimized) {
     return (
@@ -442,7 +432,7 @@ function Hours({
         href="#hours"
         className="text-base font-semibold flex gap-1 items-center"
       >
-        {isOpen && (
+        {isOpen(business) && (
           <div className="flex gap-1 items-center">
             <span className="text-green-600 font-semibold">Open</span>
             <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
@@ -452,7 +442,7 @@ function Hours({
           </div>
         )}
 
-        {!isOpen && (
+        {!isOpen(business) && (
           <div className="flex gap-1 items-center">
             <span className="text-red-600 font-semibold">Closed</span>
             <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
@@ -469,14 +459,12 @@ function Hours({
     <section className="p-4 my-6" id="hours">
       <div className="border border-neutral-200 rounded-2xl p-6">
         <div className="mb-4 flex flex-row gap-4 items-center justify-start">
-          <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
-            Hours
-          </span>
+          <span className="text-neutral-700 text-xl font-bold">Hours</span>
           <div className="grow h-px bg-neutral-200" />
           <Lucide.Clock className="size-5 stroke-neutral-500 " />
         </div>
 
-        {isOpen && (
+        {isOpen(business) && (
           <div className="flex gap-1 items-center">
             <span className="text-green-600 font-semibold">Open</span>
             <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
@@ -486,7 +474,7 @@ function Hours({
           </div>
         )}
 
-        {!isOpen && (
+        {!isOpen(business) && (
           <div className="flex gap-1 items-center">
             <span className="text-red-600 font-semibold">Closed</span>
             <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
@@ -503,10 +491,10 @@ function Hours({
             return (
               <li
                 key={item.day}
-                className={`flex flex-row justify-between items-center px-2 py-3 rounded-lg `}
+                className={`flex flex-row justify-between items-center px-0 py-3 rounded-lg `}
               >
                 <span
-                  className={`text-sm text-neutral-600 font-bold ${day === item.day && "underline"}`}
+                  className={`text-sm text-neutral-600 font-bold ${weekday.toUpperCase() === item.day && "underline"}`}
                 >
                   {item.day}
                 </span>
@@ -524,11 +512,9 @@ function Hours({
 
 function Gallery({ business }: { business: BusinessT }) {
   return (
-    <section className="p-4 my-6" id="gallery">
+    <section className="p-4 my-4" id="gallery">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
-        <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
-          Gallery
-        </span>
+        <span className="text-neutral-700 text-xl font-bold">Gallery</span>
       </div>
 
       <ScrollArea.Root className="px-2">
@@ -563,11 +549,9 @@ function Location({ business }: { business: BusinessT }) {
   const mapsUrl: string = `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${encodedAddress}`
 
   return (
-    <section className="p-4 my-6" id="location">
+    <section className="p-4 my-4" id="location">
       <div className="px-2 mb-4 flex flex-row gap-4 items-center justify-start">
-        <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
-          Location
-        </span>
+        <span className="text-neutral-700 text-xl font-bold">Location</span>
       </div>
 
       <div className="px-2">
@@ -612,11 +596,9 @@ function Location({ business }: { business: BusinessT }) {
 
 function Contact() {
   return (
-    <section className="p-4 my-6" id="contact">
+    <section className="p-4 my-4" id="contact">
       <div className="px-2 mb-4 flex flex-row gap-4 items-center justify-start">
-        <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
-          Contact
-        </span>
+        <span className="text-neutral-700 text-xl font-bold">Contact</span>
       </div>
 
       <ul className="mb-8 flex flex-row flex-wrap gap-x-4 gap-y-2 items-center justify-start px-2">
@@ -679,9 +661,7 @@ function Features({ business }: { business: BusinessT }) {
   return (
     <section className="p-4 my-2" id="features">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
-        <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
-          Features
-        </span>
+        <span className="text-neutral-700 text-xl font-bold">Features</span>
       </div>
 
       <ul className="px-2 flex flex-row flex-wrap gap-x-1 gap-y-2">
@@ -708,9 +688,7 @@ function PerfectFor({ business }: { business: BusinessT }) {
   return (
     <section className="p-4 my-2" id="perfect-for">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
-        <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
-          Perfect For
-        </span>
+        <span className="text-neutral-700 text-xl font-bold">Perfect For</span>
       </div>
 
       <ul className="flex flex-col gap-4 px-4">
@@ -738,7 +716,7 @@ function Save({ business }: { business: BusinessT }) {
   return (
     <section className="p-4 my-4" id="save">
       <div className="bg-neutral-50 rounded-xl border border-neutral-200 p-6">
-        <div className="text-neutral-700 group-data-active:text-primary text-xl font-bold mb-4">
+        <div className="text-neutral-700 text-xl font-bold mb-4">
           Save this {business.subcategories[0]}
         </div>
 
@@ -757,12 +735,10 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
   if (menu.length === 0) return
 
   return (
-    <section className="p-4 my-6" id="menu">
+    <section className="p-4 my-4" id="menu">
       <div className="border-0 border-neutral-200 rounded-2xl p-2">
         <header className="mb-4 flex flex-row gap-4 items-center justify-start">
-          <h2 className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
-            Menu
-          </h2>
+          <h2 className="text-neutral-700 text-xl font-bold">Menu</h2>
           <div className="grow h-px bg-neutral-200" />
           <Icon className="size-5 stroke-neutral-500 " />
         </header>
@@ -801,12 +777,12 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
 
         <div className="px-2 flex flex-row gap-4 items-center justify-start">
           <div className="grow h-px bg-neutral-200" />
-          <div className="flex flex-row gap-1 items-center">
+          <a href="#contact" className="flex flex-row gap-1 items-center">
             <Lucide.Phone className="size-4 stroke-neutral-600 fill-white" />
-            <span className="text-neutral-600 group-data-active:text-primary text-sm font-semibold">
-              Call to order
+            <span className="text-neutral-600 text-sm font-semibold">
+              Get in touch
             </span>
-          </div>
+          </a>
           <div className="grow h-px bg-neutral-200" />
         </div>
       </div>
@@ -820,7 +796,7 @@ function Offers({ offers }: { offers: readonly OfferT[] }) {
   return (
     <section className="my-6 p-4" id="offers">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
-        <span className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
+        <span className="text-neutral-700 text-xl font-bold">
           Special Offers
         </span>
       </div>
@@ -965,9 +941,9 @@ function Nearby({
   if (nearby.length === 0) return
 
   return (
-    <section className="p-4 my-6" id="nearby">
+    <section className="p-4 " id="nearby">
       <div className="px-2 mb-4 flex flex-row gap-2 items-center justify-start">
-        <h3 className="text-neutral-700 group-data-active:text-primary text-xl font-bold">
+        <h3 className="text-neutral-700 text-xl font-bold">
           Other {business.subcategories[0].toLowerCase()} nearby
         </h3>
       </div>
@@ -988,23 +964,14 @@ function Nearby({
                         src={business.logo}
                         className="size-full object-center object-cover absolute top-0 left-0"
                       />
-                      {/**/}
-                      {/* <div className="absolute top-2 right-2 flex flex-row gap-1.5 items-center justify-center"> */}
-                      {/*   <div className="bg-white py-1.5 px-2 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700"> */}
-                      {/*     <Icons.Compare className="stroke-neutral-700 size-4 fill-white stroke-2" /> */}
-                      {/*     <span className="text-xs text-neutral-700 font-bold"> */}
-                      {/*       Compare */}
-                      {/*     </span> */}
-                      {/*   </div> */}
-                      {/* </div> */}
                     </div>
 
-                    <header className="mb-2 px-1">
+                    <header className="px-1">
                       <h3 className="text-base text-neutral-700 font-bold mb-1">
                         {business.name}
                       </h3>
 
-                      <p className="text-sm text-neutral-600 line-clamp-1">
+                      <p className="line-clamp-2 text-neutral-500 text-sm font-normal leading-[1.75]">
                         {business.street}
                       </p>
                     </header>
@@ -1015,6 +982,48 @@ function Nearby({
           </ScrollArea.Content>
         </ScrollArea.Viewport>
       </ScrollArea.Root>
+    </section>
+  )
+}
+
+function ShareExperience() {
+  return (
+    <section className="px-6 my-4 mb-8">
+      <article className="bg-neutral-900 rounded-lg grid grid-cols-[120px_auto] overflow-hidden">
+        <div className="relative bg-neutral-900 overflow-hidden">
+          <img
+            src={"/images/arboreal-bridge.jpg"}
+            className="size-full object-center object-cover absolute top-0 left-0"
+          />
+        </div>
+
+        <div className="px-4 py-6">
+          <div className="mb-4">
+            <div className="px-2 py-1 bg-neutral-800 text-xxs font-bold rounded-md w-min whitespace-nowrap uppercase text-white">
+              win up to N20,000
+            </div>
+          </div>
+          <header className="mb-6">
+            <div className="mb-4 relative bg-neutral-50 overflow-hidden">
+              <img
+                src={"/images/share-your-experience-asset.png"}
+                className="bg-neutral-900 size-full object-center object-contain"
+              />
+            </div>
+
+            <p className="text-sm text-white/80 font-medium">
+              Write a review about your recent outing and stand a chance to win!
+            </p>
+          </header>
+
+          <Wouter.Link
+            href="/share-experience"
+            className="text-sm whitespace-nowrap bg-secondary  py-2 px-4 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto"
+          >
+            Review & Win
+          </Wouter.Link>
+        </div>
+      </article>
     </section>
   )
 }

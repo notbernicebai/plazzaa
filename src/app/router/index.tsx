@@ -22,8 +22,10 @@ import { OffersFilters } from "@/app/pages/offers-marketplace/search/results/fil
 import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/results"
 import { ViewSelected } from "@/components/compare"
 import * as Compare from "../pages/compare"
+import * as ShareExperience from "../pages/share-experience"
 
 import { Home } from "../pages/home"
+import * as Recommended from "../pages/recommended"
 
 export function Router() {
   const env = useEnv()
@@ -76,6 +78,11 @@ export function Router() {
             <Route
               path="/discover/:city/categories/:name/filters"
               component={Discover.CategoryFilters}
+            />
+
+            <Route
+              path="/recommended/results"
+              component={Recommended.Results}
             />
 
             <Route
@@ -167,6 +174,10 @@ export function Router() {
 
             <Route path="/compare/side-by-side">
               <Compare.SideBySide />
+            </Route>
+
+            <Route path="/share-experience">
+              <ShareExperience.default />
             </Route>
 
             <Route>page not found</Route>

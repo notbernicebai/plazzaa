@@ -1,15 +1,6 @@
 import { Link as LinkWouter, useLocation } from "wouter"
 import { Dialog } from "@base-ui/react"
-import {
-  ChartNoAxesGanttIcon,
-  CompassIcon,
-  HeartIcon,
-  SearchIcon,
-  StarIcon,
-  UserRoundIcon,
-  XIcon,
-  type LucideIcon,
-} from "lucide-react"
+import * as Lucide from "lucide-react"
 import { type PropsWithChildren } from "react"
 
 import { useCity } from "@/hooks"
@@ -22,7 +13,7 @@ export function NavigationMenu({ color }: MenuProps) {
   return (
     <Dialog.Root>
       <Dialog.Trigger className="flex gap-1 justify-center items-center">
-        <ChartNoAxesGanttIcon
+        <Lucide.TextAlignJustify
           className={`size-5 ${color === "neutral" ? "text-neutral-600" : "text-white"}`}
         />
       </Dialog.Trigger>
@@ -37,14 +28,14 @@ export function NavigationMenu({ color }: MenuProps) {
                   Menu
                 </span>
                 <Dialog.Close className="justify-self-end">
-                  <XIcon className="size-5 text-neutral-200" />
+                  <Lucide.X className="size-5 text-neutral-200" />
                 </Dialog.Close>
               </div>
 
               <Navigation>
                 <NavigationItem
                   active={wouterLocation.startsWith(`/user/my-plazzaa`)}
-                  icon={HeartIcon}
+                  icon={Lucide.Heart}
                   text="My Plazzaa"
                   href={`/user/my-plazzaa`}
                 />
@@ -54,14 +45,14 @@ export function NavigationMenu({ color }: MenuProps) {
                     wouterLocation.startsWith(`/discover`) &&
                     !wouterLocation.includes("/Plazzaa Picks")
                   }
-                  icon={CompassIcon}
+                  icon={Lucide.Compass}
                   text="Discover"
                   href={`/discover/${city}`}
                 />
 
                 <NavigationItem
                   active={wouterLocation.startsWith("/search")}
-                  icon={SearchIcon}
+                  icon={Lucide.Search}
                   text="Search"
                   href="/search"
                 />
@@ -70,7 +61,7 @@ export function NavigationMenu({ color }: MenuProps) {
                   active={wouterLocation.startsWith(
                     "/discover/tags/Plazzaa Picks",
                   )}
-                  icon={StarIcon}
+                  icon={Lucide.Star}
                   text="Picks"
                   href={`/discover/${city}/tags/Plazzaa Picks`}
                 />
@@ -80,7 +71,7 @@ export function NavigationMenu({ color }: MenuProps) {
                     wouterLocation === "/user/profile" ||
                     wouterLocation === "/user/profile/edit"
                   }
-                  icon={UserRoundIcon}
+                  icon={Lucide.UserRound}
                   text="Account"
                   href={`/user/profile`}
                 />
@@ -98,7 +89,7 @@ export function NavigationMenu({ color }: MenuProps) {
 }
 
 type ItemProps = {
-  icon: LucideIcon
+  icon: Lucide.LucideIcon
   text: string
   active: boolean
   href: string

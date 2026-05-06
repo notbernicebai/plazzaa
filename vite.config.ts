@@ -12,6 +12,9 @@ import basicSsl from "@vitejs/plugin-basic-ssl"
 export default defineConfig({
   server: {
     host: "0.0.0.0",
+    allowedHosts: ["jupiter"],
+    port: 5173,
+    strictPort: true,
   },
   plugins: [
     svgr(),

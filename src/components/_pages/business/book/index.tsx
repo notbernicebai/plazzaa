@@ -62,7 +62,7 @@ export function Book({ business }: { business: BusinessT }) {
   }
 
   return (
-    <section className="p-4 my-6" id="book">
+    <section className="p-4 my-4" id="book">
       <div className="border border-neutral-200 rounded-xl p-6">
         {loading && (
           <div className="h-100 flex justify-center items-center">

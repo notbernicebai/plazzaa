@@ -1,36 +1,55 @@
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
+import * as React from "react"
 
 import * as RemoteData from "@/lib/remote-data"
 
 import { useBusinesses } from "@/features/business/stores"
 
-import { ICONS, WEEKDAYS } from "@/config"
+import { ICONS } from "@/config"
 
 import { Page } from "@/components/page"
-import * as Logo from "@/components/logo"
 
 import guides from "@/data/guides.json"
-import { formatHours, getHours, isOpen } from "@/utils/business"
+import { isOpen } from "@/utils/business"
+import { useOffers } from "@/stores/special-offers"
 
 export function Home() {
   return (
     <Page>
-      <main className="flex flex-col gap-6 my-4">
+      <main>
+        <div className="h-8" />
+
         <PreviewCategoriesCondensed />
 
-        <PlanningCard />
+        <div className="h-6" />
+
+        <Search />
+
+        <div className="h-10" />
 
         <ShareExeperience />
 
-        <PreviewCategories />
+        <div className="h-16" />
 
-        <Falconer />
+        <DiscoverLocalBusinesses />
 
-        <Things />
+        <div className="h-10" />
 
-        <Search />
+        <FindThingsToDo />
+
+        <div className="h-10" />
+
+        <CreateAccount />
+
+        <div className="h-10" />
+
+        <Offers />
+
+        <div className="h-12" />
+
+        <Guides />
       </main>
     </Page>
   )
@@ -50,9 +69,9 @@ function PreviewCategoriesCondensed() {
                 const Icon = ICONS[item] ?? ICONS["default"]
                 return (
                   <li key={item}>
-                    <div className="snap-start px-3 py-2 rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-100 bg-neutral-100">
-                      <Icon className="stroke-neutral-600 size-5" />
-                      <span className="text-sm text-neutral-600 font-bold">
+                    <div className="snap-start px-3 py-2 rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center bg-neutral-100">
+                      <Icon className="stroke-neutral-600 size-4" />
+                      <span className="text-sm text-neutral-600 font-semibold leading-none">
                         {item}
                       </span>
                     </div>
@@ -68,49 +87,21 @@ function PreviewCategoriesCondensed() {
   )
 }
 
-function PlanningCard() {
+function Search() {
   return (
     <section className="px-6">
-      <article className="bg-neutral-50 rounded-xl border border-neutral-400 p-4 shadow-md">
-        <div className="relative h-52 rounded-md bg-neutral-50 overflow-hidden mb-4">
-          <img
-            src={"/images/lagos.jpg"}
-            className="size-full object-center object-cover absolute top-0 left-0"
-          />
-        </div>
-
-        <h2 className="text-neutral-800 text-xl font-semibold mb-2">
-          Planning something in <span className="">Lagos</span>?
-        </h2>
-
-        <p className="mb-6 text-base text-neutral-600 font-medium">
-          Pick your vibe, budget, and group size. We’ll find and compare the
-          best spots across Lagos for you.
-        </p>
-
-        <div className="bg-black py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center">
-          <span className="text-base text-white font-bold">Let's Explore</span>
-        </div>
-      </article>
-    </section>
-  )
-}
-
-function ShareExperienceCondensed() {
-  return (
-    <section className="px-6">
-      <article className="">
-        <div className="border-0 border-neutral-400 rounded-xl p-6 bg-secondary">
-          <p className="mb-6 text-base text-neutral-800 font-semibold">
-            Write a review about your recent outing and stand a chance to win
-            exciting rewards!
+      <article className="bg-neutral-50 rounded-xl border border-neutral-400 px-4 py-6 shadow-lg">
+        <div className="flex items-center gap-2 border-b border-neutral-200 pb-4 mb-4">
+          <Lucide.Search className="size-6 stroke-neutral-600" />
+          <p className="text-neutral-400 text-base line-clamp-1">
+            Find places to go, things to do, cafes, hotels...
           </p>
+        </div>
 
-          <button className="w-full bg-white py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center">
-            <span className="text-base text-neutral-800 font-bold">
-              Share Your Experience
-            </span>
-          </button>
+        <div>
+          <div className="w-full bg-secondary py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-400 justify-center">
+            <span className="text-sm text-neutral-800 font-bold">Search</span>
+          </div>
         </div>
       </article>
     </section>
@@ -119,8 +110,8 @@ function ShareExperienceCondensed() {
 
 function ShareExeperience() {
   return (
-    <section className="px-6 mt-2 mb-6">
-      <div className="flex flex-col bg-neutral-900 rounded-xl gap-4 py-6">
+    <section className="px-6">
+      <div className="flex flex-col bg-neutral-900 rounded-md gap-4 py-6">
         <div className="grow py-4 px-6">
           <div className="mb-4 relative bg-neutral-50 overflow-hidden">
             <img
@@ -141,145 +132,88 @@ function ShareExeperience() {
           <p className="mb-4 text-white/90 text-lg text-center font-medium leading-6">
             Write a review about your recent outing and stand a chance to win!
           </p>
-          <button className="text-sm whitespace-nowrap bg-secondary py-4 px-6 font-bold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto">
+          <Wouter.Link
+            href="/share-experience"
+            className="text-sm whitespace-nowrap bg-secondary py-4 px-6 font-bold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto"
+          >
             Review & Win
-          </button>
+          </Wouter.Link>
         </div>
       </div>
     </section>
   )
 }
 
-function PreviewCategories() {
-  const businesses = useBusinesses()
-
-  return RemoteData.fold3Unsafe(businesses, {
-    onNone: () => <></>,
-    onSuccess: (businesses) => {
-      return (
-        <section className="px-6 my-4">
-          <header className="mb-6">
-            <h3 className="text-neutral-700 text-xl font-bold mb-2">
-              Find things to do by interest
-            </h3>
-            <p className="text-sm text-neutral-600">
-              Whatever you are looking for, we've got it
-            </p>
-          </header>
-
-          <ScrollArea.Root className="">
-            <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
-              <ScrollArea.Content className="flex flex-row gap-2">
-                {["food", "activities", "beauty", "stays", "nightlife"].map(
-                  (category) => {
-                    return (
-                      <Wouter.Link href={`#`} key={category}>
-                        <article className="snap-start w-60 rounded-xl">
-                          <div className="relative h-64 rounded-lg border border-neutral-100 bg-neutral-50 overflow-hidden mb-2">
-                            <img
-                              alt={`Find businesses about ${category}`}
-                              src={`/images/categories/${category}.jpg`}
-                              className="size-full object-center object-cover absolute top-0 left-0"
-                            />
-
-                            <div className="bg-linear-to-b from-black/0 from-50% to-black absolute top-0 left-0 size-full" />
-
-                            <header className="absolute bottom-0 left-0 p-2">
-                              <h3 className="text-xl text-white font-bold capitalize">
-                                {category}
-                              </h3>
-                            </header>
-                          </div>
-                        </article>
-                      </Wouter.Link>
-                    )
-                  },
-                )}
-              </ScrollArea.Content>
-            </ScrollArea.Viewport>
-          </ScrollArea.Root>
-        </section>
-      )
-    },
-  })
-}
-
-function Falconer() {
-  const [guide] = guides
-
-  if (guide === undefined) {
-    return undefined
-  }
-
+function FindThingsToDo() {
   return (
-    <section className="bg-neutral-100 p-6">
-      <div className="flex flex-row items-center justify-between gap-0 mb-4">
-        <a
-          href="https://theplazzaaguide.com"
-          target="_blank"
-          className="underline leading-none text-sm font-semibold text-neutral-800"
-        >
-          @theplazzaaguide
-        </a>
-
-        <div className="flex flex-row gap-1">
-          <div className="rounded-full border border-neutral-800 size-3 bg-neutral-800" />
-          <div className="rounded-full border border-neutral-300 size-3" />
-          <div className="rounded-full border border-neutral-300 size-3" />
-        </div>
-      </div>
-
-      <div className="relative aspect-[1.2] overflow-hidden mb-6 rounded-md">
-        <img
-          src={guide.image}
-          className="size-full object-center object-cover absolute top-0 left-0"
-        />
-      </div>
-
-      <header className="mb-2">
-        <h1 className="text-2xl font-bold text-neutral-800 mb-1">
-          {guide.title}
-        </h1>
-
-        <p className="text-base text-neutral-700 font-semibold">
-          {guide.subtitle}
+    <section className="px-6">
+      <header className="mb-6">
+        <h3 className="tracking-tight text-neutral-700 text-xl font-bold mb-2">
+          Find things to do by interest
+        </h3>
+        <p className="text-sm text-neutral-600">
+          Whatever you are looking for, we've got it
         </p>
       </header>
 
-      <p className="text-neutral-600 text-sm leading-relaxed mb-4">
-        {guide.description}
-      </p>
+      <ScrollArea.Root className="">
+        <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
+          <ScrollArea.Content className="flex flex-row gap-2">
+            {["food", "activities", "beauty", "stays", "nightlife"].map(
+              (category) => {
+                return (
+                  <Wouter.Link href={`#`} key={category}>
+                    <article className="snap-start w-60 rounded-xl">
+                      <div className="relative h-64 rounded-lg border border-neutral-100 bg-neutral-50 overflow-hidden mb-2">
+                        <img
+                          alt={`Find businesses about ${category}`}
+                          src={`/images/categories/${category}.jpg`}
+                          className="size-full object-center object-cover absolute top-0 left-0"
+                        />
 
-      <button className="text-sm whitespace-nowrap bg-neutral-800 py-3 px-6 font-bold text-white w-min rounded-s-full rounded-e-full mx-auto">
-        Read more
-      </button>
+                        <div className="bg-linear-to-b from-black/0 from-50% to-black absolute top-0 left-0 size-full" />
+
+                        <header className="absolute bottom-0 left-0 p-2">
+                          <h3 className="text-xl text-white font-bold capitalize">
+                            {category}
+                          </h3>
+                        </header>
+                      </div>
+                    </article>
+                  </Wouter.Link>
+                )
+              },
+            )}
+          </ScrollArea.Content>
+        </ScrollArea.Viewport>
+      </ScrollArea.Root>
     </section>
   )
 }
 
-function Things() {
+function DiscoverLocalBusinesses() {
   const businesses = useBusinesses()
 
   return RemoteData.fold3Unsafe(businesses, {
     onNone: () => <></>,
     onSuccess: (businesses) => {
       return (
-        <section className="px-6 my-4">
+        <section className="px-6">
           <header className="mb-6">
-            <h3 className="text-neutral-700 text-xl font-bold mb-2">
+            <h3 className="tracking-tight text-neutral-700 text-xl font-bold mb-2">
               Discover local businesses
             </h3>
             <p className="text-sm text-neutral-600">
-              Turning and turning in the widening gyre
+              Find hidden spots and gems in your area
             </p>
           </header>
 
           <ScrollArea.Root className="">
-            <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
+            <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
               <ScrollArea.Content className="flex flex-row gap-2">
                 {businesses
                   .filter((business) => business.city === "Lagos")
-                  .slice(10)
+                  .slice(6)
                   .map((business) => {
                     const Icon = ICONS[business.category] ?? ICONS["default"]
 
@@ -293,24 +227,18 @@ function Things() {
                         key={business.id}
                         href={`/business/${business.id}`}
                       >
-                        <article className="snap-start w-72 rounded-lg border border-neutral-200">
-                          <div className="p-2">
+                        <article className="snap-start h-90 w-72 rounded-lg border border-neutral-200 p-2">
+                          <div className="p-0">
                             <div className="relative h-48 rounded-lg border border-neutral-100 bg-neutral-50 overflow-hidden">
                               <img
                                 alt={`${business.name}`}
                                 src={business.logo}
                                 className="size-full object-center object-cover absolute top-0 left-0"
                               />
-
-                              <div className="absolute top-2 right-2 flex flex-row gap-1.5 items-center justify-center">
-                                <button className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
-                                  <Lucide.Heart className="stroke-neutral-700 size-5 fill-white" />
-                                </button>
-                              </div>
                             </div>
                           </div>
 
-                          <div className="p-2 pt-0">
+                          <div className="p-0 pt-2">
                             <header className="mb-2 px-1">
                               <div className="flex flex-row items-center gap-1 mb-1">
                                 <div className="flex gap-0.5 items-center">
@@ -379,9 +307,9 @@ function Things() {
                               </div>
                             </header>
 
-                            <div className="h-px bg-neutral-200 mt-4 mb-2" />
+                            <div className="h-px bg-neutral-200 mx-1 mt-4 mb-2" />
 
-                            <p className="leading-relaxed text-xs text-neutral-600 line-clamp-2 p-2 mb-2">
+                            <p className="px-1 mb-2 line-clamp-3 text-xs font-normal text-neutral-600">
                               {business.description}
                             </p>
                           </div>
@@ -398,23 +326,219 @@ function Things() {
   })
 }
 
-function Search() {
+function Offers() {
+  const offers = useOffers()
+
+  return RemoteData.fold3Unsafe(offers, {
+    onNone: () => <></>,
+    onSuccess: (offers) => {
+      return (
+        <section className="px-6">
+          <header className="mb-6">
+            <h3 className="tracking-tight text-neutral-700 text-xl font-bold mb-2">
+              Access Exclusive offers
+            </h3>
+            <p className="text-sm text-neutral-600">
+              Special prices and added perks across Lagos
+            </p>
+          </header>
+
+          <ScrollArea.Root className="">
+            <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
+              <ScrollArea.Content className="flex flex-row gap-4">
+                {offers.map((offer) => {
+                  const formatter = React.useMemo(() => {
+                    return {
+                      date: new Intl.DateTimeFormat("en-NG", {
+                        month: "short",
+                        day: "2-digit",
+                      }),
+
+                      price: new Intl.NumberFormat("en-NG", {
+                        style: "currency",
+                        currency: offer.originalPrice.priceCurrency,
+                        currencyDisplay: "narrowSymbol",
+                        roundingMode: "ceil",
+                        roundingIncrement: 1000,
+                        maximumFractionDigits: 0,
+                      }),
+                    }
+                  }, [offer.id])
+
+                  const Icon =
+                    ICONS[offer.offeredBy.category] ?? ICONS["default"]
+
+                  return (
+                    <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
+                      <article
+                        key={offer.id}
+                        className="snap-start h-90 w-68 flex flex-col border border-neutral-200 rounded-lg"
+                      >
+                        <div className="relative h-44 rounded-md rounded-b-none overflow-hidden mb-2">
+                          <img
+                            alt={`${offer.name}`}
+                            src={offer.offeredBy.logo}
+                            className="size-full object-center object-cover absolute top-0 left-0"
+                          />
+                        </div>
+
+                        <div className="flex justify-between px-2 mb-2">
+                          <div className="flex gap-0.5 items-center">
+                            <Icon className="shrink-0 size-3 stroke-neutral-700" />
+                            <p className="leading-none text-xs font-medium text-neutral-700">
+                              {offer.offeredBy.category}
+                            </p>
+                          </div>
+
+                          <div className="flex gap-0.5 items-center">
+                            <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
+                            <p className="leading-none text-xs font-medium text-neutral-700">
+                              {offer.startDate &&
+                                formatter.date.format(offer.startDate)}
+                              {offer.endDate && <span> &mdash; </span>}
+                              {offer.endDate &&
+                                formatter.date.format(offer.endDate)}
+                            </p>
+                          </div>
+                        </div>
+
+                        <header className="flex flex-col px-2 mt-1 mb-2">
+                          <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
+                            {offer.name}
+                          </h3>
+
+                          <p className="text-sm font-medium text-neutral-600">
+                            {offer.offeredBy.name}
+                          </p>
+                        </header>
+
+                        <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600">
+                          {offer.description}
+                        </p>
+                        <div className="grow" />
+
+                        <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
+                          {formatter.price.format(
+                            offer.discountPrice?.price ??
+                              offer.originalPrice.price,
+                          )}
+                        </p>
+                      </article>
+                    </Wouter.Link>
+                  )
+                })}
+              </ScrollArea.Content>
+            </ScrollArea.Viewport>
+          </ScrollArea.Root>
+        </section>
+      )
+    },
+  })
+}
+
+function CreateAccount() {
   return (
     <section className="px-6">
-      <article className="bg-neutral-50 rounded-xl border border-neutral-200 px-4 py-6">
-        <div className="flex items-center gap-2 border-b border-neutral-200 pb-4 mb-4">
-          <Lucide.Search className="size-5 stroke-neutral-800" />
-          <p className="text-neutral-400 text-sm line-clamp-1">
-            Find places to go, things to do, cafes, hotels...
-          </p>
+      <article className="border border-neutral-200 bg-neutral-50 rounded-md grid grid-cols-[140px_auto] overflow-hidden">
+        <div className="relative bg-neutral-900 overflow-hidden">
+          <img
+            src={"/images/attractive-woman.jpg"}
+            className="size-full object-center object-cover absolute top-0 left-0"
+          />
         </div>
 
-        <div>
-          <div className="w-full bg-secondary py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-400 justify-center">
-            <span className="text-sm text-neutral-800 font-bold">Search</span>
+        <div className="px-4 py-6">
+          <div className="mb-4">
+            <div className="px-2 py-1 bg-neutral-200/50 text-xs font-medium rounded-sm w-min whitespace-nowrap text-neutral-700">
+              Unlock exclusive offers
+            </div>
           </div>
+          <header className="mb-6">
+            <h3 className="leading-tight tracking-tight text-neutral-800 text-2xl font-bold mb-2">
+              Create an Account
+            </h3>
+
+            <p className="text-sm text-neutral-700 font-normal">
+              Earn rewards for your reviews and get access to exclusive deals at
+              top venues in your city.
+            </p>
+          </header>
+
+          <button className="text-sm whitespace-nowrap bg-white border border-neutral-600 py-2 px-6 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto">
+            Join now
+          </button>
         </div>
       </article>
+    </section>
+  )
+}
+
+function Guides() {
+  const [guide] = guides
+
+  if (guide === undefined) {
+    return undefined
+  }
+
+  return (
+    <section className="bg-neutral-100 px-6 py-8">
+      <div className="flex flex-row items-center justify-between gap-0">
+        <a
+          href="https://theplazzaaguide.com"
+          target="_blank"
+          className="underline leading-none text-sm font-semibold text-neutral-800"
+        >
+          @theplazzaaguide
+        </a>
+
+        <div className="flex flex-row gap-1">
+          <div className="rounded-full border border-neutral-800 size-3 bg-neutral-800" />
+          <div className="rounded-full border border-neutral-300 size-3" />
+          <div className="rounded-full border border-neutral-300 size-3" />
+        </div>
+      </div>
+
+      <div className="grid grid-cols-[55fr_45fr] mt-6 mb-4 gap-1">
+        <div className="relative aspect-[0.7] overflow-hidden rounded-md">
+          <img
+            src={guide.image[0]}
+            className="size-full object-center object-cover absolute top-0 left-0"
+          />
+        </div>
+
+        <div className="grid grid-rows-2 gap-1">
+          <div className="relative overflow-hidden rounded-md">
+            <img
+              src={guide.image[1]}
+              className="size-full object-center object-cover absolute top-0 left-0"
+            />
+          </div>
+          <div className="relative overflow-hidden rounded-md">
+            <img
+              src={guide.image[2]}
+              className="size-full object-center object-cover absolute top-0 left-0"
+            />
+          </div>
+        </div>
+      </div>
+
+      <header className="mb-2">
+        <h3 className="tracking-tight text-2xl font-bold text-neutral-800 mb-1">
+          {guide.title}
+        </h3>
+
+        <p className="text-base text-neutral-700 font-semibold">
+          {guide.subtitle}
+        </p>
+      </header>
+
+      <p className="text-neutral-600 text-sm leading-relaxed mb-4">
+        {guide.description}
+      </p>
+
+      <button className="text-sm whitespace-nowrap bg-neutral-900 py-3 px-6 font-bold text-white w-min rounded-s-full rounded-e-full mx-auto">
+        Read more
+      </button>
     </section>
   )
 }
