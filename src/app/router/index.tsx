@@ -10,7 +10,6 @@ import * as Discover from "@/app/pages/discover"
 
 import * as Business from "@/app/pages/business"
 
-import * as Search from "@/app/pages/search"
 import { RateUs } from "@/app/pages/rate-us"
 import * as Recommendations from "@/app/pages/recommendations"
 import * as Logo from "@/components/logo"
@@ -23,9 +22,11 @@ import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/resul
 import { ViewSelected } from "@/components/compare"
 import * as Compare from "../pages/compare"
 import * as ShareExperience from "../pages/share-experience"
+import * as Search from "@/app/pages/search"
 
 import { Home } from "../pages/home"
 import * as Recommended from "../pages/recommended"
+import AddPlace from "../pages/add-place"
 
 export function Router() {
   const env = useEnv()
@@ -102,14 +103,6 @@ export function Router() {
 
             <Route path="/business/:id" component={Business.Index} />
 
-            <Route path="/search" component={Search.Search} />
-            <Route path="/search/results" component={Search.Results} />
-            <Route path="/search/filters" component={Search.Filters} />
-            <Route
-              path="/search/results/filters"
-              component={Search.ResultsFilters}
-            />
-
             <Route path="/rate-us" component={RateUs} />
 
             <Route path="/auth/sign-up" component={Auth.SignUp} />
@@ -176,8 +169,16 @@ export function Router() {
               <Compare.SideBySide />
             </Route>
 
+            <Route path="/AddPlace">
+              <AddPlace />
+            </Route>
+
             <Route path="/share-experience">
               <ShareExperience.default />
+            </Route>
+
+            <Route path="/search">
+              <Search.default />
             </Route>
 
             <Route>page not found</Route>

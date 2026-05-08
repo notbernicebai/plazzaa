@@ -14,6 +14,8 @@ import { Page } from "@/components/page"
 import guides from "@/data/guides.json"
 import { isOpen } from "@/utils/business"
 import { useOffers } from "@/stores/special-offers"
+import SearchDialog from "@/components/search"
+import type { SpecialOffer as OfferT } from "@/types/special-offer"
 
 export function Home() {
   return (
@@ -45,7 +47,7 @@ export function Home() {
 
         <div className="h-10" />
 
-        <Offers />
+        <AccessExclusiveOffers />
 
         <div className="h-12" />
 
@@ -90,20 +92,22 @@ function PreviewCategoriesCondensed() {
 function Search() {
   return (
     <section className="px-6">
-      <article className="bg-neutral-50 rounded-xl border border-neutral-400 px-4 py-6 shadow-lg">
-        <div className="flex items-center gap-2 border-b border-neutral-200 pb-4 mb-4">
-          <Lucide.Search className="size-6 stroke-neutral-600" />
-          <p className="text-neutral-400 text-base line-clamp-1">
-            Find places to go, things to do, cafes, hotels...
-          </p>
-        </div>
+      <SearchDialog>
+        <div className="bg-neutral-50 rounded-xl border border-neutral-400 px-4 py-6 shadow-lg">
+          <div className="flex items-center gap-2 border-b border-neutral-200 pb-4 mb-4">
+            <Lucide.Search className="size-6 stroke-neutral-600" />
+            <p className="text-neutral-400 text-base line-clamp-1">
+              Find places to go, things to do, cafes, hotels...
+            </p>
+          </div>
 
-        <div>
-          <div className="w-full bg-secondary py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-400 justify-center">
-            <span className="text-sm text-neutral-800 font-bold">Search</span>
+          <div>
+            <div className="w-full bg-secondary py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-400 justify-center">
+              <span className="text-sm text-neutral-800 font-bold">Search</span>
+            </div>
           </div>
         </div>
-      </article>
+      </SearchDialog>
     </section>
   )
 }
@@ -326,7 +330,7 @@ function DiscoverLocalBusinesses() {
   })
 }
 
-function Offers() {
+function AccessExclusiveOffers() {
   const offers = useOffers()
 
   return RemoteData.fold3Unsafe(offers, {
@@ -345,88 +349,13 @@ function Offers() {
 
           <ScrollArea.Root className="">
             <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
-              <ScrollArea.Content className="flex flex-row gap-4">
-                {offers.map((offer) => {
-                  const formatter = React.useMemo(() => {
-                    return {
-                      date: new Intl.DateTimeFormat("en-NG", {
-                        month: "short",
-                        day: "2-digit",
-                      }),
-
-                      price: new Intl.NumberFormat("en-NG", {
-                        style: "currency",
-                        currency: offer.originalPrice.priceCurrency,
-                        currencyDisplay: "narrowSymbol",
-                        roundingMode: "ceil",
-                        roundingIncrement: 1000,
-                        maximumFractionDigits: 0,
-                      }),
-                    }
-                  }, [offer.id])
-
-                  const Icon =
-                    ICONS[offer.offeredBy.category] ?? ICONS["default"]
-
-                  return (
-                    <Wouter.Link href={`/offers-marketplace/offer/${offer.id}`}>
-                      <article
-                        key={offer.id}
-                        className="snap-start h-90 w-68 flex flex-col border border-neutral-200 rounded-lg"
-                      >
-                        <div className="relative h-44 rounded-md rounded-b-none overflow-hidden mb-2">
-                          <img
-                            alt={`${offer.name}`}
-                            src={offer.offeredBy.logo}
-                            className="size-full object-center object-cover absolute top-0 left-0"
-                          />
-                        </div>
-
-                        <div className="flex justify-between px-2 mb-2">
-                          <div className="flex gap-0.5 items-center">
-                            <Icon className="shrink-0 size-3 stroke-neutral-700" />
-                            <p className="leading-none text-xs font-medium text-neutral-700">
-                              {offer.offeredBy.category}
-                            </p>
-                          </div>
-
-                          <div className="flex gap-0.5 items-center">
-                            <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
-                            <p className="leading-none text-xs font-medium text-neutral-700">
-                              {offer.startDate &&
-                                formatter.date.format(offer.startDate)}
-                              {offer.endDate && <span> &mdash; </span>}
-                              {offer.endDate &&
-                                formatter.date.format(offer.endDate)}
-                            </p>
-                          </div>
-                        </div>
-
-                        <header className="flex flex-col px-2 mt-1 mb-2">
-                          <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
-                            {offer.name}
-                          </h3>
-
-                          <p className="text-sm font-medium text-neutral-600">
-                            {offer.offeredBy.name}
-                          </p>
-                        </header>
-
-                        <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600">
-                          {offer.description}
-                        </p>
-                        <div className="grow" />
-
-                        <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
-                          {formatter.price.format(
-                            offer.discountPrice?.price ??
-                              offer.originalPrice.price,
-                          )}
-                        </p>
-                      </article>
-                    </Wouter.Link>
-                  )
-                })}
+              <ScrollArea.Content
+                render={<ul />}
+                className="flex flex-row gap-2"
+              >
+                {offers.map((offer) => (
+                  <OfferCard2 key={offer.id} offer={offer} />
+                ))}
               </ScrollArea.Content>
             </ScrollArea.Viewport>
           </ScrollArea.Root>
@@ -439,7 +368,7 @@ function Offers() {
 function CreateAccount() {
   return (
     <section className="px-6">
-      <article className="border border-neutral-200 bg-neutral-50 rounded-md grid grid-cols-[140px_auto] overflow-hidden">
+      <article className="bg-neutral-50 border border-neutral-200 rounded-lg grid grid-cols-[140px_auto] overflow-hidden shadow-lg">
         <div className="relative bg-neutral-900 overflow-hidden">
           <img
             src={"/images/attractive-woman.jpg"}
@@ -540,5 +469,159 @@ function Guides() {
         Read more
       </button>
     </section>
+  )
+}
+
+function OfferCard1({ offer }: { offer: OfferT }) {
+  const formatter = {
+    date: new Intl.DateTimeFormat("en-NG", {
+      month: "short",
+      day: "2-digit",
+    }),
+
+    price: new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: offer.originalPrice.priceCurrency,
+      currencyDisplay: "narrowSymbol",
+      roundingMode: "ceil",
+      roundingIncrement: 1000,
+      maximumFractionDigits: 0,
+    }),
+  }
+
+  const Icon = ICONS[offer.offeredBy.category] ?? ICONS["default"]
+
+  return (
+    <article
+      key={offer.id}
+      className="snap-start h-90 w-68 flex flex-col border border-neutral-200 rounded-lg"
+    >
+      <div className="relative h-44 rounded-md rounded-b-none overflow-hidden mb-2">
+        <img
+          alt={`${offer.name}`}
+          src={offer.offeredBy.logo}
+          className="size-full object-center object-cover absolute top-0 left-0"
+        />
+      </div>
+
+      <div className="flex justify-between px-2 mb-2">
+        <div className="flex gap-0.5 items-center">
+          <Icon className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700">
+            {offer.offeredBy.category}
+          </p>
+        </div>
+
+        <div className="flex gap-0.5 items-center">
+          <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700">
+            {offer.startDate && formatter.date.format(offer.startDate)}
+            {offer.endDate && <span> &mdash; </span>}
+            {offer.endDate && formatter.date.format(offer.endDate)}
+          </p>
+        </div>
+      </div>
+
+      <header className="flex flex-col px-2 mt-1 mb-2">
+        <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
+          {offer.name}
+        </h3>
+
+        <p className="text-sm font-medium text-neutral-600">
+          {offer.offeredBy.name}
+        </p>
+      </header>
+
+      <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600">
+        {offer.description}
+      </p>
+
+      <div className="grow" />
+
+      <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
+        {formatter.price.format(
+          offer.discountPrice?.price ?? offer.originalPrice.price,
+        )}
+      </p>
+    </article>
+  )
+}
+
+function OfferCard2({ offer }: { offer: OfferT }) {
+  const formatter = {
+    date: new Intl.DateTimeFormat("en-NG", {
+      month: "short",
+      day: "2-digit",
+    }),
+
+    price: new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: offer.originalPrice.priceCurrency,
+      currencyDisplay: "narrowSymbol",
+      roundingMode: "ceil",
+      roundingIncrement: 1000,
+      maximumFractionDigits: 0,
+    }),
+  }
+
+  const Icon = ICONS[offer.offeredBy.category] ?? ICONS["default"]
+
+  return (
+    <article
+      key={offer.id}
+      className="snap-start w-72 flex flex-col border border-neutral-200 rounded-lg p-2"
+    >
+      <div className="relative h-64 rounded-md overflow-hidden mb-2">
+        <img
+          alt={`${offer.name}`}
+          src={offer.offeredBy.logo}
+          className="size-full object-center object-cover absolute top-0 left-0"
+        />
+      </div>
+
+      <div className="flex justify-between px-2 mb-2">
+        <div className="flex gap-0.5 items-center">
+          <Icon className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700">
+            {offer.offeredBy.category}
+          </p>
+        </div>
+
+        <div className="flex gap-0.5 items-center">
+          <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700">
+            {offer.startDate && formatter.date.format(offer.startDate)}
+            {offer.endDate && <span> &mdash; </span>}
+            {offer.endDate && formatter.date.format(offer.endDate)}
+          </p>
+        </div>
+      </div>
+
+      <header className="flex flex-col px-2 mt-1 mb-2">
+        <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
+          {offer.name}
+        </h3>
+
+        <p className="text-sm font-medium text-neutral-600">
+          {offer.offeredBy.name}
+        </p>
+      </header>
+
+      {/* <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600"> */}
+      {/*   {offer.description} */}
+      {/* </p> */}
+
+      <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
+        {formatter.price.format(
+          offer.discountPrice?.price ?? offer.originalPrice.price,
+        )}
+      </p>
+
+      <div className="grow h-4" />
+
+      <div className="w-full bg-secondary py-2 rounded-s-full rounded-e-full flex flex-row items-center justify-center border border-neutral-400 mb-2">
+        <span className="text-sm text-neutral-800 font-bold">View Offer</span>
+      </div>
+    </article>
   )
 }

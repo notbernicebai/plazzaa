@@ -228,8 +228,8 @@ function WhatWasTheOccasion() {
         {options.map((option) => {
           return (
             <li key={option.value}>
-              <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
-                <span className="text-sm text-neutral-800 font-medium">
+              <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-500">
+                <span className="text-sm text-neutral-800 font-normal">
                   {option.value}
                 </span>
               </div>
@@ -242,7 +242,7 @@ function WhatWasTheOccasion() {
 }
 
 function HowLargeWasTheGroup() {
-  const options = [{ value: "Small" }, { value: "Medium" }, { value: "Large" }]
+  const options = [{ title: "Small" }, { title: "Medium" }, { title: "Large" }]
 
   return (
     <div className="">
@@ -250,13 +250,16 @@ function HowLargeWasTheGroup() {
         How large was the group?
       </h3>
 
-      <ul className="flex flex-row flex-wrap gap-x-1 gap-y-2">
+      <ul className="gap-2 grid grid-cols-3">
         {options.map((option) => {
           return (
-            <li key={option.value}>
-              <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
-                <span className="text-sm text-neutral-800 font-medium">
-                  {option.value}
+            <li key={option.title}>
+              <div className="px-6 py-2 bg-white rounded-s-full rounded-e-full flex flex-col gap-1 items-center justify-start border border-neutral-500">
+                <span className="leading-none text-sm text-neutral-800 font-medium">
+                  {option.title}
+                </span>
+                <span className="text-xs text-neutral-800 font-medium">
+                  1 &mdash; 4
                 </span>
               </div>
             </li>

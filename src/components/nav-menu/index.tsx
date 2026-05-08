@@ -51,13 +51,6 @@ export function NavigationMenu({ color }: MenuProps) {
                 />
 
                 <NavigationItem
-                  active={wouterLocation.startsWith("/search")}
-                  icon={Lucide.Search}
-                  text="Search"
-                  href="/search"
-                />
-
-                <NavigationItem
                   active={wouterLocation.startsWith(
                     "/discover/tags/Plazzaa Picks",
                   )}

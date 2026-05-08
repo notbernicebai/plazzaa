@@ -2,9 +2,9 @@ import * as Lucide from "lucide-react"
 
 export const ICONS: Record<string, Lucide.LucideIcon> = {
   // categories
-  ["Stays"]: Lucide.BedDoubleIcon,
+  ["Stays"]: Lucide.BedSingleIcon,
   ["Food"]: Lucide.UtensilsCrossedIcon,
-  ["Beauty"]: Lucide.EyeClosedIcon,
+  ["Beauty"]: Lucide.Sparkles,
   ["Nightlife"]: Lucide.MartiniIcon,
   ["Activities"]: Lucide.MountainIcon,
 

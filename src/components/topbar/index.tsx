@@ -3,6 +3,7 @@ import * as Lucide from "lucide-react"
 
 import { NavigationMenu } from "@/components/nav-menu"
 import * as Icons from "@/assets/icons"
+import SearchDialog from "../search"
 
 type TopbarProps = {}
 export function Topbar({}: TopbarProps) {
@@ -20,9 +21,9 @@ export function Topbar({}: TopbarProps) {
       </div>
 
       <div className="flex items-center gap-4">
-        <Wouter.Link href="/search" className="">
+        <SearchDialog>
           <Lucide.Search className="size-5 stroke-neutral-600" />
-        </Wouter.Link>
+        </SearchDialog>
 
         <div className="">
           <NavigationMenu color="neutral" />
