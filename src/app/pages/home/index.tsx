@@ -1,7 +1,6 @@
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
-import * as React from "react"
 
 import * as RemoteData from "@/lib/remote-data"
 
@@ -25,7 +24,7 @@ export function Home() {
 
         <PreviewCategoriesCondensed />
 
-        <div className="h-6" />
+        <div className="h-4" />
 
         <Search />
 
@@ -49,6 +48,10 @@ export function Home() {
 
         <AccessExclusiveOffers />
 
+        <div className="h-10" />
+
+        <AddPlace2 />
+
         <div className="h-12" />
 
         <Guides />
@@ -63,7 +66,7 @@ function PreviewCategoriesCondensed() {
       <ScrollArea.Root className="">
         <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
           <ScrollArea.Content
-            className="flex flex-row gap-2 mr-6"
+            className="flex flex-row gap-6 mr-6"
             render={<ul></ul>}
           >
             {["Food", "Activities", "Beauty", "Stays", "Nightlife"].map(
@@ -71,9 +74,9 @@ function PreviewCategoriesCondensed() {
                 const Icon = ICONS[item] ?? ICONS["default"]
                 return (
                   <li key={item}>
-                    <div className="snap-start px-3 py-2 rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center bg-neutral-100">
-                      <Icon className="stroke-neutral-600 size-4" />
-                      <span className="text-sm text-neutral-600 font-semibold leading-none">
+                    <div className="snap-start px-0 py-2 rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center">
+                      <Icon className="stroke-neutral-700 size-5" />
+                      <span className="text-sm text-neutral-700 font-semibold leading-none tracking-tight">
                         {item}
                       </span>
                     </div>
@@ -93,16 +96,16 @@ function Search() {
   return (
     <section className="px-6">
       <SearchDialog>
-        <div className="bg-neutral-50 rounded-xl border border-neutral-400 px-4 py-6 shadow-lg">
-          <div className="flex items-center gap-2 border-b border-neutral-200 pb-4 mb-4">
-            <Lucide.Search className="size-6 stroke-neutral-600" />
-            <p className="text-neutral-400 text-base line-clamp-1">
+        <div className="rounded-xl border border-neutral-400 px-4 py-6 shadow-md">
+          <div className="flex items-center gap-1 border-b border-neutral-200 pb-4 mb-4">
+            <Lucide.Search className="size-5 stroke-neutral-700" />
+            <p className="text-sm text-neutral-500 line-clamp-1">
               Find places to go, things to do, cafes, hotels...
             </p>
           </div>
 
           <div>
-            <div className="w-full bg-secondary py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-400 justify-center">
+            <div className="w-full bg-secondary py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-500 justify-center">
               <span className="text-sm text-neutral-800 font-bold">Search</span>
             </div>
           </div>
@@ -115,7 +118,7 @@ function Search() {
 function ShareExeperience() {
   return (
     <section className="px-6">
-      <div className="flex flex-col bg-neutral-900 rounded-md gap-4 py-6">
+      <div className="flex flex-col bg-neutral-900 rounded-lg gap-4 py-6">
         <div className="grow py-4 px-6">
           <div className="mb-4 relative bg-neutral-50 overflow-hidden">
             <img
@@ -410,7 +413,7 @@ function Guides() {
   }
 
   return (
-    <section className="bg-neutral-100 px-6 py-8">
+    <section className="bg-neutral-50 px-6 py-8">
       <div className="flex flex-row items-center justify-between gap-0">
         <a
           href="https://theplazzaaguide.com"
@@ -623,5 +626,35 @@ function OfferCard2({ offer }: { offer: OfferT }) {
         <span className="text-sm text-neutral-800 font-bold">View Offer</span>
       </div>
     </article>
+  )
+}
+
+function AddPlace2() {
+  return (
+    <section className="px-6">
+      <Wouter.Link href="/add-place">
+        <article className="relative bg-neutral-50 border border-neutral-200 h-124 rounded-md overflow-hidden">
+          <img
+            src="/images/arboreal-bridge.jpg"
+            className="absolute top-0 left-0 object-cover object-center size-full"
+          />
+          <div className="absolute top-0 left-0 size-full bg-linear-to-b from-black/0 from-20% to-black/80" />
+
+          <div className="px-4 py-6 absolute bottom-0 w-full">
+            <h3 className="text-white font-bold tracking-tight leading-none text-4xl mb-2">
+              Found a <br />
+              hidden gem?
+            </h3>
+            <p className="text-white/90 mb-4">
+              Help others discover your favourite local gems by adding them to
+              Plazzaa.
+            </p>
+            <button className="text-sm whitespace-nowrap bg-white py-3 px-6 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto">
+              Add a place
+            </button>
+          </div>
+        </article>
+      </Wouter.Link>
+    </section>
   )
 }

@@ -27,6 +27,7 @@ import * as Search from "@/app/pages/search"
 import { Home } from "../pages/home"
 import * as Recommended from "../pages/recommended"
 import AddPlace from "../pages/add-place"
+import WriteReview from "../pages/write-review"
 
 export function Router() {
   const env = useEnv()
@@ -169,12 +170,16 @@ export function Router() {
               <Compare.SideBySide />
             </Route>
 
-            <Route path="/AddPlace">
+            <Route path="/add-place">
               <AddPlace />
             </Route>
 
             <Route path="/share-experience">
               <ShareExperience.default />
+            </Route>
+
+            <Route path="/write-review">
+              <WriteReview />
             </Route>
 
             <Route path="/search">

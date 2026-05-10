@@ -9,8 +9,6 @@ import * as Scroll from "@/components/scroll"
 import * as Business from "@/features/business/components"
 import * as Hero from "./hero"
 
-import { NavigationMenu } from "@/components/nav-menu"
-
 import { Extract, Filter, Group } from "@/features/business/lib"
 import { SearchIcon } from "lucide-react"
 import { ICONS } from "@/config"
@@ -71,9 +69,9 @@ export function Discover() {
             ),
           })}
 
-          <div className="place-self-end">
-            <NavigationMenu color="white" />
-          </div>
+          {/* <div className="place-self-end"> */}
+          {/*   <NavigationMenu color="white" /> */}
+          {/* </div> */}
         </div>
 
         <div className="h-8" />

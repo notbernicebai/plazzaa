@@ -1,123 +1,116 @@
 import { Link as LinkWouter, useLocation } from "wouter"
 import { Dialog } from "@base-ui/react"
 import * as Lucide from "lucide-react"
-import { type PropsWithChildren } from "react"
 
 import { useCity } from "@/hooks"
+import { ICONS } from "@/config"
 
-type MenuProps = { color: "neutral" | "white" }
-export function NavigationMenu({ color }: MenuProps) {
+type MenuProps = {}
+
+export function NavigationMenu({}: MenuProps) {
   const city = useCity()
-  const [wouterLocation] = useLocation()
 
   return (
     <Dialog.Root>
       <Dialog.Trigger className="flex gap-1 justify-center items-center">
-        <Lucide.TextAlignJustify
-          className={`size-5 ${color === "neutral" ? "text-neutral-600" : "text-white"}`}
-        />
+        <Lucide.TextAlignJustify className="size-5 text-neutral-600" />
       </Dialog.Trigger>
 
       <Dialog.Portal>
-        <Dialog.Popup className="">
-          <div className="fixed inset-0 bg-neutral-800 z-10 py-10 px-8">
-            <div className="flex flex-col h-full gap-24 pb-8">
-              <div className="grid grid-cols-3">
-                <span />
-                <span className="font-sora text-lg font-medium text-neutral-200 justify-self-center">
-                  Menu
-                </span>
-                <Dialog.Close className="justify-self-end">
-                  <Lucide.X className="size-5 text-neutral-200" />
-                </Dialog.Close>
+        <Dialog.Backdrop className="fixed inset-0 h-dvh bg-black/30 backdrop-blur-xs">
+          <Dialog.Popup className="fixed h-full w-8/10 bg-white flex flex-col">
+            <Dialog.Close className="flex justify-end w-full p-4">
+              <Lucide.X className="stroke-neutral-800 stroke-3 size-5" />
+            </Dialog.Close>
+
+            <div className="flex items-center justify-start px-6 py-4 gap-4">
+              <div className="">
+                <Lucide.UserRoundPlus className="size-4.5 stroke-neutral-700" />
+              </div>
+              <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
+                Create an account
+              </p>
+            </div>
+
+            <div className="h-3" />
+            <div className="h-px mx-6 bg-neutral-200" />
+            <div className="h-3" />
+
+            <div className="">
+              <div className="flex items-center justify-start px-6 py-4 gap-4">
+                <div className="">
+                  <Lucide.Search className="size-4.5 stroke-neutral-700" />
+                </div>
+                <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
+                  Search
+                </p>
               </div>
 
-              <Navigation>
-                <NavigationItem
-                  active={wouterLocation.startsWith(`/user/my-plazzaa`)}
-                  icon={Lucide.Heart}
-                  text="My Plazzaa"
-                  href={`/user/my-plazzaa`}
-                />
+              <div className="flex items-center justify-start px-6 py-4 gap-4">
+                <div className="">
+                  <Lucide.Telescope className="size-4.5 stroke-neutral-700" />
+                </div>
+                <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
+                  Discover
+                </p>
+              </div>
 
-                <NavigationItem
-                  active={
-                    wouterLocation.startsWith(`/discover`) &&
-                    !wouterLocation.includes("/Plazzaa Picks")
-                  }
-                  icon={Lucide.Compass}
-                  text="Discover"
-                  href={`/discover/${city}`}
-                />
+              <div className="flex items-center justify-start px-6 py-4 gap-4">
+                <div className="">
+                  <Lucide.MapPinPlus className="size-4.5 stroke-neutral-700" />
+                </div>
+                <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
+                  Add a place
+                </p>
+              </div>
 
-                <NavigationItem
-                  active={wouterLocation.startsWith(
-                    "/discover/tags/Plazzaa Picks",
-                  )}
-                  icon={Lucide.Star}
-                  text="Picks"
-                  href={`/discover/${city}/tags/Plazzaa Picks`}
-                />
-
-                <NavigationItem
-                  active={
-                    wouterLocation === "/user/profile" ||
-                    wouterLocation === "/user/profile/edit"
-                  }
-                  icon={Lucide.UserRound}
-                  text="Account"
-                  href={`/user/profile`}
-                />
-              </Navigation>
-
-              <div className="font-sora font-medium text-xs text-neutral-500 flex flex-row items-center justify-center">
-                {__APP_CODENAME__}/{__APP_VERSION__}
+              <div className="flex items-center justify-start px-6 py-4 gap-4">
+                <div className="">
+                  <Lucide.Pencil className="size-4.5 stroke-neutral-700" />
+                </div>
+                <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
+                  Write a review
+                </p>
               </div>
             </div>
-          </div>
-        </Dialog.Popup>
+
+            <div className="h-3" />
+            <div className="h-px mx-6 bg-neutral-200" />
+            <div className="h-3" />
+
+            {["Food", "Activities", "Beauty", "Nightlife", "Stays"].map(
+              (category) => {
+                const Icon = ICONS[category] ?? ICONS["default"]
+                return (
+                  <div className="flex items-center justify-start px-6 py-4 gap-4">
+                    <div className="">
+                      <Icon className="size-4.5 stroke-neutral-700" />
+                    </div>
+                    <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
+                      {category}
+                    </p>
+                  </div>
+                )
+              },
+            )}
+
+            <div className="h-3" />
+            <div className="h-px mx-6 bg-neutral-200" />
+            <div className="h-3" />
+
+            <div className="grow" />
+
+            <div className="flex items-center justify-start px-6 py-4 gap-4 my-4">
+              <div className="">
+                <Lucide.MapPinned className="size-4.5 stroke-neutral-700" />
+              </div>
+              <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
+                {city}, Nigeria
+              </p>
+            </div>
+          </Dialog.Popup>
+        </Dialog.Backdrop>
       </Dialog.Portal>
     </Dialog.Root>
-  )
-}
-
-type ItemProps = {
-  icon: Lucide.LucideIcon
-  text: string
-  active: boolean
-  href: string
-}
-
-export function NavigationItem({
-  active,
-  icon: Icon,
-  text,
-  href,
-}: PropsWithChildren<ItemProps>) {
-  return (
-    <li>
-      <div className="flex flex-row justify-between">
-        <LinkWouter href={href} className="w-full">
-          <div
-            className={`
-              grow
-              flex gap-2 justify-center items-center 
-              ${active ? "text-neutral-200" : "text-neutral-500"}
-            `}
-          >
-            <Icon className="size-6" />
-            <span className="font-sora font-medium text-xl">{text}</span>
-          </div>
-        </LinkWouter>
-      </div>
-    </li>
-  )
-}
-
-function Navigation({ children }: PropsWithChildren<{}>) {
-  return (
-    <nav className="grow">
-      <ul className="flex flex-col gap-8">{children}</ul>
-    </nav>
   )
 }
