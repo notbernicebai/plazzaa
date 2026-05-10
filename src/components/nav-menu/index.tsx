@@ -1,14 +1,13 @@
-import { Link as LinkWouter, useLocation } from "wouter"
 import { Dialog } from "@base-ui/react"
 import * as Lucide from "lucide-react"
 
-import { useCity } from "@/hooks"
+import { City } from "@/stores"
 import { ICONS } from "@/config"
 
 type MenuProps = {}
 
 export function NavigationMenu({}: MenuProps) {
-  const city = useCity()
+  const [city, setCity] = City.useCity()
 
   return (
     <Dialog.Root>
@@ -98,16 +97,17 @@ export function NavigationMenu({}: MenuProps) {
             <div className="h-px mx-6 bg-neutral-200" />
             <div className="h-3" />
 
-            <div className="grow" />
-
-            <div className="flex items-center justify-start px-6 py-4 gap-4 my-4">
+            <button
+              className="flex items-center justify-start px-6 py-8 gap-4"
+              onClick={() => setCity(city === "Lagos" ? "Abuja" : "Lagos")}
+            >
               <div className="">
                 <Lucide.MapPinned className="size-4.5 stroke-neutral-700" />
               </div>
               <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
                 {city}, Nigeria
               </p>
-            </div>
+            </button>
           </Dialog.Popup>
         </Dialog.Backdrop>
       </Dialog.Portal>

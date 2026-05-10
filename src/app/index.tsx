@@ -1,4 +1,4 @@
-import { Compare, Env, SpecialOffers, Token, User } from "@/stores"
+import { City, Compare, Env, SpecialOffers, Token, User } from "@/stores"
 import * as Business from "@/features/business/stores"
 import * as Menu from "@/stores/menu"
 import "@/api/analytics"
@@ -10,23 +10,25 @@ export function App() {
   return (
     <ErrorBoundary>
       <Env.Provider>
-        <Token.Provider>
-          <Business.Provider>
-            <Compare.Provider>
-              <SpecialOffers.Provider>
-                <Menu.Provider>
-                  <User.Store.Provider>
-                    <User.Profile.Provider>
-                      <User.Saved.Business.Provider>
-                        <Router />
-                      </User.Saved.Business.Provider>
-                    </User.Profile.Provider>
-                  </User.Store.Provider>
-                </Menu.Provider>
-              </SpecialOffers.Provider>
-            </Compare.Provider>
-          </Business.Provider>
-        </Token.Provider>
+        <City.Provider>
+          <Token.Provider>
+            <Business.Provider>
+              <Compare.Provider>
+                <SpecialOffers.Provider>
+                  <Menu.Provider>
+                    <User.Store.Provider>
+                      <User.Profile.Provider>
+                        <User.Saved.Business.Provider>
+                          <Router />
+                        </User.Saved.Business.Provider>
+                      </User.Profile.Provider>
+                    </User.Store.Provider>
+                  </Menu.Provider>
+                </SpecialOffers.Provider>
+              </Compare.Provider>
+            </Business.Provider>
+          </Token.Provider>
+        </City.Provider>
       </Env.Provider>
     </ErrorBoundary>
   )
