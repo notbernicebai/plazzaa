@@ -1,15 +1,12 @@
 import * as Lucide from "lucide-react"
-import * as React from "react"
-import * as DayPicker from "react-day-picker"
 
 import * as RemoteData from "@/lib/remote-data"
 import { Page } from "@/components/page"
-import type { Business, Business as BusinessT } from "@/types/business"
+import type { Business as BusinessT } from "@/types/business"
 
 import { useBusinesses } from "@/features/business/stores"
-import { ICONS } from "@/config"
 
-export default function Root() {
+export default function WriteReview() {
   const businesses = useBusinesses()
 
   return (
@@ -37,41 +34,6 @@ export default function Root() {
                 <h1 className="tracking-tight leading-tight font-black text-2xl text-neutral-900">
                   Write a review
                 </h1>
-
-                {/* <div className="grid grid-cols-2 gap-x-2 gap-y-4"> */}
-                {/*   <div className="flex flex-row gap-2 items-center"> */}
-                {/*     <div className="shrink-0 size-10 bg-neutral-50 rounded-full border-2 border-neutral-500 items-center justify-center flex"> */}
-                {/*       <span className="text-sm font-bold text-neutral-800"> */}
-                {/*         1 */}
-                {/*       </span> */}
-                {/*     </div> */}
-                {/*     <p className="grow text-neutral-800 text-base font-medium leading-none"> */}
-                {/*       Establishment Overview */}
-                {/*     </p> */}
-                {/*   </div> */}
-                {/**/}
-                {/*   <div className="flex flex-row gap-2 items-center"> */}
-                {/*     <div className="shrink-0 size-10 bg-neutral-50 rounded-full border-2 border-neutral-500 items-center justify-center flex"> */}
-                {/*       <span className="text-sm font-semibold text-neutral-600"> */}
-                {/*         2 */}
-                {/*       </span> */}
-                {/*     </div> */}
-                {/*     <p className="grow text-neutral-800 text-base font-medium leading-none"> */}
-                {/*       Contact & address */}
-                {/*     </p> */}
-                {/*   </div> */}
-                {/**/}
-                {/*   <div className="flex flex-row gap-2 items-center"> */}
-                {/*     <div className="shrink-0 size-10 bg-neutral-50 rounded-full border-2 border-neutral-500 items-center justify-center flex"> */}
-                {/*       <span className="text-sm font-semibold text-neutral-600"> */}
-                {/*         2 */}
-                {/*       </span> */}
-                {/*     </div> */}
-                {/*     <p className="grow text-neutral-800 text-base font-medium leading-none"> */}
-                {/*       Personal Details */}
-                {/*     </p> */}
-                {/*   </div> */}
-                {/* </div> */}
               </header>
 
               <BusinessPreviewCard business={business} />
@@ -79,12 +41,6 @@ export default function Root() {
               <div className="h-12" />
               <div className="h-px bg-neutral-200" />
               <div className="h-10" />
-
-              {/* <h2 className="text-lg font-semibold text-neutral-800 tracking-tight"> */}
-              {/*   Establishment overview */}
-              {/* </h2> */}
-
-              {/* <div className="h-10" /> */}
 
               <div className="flex flex-col gap-4">
                 <p className="text-base font-semibold text-neutral-800 tracking-tight">

@@ -6,11 +6,9 @@ import * as RemoteData from "@/lib/remote-data"
 
 import { Page } from "@/components/page"
 import { useBusinesses } from "@/features/business/stores"
-import SearchDialog from "@/components/search"
 import type { Business as BusinessT } from "@/types/business"
 import { ICONS } from "@/config"
 import { formatHours, getHours, isOpen } from "@/utils/business"
-import { ScrollArea } from "@base-ui/react/scroll-area"
 
 export default function Search() {
   const businesses = useBusinesses()
@@ -26,14 +24,12 @@ export default function Search() {
           </h1>
 
           <div className="gap-2 flex flex-col">
-            <SearchDialog>
-              <div className="border border-neutral-700 bg-white py-3 px-4 rounded-s-full rounded-e-full flex items-center gap-2">
-                <span className="text-neutral-800 text-sm font-medium whitespace-nowrap truncate grow text-left">
-                  {params.get("query")}
-                </span>
-                <Lucide.Search className="text-neutral-800 size-5" />
-              </div>
-            </SearchDialog>
+            <div className="border border-neutral-700 bg-white py-3 px-4 rounded-s-full rounded-e-full flex items-center gap-2">
+              <span className="text-neutral-800 text-sm font-medium whitespace-nowrap truncate grow text-left">
+                {params.get("query")}
+              </span>
+              <Lucide.Search className="text-neutral-800 size-5" />
+            </div>
 
             <div className="gap-1 flex">
               <div className="px-4 py-2 bg-transparent rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-start border border-neutral-400">

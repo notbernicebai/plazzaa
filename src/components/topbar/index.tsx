@@ -1,34 +1,45 @@
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
 
-import { NavigationMenu } from "@/components/nav-menu"
 import * as Icons from "@/assets/icons"
-import SearchDialog from "../search"
+import { searchDialogHandle } from "@/components/search"
+
+import { Dialog } from "@base-ui/react/dialog"
+import { sidebarDialogHandle } from "../sidebar"
 
 type TopbarProps = {}
 export function Topbar({}: TopbarProps) {
   return (
-    <nav className="h-14 bg-white border-b border-neutral-200 grid grid-cols-3 px-6">
-      <div className="flex items-center">
-        <NavigationMenu color="neutral" />
-      </div>
+    <>
+      <div className="h-14" />
 
-      <Wouter.Link href="/" className="contents">
-        <div className="flex items-center justify-center">
-          <div className="flex items-center">
-            <Icons.LogoPrimary className="size-6" />
-            <span className="-ml-1 text-neutral-800 font-semibold text-xl font-fredoka tracking-tight">
-              lazzaa
-            </span>
-          </div>
+      <nav className="fixed top-0 lef-0 w-full h-14 bg-white border-b border-neutral-200 grid grid-cols-3 px-6 z-1">
+        <div className="flex items-center">
+          <Dialog.Trigger
+            handle={sidebarDialogHandle}
+            className="flex gap-1 justify-center items-center"
+          >
+            <Lucide.TextAlignJustify className="size-5 text-neutral-600" />
+          </Dialog.Trigger>
         </div>
-      </Wouter.Link>
 
-      <div className="flex justify-end items-center">
-        <SearchDialog>
-          <Lucide.Search className="size-5 stroke-neutral-600" />
-        </SearchDialog>
-      </div>
-    </nav>
+        <Wouter.Link href="/" className="contents">
+          <div className="flex items-center justify-center">
+            <div className="flex items-center">
+              <Icons.LogoPrimary className="size-6" />
+              <span className="-ml-1 text-neutral-800 font-semibold text-xl font-fredoka tracking-tight">
+                lazzaa
+              </span>
+            </div>
+          </div>
+        </Wouter.Link>
+
+        <div className="flex justify-end items-center">
+          <Dialog.Trigger handle={searchDialogHandle}>
+            <Lucide.Search className="size-5 stroke-neutral-600" />
+          </Dialog.Trigger>
+        </div>
+      </nav>
+    </>
   )
 }

@@ -1,7 +1,6 @@
 import Fuse from "fuse.js"
 import { Temporal } from "temporal-polyfill"
 
-import { WEEKDAYS } from "@/config"
 import type { Business as BusinessT } from "@/types/business"
 
 export function search(
@@ -64,4 +63,19 @@ export function getHours(business: BusinessT, day: "today") {
       }
     }
   })!
+}
+
+export function getCities(businesses: readonly BusinessT[]): readonly string[] {
+  const items = new Set(businesses.map((b) => b.city))
+  return [...items]
+}
+
+export function getTowns(
+  businesses: readonly BusinessT[],
+  city?: string,
+): readonly string[] {
+  const businessesInCity =
+    city === undefined ? businesses : businesses.filter((b) => b.city === city)
+  const items = new Set(businessesInCity.map((b) => b.town))
+  return [...items]
 }

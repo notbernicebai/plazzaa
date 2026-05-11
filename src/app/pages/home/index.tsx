@@ -13,8 +13,9 @@ import { Page } from "@/components/page"
 import guides from "@/data/guides.json"
 import { isOpen } from "@/utils/business"
 import { useOffers } from "@/stores/special-offers"
-import SearchDialog from "@/components/search"
+import SearchDialog, { searchDialogHandle } from "@/components/search"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
+import { Dialog } from "@base-ui/react/dialog"
 
 export function Home() {
   return (
@@ -95,7 +96,7 @@ function PreviewCategoriesCondensed() {
 function Search() {
   return (
     <section className="px-6">
-      <SearchDialog>
+      <Dialog.Trigger handle={searchDialogHandle}>
         <div className="rounded-xl border border-neutral-400 px-4 py-6 shadow-md">
           <div className="flex items-center gap-1 border-b border-neutral-200 pb-4 mb-4">
             <Lucide.Search className="size-5 stroke-neutral-700" />
@@ -110,7 +111,7 @@ function Search() {
             </div>
           </div>
         </div>
-      </SearchDialog>
+      </Dialog.Trigger>
     </section>
   )
 }

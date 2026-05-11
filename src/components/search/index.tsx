@@ -1,8 +1,6 @@
 import { Dialog } from "@base-ui/react/dialog"
-
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
-import * as React from "react"
 
 import { useBusinesses } from "@/features/business/stores"
 import * as RemoteData from "@/lib/remote-data"
@@ -14,18 +12,14 @@ import { Field, Form } from "@base-ui/react"
 
 export const searchDialogHandle = Dialog.createHandle()
 
-export default function SearchDialog({
-  children,
-}: React.PropsWithChildren<{}>) {
+export default function SearchDialog() {
   const businesses = useBusinesses()
   const [, setLocation] = Wouter.useLocation()
 
   return (
-    <Dialog.Root>
-      <Dialog.Trigger className="contents">{children}</Dialog.Trigger>
-
+    <Dialog.Root handle={searchDialogHandle}>
       <Dialog.Portal>
-        <Dialog.Viewport className="fixed inset-0 h-dvh">
+        <Dialog.Viewport className="z-2 fixed inset-0 h-dvh">
           <Dialog.Backdrop className="fixed inset-0 bg-white h-dvh" />
           <Dialog.Popup className="fixed inset-0 p-4 h-dvh ">
             {RemoteData.fold(businesses, {
