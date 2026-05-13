@@ -9,7 +9,7 @@ import * as Filter from "@/features/business/components/filter"
 
 import * as Scroll from "@/components/scroll"
 
-export function Filters() {
+export function SearchFilters() {
   const [params] = useSearchParams()
   const term = params.get("term")
   const base = "/search"

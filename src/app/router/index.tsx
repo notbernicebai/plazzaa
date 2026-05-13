@@ -21,8 +21,6 @@ import { OffersFilters } from "@/app/pages/offers-marketplace/search/results/fil
 import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/results"
 import { ViewSelected } from "@/components/compare"
 import * as Compare from "../pages/compare"
-import * as ShareExperience from "../pages/share-experience"
-import * as Search from "@/app/pages/search"
 
 import { Home } from "../pages/home"
 import * as Recommended from "../pages/recommended"
@@ -31,6 +29,7 @@ import WriteReview from "../pages/write-review"
 import SidebarDialog from "@/components/sidebar"
 import SearchDialog from "@/components/search"
 import { SearchResults } from "../pages/search/results"
+import { SearchFilters } from "../pages/search/filter"
 
 export function Router() {
   const env = useEnv()
@@ -181,20 +180,20 @@ export function Router() {
                 <AddPlace />
               </Route>
 
-              <Route path="/share-experience">
-                <ShareExperience.default />
-              </Route>
-
               <Route path="/write-review">
                 <WriteReview />
               </Route>
 
-              <Route path="/search">
-                <Search.default />
-              </Route>
+              {/* <Route path="/search"> */}
+              {/*   <Search.default /> */}
+              {/* </Route> */}
 
               <Route path="/search/results">
                 <SearchResults />
+              </Route>
+
+              <Route path="/search/filters">
+                <SearchFilters />
               </Route>
 
               <Route>page not found</Route>

@@ -546,80 +546,80 @@ function Guides() {
   )
 }
 
-function OfferCard1({ offer }: { offer: OfferT }) {
-  const formatter = {
-    date: new Intl.DateTimeFormat("en-NG", {
-      month: "short",
-      day: "2-digit",
-    }),
-
-    price: new Intl.NumberFormat("en-NG", {
-      style: "currency",
-      currency: offer.originalPrice.priceCurrency,
-      currencyDisplay: "narrowSymbol",
-      roundingMode: "ceil",
-      roundingIncrement: 1000,
-      maximumFractionDigits: 0,
-    }),
-  }
-
-  const Icon = ICONS[offer.offeredBy.category] ?? ICONS["default"]
-
-  return (
-    <article
-      key={offer.id}
-      className="snap-start h-90 w-68 flex flex-col border border-neutral-200 rounded-lg"
-    >
-      <div className="relative h-44 rounded-md rounded-b-none overflow-hidden mb-2">
-        <img
-          alt={`${offer.name}`}
-          src={offer.offeredBy.logo}
-          className="size-full object-center object-cover absolute top-0 left-0"
-        />
-      </div>
-
-      <div className="flex justify-between px-2 mb-2">
-        <div className="flex gap-0.5 items-center">
-          <Icon className="shrink-0 size-3 stroke-neutral-700" />
-          <p className="leading-none text-xs font-medium text-neutral-700">
-            {offer.offeredBy.category}
-          </p>
-        </div>
-
-        <div className="flex gap-0.5 items-center">
-          <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
-          <p className="leading-none text-xs font-medium text-neutral-700">
-            {offer.startDate && formatter.date.format(offer.startDate)}
-            {offer.endDate && <span> &mdash; </span>}
-            {offer.endDate && formatter.date.format(offer.endDate)}
-          </p>
-        </div>
-      </div>
-
-      <header className="flex flex-col px-2 mt-1 mb-2">
-        <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
-          {offer.name}
-        </h3>
-
-        <p className="text-sm font-medium text-neutral-600">
-          {offer.offeredBy.name}
-        </p>
-      </header>
-
-      <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600">
-        {offer.description}
-      </p>
-
-      <div className="grow" />
-
-      <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
-        {formatter.price.format(
-          offer.discountPrice?.price ?? offer.originalPrice.price,
-        )}
-      </p>
-    </article>
-  )
-}
+// function OfferCard1({ offer }: { offer: OfferT }) {
+//   const formatter = {
+//     date: new Intl.DateTimeFormat("en-NG", {
+//       month: "short",
+//       day: "2-digit",
+//     }),
+//
+//     price: new Intl.NumberFormat("en-NG", {
+//       style: "currency",
+//       currency: offer.originalPrice.priceCurrency,
+//       currencyDisplay: "narrowSymbol",
+//       roundingMode: "ceil",
+//       roundingIncrement: 1000,
+//       maximumFractionDigits: 0,
+//     }),
+//   }
+//
+//   const Icon = ICONS[offer.offeredBy.category] ?? ICONS["default"]
+//
+//   return (
+//     <article
+//       key={offer.id}
+//       className="snap-start h-90 w-68 flex flex-col border border-neutral-200 rounded-lg"
+//     >
+//       <div className="relative h-44 rounded-md rounded-b-none overflow-hidden mb-2">
+//         <img
+//           alt={`${offer.name}`}
+//           src={offer.offeredBy.logo}
+//           className="size-full object-center object-cover absolute top-0 left-0"
+//         />
+//       </div>
+//
+//       <div className="flex justify-between px-2 mb-2">
+//         <div className="flex gap-0.5 items-center">
+//           <Icon className="shrink-0 size-3 stroke-neutral-700" />
+//           <p className="leading-none text-xs font-medium text-neutral-700">
+//             {offer.offeredBy.category}
+//           </p>
+//         </div>
+//
+//         <div className="flex gap-0.5 items-center">
+//           <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
+//           <p className="leading-none text-xs font-medium text-neutral-700">
+//             {offer.startDate && formatter.date.format(offer.startDate)}
+//             {offer.endDate && <span> &mdash; </span>}
+//             {offer.endDate && formatter.date.format(offer.endDate)}
+//           </p>
+//         </div>
+//       </div>
+//
+//       <header className="flex flex-col px-2 mt-1 mb-2">
+//         <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
+//           {offer.name}
+//         </h3>
+//
+//         <p className="text-sm font-medium text-neutral-600">
+//           {offer.offeredBy.name}
+//         </p>
+//       </header>
+//
+//       <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600">
+//         {offer.description}
+//       </p>
+//
+//       <div className="grow" />
+//
+//       <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
+//         {formatter.price.format(
+//           offer.discountPrice?.price ?? offer.originalPrice.price,
+//         )}
+//       </p>
+//     </article>
+//   )
+// }
 
 function OfferCard2({ offer }: { offer: OfferT }) {
   const formatter = {

@@ -18,7 +18,7 @@ import { NotFound } from "@/components/_pages/business/not-found"
 import { Page } from "@/components/_pages/business/page"
 import { Pill } from "@/components/_pages/business/pill"
 
-import { ICONS, PERFECT_FOR, WEEKDAYS } from "@/config"
+import { ICONS, PERFECT_FOR } from "@/config"
 
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useMenu } from "@/stores/menu"
@@ -27,12 +27,7 @@ import { useSavedBusiness } from "@/stores/user/saved/business"
 import { Book } from "@/components/_pages/business/book"
 import { Full } from "@/components/compare/full"
 import { Temporal } from "temporal-polyfill"
-import {
-  isOfferComingSoon,
-  isOfferExpired,
-  isOfferRecentlyCreated,
-  isOfferToday,
-} from "@/utils/offer"
+import { isOfferExpired } from "@/utils/offer"
 import { getHours, isOpen } from "@/utils/business"
 
 export function Index() {
@@ -156,11 +151,6 @@ function Profile({
         setTimeout(() => setShareStatus(Rd.initial), fallbackDelay)
       })
   }
-
-  const formatter = new Intl.NumberFormat("en-NG", {
-    minimumFractionDigits: 1,
-    maximumFractionDigits: 1,
-  })
 
   const isComparing = compare.includes(business.id)
 
