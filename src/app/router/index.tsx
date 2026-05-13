@@ -30,6 +30,7 @@ import AddPlace from "../pages/add-place"
 import WriteReview from "../pages/write-review"
 import SidebarDialog from "@/components/sidebar"
 import SearchDialog from "@/components/search"
+import { SearchResults } from "../pages/search/results"
 
 export function Router() {
   const env = useEnv()
@@ -190,6 +191,10 @@ export function Router() {
 
               <Route path="/search">
                 <Search.default />
+              </Route>
+
+              <Route path="/search/results">
+                <SearchResults />
               </Route>
 
               <Route>page not found</Route>

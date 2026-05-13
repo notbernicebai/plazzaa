@@ -1,6 +1,10 @@
 import * as Lucide from "lucide-react"
 
 export const ICONS: Record<string, Lucide.LucideIcon> = {
+  // occasions
+  ["Birthday"]: Lucide.Cake,
+  ["Group Hangout"]: Lucide.UsersRound,
+
   // categories
   ["Stays"]: Lucide.BedSingleIcon,
   ["Food"]: Lucide.UtensilsCrossedIcon,

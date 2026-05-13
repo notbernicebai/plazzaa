@@ -20,7 +20,11 @@ export default function SidebarDialog() {
               <Lucide.X className="stroke-neutral-800 stroke-3 size-5" />
             </Dialog.Close>
 
-            <Item icon={Lucide.UserRoundPlus} title="Create an account" />
+            <Wouter.Link href={`/user/my-plazzaa`}>
+              <Dialog.Close className="contents">
+                <Item icon={Lucide.UserRound} title="My Plazzaa" />
+              </Dialog.Close>
+            </Wouter.Link>
 
             <div className="h-3" />
             <div className="h-px mx-6 bg-neutral-200" />
@@ -58,11 +62,11 @@ export default function SidebarDialog() {
               (category) => {
                 const Icon = ICONS[category] ?? ICONS["default"]
                 return (
-                  <Dialog.Close className="contents">
+                  <Dialog.Close className="contents" key={category}>
                     <Wouter.Link
                       href={`/discover/${city}/categories/${category}`}
                     >
-                      <Item icon={Icon} title={category} key={category} />
+                      <Item icon={Icon} title={category} />
                     </Wouter.Link>
                   </Dialog.Close>
                 )

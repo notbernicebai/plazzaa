@@ -14,7 +14,7 @@ import { WithControls as Header } from "@/components/header"
 import { Chips } from "@/features/business/components/filter"
 import { Url, Filter, Search, Sort } from "@/features/business/lib"
 
-export function Results() {
+export function SearchResults() {
   const [params] = useSearchParams()
   const term = params.get("term")
 

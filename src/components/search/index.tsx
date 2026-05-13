@@ -47,7 +47,8 @@ export default function SearchDialog() {
                   <Form
                     className="h-full"
                     onFormSubmit={(formData) => {
-                      setLocation(`/search?query=${formData["query"]}`)
+                      setLocation(`/search/results?term=${formData["query"]}`)
+                      searchDialogHandle.close()
                     }}
                   >
                     <Field.Root
@@ -168,7 +169,7 @@ function BusinessCard({ business }: { business: BusinessT }) {
         />
       </div>
 
-      <div className="py-2 flex flex-col justify-center gap-1.5">
+      <div className="text-left py-2 flex flex-col justify-center gap-1.5">
         <p className="text-sm text-neutral-800 font-semibold line-clamp-2 leading-tight tracking-tight">
           {business.name}
         </p>
@@ -210,22 +211,23 @@ function Preview({
 
         <ul className="flex flex-row flex-wrap gap-x-1 gap-y-2">
           {[
-            "Hotels & Resorts",
-            "Cafes",
-            "Gyms",
-            "Arcades",
-            "Restuarants",
-            "Spas",
+            "Hidden Gems",
+            "Budget Friendly",
+            "Self-Care",
             "Date Night",
-            "Kids Activities",
+            "Family Fun",
           ].map((option) => {
             return (
               <li key={option}>
-                <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
-                  <span className="text-sm text-neutral-800 font-medium">
-                    {option}
-                  </span>
-                </div>
+                <Dialog.Close className="contents">
+                  <Wouter.Link href={`/search/results?tag=${option}`}>
+                    <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
+                      <span className="text-sm text-neutral-800 font-medium">
+                        {option}
+                      </span>
+                    </div>
+                  </Wouter.Link>
+                </Dialog.Close>
               </li>
             )
           })}
@@ -241,9 +243,11 @@ function Preview({
           {picks.slice(0, 3).map((business) => {
             return (
               <li key={business.id}>
-                <Wouter.Link href={`/business/${business.id}`}>
-                  <BusinessCard business={business} />
-                </Wouter.Link>
+                <Dialog.Close className="contents">
+                  <Wouter.Link href={`/business/${business.id}`}>
+                    <BusinessCard business={business} />
+                  </Wouter.Link>
+                </Dialog.Close>
               </li>
             )
           })}
@@ -259,9 +263,11 @@ function Preview({
           {recents.slice(0, 3).map((business) => {
             return (
               <li key={business.id}>
-                <Wouter.Link href={`/business/${business.id}`}>
-                  <BusinessCard business={business} />
-                </Wouter.Link>
+                <Dialog.Close className="contents">
+                  <Wouter.Link href={`/business/${business.id}`}>
+                    <BusinessCard business={business} />
+                  </Wouter.Link>
+                </Dialog.Close>
               </li>
             )
           })}
