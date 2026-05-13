@@ -312,23 +312,19 @@ function DiscoverLocalBusinesses() {
                                     <p className="leading-none text-xs font-semibold text-neutral-800">
                                       {formatRating.format(business.rating)}
                                     </p>
-
+                                    0,
                                     <ul className="flex flex-row gap-0.5">
-                                      <li>
-                                        <Lucide.Star className="size-3 stroke-neutral-800 fill-neutral-800" />
-                                      </li>
-                                      <li>
-                                        <Lucide.Star className="size-3 stroke-neutral-800 fill-neutral-800" />
-                                      </li>
-                                      <li>
-                                        <Lucide.Star className="size-3 stroke-neutral-800 fill-neutral-800" />
-                                      </li>
-                                      <li>
-                                        <Lucide.Star className="size-3 stroke-neutral-800 fill-white" />
-                                      </li>
-                                      <li>
-                                        <Lucide.Star className="size-3 stroke-neutral-800 fill-white" />
-                                      </li>
+                                      {Array.from({ length: 5 }).map((_, i) => (
+                                        <li key={i}>
+                                          <Lucide.Star
+                                            className={`size-3 stroke-neutral-800 ${
+                                              i < Math.round(business.rating)
+                                                ? "fill-neutral-800"
+                                                : "fill-white"
+                                            }`}
+                                          />
+                                        </li>
+                                      ))}
                                     </ul>
                                   </div>
                                 </div>
@@ -396,7 +392,7 @@ function AccessExclusiveOffers() {
 function CreateAccount() {
   return (
     <section className="px-6">
-      <article className="bg-neutral-50 border border-neutral-200 rounded-lg grid grid-cols-[140px_auto] overflow-hidden shadow-lg">
+      <article className="bg-neutral-50 border border-neutral-200 rounded-lg grid min-h-72 grid-cols-[140px_auto] overflow-hidden shadow-lg">
         <div className="relative bg-neutral-900 overflow-hidden">
           <img
             src={"/images/attractive-woman.jpg"}
@@ -404,26 +400,27 @@ function CreateAccount() {
           />
         </div>
 
-        <div className="px-4 py-6">
-          <div className="mb-4">
+        <div className="flex flex-col justify-center px-4 py-6">
+          <div className="mb-6">
             <div className="px-2 py-1 bg-neutral-200/50 text-xs font-medium rounded-sm w-min whitespace-nowrap text-neutral-700">
               Unlock exclusive offers
             </div>
           </div>
           <header className="mb-6">
-            <h3 className="leading-tight tracking-tight text-neutral-800 text-2xl font-bold mb-2">
+            <h3 className="leading-tight tracking-tight text-neutral-800 text-xl font-bold mb-4">
               Create an Account
             </h3>
 
-            <p className="text-sm text-neutral-700 font-normal">
-              Earn rewards for your reviews and get access to exclusive deals at
-              top venues in your city.
+            <p className="text-sm text-neutral-800 font-semibold">
+              Earn rewards for your reviews and get access to exclusive offers
             </p>
           </header>
 
-          <button className="text-sm whitespace-nowrap bg-white border border-neutral-600 py-2 px-6 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto">
-            Join now
-          </button>
+          <div>
+            <button className="mt-auto text-sm whitespace-nowrap bg-white border border-neutral-800 py-2 px-6 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto">
+              Join now
+            </button>
+          </div>
         </div>
       </article>
     </section>
