@@ -17,6 +17,7 @@ import { searchDialogHandle } from "@/components/search"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { Dialog } from "@base-ui/react/dialog"
 import { useCity } from "@/stores/city"
+import { useToken } from "@/stores/token"
 
 export function Home() {
   return (
@@ -390,6 +391,12 @@ function AccessExclusiveOffers() {
 }
 
 function CreateAccount() {
+  const [token] = useToken()
+
+  if (token !== null) {
+    return null
+  }
+
   return (
     <section className="px-6">
       <article className="bg-neutral-50 border border-neutral-200 rounded-lg grid min-h-72 grid-cols-[140px_auto] overflow-hidden shadow-lg">
