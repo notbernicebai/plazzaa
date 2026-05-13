@@ -313,7 +313,6 @@ function DiscoverLocalBusinesses() {
                                     <p className="leading-none text-xs font-semibold text-neutral-800">
                                       {formatRating.format(business.rating)}
                                     </p>
-                                    0,
                                     <ul className="flex flex-row gap-0.5">
                                       {Array.from({ length: 5 }).map((_, i) => (
                                         <li key={i}>

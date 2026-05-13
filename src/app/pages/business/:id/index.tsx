@@ -23,6 +23,7 @@ import { ICONS, PERFECT_FOR, WEEKDAYS } from "@/config"
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useMenu } from "@/stores/menu"
 import { useCompare } from "@/stores/compare"
+import { useSavedBusiness } from "@/stores/user/saved/business"
 import { Book } from "@/components/_pages/business/book"
 import { Full } from "@/components/compare/full"
 import { Temporal } from "temporal-polyfill"
@@ -106,6 +107,7 @@ function Profile({
 }) {
   const Icon = ICONS[business.category] ?? ICONS["default"]
   const compare = useCompare()
+  const [saveStatus, setSaveStatus] = useSavedBusiness(business.id)
 
   const [shareStatus, setShareStatus] = React.useState<
     Rd.RemoteData<string, null>
@@ -194,8 +196,29 @@ function Profile({
                 })}
               </button>
 
-              <button className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700">
-                <Lucide.Heart className="stroke-neutral-700 size-5 fill-red-500" />
+              <button
+                type="button"
+                onClick={() => {
+                  Rd.map(saveStatus, (status) => setSaveStatus(!status))
+                }}
+                className="size-9 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-700"
+              >
+                {Rd.fold(saveStatus, {
+                  onInitial: () => (
+                    <Lucide.Heart className="stroke-neutral-700 size-5 fill-white" />
+                  ),
+                  onPending: () => (
+                    <Lucide.Loader2 className="stroke-neutral-700 size-5 animate-spin" />
+                  ),
+                  onFailure: () => (
+                    <Lucide.Heart className="stroke-red-500 size-5 fill-white" />
+                  ),
+                  onSuccess: (isSaved) => (
+                    <Lucide.Heart
+                      className={`size-5 ${isSaved ? "stroke-neutral-800 fill-red-500" : "stroke-neutral-700 fill-white"}`}
+                    />
+                  ),
+                })}
               </button>
             </div>
 
@@ -280,21 +303,17 @@ function Profile({
                 <Hours business={business} minimized />
 
                 <ul className="flex flex-row gap-0.5">
-                  <li>
-                    <Lucide.Star className="size-4 stroke-neutral-800 fill-neutral-800" />
-                  </li>
-                  <li>
-                    <Lucide.Star className="size-4 stroke-neutral-800 fill-neutral-800" />
-                  </li>
-                  <li>
-                    <Lucide.Star className="size-4 stroke-neutral-800 fill-neutral-800" />
-                  </li>
-                  <li>
-                    <Lucide.Star className="size-4 stroke-neutral-800 fill-white" />
-                  </li>
-                  <li>
-                    <Lucide.Star className="size-4 stroke-neutral-800 fill-white" />
-                  </li>
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <li key={i}>
+                      <Lucide.Star
+                        className={`size-4.5 stroke-neutral-800 ${
+                          i < Math.round(business.rating)
+                            ? "fill-secondary"
+                            : "fill-white"
+                        }`}
+                      />
+                    </li>
+                  ))}
                 </ul>
               </div>
 
@@ -384,7 +403,11 @@ function Profile({
 
       <Features business={business} />
 
-      <Save business={business} />
+      <Save
+        business={business}
+        saveStatus={saveStatus}
+        setSaveStatus={setSaveStatus}
+      />
 
       <Gallery business={business} />
 
@@ -394,7 +417,7 @@ function Profile({
 
       <Book business={business} />
 
-      <ShareExperience />
+      <ShareExperience business={business} />
 
       <Location business={business} />
 
@@ -565,7 +588,7 @@ function Location({ business }: { business: BusinessT }) {
         <div className="mb-3 flex flex-row items-center justify-start gap-2">
           <Lucide.Clock className="size-5 stroke-green-600" />
 
-          <span className="leading-none text-green-600 text-base font-semibold">
+          <span className="leading-none text-green-600 text-sm font-semibold">
             Open now
           </span>
         </div>
@@ -573,7 +596,7 @@ function Location({ business }: { business: BusinessT }) {
         <div className="mb-3 flex flex-row items-center justify-start gap-2">
           <Lucide.Building2 className="shrink-0 size-5 stroke-neutral-600" />
 
-          <span className="leading-none text-neutral-600 text-base font-semibold">
+          <span className="leading-none text-neutral-600 text-sm font-semibold">
             {business.town}, {business.city}
           </span>
         </div>
@@ -581,7 +604,7 @@ function Location({ business }: { business: BusinessT }) {
         <div className="mb-6 flex flex-row items-center justify-start gap-2">
           <Lucide.MapPinned className="shrink-0 size-5 stroke-neutral-600" />
 
-          <span className="leading-none text-neutral-600 text-base font-semibold">
+          <span className="leading-none text-neutral-600 text-sm font-semibold">
             {business.street.replace(/,$/, "")}
           </span>
         </div>
@@ -712,18 +735,58 @@ function PerfectFor({ business }: { business: BusinessT }) {
   )
 }
 
-function Save({ business }: { business: BusinessT }) {
+function Save({
+  business,
+  saveStatus,
+  setSaveStatus,
+}: {
+  business: BusinessT
+  saveStatus: Rd.RemoteData<unknown, boolean>
+  setSaveStatus: (status: boolean) => void
+}) {
   return (
     <section className="p-4 my-4" id="save">
       <div className="bg-neutral-50 rounded-xl border border-neutral-200 p-6">
         <div className="text-neutral-700 text-xl font-bold mb-4">
-          Save this {business.subcategories[0]}
+          Save {business.name}
         </div>
 
-        <div className="bg-white py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center">
-          <Lucide.Heart className="stroke-neutral-700 size-5 fill-white stroke-2" />
-          <span className="text-base text-neutral-700 font-bold">Save</span>
-        </div>
+        <button
+          onClick={() => Rd.map(saveStatus, (status) => setSaveStatus(!status))}
+          className="w-full bg-white py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-700 justify-center"
+        >
+          {Rd.fold(saveStatus, {
+            onInitial: () => (
+              <>
+                <Lucide.Heart className="stroke-neutral-700 size-5 fill-white stroke-2" />
+                <span className="text-base text-neutral-700 font-bold">
+                  Save
+                </span>
+              </>
+            ),
+            onPending: () => (
+              <Lucide.Loader2 className="stroke-neutral-700 size-5 animate-spin" />
+            ),
+            onFailure: () => (
+              <>
+                <Lucide.Heart className="stroke-red-500 size-5 fill-white stroke-2" />
+                <span className="text-base text-neutral-700 font-bold">
+                  Error
+                </span>
+              </>
+            ),
+            onSuccess: (isSaved) => (
+              <>
+                <Lucide.Heart
+                  className={`size-5 stroke-2 ${isSaved ? "stroke-neutral-800 fill-red-500" : "stroke-neutral-700 fill-white"}`}
+                />
+                <span className="text-base text-neutral-700 font-bold">
+                  {isSaved ? "Saved" : "Save"}
+                </span>
+              </>
+            ),
+          })}
+        </button>
       </div>
     </section>
   )
@@ -804,126 +867,14 @@ function Offers({ offers }: { offers: readonly OfferT[] }) {
       <ScrollArea.Root className="px-2">
         <ScrollArea.Viewport className="w-full snap-x snap-mandatory rounded-xl overflow-hidden">
           <ScrollArea.Content className="flex flex-row gap-4">
-            {offers.map((offer) => {
-              const mapping: Record<string, string> = {
-                SUNDAY: "sun",
-                MONDAY: "mon",
-                TUESDAY: "tue",
-                WEDNESDAY: "wed",
-                THURSDAY: "thu",
-                FRIDAY: "fri",
-                SATURDAY: "sat",
-              }
-
-              const formatter = React.useMemo(() => {
-                return {
-                  date: new Intl.DateTimeFormat("en-NG", {
-                    month: "short",
-                    day: "2-digit",
-                  }),
-
-                  price: new Intl.NumberFormat("en-NG", {
-                    style: "currency",
-                    currency: offer.originalPrice.priceCurrency,
-                    currencyDisplay: "narrowSymbol",
-                    roundingMode: "ceil",
-                    roundingIncrement: 1000,
-                    maximumFractionDigits: 0,
-                  }),
-                }
-              }, [offer.id])
-
-              return (
-                <article
-                  key={offer.id}
-                  className="snap-start w-72 border border-neutral-200 rounded-xl h-100 flex flex-col"
-                >
-                  <div className="relative h-48 rounded-xl rounded-bl-none rounded-br-none border border-neutral-100 bg-neutral-50 overflow-hidden mb-2">
-                    <img
-                      alt={`${offer.name}`}
-                      src={offer.offeredBy.logo}
-                      className="size-full object-center object-cover absolute top-0 left-0"
-                    />
-                  </div>
-
-                  <div className="flex justify-between px-3 mb-2">
-                    {isOfferToday(offer) && (
-                      <div className="text-green-600 text-sm font-medium">
-                        Available Today
-                      </div>
-                    )}
-
-                    {isOfferComingSoon(offer) && (
-                      <div className="text-secondary text-sm font-medium">
-                        Coming Soon
-                      </div>
-                    )}
-
-                    {isOfferRecentlyCreated(offer) && (
-                      <div className="text-primary text-sm font-medium">
-                        New Offer
-                      </div>
-                    )}
-
-                    <div className="flex flex-row gap-1 justify-start items-center">
-                      <Lucide.CalendarIcon className="text-neutral-500 size-3.5" />
-
-                      <span className="whitespace-nowrap font-sora font-medium text-sm text-neutral-500">
-                        {offer.startDate &&
-                          formatter.date.format(offer.startDate)}
-                        {offer.endDate && <span> &mdash; </span>}
-                        {offer.endDate && formatter.date.format(offer.endDate)}
-                      </span>
-                    </div>
-                  </div>
-
-                  <header className="flex flex-col gap-1 px-3">
-                    <h3 className="text-lg text-neutral-700 font-semibold">
-                      {offer.name}
-                    </h3>
-                  </header>
-
-                  <div className="mb-2 px-3 flex flex-row gap-1 items-center flex-wrap">
-                    {offer.recurrentDaysOfWeek.length === 0 && (
-                      <div className="capitalize text-neutral-500 text-sm font-medium">
-                        All week
-                      </div>
-                    )}
-                    {offer.recurrentDaysOfWeek.map((day) => {
-                      return (
-                        <React.Fragment key={day}>
-                          <div className="capitalize text-neutral-500 text-sm font-medium">
-                            {mapping[day]}
-                          </div>
-                          <span className="last:hidden">
-                            <Lucide.Circle className="size-1 fill-neutral-400 stroke-neutral-400" />
-                          </span>
-                        </React.Fragment>
-                      )
-                    })}
-                  </div>
-
-                  <p className="mb-6 px-3 capitalize text-neutral-700 text-sm font-semibold">
-                    {formatter.price.format(
-                      offer.discountPrice?.price ?? offer.originalPrice.price,
-                    )}
-                  </p>
-
-                  <div className="grow" />
-
-                  <div className="mb-3 px-2">
-                    <Wouter.Link
-                      href={`/offers-marketplace/offer/${offer.id}`}
-                      className="border border-neutral-400 bg-secondary w-full rounded-s-full rounded-e-full px-4 py-2 flex flex-row gap-1 items-center justify-center"
-                    >
-                      <span className="whitespace-nowrap text-neutral-700 text-sm font-semibold  text-center">
-                        View details
-                      </span>
-                    </Wouter.Link>
-                  </div>
-                </article>
-              )
-            })}
+            {offers.map((offer) => (
+              <Wouter.Link
+                key={offer.id}
+                href={`offers-marketplace/offer/${offer.id}`}
+              >
+                <OfferCard2 offer={offer} />
+              </Wouter.Link>
+            ))}
           </ScrollArea.Content>
         </ScrollArea.Viewport>
       </ScrollArea.Root>
@@ -986,7 +937,7 @@ function Nearby({
   )
 }
 
-function ShareExperience() {
+function ShareExperience({ business }: { business: BusinessT }) {
   return (
     <section className="px-6 my-4 mb-8">
       <article className="bg-neutral-900 rounded-lg grid grid-cols-[120px_auto] overflow-hidden">
@@ -1017,7 +968,7 @@ function ShareExperience() {
           </header>
 
           <Wouter.Link
-            href="/share-experience"
+            href={`/write-review?b=${business.id}`}
             className="text-sm whitespace-nowrap bg-secondary  py-2 px-4 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto"
           >
             Review & Win
@@ -1025,5 +976,84 @@ function ShareExperience() {
         </div>
       </article>
     </section>
+  )
+}
+
+function OfferCard2({ offer }: { offer: OfferT }) {
+  const formatter = {
+    date: new Intl.DateTimeFormat("en-NG", {
+      month: "short",
+      day: "2-digit",
+    }),
+
+    price: new Intl.NumberFormat("en-NG", {
+      style: "currency",
+      currency: offer.originalPrice.priceCurrency,
+      currencyDisplay: "narrowSymbol",
+      roundingMode: "ceil",
+      roundingIncrement: 1000,
+      maximumFractionDigits: 0,
+    }),
+  }
+
+  const Icon = ICONS[offer.offeredBy.category] ?? ICONS["default"]
+
+  return (
+    <article
+      key={offer.id}
+      className="snap-start w-72 flex flex-col border border-neutral-200 rounded-lg p-2"
+    >
+      <div className="relative h-64 rounded-md overflow-hidden mb-2">
+        <img
+          alt={`${offer.name}`}
+          src={offer.offeredBy.logo}
+          className="size-full object-center object-cover absolute top-0 left-0"
+        />
+      </div>
+
+      <div className="flex justify-between px-2 mb-2">
+        <div className="flex gap-0.5 items-center">
+          <Icon className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700">
+            {offer.offeredBy.category}
+          </p>
+        </div>
+
+        <div className="flex gap-0.5 items-center">
+          <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700">
+            {offer.startDate && formatter.date.format(offer.startDate)}
+            {offer.endDate && <span> &mdash; </span>}
+            {offer.endDate && formatter.date.format(offer.endDate)}
+          </p>
+        </div>
+      </div>
+
+      <header className="flex flex-col px-2 mt-1 mb-2">
+        <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
+          {offer.name}
+        </h3>
+
+        <p className="text-sm font-medium text-neutral-600">
+          {offer.offeredBy.name}
+        </p>
+      </header>
+
+      {/* <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600"> */}
+      {/*   {offer.description} */}
+      {/* </p> */}
+
+      <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
+        {formatter.price.format(
+          offer.discountPrice?.price ?? offer.originalPrice.price,
+        )}
+      </p>
+
+      <div className="grow h-4" />
+
+      <div className="w-full bg-secondary py-2 rounded-s-full rounded-e-full flex flex-row items-center justify-center border border-neutral-400 mb-2">
+        <span className="text-sm text-neutral-800 font-bold">View Offer</span>
+      </div>
+    </article>
   )
 }

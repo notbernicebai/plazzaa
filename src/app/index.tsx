@@ -3,6 +3,7 @@ import {
   City,
   Compare,
   Env,
+  Reviews,
   SpecialOffers,
   Token,
   User,
@@ -19,25 +20,27 @@ export function App() {
     <ErrorBoundary>
       <Env.Provider>
         <AddedPlaces.Provider>
-          <City.Provider>
-            <Token.Provider>
-              <Business.Provider>
-                <Compare.Provider>
-                  <SpecialOffers.Provider>
-                    <Menu.Provider>
-                      <User.Store.Provider>
-                        <User.Profile.Provider>
-                          <User.Saved.Business.Provider>
-                            <Router />
-                          </User.Saved.Business.Provider>
-                        </User.Profile.Provider>
-                      </User.Store.Provider>
-                    </Menu.Provider>
-                  </SpecialOffers.Provider>
-                </Compare.Provider>
-              </Business.Provider>
-            </Token.Provider>
-          </City.Provider>
+          <Reviews.Provider>
+            <City.Provider>
+              <Token.Provider>
+                <Business.Provider>
+                  <Compare.Provider>
+                    <SpecialOffers.Provider>
+                      <Menu.Provider>
+                        <User.Store.Provider>
+                          <User.Profile.Provider>
+                            <User.Saved.Business.Provider>
+                              <Router />
+                            </User.Saved.Business.Provider>
+                          </User.Profile.Provider>
+                        </User.Store.Provider>
+                      </Menu.Provider>
+                    </SpecialOffers.Provider>
+                  </Compare.Provider>
+                </Business.Provider>
+              </Token.Provider>
+            </City.Provider>
+          </Reviews.Provider>
         </AddedPlaces.Provider>
       </Env.Provider>
     </ErrorBoundary>
