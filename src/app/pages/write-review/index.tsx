@@ -611,19 +611,57 @@ export default function WriteReview() {
 
               <div className="h-10" />
 
-              <div className="flex flex-col gap-4">
-                <p className="text-base font-semibold text-neutral-800 tracking-tight">
-                  Write your review
-                </p>
+              <Field.Root name="title" className="flex flex-col">
+                <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                  Title your review
+                </Field.Label>
+                <div className="h-4" />
 
-                <textarea
+                <Field.Control
+                  name="title"
+                  required
                   className="
-                      p-3 h-48 rounded-md text-sm
+                    p-3 rounded-md text-sm
+                    text-neutral-800 placeholder:text-neutral-600
+                    bg-neutral-50 outline-none border-2 border-neutral-400
+                    data-invalid:border-red-700 data-focused:border-neutral-800
+                  "
+                />
+
+                <div className="h-2" />
+
+                <Field.Error className="text-xs text-red-700">
+                  A title is required
+                </Field.Error>
+              </Field.Root>
+
+              <div className="h-10" />
+
+              <Field.Root name="review" className="flex flex-col">
+                <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                  Write your review
+                </Field.Label>
+                <div className="h-4" />
+
+                <Field.Control
+                  name="review"
+                  required
+                  render={<textarea />}
+                  className="
+                      p-3 h-48 
+                      rounded-md text-sm
                       text-neutral-800 placeholder:text-neutral-600
-                      bg-neutral-50 outline-none border-2 border-neutral-400 focus:border-neutral-800
+                      bg-neutral-50 outline-none border-2 border-neutral-400
+                      data-invalid:border-red-700 data-focused:border-neutral-800
                     "
                 />
-              </div>
+
+                <div className="h-2" />
+
+                <Field.Error className="text-xs text-red-700">
+                  A review is required
+                </Field.Error>
+              </Field.Root>
 
               <div className="h-12" />
               <div className="h-px bg-neutral-200" />
@@ -1058,7 +1096,7 @@ function BusinessCard({ business }: { business: BusinessT }) {
   const CategoryIcon = ICONS[business.category] ?? ICONS["default"]
 
   return (
-    <div className="grid grid-cols-[60px_auto] gap-4">
+    <div className="grid grid-cols-[76px_auto] gap-4">
       <div className="bg-neutral-50 rounded-full relative overflow-hidden aspect-square border border-neutral-800">
         <img
           src={business.logo}
@@ -1068,26 +1106,21 @@ function BusinessCard({ business }: { business: BusinessT }) {
       </div>
 
       <div className="py-2 flex flex-col justify-center gap-1.5">
+        <div className="flex gap-0.5 items-center">
+          <CategoryIcon className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700">
+            {business.category}
+          </p>
+        </div>
         <p className="text-lg text-neutral-800 font-semibold line-clamp-2 leading-tight tracking-tight">
           {business.name}
         </p>
 
-        <div className="flex flex-row items-center gap-1 mb-1">
-          <div className="flex gap-0.5 items-center">
-            <CategoryIcon className="shrink-0 size-3 stroke-neutral-700" />
-            <p className="leading-none text-xs font-medium text-neutral-700">
-              {business.category}
-            </p>
-          </div>
-
-          <Lucide.CircleSmall className="size-2 stroke-neutral-700 fill-neutral-700" />
-
-          <div className="flex gap-0.5 items-center">
-            <Lucide.MapPinned className="shrink-0 size-3 stroke-neutral-700" />
-            <p className="leading-none text-xs font-medium text-neutral-700 whitespace-nowrap">
-              {business.town}, {business.city}
-            </p>
-          </div>
+        <div className="flex gap-0.5 items-center">
+          <Lucide.MapPinned className="shrink-0 size-3 stroke-neutral-700" />
+          <p className="leading-none text-xs font-medium text-neutral-700 whitespace-nowrap">
+            {business.town}, {business.city}
+          </p>
         </div>
       </div>
     </div>
