@@ -31,11 +31,11 @@ export function Home() {
 
         <Search />
 
-        <div className="h-10" />
+        <div className="h-8" />
 
         <Planning />
 
-        <div className="h-10" />
+        <div className="h-8" />
 
         <ShareExeperience />
 
@@ -736,44 +736,53 @@ function Planning() {
   return (
     <section className="px-6">
       <Wouter.Link href="/recommendations">
-        <div className="bg-secondary/40 rounded-lg px-4 py-6">
-          <p className="text-lg text-neutral-800 line-clamp-1 tracking-tight font-semibold text-center">
-            Planning something in {city}?
-          </p>
-          {/* </div> */}
-          <div className="h-2" />
-          <p className="text-center text-sm text-neutral-800 tracking-tight font-normal">
-            Answer a few questions and we'll find places across {city} that
-            match your vibe and budget
-          </p>
-          <div className="h-4" />
-          <ScrollArea.Root className="relative">
-            <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
-              <ScrollArea.Content
-                className="flex flex-row gap-1"
-                render={<ul></ul>}
-              >
-                {[
-                  "Birthday",
-                  "Date Night",
-                  "Outdoor Adventure",
-                  "Group Hangout",
-                ].map((item) => {
-                  const Icon = ICONS[item] ?? ICONS["default"]
-                  return (
-                    <li key={item}>
-                      <div className="px-4 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-800 outline-1 outline-secondary">
-                        <Icon className="stroke-neutral-800 size-5" />
-                        <span className="text-sm text-neutral-800 font-normal whitespace-nowrap">
-                          {item}
-                        </span>
-                      </div>
-                    </li>
-                  )
-                })}
-              </ScrollArea.Content>
-            </ScrollArea.Viewport>
-          </ScrollArea.Root>
+        <div className="bg-secondary/40 rounded-lg overflow-hidden">
+          <div className="h-48 relative">
+            <img
+              className="absolute size-full top-0 left-0 object-center object-cover"
+              src={`/images/${city.toLowerCase()}.jpg`}
+            />
+          </div>
+
+          <div className=" px-4 py-2 pb-4">
+            <p className="text-lg text-neutral-800 line-clamp-1 tracking-tight font-semibold text-left">
+              Planning something in {city}?
+            </p>
+            {/* </div> */}
+            <div className="h-1" />
+            <p className="text-left text-sm text-neutral-800 tracking-tight font-normal">
+              Answer a few questions and we'll find places across {city} that
+              match your vibe and budget
+            </p>
+            <div className="h-4" />
+            <ScrollArea.Root className="relative">
+              <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
+                <ScrollArea.Content
+                  className="flex flex-row gap-1"
+                  render={<ul></ul>}
+                >
+                  {[
+                    "Birthday",
+                    "Date Night",
+                    "Outdoor Adventure",
+                    "Group Hangout",
+                  ].map((item) => {
+                    const Icon = ICONS[item] ?? ICONS["default"]
+                    return (
+                      <li key={item}>
+                        <div className="px-4 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-800 outline-1 outline-secondary">
+                          <Icon className="stroke-neutral-800 size-5" />
+                          <span className="text-sm text-neutral-800 font-normal whitespace-nowrap">
+                            {item}
+                          </span>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ScrollArea.Content>
+              </ScrollArea.Viewport>
+            </ScrollArea.Root>
+          </div>
         </div>
       </Wouter.Link>
     </section>
