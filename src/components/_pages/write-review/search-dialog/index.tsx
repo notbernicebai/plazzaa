@@ -96,7 +96,9 @@ export default function SearchDialog() {
                                         <Wouter.Link
                                           href={`/write-review?b=${item.id}`}
                                         >
-                                          <BusinessCard business={item} />
+                                          <Dialog.Close>
+                                            <BusinessCard business={item} />
+                                          </Dialog.Close>
                                         </Wouter.Link>
                                       </Autocomplete.Item>
                                     )
@@ -104,27 +106,11 @@ export default function SearchDialog() {
                                 </Autocomplete.List>
 
                                 <div className="px-2 flex flex-col gap-4">
-                                  <button
-                                    type="submit"
-                                    className="grid grid-cols-[56px_auto] gap-4 text-left"
+                                  <Wouter.Link
+                                    href="/add-place"
+                                    className="grid grid-cols-[56px_auto] gap-4"
                                   >
-                                    <div className="bg-neutral-50 rounded-full relative overflow-hidden aspect-square border border-neutral-200 flex items-center justify-center">
-                                      <Lucide.Search className="stroke-neutral-800 size-5" />
-                                    </div>
-
-                                    <div className="py-2 flex flex-col justify-center gap-1.5">
-                                      <p className="text-sm text-neutral-800 font-semibold line-clamp-2 leading-tight tracking-tight">
-                                        See all results for "
-                                        <Autocomplete.Value />"
-                                      </p>
-                                    </div>
-                                  </button>
-
-                                  <Dialog.Close className="contents">
-                                    <Wouter.Link
-                                      href="/add-place"
-                                      className="grid grid-cols-[56px_auto] gap-4"
-                                    >
+                                    <Dialog.Close className="contents">
                                       <div className="bg-neutral-50 rounded-full relative overflow-hidden aspect-square border border-neutral-200 flex items-center justify-center">
                                         <Lucide.MapPinPlus className="stroke-neutral-800 size-5" />
                                       </div>
@@ -134,8 +120,8 @@ export default function SearchDialog() {
                                           Add a missing business
                                         </p>
                                       </div>
-                                    </Wouter.Link>
-                                  </Dialog.Close>
+                                    </Dialog.Close>
+                                  </Wouter.Link>
                                 </div>
                               </div>
                             </ScrollArea.Content>
@@ -205,11 +191,11 @@ function Preview({ recents }: { recents: readonly BusinessT[] }) {
           {recents.slice(0, 3).map((business) => {
             return (
               <li key={business.id}>
-                <Dialog.Close className="contents">
-                  <Wouter.Link href={`/write-review?b=${business.id}`}>
+                <Wouter.Link href={`/write-review?b=${business.id}`}>
+                  <Dialog.Close className="contents">
                     <BusinessCard business={business} />
-                  </Wouter.Link>
-                </Dialog.Close>
+                  </Dialog.Close>
+                </Wouter.Link>
               </li>
             )
           })}
