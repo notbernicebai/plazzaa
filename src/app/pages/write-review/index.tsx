@@ -18,6 +18,8 @@ import { Form } from "@base-ui/react/form"
 import { NumberField } from "@base-ui/react/number-field"
 import mixpanel from "mixpanel-browser"
 import { useReviews, type Review } from "@/stores/reviews"
+import { Dialog } from "@base-ui/react/dialog"
+import { searchDialogHandle } from "@/components/_pages/write-review/search-dialog"
 
 export default function WriteReview() {
   const dates = [
@@ -946,7 +948,7 @@ function BusinessPreviewCard({
   business: Record<"name" | "logo" | "town" | "city" | "street", string>
 }) {
   return (
-    <article className="bg-white border-2 border-neutral-500 rounded-md h-32 grid grid-cols-[min-content_auto] gap-4 p-4">
+    <article className="bg-white border-2 border-neutral-500 rounded-md min-h-32 grid grid-cols-[min-content_auto] gap-4 p-4">
       <div className="aspect-square bg-neutral-50 border border-neutral-200 h-full rounded-md overflow-hidden relative">
         <img
           src={business.logo}
@@ -999,12 +1001,14 @@ function SelectWhatToReview({
 
         <div className="h-8" />
 
-        <div className="bg-white border border-neutral-400 rounded-s-full rounded-e-full py-3 px-4 mx-6 flex flex-row gap-2">
-          <Lucide.Search className="size-5 stroke-neutral-800" />
-          <span className="text-sm text-neutral-800">
-            What would you like to review?
-          </span>
-        </div>
+        <Dialog.Trigger handle={searchDialogHandle} className="contents">
+          <div className="bg-white border border-neutral-400 rounded-s-full rounded-e-full py-3 px-4 mx-6 flex flex-row gap-2">
+            <Lucide.Search className="size-5 stroke-neutral-800" />
+            <span className="text-sm text-neutral-800">
+              What would you like to review?
+            </span>
+          </div>
+        </Dialog.Trigger>
 
         <div className="px-6">
           <>

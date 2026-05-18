@@ -41,7 +41,7 @@ export function SearchResults() {
       <section className="p-4 flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <Breadcrumbs.Root>
-            <Breadcrumbs.Crumb href="/search">Search</Breadcrumbs.Crumb>
+            <Breadcrumbs.Crumb href="#">Search</Breadcrumbs.Crumb>
             <Breadcrumbs.Divider />
             <Breadcrumbs.Crumb href="#" active>
               Results
