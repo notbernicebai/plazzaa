@@ -1,4 +1,4 @@
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import * as React from "react"
 
 const max = 4
@@ -11,10 +11,13 @@ type T = {
   getIndex: (business: string) => number | undefined
   includes: (business: string) => boolean
   full: boolean
-  items: readonly Business[]
+  items: readonly BusinessT[]
   toggle: (
-    business: Business,
-    callback?: (error: null | CompareError, next?: readonly Business[]) => void,
+    business: BusinessT,
+    callback?: (
+      error: null | CompareError,
+      next?: readonly BusinessT[],
+    ) => void,
   ) => void
 }
 
@@ -22,7 +25,7 @@ const Context = React.createContext<null | T>(null)
 
 export function Provider({ children }: React.PropsWithChildren<{}>) {
   const [map, setMap] = React.useState<
-    Map<string, { business: Business; index: number }>
+    Map<string, { business: BusinessT; index: number }>
   >(new Map())
 
   const items = React.useMemo(() => {
@@ -42,8 +45,11 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   }
 
   function toggle(
-    business: Business,
-    callback?: (error: null | CompareError, next?: readonly Business[]) => void,
+    business: BusinessT,
+    callback?: (
+      error: null | CompareError,
+      next?: readonly BusinessT[],
+    ) => void,
   ): void {
     setMap((map) => {
       if (map.size === max && !includes(business.id)) {

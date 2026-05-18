@@ -1,8 +1,8 @@
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import * as Lucide from "lucide-react"
 import * as Wouter from "wouter"
 
-export function Book({ business }: { business: Business }) {
+export function Book({ business }: { business: BusinessT }) {
   return (
     <article className="gap-4 p-6 rounded-xl bg-primary flex flex-col shadow-lg justify-between">
       <header className="flex flex-col gap-1">

@@ -7,7 +7,7 @@ import {
 } from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
-import type { Business } from "@/types/business/"
+import type { BusinessT } from "@/types/business/"
 import { analytics } from "@/api/analytics"
 import { useOffersFromBusiness } from "@/stores/special-offers"
 
@@ -18,7 +18,7 @@ import { useCompare } from "@/stores/compare"
 import { Full } from "@/components/compare/full"
 import { isOfferExpired } from "@/utils/offer"
 
-type SmallProps = { business: Business }
+type SmallProps = { business: BusinessT }
 
 export function Card({ business }: SmallProps) {
   const formatter = new Intl.NumberFormat("en-NG", {

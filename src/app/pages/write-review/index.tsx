@@ -7,7 +7,7 @@ import { Page } from "@/components/page"
 
 import { useBusinesses } from "@/features/business/stores"
 import { useAddedPlaces, type AddedPlace } from "@/stores/added-places"
-import type { Business as BusinessT } from "@/types/business"
+import type { BusinessT as BusinessT } from "@/types/business"
 import { ICONS } from "@/config"
 import { Field } from "@base-ui/react/field"
 import { Input } from "@base-ui/react/input"

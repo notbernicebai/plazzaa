@@ -2,7 +2,7 @@ import * as Lucide from "lucide-react"
 
 import { Dialog, ScrollArea } from "@base-ui/react"
 
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import { Chip } from "@/components/chip"
 
 import { useCompare } from "@/stores/compare"
@@ -12,7 +12,7 @@ import GoogleMapsIcon from "@/assets/icons/google-maps.svg?react"
 import * as Offer from "@/components/offer"
 import * as Menu from "@/components/menu"
 
-export const handle = Dialog.createHandle<Business>()
+export const handle = Dialog.createHandle<BusinessT>()
 
 export function Preview() {
   const compare = useCompare()
@@ -164,7 +164,7 @@ export function Preview() {
   )
 }
 
-function OpenGoogleMaps({ business }: { business: Business }) {
+function OpenGoogleMaps({ business }: { business: BusinessT }) {
   /**
    * @link https://developers.google.com/maps/documentation/urls/get-started#directions-action
    * */

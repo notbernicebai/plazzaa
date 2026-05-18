@@ -5,7 +5,7 @@ import { ScrollArea, Select } from "@base-ui/react"
 
 import { Topbar } from "@/components/topbar"
 import * as Scroll from "@/components/scroll"
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import { useCompare } from "@/stores/compare"
 
 import * as Offer from "@/components/offer"
@@ -225,7 +225,7 @@ function Card({
   index,
 }: {
   point: Point
-  business: Business
+  business: BusinessT
   index: number
 }) {
   return (
@@ -266,11 +266,11 @@ function Card({
   )
 }
 
-function Overview({ business }: { business: Business }) {
+function Overview({ business }: { business: BusinessT }) {
   return <p className="text-sm text-neutral-500">{business.description}</p>
 }
 
-function Location({ business }: { business: Business }) {
+function Location({ business }: { business: BusinessT }) {
   /**
    * @link https://developers.google.com/maps/documentation/urls/get-started#directions-action
    * */
@@ -302,7 +302,7 @@ function Location({ business }: { business: Business }) {
   )
 }
 
-function Amenities({ business }: { business: Business }) {
+function Amenities({ business }: { business: BusinessT }) {
   return (
     <ul className="">
       {business.amenities.toSorted().map((item) => {

@@ -3,7 +3,7 @@ import { Dialog, Popover } from "@base-ui/react"
 import * as React from "react"
 import * as Lucide from "lucide-react"
 
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import { handle } from "../../preview"
 
 export function Shortlist({
@@ -11,8 +11,8 @@ export function Shortlist({
   handleDelete,
   handleClear,
 }: {
-  businesses: readonly Business[]
-  handleDelete: (business: Business) => void
+  businesses: readonly BusinessT[]
+  handleDelete: (business: BusinessT) => void
   handleClear: () => void
 }) {
   const anchor = React.useRef<null | Element>(null)
@@ -113,7 +113,7 @@ function Item({
   business,
   handleDelete,
 }: {
-  business: Business
+  business: BusinessT
   handleDelete: () => void
 }) {
   return (

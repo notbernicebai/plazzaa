@@ -192,7 +192,7 @@ export function Router() {
                 <SearchResults />
               </Route>
 
-              <Route path="/search/filters">
+              <Route path="/search/results/filters">
                 <SearchFilters />
               </Route>
 

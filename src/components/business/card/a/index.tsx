@@ -1,7 +1,7 @@
 import * as Lucide from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import { analytics } from "@/api/analytics"
 import { useActiveSpecialOffers } from "@/stores/special-offers"
 import * as RemoteData from "@/lib/remote-data"
@@ -10,7 +10,7 @@ import { Chip } from "@/components/chip"
 import { Badge } from "@/components/badge"
 
 type BusinessCardProps = {
-  business: Business
+  business: BusinessT
   variant?: "compact" | "default" | "featured"
 }
 

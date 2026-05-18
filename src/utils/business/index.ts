@@ -1,7 +1,7 @@
 import Fuse from "fuse.js"
 import { Temporal } from "temporal-polyfill"
 
-import type { Business as BusinessT } from "@/types/business"
+import type { BusinessT as BusinessT } from "@/types/business"
 
 export function search(
   value: string,
@@ -78,4 +78,13 @@ export function getTowns(
     city === undefined ? businesses : businesses.filter((b) => b.city === city)
   const items = new Set(businessesInCity.map((b) => b.town))
   return [...items]
+}
+
+export function formatRating(business: BusinessT) {
+  const format = new Intl.NumberFormat("en-NG", {
+    maximumFractionDigits: 1,
+    minimumFractionDigits: 1,
+  })
+
+  return format.format(business.rating)
 }

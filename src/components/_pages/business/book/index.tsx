@@ -4,7 +4,7 @@ import * as DayPicker from "react-day-picker"
 import { Progress } from "@base-ui/react/progress"
 import mixpanel from "mixpanel-browser"
 
-import type { Business as BusinessT } from "@/types/business"
+import type { BusinessT as BusinessT } from "@/types/business"
 import * as Logo from "@/components/logo"
 
 type UserResponse = Readonly<{

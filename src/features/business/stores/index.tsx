@@ -5,9 +5,9 @@ import * as RemoteData from "@/lib/remote-data"
 import { fetchBusinesses } from "@/features/business/api/endpoints"
 import { toBusiness } from "@/features/business/lib/transform"
 import { useEnv } from "@/stores/env"
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 
-type R = RemoteData.RemoteData<unknown, readonly Business[]>
+type R = RemoteData.RemoteData<unknown, readonly BusinessT[]>
 
 const Context = React.createContext<R>(RemoteData.initial)
 

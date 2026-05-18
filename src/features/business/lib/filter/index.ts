@@ -1,4 +1,4 @@
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 
 export type Filter = {
   amenity: string[]
@@ -44,8 +44,8 @@ export function fromParams(params: URLSearchParams): Filter {
   } as const
 }
 
-export function predicate(filter: Filter): (business: Business) => boolean {
-  return function (business: Business): boolean {
+export function predicate(filter: Filter): (business: BusinessT) => boolean {
+  return function (business: BusinessT): boolean {
     const city = filter.city === null ? true : filter.city === business.city
 
     const town =
@@ -92,35 +92,35 @@ export function size(filter: Filter): number {
 
 export function apply(
   filter: Filter,
-  businesses: readonly Business[],
-): readonly Business[] {
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
   return businesses.filter(predicate(filter))
 }
 
 export function byCity(
   city: string,
-  businesses: readonly Business[],
-): readonly Business[] {
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
   return businesses.filter((business) => business.city === city)
 }
 
 export function byCategory(
   category: string,
-  businesses: readonly Business[],
-): readonly Business[] {
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
   return businesses.filter((business) => business.category === category)
 }
 
 export function byTown(
   town: string,
-  businesses: readonly Business[],
-): readonly Business[] {
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
   return businesses.filter((business) => business.town === town)
 }
 
 export function byTag(
   tag: string,
-  businesses: readonly Business[],
-): readonly Business[] {
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
   return businesses.filter((business) => business.tags.includes(tag))
 }

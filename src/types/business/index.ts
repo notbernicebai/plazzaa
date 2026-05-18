@@ -1,7 +1,7 @@
 import type { Temporal } from "temporal-polyfill"
 import type { Weekday } from "../weekday"
 
-export type Business = Readonly<{
+export type BusinessT = Readonly<{
   amenities: readonly string[]
   category: string
   subcategories: readonly string[]

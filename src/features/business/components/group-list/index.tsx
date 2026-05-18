@@ -3,11 +3,11 @@ import { useState } from "react"
 import * as GL from "@/components/group-list"
 
 import { Group } from "@/features/business/components/group"
-import type { Business } from "@/types/business/"
+import type { BusinessT } from "@/types/business/"
 import { analytics } from "@/api/analytics"
 
 type GroupListProps = {
-  items: readonly (readonly [string, string, readonly Business[]])[]
+  items: readonly (readonly [string, string, readonly BusinessT[]])[]
 }
 
 export function GroupList({ items }: GroupListProps) {

@@ -1,7 +1,7 @@
 import { Temporal } from "temporal-polyfill"
 
 import type { Business as BusinessApi } from "@/features/business/api/types"
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 
 const parse = (time: string) => {
   const regexp = /^T(?<hours>\d\d):(?<minutes>\d\d):(?<seconds>\d\d)Z$/m
@@ -18,7 +18,7 @@ const parse = (time: string) => {
   return new Temporal.PlainTime(hours, minutes, seconds)
 }
 
-export function toBusiness(business: BusinessApi): Business {
+export function toBusiness(business: BusinessApi): BusinessT {
   const amenities = business.amenities.map((item) => item.name.trim())
   const [category] = business.businessCategory.map((item) => item.trim())
   const tags = business.themes

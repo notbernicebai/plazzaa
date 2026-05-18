@@ -1,4 +1,4 @@
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 
 type Key = "rating"
 type Ord = "asc" | "dsc"
@@ -43,8 +43,8 @@ export function compare([key, ord]: Sorting) {
 }
 
 export function apply(
-  businesses: readonly Business[],
+  businesses: readonly BusinessT[],
   by: readonly Sorting[],
-): readonly Business[] {
+): readonly BusinessT[] {
   return by.reduce((p, c) => p.toSorted(compare(c)), businesses)
 }

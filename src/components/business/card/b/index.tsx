@@ -2,14 +2,14 @@ import * as Lucide from "lucide-react"
 import * as React from "react"
 import * as RemoteData from "@/lib/remote-data"
 
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import { ICONS } from "@/config"
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import * as Icon from "@/assets/icons"
 
 import { Popover } from "@base-ui/react"
 
-export function Card({ business }: { business: Business }) {
+export function Card({ business }: { business: BusinessT }) {
   const Icon = ICONS[business.category] ?? ICONS["default"]
 
   const offers = useOffersFromBusiness(business.id)

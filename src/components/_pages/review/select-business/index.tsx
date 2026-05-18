@@ -4,7 +4,7 @@ import { Autocomplete } from "@base-ui/react/autocomplete"
 import * as RemoteData from "@/lib/remote-data"
 
 import { useBusinesses } from "@/features/business/stores"
-import type { Business as BusinessT } from "@/types/business"
+import type { BusinessT as BusinessT } from "@/types/business"
 import { ScrollArea } from "@base-ui/react/scroll-area"
 
 export function SelectBusiness({

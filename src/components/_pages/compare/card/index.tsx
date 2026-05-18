@@ -1,13 +1,13 @@
 import * as Lucide from "lucide-react"
 
-import type { Business } from "@/types/business"
+import type { BusinessT } from "@/types/business"
 import { Chip } from "@/components/chip"
 import { useCompare } from "@/stores/compare"
 import { Dialog, ScrollArea } from "@base-ui/react"
 import { handle } from "../preview"
 import { LimitReached } from "../limit-reached"
 
-export function Card({ business }: { business: Business }) {
+export function Card({ business }: { business: BusinessT }) {
   const compare = useCompare()
 
   const included = compare.includes(business.id)

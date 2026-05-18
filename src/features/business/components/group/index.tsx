@@ -1,11 +1,11 @@
 import * as G from "@/components/group"
 
 import { Card } from "@/features/business/components"
-import type { Business } from "@/types/business/"
+import type { BusinessT } from "@/types/business/"
 import { Link } from "wouter"
 
 type GroupProps = {
-  businesses: readonly Business[]
+  businesses: readonly BusinessT[]
   href: string
   name: string
 }
