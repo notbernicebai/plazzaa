@@ -31,9 +31,12 @@ export default function SidebarDialog() {
             <div className="h-3" />
 
             <div className="">
-              <Dialog.Trigger handle={searchDialogHandle}>
+              <Dialog.Close
+                className="contents"
+                render={<Dialog.Trigger handle={searchDialogHandle} />}
+              >
                 <Item icon={Lucide.Search} title="Search" />
-              </Dialog.Trigger>
+              </Dialog.Close>
 
               <Wouter.Link href={`/discover/${city}`}>
                 <Dialog.Close className="contents">

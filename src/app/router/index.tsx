@@ -27,9 +27,10 @@ import * as Recommended from "../pages/recommended"
 import AddPlace from "../pages/add-place"
 import WriteReview from "../pages/write-review"
 import SidebarDialog from "@/components/sidebar"
-import SearchDialog from "@/components/search"
+import GlobalSearchDialog from "@/components/search"
 import { SearchResults } from "../pages/search/results"
 import { SearchFilters } from "../pages/search/filter"
+import SearchDialog from "@/components/_pages/write-review/search-dialog"
 
 export function Router() {
   const env = useEnv()
@@ -203,6 +204,7 @@ export function Router() {
           </WouterRouter>
 
           <SidebarDialog />
+          <GlobalSearchDialog />
           <SearchDialog />
         </>
       )

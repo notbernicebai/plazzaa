@@ -31,11 +31,11 @@ export function Home() {
 
         <Search />
 
-        <div className="h-10" />
+        <div className="h-8" />
 
         <Planning />
 
-        <div className="h-10" />
+        <div className="h-8" />
 
         <ShareExeperience />
 
@@ -47,9 +47,9 @@ export function Home() {
 
         <FindThingsToDo />
 
-        <div className="h-10" />
+        {/* <div className="h-10" /> */}
 
-        <CreateAccount />
+        {/* <CreateAccount /> */}
 
         <div className="h-10" />
 
@@ -108,9 +108,9 @@ function Search() {
     <section className="px-6">
       <Dialog.Trigger handle={searchDialogHandle}>
         <div className="rounded-xl border border-neutral-400 px-4 py-6 shadow-md">
-          <div className="flex items-center gap-1 border-b border-neutral-200 pb-4 mb-4">
+          <div className="flex items-center gap-2 border-b border-neutral-200 pb-4 mb-4">
             <Lucide.Search className="size-5 stroke-neutral-700" />
-            <p className="text-sm text-neutral-500 line-clamp-1">
+            <p className="text-left text-sm text-neutral-500 line-clamp-1">
               Find places to go, things to do, cafes, hotels...
             </p>
           </div>
@@ -436,7 +436,7 @@ function CreateAccount() {
   return (
     <section className="px-6">
       <Wouter.Link href="/auth/sign-up">
-        <article className="bg-neutral-50 border border-neutral-200 rounded-lg grid min-h-72 grid-cols-[140px_auto] overflow-hidden shadow-lg">
+        <article className="border border-neutral-200 rounded-lg grid min-h-64 grid-cols-[128px_auto] overflow-hidden">
           <div className="relative bg-neutral-900 overflow-hidden">
             <img
               src={"/images/attractive-woman.jpg"}
@@ -451,17 +451,17 @@ function CreateAccount() {
               </div>
             </div>
             <header className="mb-6">
-              <h3 className="leading-tight tracking-tight text-neutral-800 text-xl font-bold mb-4">
-                Create an Account
+              <h3 className="leading-tight tracking-tight text-neutral-800 text-lg font-bold mb-4">
+                Create an account
               </h3>
 
-              <p className="text-sm text-neutral-800 font-semibold">
+              <p className="text-sm text-neutral-800 font-normal">
                 Earn rewards for your reviews and get access to exclusive offers
               </p>
             </header>
 
             <div>
-              <button className="mt-auto text-sm whitespace-nowrap bg-white border border-neutral-800 py-2 px-6 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto">
+              <button className="mt-auto text-sm whitespace-nowrap bg-neutral-900 py-2 px-6 font-semibold text-white w-min rounded-s-full rounded-e-full mx-auto">
                 Join now
               </button>
             </div>
@@ -481,20 +481,15 @@ function Guides() {
 
   return (
     <section className="bg-neutral-50 px-6 py-8">
-      <div className="flex flex-row items-center justify-between gap-0">
+      <div className="flex flex-row items-center gap-1">
+        {/* <Lucide.AtSign className="size-4 text-neutral-800" /> */}
         <a
           href="https://theplazzaaguide.com"
           target="_blank"
-          className="underline leading-none text-sm font-semibold text-neutral-800"
+          className="tracking-tight text-sm text-neutral-800 border-b border-neutral-800"
         >
           @theplazzaaguide
         </a>
-
-        {/* <div className="flex flex-row gap-1"> */}
-        {/*   <div className="rounded-full border border-neutral-800 size-3 bg-neutral-800" /> */}
-        {/*   <div className="rounded-full border border-neutral-300 size-3" /> */}
-        {/*   <div className="rounded-full border border-neutral-300 size-3" /> */}
-        {/* </div> */}
       </div>
 
       <div className="grid grid-cols-[55fr_45fr] mt-6 mb-4 gap-1">
@@ -522,23 +517,23 @@ function Guides() {
       </div>
 
       <header className="mb-2">
-        <h3 className="tracking-tight text-2xl font-bold text-neutral-800 mb-1">
+        <h3 className="tracking-tight text-2xl font-bold text-neutral-900 mb-1">
           {guide.title}
         </h3>
 
-        <p className="text-base text-neutral-700 font-semibold">
+        <p className="text-base text-neutral-800 font-semibold">
           {guide.subtitle}
         </p>
       </header>
 
-      <p className="text-neutral-600 text-sm leading-relaxed mb-4">
+      <p className="text-neutral-700 text-sm leading-relaxed mb-6">
         {guide.description}
       </p>
 
       <a
         href={guide.url}
         target="_blank"
-        className="text-sm whitespace-nowrap bg-neutral-900 py-3 px-6 font-bold text-white w-min rounded-s-full rounded-e-full mx-auto"
+        className="text-sm whitespace-nowrap bg-neutral-900 py-3 px-6 font-semibold text-white w-min rounded-s-full rounded-e-full mx-auto"
       >
         Read more
       </a>
@@ -736,44 +731,53 @@ function Planning() {
   return (
     <section className="px-6">
       <Wouter.Link href="/recommendations">
-        <div className="bg-secondary/40 rounded-lg px-4 py-6">
-          <p className="text-lg text-neutral-800 line-clamp-1 tracking-tight font-semibold text-center">
-            Planning something in {city}?
-          </p>
-          {/* </div> */}
-          <div className="h-2" />
-          <p className="text-center text-sm text-neutral-800 tracking-tight font-normal">
-            Answer a few questions and we'll find places across {city} that
-            match your vibe and budget
-          </p>
-          <div className="h-4" />
-          <ScrollArea.Root className="relative">
-            <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
-              <ScrollArea.Content
-                className="flex flex-row gap-1"
-                render={<ul></ul>}
-              >
-                {[
-                  "Birthday",
-                  "Date Night",
-                  "Outdoor Adventure",
-                  "Group Hangout",
-                ].map((item) => {
-                  const Icon = ICONS[item] ?? ICONS["default"]
-                  return (
-                    <li key={item}>
-                      <div className="px-4 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-800 outline-1 outline-secondary">
-                        <Icon className="stroke-neutral-800 size-5" />
-                        <span className="text-sm text-neutral-800 font-normal whitespace-nowrap">
-                          {item}
-                        </span>
-                      </div>
-                    </li>
-                  )
-                })}
-              </ScrollArea.Content>
-            </ScrollArea.Viewport>
-          </ScrollArea.Root>
+        <div className="bg-secondary/40 rounded-lg overflow-hidden">
+          <div className="h-48 relative">
+            <img
+              className="absolute size-full top-0 left-0 object-center object-cover"
+              src={`/images/${city.toLowerCase()}.jpg`}
+            />
+          </div>
+
+          <div className=" px-4 py-2 pb-4">
+            <p className="text-lg text-neutral-800 line-clamp-1 tracking-tight font-semibold text-left">
+              Planning something in {city}?
+            </p>
+            {/* </div> */}
+            <div className="h-1" />
+            <p className="text-left text-sm text-neutral-800 tracking-tight font-normal">
+              Answer a few questions and we'll find places across {city} that
+              match your vibe and budget
+            </p>
+            <div className="h-4" />
+            <ScrollArea.Root className="relative">
+              <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
+                <ScrollArea.Content
+                  className="flex flex-row gap-1"
+                  render={<ul></ul>}
+                >
+                  {[
+                    "Birthday",
+                    "Date Night",
+                    "Outdoor Adventure",
+                    "Group Hangout",
+                  ].map((item) => {
+                    const Icon = ICONS[item] ?? ICONS["default"]
+                    return (
+                      <li key={item}>
+                        <div className="px-4 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-800 outline-1 outline-secondary">
+                          <Icon className="stroke-neutral-800 size-5" />
+                          <span className="text-sm text-neutral-800 font-normal whitespace-nowrap">
+                            {item}
+                          </span>
+                        </div>
+                      </li>
+                    )
+                  })}
+                </ScrollArea.Content>
+              </ScrollArea.Viewport>
+            </ScrollArea.Root>
+          </div>
         </div>
       </Wouter.Link>
     </section>
