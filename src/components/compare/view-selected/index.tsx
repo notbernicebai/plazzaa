@@ -7,6 +7,8 @@ import { useCompare } from "@/stores/compare"
 
 import CompareIcon from "@/assets/icons/compare.svg?react"
 
+export const compareDialogHandle = Dialog.createHandle()
+
 export function ViewSelected() {
   const compare = useCompare()
 
@@ -17,22 +19,7 @@ export function ViewSelected() {
   // }
 
   return (
-    <Dialog.Root>
-      {0 < compare.items.length && (
-        <Dialog.Trigger>
-          <div className="fixed bottom-0 right-0 p-4 z-40">
-            <div className="border border-white p-4 rounded-full bg-primary  flex place-items-center">
-              <div className="relative flex items-center justify-center">
-                <CompareIcon className="stroke-white size-5 fill-white" />
-                <span className="py-0.5 px-1 text-xs font-bold text-primary rounded-md border border-primary absolute bg-white top-0 right-0 -translate-y-full translate-x-4/5">
-                  {compare.items.length}/4
-                </span>
-              </div>
-            </div>
-          </div>
-        </Dialog.Trigger>
-      )}
-
+    <Dialog.Root handle={compareDialogHandle}>
       <Dialog.Portal>
         <Dialog.Backdrop className="fixed inset-0 backdrop-blur-xs bg-black/25 z-50" />
         <Dialog.Popup className="z-50 flex flex-col gap-6 p-6 fixed top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 bg-white w-9/10 rounded-2xl">

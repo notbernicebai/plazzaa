@@ -223,7 +223,7 @@ function Profile({
         <div className="h-4" />
       </header>
 
-      <div className="px-6">
+      <div className="px-4">
         <div className="flex flex-row flex-wrap gap-x-1 gap-y-2">
           <button
             type="button"
@@ -317,6 +317,14 @@ function Profile({
               })}
             </span>
           </button>
+
+          <Wouter.Link
+            href={`/write-review?b=${business.id}`}
+            className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600"
+          >
+            <Lucide.SquarePen className="stroke-neutral-800 size-4" />
+            <span className="text-xs text-neutral-800 font-normal">Review</span>
+          </Wouter.Link>
         </div>
       </div>
 
@@ -369,7 +377,10 @@ function Profile({
       <div className="h-4" />
 
       <div className="px-4">
-        <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4">
+        <Wouter.Link
+          href={`/write-review?b=${business.id}`}
+          className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4"
+        >
           <div className="relative">
             <img
               className="absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-8"
@@ -385,7 +396,9 @@ function Profile({
 
             <p className="text-sm text-neutral-700 font-medium">
               Write a review about your trip to{" "}
-              <span className="font-semibold underline">{business.name}</span>{" "}
+              <span className="font-semibold underline text-neutral-900">
+                {business.name}
+              </span>{" "}
               and stand a chance to win
             </p>
 
@@ -398,7 +411,7 @@ function Profile({
               </span>
             </div>
           </div>
-        </div>
+        </Wouter.Link>
       </div>
 
       <div className="h-12" />

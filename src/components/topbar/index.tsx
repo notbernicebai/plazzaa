@@ -6,9 +6,13 @@ import { searchDialogHandle } from "@/components/search"
 
 import { Dialog } from "@base-ui/react/dialog"
 import { sidebarDialogHandle } from "../sidebar"
+import { useCompare } from "@/stores/compare"
+import { compareDialogHandle } from "../compare/view-selected"
 
 type TopbarProps = {}
 export function Topbar({}: TopbarProps) {
+  const compare = useCompare()
+
   return (
     <>
       <div className="h-14" />
@@ -35,12 +39,16 @@ export function Topbar({}: TopbarProps) {
         </div>
 
         <div className="flex justify-end items-center gap-4">
-          <div className="relative bg-primary rounded-full p-1.5">
-            <Lucide.GitCompareArrows className="size-5 stroke-white" />
-            <span className="size-4 flex items-center justify-center text-xxs font-bold text-primary rounded-full bg-white border border-primary absolute top-0 right-0 -translate-y-1/3 translate-x-1/3">
-              3
-            </span>
-          </div>
+          {0 < compare.items.length && (
+            <Dialog.Trigger handle={compareDialogHandle}>
+              <div className="relative bg-primary rounded-full p-1.5">
+                <Lucide.GitCompareArrows className="size-5 stroke-white" />
+                <span className="size-4 flex items-center justify-center text-xxs font-bold text-primary rounded-full bg-white border border-primary absolute top-0 right-0 -translate-y-1/3 translate-x-1/3">
+                  {compare.items.length}
+                </span>
+              </div>
+            </Dialog.Trigger>
+          )}
 
           <Dialog.Trigger handle={searchDialogHandle}>
             <Lucide.Search className="size-5 stroke-neutral-600" />
