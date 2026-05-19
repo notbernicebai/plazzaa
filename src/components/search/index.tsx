@@ -100,7 +100,9 @@ export default function SearchDialog() {
                                         <Wouter.Link
                                           href={`/business/${item.id}`}
                                         >
-                                          <BusinessCard business={item} />
+                                          <Dialog.Close>
+                                            <BusinessCard business={item} />
+                                          </Dialog.Close>
                                         </Wouter.Link>
                                       </Autocomplete.Item>
                                     )

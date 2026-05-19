@@ -23,7 +23,13 @@ export function Home() {
   return (
     <Page>
       <main>
-        <div className="h-6" />
+        <div className="h-8" />
+
+        <h1 className="text-center text-3xl font-black text-neutral-900 tracking-tight">
+          Where to next?
+        </h1>
+
+        <div className="h-4" />
 
         <PreviewCategoriesCondensed />
 
@@ -85,8 +91,8 @@ function PreviewCategoriesCondensed() {
                   <li key={item}>
                     <Wouter.Link href={`/discover/${city}/categories/${item}`}>
                       <div className="snap-start px-0 py-2 rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center">
-                        <Icon className="stroke-neutral-700 size-5" />
-                        <span className="text-sm text-neutral-700 font-semibold leading-none tracking-tight">
+                        <Icon className="stroke-neutral-600 size-5" />
+                        <span className="text-sm text-neutral-700 font-normal tracking-tight border-b border-neutral-700">
                           {item}
                         </span>
                       </div>
@@ -167,7 +173,7 @@ function FindThingsToDo() {
   return (
     <section className="px-6">
       <header className="mb-6">
-        <h3 className="tracking-tight text-neutral-700 text-xl font-bold mb-2">
+        <h3 className="tracking-tight text-neutral-900 text-xl font-black mb-2">
           Find things to do by interest
         </h3>
         <p className="text-sm text-neutral-600">
@@ -220,7 +226,7 @@ function DiscoverLocalBusinesses() {
   return (
     <section className="px-6">
       <header className="mb-6">
-        <h3 className="tracking-tight text-neutral-700 text-xl font-bold mb-2">
+        <h3 className="tracking-tight text-neutral-900 text-xl font-black mb-2">
           Discover local businesses
         </h3>
         <p className="text-sm text-neutral-600">
@@ -243,7 +249,8 @@ function DiscoverLocalBusinesses() {
                   {(picksInCity.length === 0 ? inCity : picksInCity)
                     .slice(0, 6)
                     .map((business) => {
-                      const Icon = ICONS[business.category] ?? ICONS["default"]
+                      const CategoryIcon =
+                        ICONS[business.category] ?? ICONS["default"]
 
                       const formatRating = new Intl.NumberFormat("en-NG", {
                         maximumFractionDigits: 1,
@@ -255,7 +262,7 @@ function DiscoverLocalBusinesses() {
                           key={business.id}
                           href={`/business/${business.id}`}
                         >
-                          <article className="snap-start h-90 w-72 rounded-lg border border-neutral-200 p-2">
+                          <article className="snap-start w-72 rounded-lg border-0 border-neutral-200 p-0">
                             <div className="p-0">
                               <div className="relative h-48 rounded-lg border border-neutral-100 bg-neutral-50 overflow-hidden">
                                 <img
@@ -268,73 +275,69 @@ function DiscoverLocalBusinesses() {
 
                             <div className="p-0 pt-2">
                               <header className="mb-2 px-1">
-                                <div className="flex flex-row items-center gap-1 mb-1">
-                                  <div className="flex gap-0.5 items-center">
-                                    <Icon className="shrink-0 size-3 stroke-neutral-700" />
-                                    <p className="leading-none text-xs font-medium text-neutral-700">
-                                      {business.category}
-                                    </p>
-                                  </div>
-
-                                  <Lucide.CircleSmall className="size-2 stroke-neutral-700 fill-neutral-700" />
-
-                                  <div className="flex gap-0.5 items-center">
-                                    <Lucide.MapPinned className="shrink-0 size-3 stroke-neutral-700" />
-                                    <p className="leading-none text-xs font-medium text-neutral-700 whitespace-nowrap">
-                                      {business.town}
-                                    </p>
-                                  </div>
-                                </div>
-
-                                <h3 className="text-base text-neutral-700 font-bold mb-1 line-clamp-1">
+                                <h3 className="leading-tight text-neutral-800 font-bold text-lg">
                                   {business.name}
                                 </h3>
 
-                                <div className="flex gap-1 justify-start items-center">
-                                  <div className="flex gap-0.5 items-center">
-                                    <Lucide.Clock className="size-3 stroke-neutral-700" />
+                                <div className="h-1" />
 
-                                    {isOpen(business) && (
-                                      <p className="leading-none text-xs text-green-600 font-medium">
-                                        Open
-                                      </p>
-                                    )}
+                                <div className="flex gap-1 items-center">
+                                  <div className="flex flex-row items-center justify-start gap-1">
+                                    <CategoryIcon className="shrink-0 size-4 stroke-neutral-800" />
 
-                                    {!isOpen(business) && (
-                                      <p className="leadning-none text-xs text-red-600 font-medium">
-                                        Closed
-                                      </p>
-                                    )}
+                                    <div className="flex gap-1 items-center border-b-0 border-neutral-600 w-min">
+                                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                                        {business.category}
+                                      </span>
+                                    </div>
                                   </div>
 
-                                  <Lucide.CircleSmall className="size-2 stroke-neutral-700 fill-neutral-700" />
+                                  <Lucide.CircleSmall className="size-1.5 stroke-neutral-400 fill-neutral-700" />
 
-                                  <div className="flex gap-1 items-center">
-                                    <p className="leading-none text-xs font-semibold text-neutral-800">
-                                      {formatRating.format(business.rating)}
-                                    </p>
-                                    <ul className="flex flex-row gap-0.5">
-                                      {Array.from({ length: 5 }).map((_, i) => (
-                                        <li key={i}>
-                                          <Lucide.Star
-                                            className={`size-3 stroke-neutral-800 ${
-                                              i < Math.round(business.rating)
-                                                ? "fill-neutral-800"
-                                                : "fill-white"
-                                            }`}
-                                          />
-                                        </li>
-                                      ))}
-                                    </ul>
+                                  <div className="flex flex-row items-center justify-start gap-1">
+                                    <Lucide.Star className="shrink-0 size-4 stroke-neutral-800 fill-secondary" />
+
+                                    <div className="flex gap-1 items-center border-b-0 border-neutral-600 w-min">
+                                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                                        4.9
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  <Lucide.CircleSmall className="size-1.5 stroke-neutral-700 fill-neutral-700" />
+
+                                  <div className="flex flex-row items-center justify-start gap-1">
+                                    <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
+
+                                    <div className="flex gap-1 items-center border-b-0 border-neutral-600 w-min">
+                                      <span className="whitespace-nowrap text-green-700 font-normal text-sm">
+                                        Open
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="h-1" />
+
+                                <div className="flex gap-1 items-center flex-wrap">
+                                  <div className="flex flex-row items-center justify-start gap-1">
+                                    <Lucide.Building2 className="shrink-0 size-4 stroke-neutral-800" />
+
+                                    <div className="flex gap-1 items-center border-b-0 border-neutral-600">
+                                      <span className="line-clamp-1 text-neutral-700 font-normal text-sm">
+                                        {business.town}, {business.city},
+                                        {business.street.replace(/(,|.)$/, "")}.
+                                      </span>
+                                    </div>
                                   </div>
                                 </div>
                               </header>
 
-                              <div className="h-px bg-neutral-200 mx-1 mt-4 mb-2" />
-
-                              <p className="px-1 mb-2 line-clamp-3 text-xs font-normal text-neutral-600">
-                                {business.description}
-                              </p>
+                              {/* <div className="h-px bg-neutral-200 mx-1 mt-4 mb-2" /> */}
+                              {/**/}
+                              {/* <p className="mt-4 px-1 mb-2 line-clamp-3 text-xs font-normal text-neutral-600"> */}
+                              {/*   {business.description} */}
+                              {/* </p> */}
                             </div>
                           </article>
                         </Wouter.Link>
@@ -359,7 +362,7 @@ function AccessExclusiveOffers() {
       return (
         <section className="px-6">
           <header className="mb-6">
-            <h3 className="tracking-tight text-neutral-700 text-xl font-bold mb-2">
+            <h3 className="tracking-tight text-neutral-900 text-xl font-black mb-2">
               Access Exclusive offers
             </h3>
             <p className="text-sm text-neutral-600">
@@ -638,9 +641,9 @@ function OfferCard2({ offer }: { offer: OfferT }) {
   return (
     <article
       key={offer.id}
-      className="snap-start w-72 flex flex-col border border-neutral-200 rounded-lg p-2"
+      className="snap-start h-104 w-72 flex flex-col rounded-lg"
     >
-      <div className="relative h-64 rounded-md overflow-hidden mb-2">
+      <div className="relative h-48 rounded-t-md overflow-hidden">
         <img
           alt={`${offer.name}`}
           src={offer.offeredBy.logo}
@@ -648,48 +651,67 @@ function OfferCard2({ offer }: { offer: OfferT }) {
         />
       </div>
 
-      <div className="flex justify-between px-2 mb-2">
-        <div className="flex gap-0.5 items-center">
-          <Icon className="shrink-0 size-3 stroke-neutral-700" />
-          <p className="leading-none text-xs font-medium text-neutral-700">
-            {offer.offeredBy.category}
-          </p>
+      <div className="grow flex flex-col p-2 border border-t-0 border-neutral-200 rounded-b-lg">
+        <div className="h-1" />
+        <div className="flex justify-between px-2 mb-2 ">
+          <div className="flex gap-0.5 items-center">
+            <Icon className="shrink-0 size-3 stroke-neutral-700" />
+            <p className="leading-none text-xs font-medium text-neutral-700">
+              {offer.offeredBy.category}
+            </p>
+          </div>
+
+          <div className="flex gap-0.5 items-center">
+            <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
+            <p className="leading-none text-xs font-medium text-neutral-700">
+              {offer.startDate && formatter.date.format(offer.startDate)}
+              {offer.endDate && <span> &mdash; </span>}
+              {offer.endDate && formatter.date.format(offer.endDate)}
+            </p>
+          </div>
         </div>
 
-        <div className="flex gap-0.5 items-center">
-          <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
-          <p className="leading-none text-xs font-medium text-neutral-700">
-            {offer.startDate && formatter.date.format(offer.startDate)}
-            {offer.endDate && <span> &mdash; </span>}
-            {offer.endDate && formatter.date.format(offer.endDate)}
+        <header className="flex flex-col px-2 mt-1 mb-2">
+          <h3 className="text-base text-neutral-900 font-bold line-clamp-1 leading-none">
+            {offer.name}
+          </h3>
+
+          <div className="h-1" />
+
+          <p className="text-sm text-neutral-800 font-normal line-clamp-1">
+            from <span className="font-medium">{offer.offeredBy.name}</span>
           </p>
+
+          <div className="h-2" />
+
+          <p className="text-sm font-normal text-neutral-700 line-clamp-3">
+            {offer.description}
+          </p>
+        </header>
+
+        {/* <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600"> */}
+        {/*   {offer.description} */}
+        {/* </p> */}
+
+        <div className="grow h-2" />
+        <div className="h-px bg-neutral-200" />
+        <div className="h-2" />
+
+        <div className="p-2 items-center grid grid-cols-2">
+          <p className="">
+            <span className="text-neutral-800 text-sm font-medium">
+              {formatter.price.format(
+                offer.discountPrice?.price ?? offer.originalPrice.price,
+              )}
+            </span>
+          </p>
+
+          <div className="w-full bg-white py-2 rounded-s-full rounded-e-full flex flex-row items-center justify-center border border-neutral-800">
+            <span className="text-xs text-neutral-800 font-semibold">
+              View Offer
+            </span>
+          </div>
         </div>
-      </div>
-
-      <header className="flex flex-col px-2 mt-1 mb-2">
-        <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
-          {offer.name}
-        </h3>
-
-        <p className="text-sm font-medium text-neutral-600">
-          {offer.offeredBy.name}
-        </p>
-      </header>
-
-      {/* <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600"> */}
-      {/*   {offer.description} */}
-      {/* </p> */}
-
-      <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
-        {formatter.price.format(
-          offer.discountPrice?.price ?? offer.originalPrice.price,
-        )}
-      </p>
-
-      <div className="grow h-4" />
-
-      <div className="w-full bg-secondary py-2 rounded-s-full rounded-e-full flex flex-row items-center justify-center border border-neutral-400 mb-2">
-        <span className="text-sm text-neutral-800 font-bold">View Offer</span>
       </div>
     </article>
   )
@@ -699,9 +721,9 @@ function AddPlace2() {
   return (
     <section className="px-6">
       <Wouter.Link href="/add-place">
-        <article className="relative bg-neutral-50 border border-neutral-200 h-124 rounded-md overflow-hidden">
+        <article className="relative bg-neutral-50 border border-neutral-200 h-140 rounded-md overflow-hidden">
           <img
-            src="/images/arboreal-bridge.jpg"
+            src="/images/categories/nightlife.jpg"
             className="absolute top-0 left-0 object-cover object-center size-full"
           />
           <div className="absolute top-0 left-0 size-full bg-linear-to-b from-black/0 from-20% to-black/80" />
@@ -727,6 +749,40 @@ function AddPlace2() {
 
 function Planning() {
   const [city] = useCity()
+
+  return (
+    <div className="px-6">
+      <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4">
+        <div className="relative">
+          <img
+            className="absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
+            src={`/images/${city.toLowerCase()}.jpg`}
+          />
+        </div>
+        <div className="py-2">
+          <p className="font-black tracking-tight leading-none text-neutral-900 text-xl">
+            Make plans <br /> in {city}
+          </p>
+
+          <div className="h-2" />
+
+          <p className="text-sm text-neutral-700 font-medium">
+            Answer a few questions and we'll find places across {city} that
+            match your vibe and budget
+          </p>
+
+          <div className="h-4" />
+
+          <div className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center outline outline-secondary border border-neutral-600">
+            <Lucide.Sparkles className="stroke-neutral-800 size-3.5" />
+            <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
+              Get started
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
 
   return (
     <section className="px-6">
