@@ -9,11 +9,14 @@ import { ICONS, PERFECT_FOR } from "@/config"
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useBusinesses } from "@/features/business/stores"
 import { useMenu } from "@/stores/menu"
-import { isOfferExpired } from "@/utils/offer"
+import { useSavedBusiness } from "@/stores/user/saved/business"
+import { useCompare } from "@/stores/compare"
+// import { isOfferExpired } from "@/utils/offer"
 
 import { Page } from "@/components/page"
 import { Loading } from "@/components/_pages/business/loading"
 import { NotFound } from "@/components/_pages/business/not-found"
+import { Full } from "@/components/compare/full"
 
 import * as Icons from "@/assets/icons"
 import { formatHours, formatRating, getHours, isOpen } from "@/utils/business"
@@ -21,7 +24,6 @@ import type { BusinessT } from "@/types/business"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import type { Menu as MenuT } from "@/types/menu"
-import { Temporal } from "temporal-polyfill"
 
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
@@ -70,367 +72,546 @@ export function Index() {
         onNone: () => <Loading />,
         onFailure: () => <NotFound />,
         onSuccess: ({ business, offers, menu, nearby }) => {
-          console.log(business)
-          const CategoryIcon = ICONS[business.category] ?? ICONS["default"]
-
           return (
-            <section>
-              <div className="h-4" />
-
-              <header className="px-6">
-                <h1 className="tracking-tight leading-tight text-neutral-800 font-black text-2xl">
-                  {business.name}
-                </h1>
-
-                <div className="h-2" />
-
-                <div className="flex gap-1 items-center">
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <CategoryIcon className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        {business.category}
-                      </span>
-                    </div>
-                  </div>
-
-                  <Lucide.CircleSmall className="size-1.5 stroke-neutral-400 fill-neutral-700" />
-
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Lucide.Star className="shrink-0 size-4 stroke-neutral-800 fill-secondary" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        4.9
-                      </span>
-                    </div>
-                  </div>
-
-                  <Lucide.CircleSmall className="size-1.5 stroke-neutral-700 fill-neutral-700" />
-
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-green-700 font-normal text-sm">
-                        Open until 06:00 PM
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="h-2" />
-
-                <div className="flex flex-row items-center justify-start gap-1">
-                  <Lucide.MapPinned className="shrink-0 size-4 stroke-neutral-800" />
-
-                  <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                    <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                      {business.street.replace(/(,|.)$/, "")}, {business.town},{" "}
-                      {business.city}
-                    </span>
-                  </div>
-                </div>
-                <div className="h-4" />
-              </header>
-
-              <div className="px-6">
-                <div className="flex flex-row flex-wrap gap-x-1 gap-y-2">
-                  <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
-                    <Lucide.Heart className="stroke-neutral-800 size-4" />
-                    <span className="text-xs text-neutral-800 font-normal">
-                      Save
-                    </span>
-                  </div>
-
-                  <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
-                    <Lucide.GitCompareArrows className="stroke-neutral-800 size-4" />
-                    <span className="text-xs text-neutral-800 font-normal">
-                      Compare
-                    </span>
-                  </div>
-
-                  <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
-                    <Lucide.Share2 className="stroke-neutral-800 size-4" />
-                    <span className="text-xs text-neutral-800 font-normal">
-                      Share
-                    </span>
-                  </div>
-
-                  <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
-                    <Lucide.SquarePen className="stroke-neutral-800 size-4" />
-                    <span className="text-xs text-neutral-800 font-normal">
-                      Review
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="h-4" />
-
-              <div className="relative h-56 bg-neutral-200">
-                <img
-                  src={business.logo}
-                  className="absolute top-0 left-0 size-full object-center object-cover"
-                />
-              </div>
-
-              <div className="h-4" />
-
-              <div className="p-4 mx-4 rounded-lg border border-neutral-400 shadow-md">
-                <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-base">
-                  Reserve a table
-                </h3>
-
-                <div className="h-4" />
-
-                <div className="flex flex-row gap-1">
-                  <div className="grow flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-                    <Lucide.Calendar className="size-4 text-neutral-800" />
-                    <p className="text-xs text-neutral-800 font-semibold">
-                      Fri, May 15
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-                    <Lucide.Clock className="size-4 text-neutral-800" />
-                    <p className="text-xs text-neutral-800 font-semibold">
-                      7:30 PM
-                    </p>
-                  </div>
-
-                  <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-                    <Lucide.UsersRound className="size-4 text-neutral-800" />
-                    <p className="text-xs text-neutral-800 font-semibold">2</p>
-                  </div>
-                </div>
-
-                <div className="h-2" />
-
-                <button className="bg-secondary border border-neutral-500 py-2 px-2 rounded-s-full rounded-e-full w-full">
-                  <span className="text-sm font-semibold text-neutral-800 tracking-tight leading-tight">
-                    Confirm booking
-                  </span>
-                </button>
-              </div>
-
-              <div className="h-4" />
-
-              <div className="px-4">
-                <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4">
-                  <div className="relative">
-                    <img
-                      className="absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-8"
-                      src={business.logo}
-                    />
-                  </div>
-                  <div className="py-2">
-                    <p className="font-black tracking-tight leading-none text-neutral-900 text-xl">
-                      Share your experience
-                    </p>
-
-                    <div className="h-2" />
-
-                    <p className="text-sm text-neutral-700 font-medium">
-                      Write a review about your trip to{" "}
-                      <span className="font-semibold underline">
-                        {business.name}
-                      </span>{" "}
-                      and stand a chance to win
-                    </p>
-
-                    <div className="h-4" />
-
-                    <div className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center outline outline-secondary border border-neutral-600">
-                      <Lucide.PenLine className="stroke-neutral-800 size-3.5" />
-                      <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
-                        Review
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="h-12" />
-
-              <div className="px-6">
-                <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
-                  About
-                </h3>
-
-                <div className="h-4" />
-
-                <p className="text-sm text-neutral-700 leading-relaxed line-clamp-8">
-                  {business.description}
-                </p>
-
-                <div className="h-4" />
-
-                <div className="flex flex-row items-center justify-start gap-1">
-                  <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
-
-                  <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                    <span className="whitespace-nowrap text-green-700 font-normal text-sm">
-                      Open until 06:00 PM
-                    </span>
-                  </div>
-                </div>
-
-                <div className="h-4" />
-
-                {/* <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm"> */}
-                {/*   Contact */}
-                {/* </h4> */}
-                {/**/}
-                {/* <div className="h-4" /> */}
-                {/**/}
-                <div className="flex flex-wrap gap-x-4 gap-y-2">
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Lucide.Globe className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        Website
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Lucide.PhoneCall className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        Phone
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Icons.WhatsApp className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        WhatsApp
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Icons.Facebook className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        Facebook
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Icons.Twitter className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        Twitter
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-row items-center justify-start gap-1">
-                    <Icons.Instagram className="shrink-0 size-4 stroke-neutral-800" />
-
-                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                      <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                        Instagram
-                      </span>
-                    </div>
-                  </div>
-                </div>
-                <div className="h-6" />
-
-                <div className="flex flex-row items-center justify-center gap-1 border border-neutral-800 rounded-s-full rounded-e-full py-2">
-                  <Lucide.Heart className="shrink-0 size-4 stroke-neutral-800" />
-
-                  <div className="flex gap-1 items-center">
-                    <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                      Save
-                    </span>
-                  </div>
-                </div>
-
-                <div className="h-6" />
-
-                <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm">
-                  Perfect for
-                </h4>
-
-                <div className="h-4" />
-
-                <ul className="flex flex-col gap-4">
-                  {business.tags.map((tag) => {
-                    const _ = PERFECT_FOR[tag]
-                    if (_ === undefined) return
-
-                    return (
-                      <li key={tag}>
-                        <div className="bg-white flex flex-row gap-2 items-center justify-start ">
-                          <Lucide.Check className="stroke-neutral-800 size-4" />
-                          <span className="text-sm text-neutral-800 font-normal">
-                            {_}
-                          </span>
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ul>
-
-                <div className="h-6" />
-
-                <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm">
-                  Features
-                </h4>
-
-                <div className="h-4" />
-
-                <ul className="flex flex-row flex-wrap gap-x-1 gap-y-2">
-                  {business.amenities.map((amenity) => {
-                    const Icon = ICONS[amenity] ?? ICONS["default"]
-                    return (
-                      <li key={amenity}>
-                        <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
-                          <Icon className="stroke-neutral-800 size-4" />
-                          <span className="text-xs text-neutral-800 font-normal">
-                            {amenity}
-                          </span>
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ul>
-              </div>
-
-              <div className="h-12" />
-
-              <Menu business={business} menu={menu} />
-
-              <div className="h-8" />
-
-              <Offers offers={offers} />
-
-              <div className="h-8" />
-
-              <Location business={business} />
-
-              <div className="h-8" />
-
-              <Nearby business={business} nearby={nearby} />
-
-              <div className="h-12" />
-            </section>
+            <Profile
+              business={business}
+              offers={offers}
+              menu={menu}
+              nearby={nearby}
+            />
           )
         },
       })}
     </Page>
+  )
+}
+
+function Profile({
+  business,
+  offers,
+  menu,
+  nearby,
+}: {
+  business: BusinessT
+  offers: readonly OfferT[]
+  menu: MenuT
+  nearby: readonly BusinessT[]
+}) {
+  const [saveStatus, setSaveStatus] = useSavedBusiness(business.id)
+  const compare = useCompare()
+
+  const [shareStatus, setShareStatus] = React.useState<
+    RemoteData.RemoteData<string, null>
+  >(RemoteData.initial)
+
+  function share() {
+    const url = `${window.location.origin}/business/${business.id}`
+    const title = `Check out ${business.name} on Plazzaa!`
+    const text =
+      `Found this awesome spot on Plazzaa! ` +
+      `It's called ${business.name} in ${business.town}, ${business.city}.\n`
+
+    const shareData = { url, title, text }
+
+    // @ts-ignore
+    if (
+      navigator.canShare &&
+      navigator.share &&
+      navigator.canShare(shareData)
+    ) {
+      navigator.share(shareData).catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error(`[navigator.share]: ${error}`)
+        }
+      })
+      return
+    }
+
+    const message = `${title}\n${text}\nCheck it out here: ${url}`
+    const unsupported = "Clipboard not supported"
+    const fallbackDelay = 2000
+
+    if (!navigator?.clipboard) {
+      setShareStatus(RemoteData.failure(unsupported))
+      setTimeout(() => setShareStatus(RemoteData.initial), fallbackDelay)
+      return
+    }
+
+    setShareStatus(RemoteData.pending)
+
+    navigator.clipboard
+      .writeText(message)
+      .then(() => setShareStatus(RemoteData.success(null)))
+      .catch((error) => setShareStatus(RemoteData.failure(String(error))))
+      .finally(() => {
+        setTimeout(() => setShareStatus(RemoteData.initial), fallbackDelay)
+      })
+  }
+
+  const CategoryIcon = ICONS[business.category] ?? ICONS["default"]
+  const hours = getHours(business, "today")
+
+  return (
+    <section>
+      <div className="h-4" />
+
+      <header className="px-6">
+        <h1 className="tracking-tight leading-tight text-neutral-800 font-black text-2xl">
+          {business.name}
+        </h1>
+
+        <div className="h-2" />
+
+        <div className="flex gap-1 items-center">
+          <div className="flex flex-row items-center justify-start gap-1">
+            <CategoryIcon className="shrink-0 size-4 stroke-neutral-800" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                {business.category}
+              </span>
+            </div>
+          </div>
+
+          <Lucide.CircleSmall className="size-1.5 stroke-neutral-400 fill-neutral-700" />
+
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Lucide.Star className="shrink-0 size-4 stroke-neutral-800 fill-secondary" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                {formatRating(business)}
+              </span>
+            </div>
+          </div>
+
+          <Lucide.CircleSmall className="size-1.5 stroke-neutral-700 fill-neutral-700" />
+
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
+
+            {isOpen(business) && (
+              <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+                <span className="whitespace-nowrap text-green-700 font-normal text-sm">
+                  Open until {formatHours(hours.closes)}
+                </span>
+              </div>
+            )}
+
+            {!isOpen(business) && (
+              <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+                <span className="whitespace-nowrap text-red-700 font-normal text-sm">
+                  Closed now
+                </span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="h-2" />
+
+        <div className="flex flex-row items-center justify-start gap-1">
+          <Lucide.MapPinned className="shrink-0 size-4 stroke-neutral-800" />
+
+          <div className="flex gap-1 items-center border-b border-neutral-600">
+            <span className="text-neutral-700 font-normal text-sm line-clamp-1">
+              {business.street.replace(/(,|.)$/, "")}, {business.town},{" "}
+              {business.city}
+            </span>
+          </div>
+        </div>
+        <div className="h-4" />
+      </header>
+
+      <div className="px-6">
+        <div className="flex flex-row flex-wrap gap-x-1 gap-y-2">
+          <button
+            type="button"
+            onClick={() => {
+              RemoteData.map(saveStatus, (status) => setSaveStatus(!status))
+            }}
+            className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600"
+          >
+            {RemoteData.fold(saveStatus, {
+              onInitial: () => (
+                <Lucide.Heart className="stroke-neutral-800 size-4" />
+              ),
+              onPending: () => (
+                <Lucide.Loader2 className="stroke-neutral-800 size-4 animate-spin" />
+              ),
+              onFailure: () => (
+                <Lucide.Heart className="stroke-neutral-800 size-4" />
+              ),
+              onSuccess: (isSaved) => (
+                <Lucide.Heart
+                  className={`size-4 ${isSaved ? "stroke-neutral-800 fill-red-500" : "stroke-neutral-800"}`}
+                />
+              ),
+            })}
+            <span className="text-xs text-neutral-800 font-normal">
+              {RemoteData.fold(saveStatus, {
+                onInitial: () => "Save",
+                onPending: () => "Saving",
+                onFailure: () => "Error",
+                onSuccess: (isSaved) => (isSaved ? "Saved" : "Save"),
+              })}
+            </span>
+          </button>
+
+          {compare.full && !compare.includes(business.id) ? (
+            <Full>
+              <div className="opacity-25 px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
+                <Lucide.GitCompareArrows className="stroke-neutral-800 size-4" />
+                <span className="text-xs text-neutral-800 font-normal">
+                  Compare
+                </span>
+              </div>
+            </Full>
+          ) : compare.includes(business.id) ? (
+            <button
+              type="button"
+              onClick={() => compare.toggle(business)}
+              className="px-3 py-2 bg-primary rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600"
+            >
+              <Lucide.Check className="stroke-white size-4" />
+              <span className="text-xs text-white font-normal">Compare</span>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => compare.toggle(business)}
+              className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600"
+            >
+              <Lucide.GitCompareArrows className="stroke-neutral-800 size-4" />
+              <span className="text-xs text-neutral-800 font-normal">
+                Compare
+              </span>
+            </button>
+          )}
+
+          <button
+            type="button"
+            onClick={share}
+            className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600"
+          >
+            {RemoteData.fold(shareStatus, {
+              onInitial: () => (
+                <Lucide.Share2 className="stroke-neutral-800 size-4" />
+              ),
+              onPending: () => (
+                <Lucide.Loader2 className="stroke-neutral-800 size-4 animate-spin" />
+              ),
+              onFailure: () => (
+                <Lucide.X className="stroke-neutral-800 size-4" />
+              ),
+              onSuccess: () => (
+                <Lucide.Check className="stroke-neutral-800 size-4" />
+              ),
+            })}
+            <span className="text-xs text-neutral-800 font-normal">
+              {RemoteData.fold(shareStatus, {
+                onInitial: () => "Share",
+                onPending: () => "Sharing",
+                onFailure: () => "Error",
+                onSuccess: () => "Copied",
+              })}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div className="h-4" />
+
+      <div className="relative h-56 bg-neutral-200">
+        <img
+          src={business.logo}
+          className="absolute top-0 left-0 size-full object-center object-cover"
+        />
+      </div>
+
+      <div className="h-4" />
+
+      <div className="p-4 mx-4 rounded-lg border border-neutral-400 shadow-md">
+        <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-base">
+          Reserve a table
+        </h3>
+
+        <div className="h-4" />
+
+        <div className="flex flex-row gap-1">
+          <div className="grow flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
+            <Lucide.Calendar className="size-4 text-neutral-800" />
+            <p className="text-xs text-neutral-800 font-semibold">
+              Fri, May 15
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
+            <Lucide.Clock className="size-4 text-neutral-800" />
+            <p className="text-xs text-neutral-800 font-semibold">7:30 PM</p>
+          </div>
+
+          <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
+            <Lucide.UsersRound className="size-4 text-neutral-800" />
+            <p className="text-xs text-neutral-800 font-semibold">2</p>
+          </div>
+        </div>
+
+        <div className="h-2" />
+
+        <button className="bg-secondary border border-neutral-500 py-2 px-2 rounded-s-full rounded-e-full w-full">
+          <span className="text-sm font-semibold text-neutral-800 tracking-tight leading-tight">
+            Confirm booking
+          </span>
+        </button>
+      </div>
+
+      <div className="h-4" />
+
+      <div className="px-4">
+        <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4">
+          <div className="relative">
+            <img
+              className="absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-8"
+              src={business.logo}
+            />
+          </div>
+          <div className="py-2">
+            <p className="font-black tracking-tight leading-none text-neutral-900 text-xl">
+              Share your experience
+            </p>
+
+            <div className="h-2" />
+
+            <p className="text-sm text-neutral-700 font-medium">
+              Write a review about your trip to{" "}
+              <span className="font-semibold underline">{business.name}</span>{" "}
+              and stand a chance to win
+            </p>
+
+            <div className="h-4" />
+
+            <div className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center outline outline-secondary border border-neutral-600">
+              <Lucide.PenLine className="stroke-neutral-800 size-3.5" />
+              <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
+                Review
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="h-12" />
+
+      <div className="px-6">
+        <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
+          About
+        </h3>
+
+        <div className="h-4" />
+
+        <p className="text-sm text-neutral-700 leading-relaxed line-clamp-8">
+          {business.description}
+        </p>
+
+        <div className="h-4" />
+
+        <div className="flex flex-row items-center justify-start gap-1">
+          <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
+
+          {isOpen(business) && (
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-green-700 font-normal text-sm">
+                Open until {formatHours(hours.closes)}
+              </span>
+            </div>
+          )}
+
+          {!isOpen(business) && (
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-red-700 font-normal text-sm">
+                Closed now
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="h-4" />
+
+        {/* <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm"> */}
+        {/*   Contact */}
+        {/* </h4> */}
+        {/**/}
+        {/* <div className="h-4" /> */}
+        {/**/}
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Lucide.Globe className="shrink-0 size-4 stroke-neutral-800" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                Website
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Lucide.PhoneCall className="shrink-0 size-4 stroke-neutral-800" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                Phone
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Icons.WhatsApp className="shrink-0 size-4 stroke-neutral-800" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                WhatsApp
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Icons.Facebook className="shrink-0 size-4 stroke-neutral-800" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                Facebook
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Icons.Twitter className="shrink-0 size-4 stroke-neutral-800" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                Twitter
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-row items-center justify-start gap-1">
+            <Icons.Instagram className="shrink-0 size-4 stroke-neutral-800" />
+
+            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+              <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+                Instagram
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="h-6" />
+
+        <button
+          type="button"
+          onClick={() => {
+            RemoteData.map(saveStatus, (status) => setSaveStatus(!status))
+          }}
+          className="w-full flex flex-row items-center justify-center gap-1 border border-neutral-800 rounded-s-full rounded-e-full py-2"
+        >
+          {RemoteData.fold(saveStatus, {
+            onInitial: () => (
+              <Lucide.Heart className="shrink-0 size-4 stroke-neutral-800" />
+            ),
+            onPending: () => (
+              <Lucide.Loader2 className="shrink-0 size-4 stroke-neutral-800 animate-spin" />
+            ),
+            onFailure: () => (
+              <Lucide.Heart className="shrink-0 size-4 stroke-neutral-800" />
+            ),
+            onSuccess: (isSaved) => (
+              <Lucide.Heart
+                className={`shrink-0 size-4 ${isSaved ? "stroke-neutral-800 fill-red-500" : "stroke-neutral-800"}`}
+              />
+            ),
+          })}
+
+          <div className="flex gap-1 items-center">
+            <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
+              {RemoteData.fold(saveStatus, {
+                onInitial: () => "Save",
+                onPending: () => "Saving",
+                onFailure: () => "Error",
+                onSuccess: (isSaved) => (isSaved ? "Saved" : "Save"),
+              })}
+            </span>
+          </div>
+        </button>
+
+        <div className="h-6" />
+
+        <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm">
+          Perfect for
+        </h4>
+
+        <div className="h-4" />
+
+        <ul className="flex flex-col gap-4">
+          {business.tags.map((tag) => {
+            const _ = PERFECT_FOR[tag]
+            if (_ === undefined) return
+
+            return (
+              <li key={tag}>
+                <div className="bg-white flex flex-row gap-2 items-center justify-start ">
+                  <Lucide.Check className="stroke-neutral-800 size-4" />
+                  <span className="text-sm text-neutral-800 font-normal">
+                    {_}
+                  </span>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+
+        <div className="h-6" />
+
+        <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm">
+          Features
+        </h4>
+
+        <div className="h-4" />
+
+        <ul className="flex flex-row flex-wrap gap-x-1 gap-y-2">
+          {business.amenities.map((amenity) => {
+            const Icon = ICONS[amenity] ?? ICONS["default"]
+            return (
+              <li key={amenity}>
+                <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
+                  <Icon className="stroke-neutral-800 size-4" />
+                  <span className="text-xs text-neutral-800 font-normal">
+                    {amenity}
+                  </span>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+
+      <div className="h-12" />
+
+      <Menu business={business} menu={menu} />
+
+      <div className="h-8" />
+
+      <Offers offers={offers} />
+
+      <div className="h-8" />
+
+      <Location business={business} />
+
+      <div className="h-8" />
+
+      <Nearby business={business} nearby={nearby} />
+
+      <div className="h-12" />
+    </section>
   )
 }
 
@@ -566,14 +747,11 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
         <h2 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
           Menu
         </h2>
-        {/* <div className="grow h-px bg-neutral-200" /> */}
-        {/* <Icon className="size-5 stroke-neutral-500 " /> */}
+        <div className="grow h-px bg-neutral-200" />
+        <Icon className="size-5 stroke-neutral-500 " />
       </header>
 
       <div className="h-4" />
-      <div className="h-px bg-neutral-200" />
-      <div className="h-4" />
-
       <ul className="grid grid-cols-1 ">
         {menu.map((item) => {
           const formatter = new Intl.NumberFormat("en-NG", {
@@ -664,80 +842,6 @@ function Location({ business }: { business: BusinessT }) {
         <div className="w-full px-8 py-0 flex items-center justify-center bg-black text-lg font-medium text-white rounded-s-full rounded-e-full border border-black mb-4">
           <Icons.Uber className="size-10 fill-white" />
         </div>
-      </div>
-    </section>
-  )
-}
-
-function Hours({ business }: { business: BusinessT }) {
-  const format = (time: Temporal.PlainTime): string => {
-    const formattedHours = `${(time.hour % 12).toString().padStart(2, "0")}`
-    const formattedMinutes = `${time.minute.toString().padStart(2, "0")}`
-    return `${formattedHours}:${formattedMinutes} ${time.hour < 12 ? "AM" : "PM"}`
-  }
-
-  const now = Temporal.Now.plainDateTimeISO()
-
-  const weekday = now.toLocaleString("en-NG", {
-    weekday: "long",
-  })
-
-  const { opens, closes } = getHours(business, "today")
-
-  return (
-    <section className="px-4" id="hours">
-      <div className="border border-neutral-200 rounded-xl p-6">
-        <div className="mb-4 flex flex-row gap-4 items-center justify-start">
-          <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
-            Hours
-          </h3>
-          <div className="grow h-px bg-neutral-200" />
-          <Lucide.Clock className="size-5 stroke-neutral-500 " />
-        </div>
-
-        {isOpen(business) && (
-          <div className="flex gap-1 items-center">
-            <span className="text-sm text-green-600 font-semibold">Open</span>
-            <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
-            <span className="text-neutral-700 font-semibold">
-              until {format(closes)}
-            </span>
-          </div>
-        )}
-
-        {!isOpen(business) && (
-          <div className="flex gap-1 items-center">
-            <span className="text-sm text-red-600 font-semibold">Closed</span>
-            <Lucide.CircleSmall className="size-2 fill-neutral-700 stroke-neutral-700" />
-            <span className="text-sm text-neutral-800 font-semibold">
-              Opens at {format(opens)}
-            </span>
-          </div>
-        )}
-
-        <div className="h-4" />
-
-        <ul className="flex flex-col gap-6">
-          {business.hours.map((item) => {
-            return (
-              <li
-                key={item.day}
-                className={`flex flex-row justify-between items-center`}
-              >
-                <span
-                  className={`capitalize text-sm font-semibold ${weekday.toUpperCase() === item.day ? "text-neutral-800 underline" : "text-neutral-500"}`}
-                >
-                  {item.day.toLowerCase()}
-                </span>
-                <span
-                  className={`text-sm font-normal ${weekday.toUpperCase() === item.day ? "text-neutral-800" : "text-neutral-500"}`}
-                >
-                  {format(item.opens)} &mdash; {format(item.closes)}
-                </span>
-              </li>
-            )
-          })}
-        </ul>
       </div>
     </section>
   )

@@ -11,13 +11,12 @@ import { ICONS } from "@/config"
 import { Page } from "@/components/page"
 
 import guides from "@/data/guides.json"
-import { isOpen } from "@/utils/business"
+import { formatRating, isOpen } from "@/utils/business"
 import { useOffers } from "@/stores/special-offers"
 import { searchDialogHandle } from "@/components/search"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { Dialog } from "@base-ui/react/dialog"
 import { useCity } from "@/stores/city"
-import { useToken } from "@/stores/token"
 
 export function Home() {
   return (
@@ -52,10 +51,6 @@ export function Home() {
         <div className="h-10" />
 
         <FindThingsToDo />
-
-        {/* <div className="h-10" /> */}
-
-        {/* <CreateAccount /> */}
 
         <div className="h-10" />
 
@@ -252,11 +247,6 @@ function DiscoverLocalBusinesses() {
                       const CategoryIcon =
                         ICONS[business.category] ?? ICONS["default"]
 
-                      const formatRating = new Intl.NumberFormat("en-NG", {
-                        maximumFractionDigits: 1,
-                        minimumFractionDigits: 1,
-                      })
-
                       return (
                         <Wouter.Link
                           key={business.id}
@@ -299,7 +289,7 @@ function DiscoverLocalBusinesses() {
 
                                     <div className="flex gap-1 items-center border-b-0 border-neutral-600 w-min">
                                       <span className="whitespace-nowrap text-neutral-700 font-normal text-sm">
-                                        4.9
+                                        {formatRating(business)}
                                       </span>
                                     </div>
                                   </div>
@@ -309,11 +299,21 @@ function DiscoverLocalBusinesses() {
                                   <div className="flex flex-row items-center justify-start gap-1">
                                     <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
 
-                                    <div className="flex gap-1 items-center border-b-0 border-neutral-600 w-min">
-                                      <span className="whitespace-nowrap text-green-700 font-normal text-sm">
-                                        Open
-                                      </span>
-                                    </div>
+                                    {!isOpen(business) && (
+                                      <div className="flex gap-1 items-center border-b-0 border-neutral-600 w-min">
+                                        <span className="whitespace-nowrap text-red-700 font-normal text-sm">
+                                          Closed
+                                        </span>
+                                      </div>
+                                    )}
+
+                                    {isOpen(business) && (
+                                      <div className="flex gap-1 items-center border-b-0 border-neutral-600 w-min">
+                                        <span className="whitespace-nowrap text-green-700 font-normal text-sm">
+                                          Open
+                                        </span>
+                                      </div>
+                                    )}
                                   </div>
                                 </div>
 
@@ -379,7 +379,7 @@ function AccessExclusiveOffers() {
                 {offers.map((offer) => (
                   <li key={offer.id}>
                     <Wouter.Link href={`offers-marketplace/offer/${offer.id}`}>
-                      <OfferCard2 offer={offer} />
+                      <OfferCard offer={offer} />
                     </Wouter.Link>
                   </li>
                 ))}
@@ -390,89 +390,6 @@ function AccessExclusiveOffers() {
       )
     },
   })
-}
-
-function CreateAccount() {
-  const [token] = useToken()
-
-  if (token !== null) {
-    return (
-      <section className="px-6">
-        <Wouter.Link href="/user/my-plazzaa">
-          <article className="bg-neutral-50 border border-neutral-200 rounded-lg grid min-h-72 grid-cols-[140px_auto] overflow-hidden shadow-lg">
-            <div className="relative bg-neutral-900 overflow-hidden">
-              <img
-                src={"/images/man-in-pool.jpg"}
-                className="size-full object-center object-cover absolute top-0 left-0"
-              />
-            </div>
-
-            <div className="flex flex-col justify-center px-4 py-6">
-              <div className="mb-6">
-                <div className="px-2 py-1 bg-neutral-200/50 text-xs font-medium rounded-sm w-min whitespace-nowrap text-neutral-700">
-                  Welcome back
-                </div>
-              </div>
-              <header className="mb-6">
-                <h3 className="leading-tight tracking-tight text-neutral-800 text-xl font-bold mb-4">
-                  My Plazzaa
-                </h3>
-
-                <p className="text-sm text-neutral-800 font-semibold">
-                  See saved businesses and personalized recommendations on your
-                  My Plazzaa page.
-                </p>
-              </header>
-
-              <div>
-                <button className="mt-auto text-sm whitespace-nowrap bg-white border border-neutral-800 py-2 px-6 font-semibold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto">
-                  View page
-                </button>
-              </div>
-            </div>
-          </article>
-        </Wouter.Link>
-      </section>
-    )
-  }
-
-  return (
-    <section className="px-6">
-      <Wouter.Link href="/auth/sign-up">
-        <article className="border border-neutral-200 rounded-lg grid min-h-64 grid-cols-[128px_auto] overflow-hidden">
-          <div className="relative bg-neutral-900 overflow-hidden">
-            <img
-              src={"/images/attractive-woman.jpg"}
-              className="size-full object-center object-cover absolute top-0 left-0"
-            />
-          </div>
-
-          <div className="flex flex-col justify-center px-4 py-6">
-            <div className="mb-6">
-              <div className="px-2 py-1 bg-neutral-200/50 text-xs font-medium rounded-sm w-min whitespace-nowrap text-neutral-700">
-                Unlock exclusive offers
-              </div>
-            </div>
-            <header className="mb-6">
-              <h3 className="leading-tight tracking-tight text-neutral-800 text-lg font-bold mb-4">
-                Create an account
-              </h3>
-
-              <p className="text-sm text-neutral-800 font-normal">
-                Earn rewards for your reviews and get access to exclusive offers
-              </p>
-            </header>
-
-            <div>
-              <button className="mt-auto text-sm whitespace-nowrap bg-neutral-900 py-2 px-6 font-semibold text-white w-min rounded-s-full rounded-e-full mx-auto">
-                Join now
-              </button>
-            </div>
-          </div>
-        </article>
-      </Wouter.Link>
-    </section>
-  )
 }
 
 function Guides() {
@@ -544,82 +461,7 @@ function Guides() {
   )
 }
 
-// function OfferCard1({ offer }: { offer: OfferT }) {
-//   const formatter = {
-//     date: new Intl.DateTimeFormat("en-NG", {
-//       month: "short",
-//       day: "2-digit",
-//     }),
-//
-//     price: new Intl.NumberFormat("en-NG", {
-//       style: "currency",
-//       currency: offer.originalPrice.priceCurrency,
-//       currencyDisplay: "narrowSymbol",
-//       roundingMode: "ceil",
-//       roundingIncrement: 1000,
-//       maximumFractionDigits: 0,
-//     }),
-//   }
-//
-//   const Icon = ICONS[offer.offeredBy.category] ?? ICONS["default"]
-//
-//   return (
-//     <article
-//       key={offer.id}
-//       className="snap-start h-90 w-68 flex flex-col border border-neutral-200 rounded-lg"
-//     >
-//       <div className="relative h-44 rounded-md rounded-b-none overflow-hidden mb-2">
-//         <img
-//           alt={`${offer.name}`}
-//           src={offer.offeredBy.logo}
-//           className="size-full object-center object-cover absolute top-0 left-0"
-//         />
-//       </div>
-//
-//       <div className="flex justify-between px-2 mb-2">
-//         <div className="flex gap-0.5 items-center">
-//           <Icon className="shrink-0 size-3 stroke-neutral-700" />
-//           <p className="leading-none text-xs font-medium text-neutral-700">
-//             {offer.offeredBy.category}
-//           </p>
-//         </div>
-//
-//         <div className="flex gap-0.5 items-center">
-//           <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
-//           <p className="leading-none text-xs font-medium text-neutral-700">
-//             {offer.startDate && formatter.date.format(offer.startDate)}
-//             {offer.endDate && <span> &mdash; </span>}
-//             {offer.endDate && formatter.date.format(offer.endDate)}
-//           </p>
-//         </div>
-//       </div>
-//
-//       <header className="flex flex-col px-2 mt-1 mb-2">
-//         <h3 className="text-base text-neutral-800 font-bold line-clamp-1 leading-none">
-//           {offer.name}
-//         </h3>
-//
-//         <p className="text-sm font-medium text-neutral-600">
-//           {offer.offeredBy.name}
-//         </p>
-//       </header>
-//
-//       <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600">
-//         {offer.description}
-//       </p>
-//
-//       <div className="grow" />
-//
-//       <p className="mb-2 px-2 capitalize text-neutral-700 text-sm font-semibold">
-//         {formatter.price.format(
-//           offer.discountPrice?.price ?? offer.originalPrice.price,
-//         )}
-//       </p>
-//     </article>
-//   )
-// }
-
-function OfferCard2({ offer }: { offer: OfferT }) {
+function OfferCard({ offer }: { offer: OfferT }) {
   const formatter = {
     date: new Intl.DateTimeFormat("en-NG", {
       month: "short",
@@ -782,60 +624,5 @@ function Planning() {
         </div>
       </div>
     </div>
-  )
-
-  return (
-    <section className="px-6">
-      <Wouter.Link href="/recommendations">
-        <div className="bg-secondary/40 rounded-lg overflow-hidden">
-          <div className="h-48 relative">
-            <img
-              className="absolute size-full top-0 left-0 object-center object-cover"
-              src={`/images/${city.toLowerCase()}.jpg`}
-            />
-          </div>
-
-          <div className=" px-4 py-2 pb-4">
-            <p className="text-lg text-neutral-800 line-clamp-1 tracking-tight font-semibold text-left">
-              Planning something in {city}?
-            </p>
-            {/* </div> */}
-            <div className="h-1" />
-            <p className="text-left text-sm text-neutral-800 tracking-tight font-normal">
-              Answer a few questions and we'll find places across {city} that
-              match your vibe and budget
-            </p>
-            <div className="h-4" />
-            <ScrollArea.Root className="relative">
-              <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
-                <ScrollArea.Content
-                  className="flex flex-row gap-1"
-                  render={<ul></ul>}
-                >
-                  {[
-                    "Birthday",
-                    "Date Night",
-                    "Outdoor Adventure",
-                    "Group Hangout",
-                  ].map((item) => {
-                    const Icon = ICONS[item] ?? ICONS["default"]
-                    return (
-                      <li key={item}>
-                        <div className="px-4 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center border border-neutral-800 outline-1 outline-secondary">
-                          <Icon className="stroke-neutral-800 size-5" />
-                          <span className="text-sm text-neutral-800 font-normal whitespace-nowrap">
-                            {item}
-                          </span>
-                        </div>
-                      </li>
-                    )
-                  })}
-                </ScrollArea.Content>
-              </ScrollArea.Viewport>
-            </ScrollArea.Root>
-          </div>
-        </div>
-      </Wouter.Link>
-    </section>
   )
 }
