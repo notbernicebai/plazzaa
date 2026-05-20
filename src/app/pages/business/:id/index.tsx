@@ -223,7 +223,7 @@ function Profile({
         <div className="h-4" />
       </header>
 
-      <div className="px-4">
+      <div className="px-6">
         <div className="flex flex-row flex-wrap gap-x-1 gap-y-2">
           <button
             type="button"
@@ -317,14 +317,6 @@ function Profile({
               })}
             </span>
           </button>
-
-          <Wouter.Link
-            href={`/write-review?b=${business.id}`}
-            className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600"
-          >
-            <Lucide.SquarePen className="stroke-neutral-800 size-4" />
-            <span className="text-xs text-neutral-800 font-normal">Review</span>
-          </Wouter.Link>
         </div>
       </div>
 

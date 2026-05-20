@@ -5,18 +5,10 @@ import { Dialog } from "@base-ui/react"
 
 import { useCompare } from "@/stores/compare"
 
-import CompareIcon from "@/assets/icons/compare.svg?react"
-
 export const compareDialogHandle = Dialog.createHandle()
 
 export function ViewSelected() {
   const compare = useCompare()
-
-  // const [location] = Wouter.useLocation()
-  // const exclude = [/^\/user(?!\/my-plazzaa)/, /^\/auth/]
-  // if (exclude.some((item) => item.test(location))) {
-  //   return null
-  // }
 
   return (
     <Dialog.Root handle={compareDialogHandle}>
