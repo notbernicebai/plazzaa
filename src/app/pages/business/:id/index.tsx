@@ -31,6 +31,7 @@ import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import type { Menu as MenuT } from "@/types/menu"
 import { Temporal } from "temporal-polyfill"
+import mixpanel from "mixpanel-browser"
 
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
@@ -750,7 +751,7 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
                   {item.name.replace(/(\[Discount\]|\(Discount\))/, "")}
                 </p>
 
-                <p className="w-min whitespace-nowrap text-neutral-900 text-xs font-semibold">
+                <p className="w-min whitespace-nowrap text-neutral-700 text-xs font-normal h-5 flex items-center">
                   {formatter.format(item.priceSpecification.price)}
                 </p>
               </div>
@@ -1341,6 +1342,26 @@ function ConfirmBookingDialog({
     guests: number
   }
 }) {
+  const [status, setStatus] = React.useState<
+    RemoteData.RemoteData<unknown, unknown>
+  >(RemoteData.initial)
+
+  async function submit(payload: Record<string, any>): Promise<void> {
+    const eventName = "#BookingCompleted"
+
+    setStatus(RemoteData.pending)
+
+    try {
+      mixpanel.track(eventName, payload, (_) => {
+        console.log("[booking success]", _)
+        setStatus(RemoteData.success(payload))
+      })
+    } catch (error) {
+      console.error("[booking failure]", error)
+      setStatus(RemoteData.failure(error))
+    }
+  }
+
   return (
     <Dialog.Root handle={confirmBookingDialogHandle}>
       <Dialog.Portal>
@@ -1352,172 +1373,208 @@ function ConfirmBookingDialog({
               </div>
             </Dialog.Close>
 
-            <Dialog.Title className="px-6 text-xl text-neutral-900 font-black tracking-tight leading-none">
-              Confirm your booking
-            </Dialog.Title>
+            {RemoteData.fold3Unsafe(status, {
+              onNone: () => {
+                return (
+                  <>
+                    <Dialog.Title className="px-6 text-xl text-neutral-900 font-black tracking-tight leading-none">
+                      Confirm your booking
+                    </Dialog.Title>
 
-            <div className="h-6" />
+                    <div className="h-6" />
 
-            <div className="px-6">
-              <BusinessPreviewCard
-                business={business}
-                bookingDetails={details}
-              />
-            </div>
+                    <div className="px-6">
+                      <BusinessPreviewCard
+                        business={business}
+                        bookingDetails={details}
+                      />
+                    </div>
 
-            <div className="h-8" />
+                    <div className="h-8" />
 
-            <div className="mx-6 h-px bg-neutral-200" />
+                    <div className="mx-6 h-px bg-neutral-200" />
 
-            <div className="h-8" />
+                    <div className="h-8" />
 
-            <ScrollArea.Root className="contents">
-              <ScrollArea.Viewport className="grow">
-                <ScrollArea.Content className="min-h-full overscroll-contain">
-                  <Form
-                    className="px-6 flex flex-col"
-                    onFormSubmit={(formData) => {
-                      console.log("[booking form submit]", formData)
-                    }}
-                  >
-                    <Field.Root name="occasion" className="flex flex-col">
-                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
-                        What is the occasion?
-                      </Field.Label>
+                    <ScrollArea.Root className="contents">
+                      <ScrollArea.Viewport className="grow">
+                        <ScrollArea.Content className="min-h-full overscroll-contain">
+                          <Form
+                            className="px-6 flex flex-col"
+                            onFormSubmit={(formData) => {
+                              console.log("[booking form submit]", formData)
+                              submit(formData)
+                            }}
+                          >
+                            <Field.Root
+                              name="occasion"
+                              className="flex flex-col"
+                            >
+                              <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                                What is the occasion?
+                              </Field.Label>
 
-                      <div className="h-4" />
-                      <Autocomplete.Root
-                        name="occasion"
-                        required
-                        items={[
-                          "Birthday",
-                          "Solo outing",
-                          "Date night",
-                          "Group hangout",
-                          "Family time out",
-                        ]}
-                        openOnInputClick={true}
-                        mode="both"
-                      >
-                        <Autocomplete.Input
-                          type="text"
-                          className="
+                              <div className="h-4" />
+                              <Autocomplete.Root
+                                name="occasion"
+                                required
+                                items={[
+                                  "Birthday",
+                                  "Solo outing",
+                                  "Date night",
+                                  "Group hangout",
+                                  "Family time out",
+                                ]}
+                                openOnInputClick={true}
+                                mode="both"
+                              >
+                                <Autocomplete.Input
+                                  type="text"
+                                  className="
                         p-3 rounded-md text-sm
                         text-neutral-800 placeholder:text-neutral-600
                         bg-neutral-50 outline-none border-2 border-neutral-400
                         data-invalid:border-red-700 data-focused:border-neutral-800
                       "
-                        />
-                        <Autocomplete.Portal>
-                          <Autocomplete.Positioner
-                            align="start"
-                            sideOffset={4}
-                            className="z-3"
-                          >
-                            <Autocomplete.Popup className="data-empty:hidden w-(--anchor-width) bg-white border border-neutral-400 rounded-md shadow-md px-1 py-2">
-                              <Autocomplete.List>
-                                {(item: string) => {
-                                  return (
-                                    <Autocomplete.Item
-                                      key={item}
-                                      className="text-sm text-neutral-600 px-2 py-2 data-highlighted:bg-neutral-200  data-highlighted:text-neutral-800  rounded-md"
-                                      value={item}
-                                    >
-                                      {item}
-                                    </Autocomplete.Item>
-                                  )
-                                }}
-                              </Autocomplete.List>
-                            </Autocomplete.Popup>
-                          </Autocomplete.Positioner>
-                        </Autocomplete.Portal>
-                      </Autocomplete.Root>
+                                />
+                                <Autocomplete.Portal>
+                                  <Autocomplete.Positioner
+                                    align="start"
+                                    sideOffset={4}
+                                    className="z-3"
+                                  >
+                                    <Autocomplete.Popup className="data-empty:hidden w-(--anchor-width) bg-white border border-neutral-400 rounded-md shadow-md px-1 py-2">
+                                      <Autocomplete.List>
+                                        {(item: string) => {
+                                          return (
+                                            <Autocomplete.Item
+                                              key={item}
+                                              className="text-sm text-neutral-600 px-2 py-2 data-highlighted:bg-neutral-200  data-highlighted:text-neutral-800  rounded-md"
+                                              value={item}
+                                            >
+                                              {item}
+                                            </Autocomplete.Item>
+                                          )
+                                        }}
+                                      </Autocomplete.List>
+                                    </Autocomplete.Popup>
+                                  </Autocomplete.Positioner>
+                                </Autocomplete.Portal>
+                              </Autocomplete.Root>
 
-                      <div className="h-2" />
+                              <div className="h-2" />
 
-                      <Field.Error className="text-xs text-red-700">
-                        Occasion - This field is required
-                      </Field.Error>
-                    </Field.Root>
+                              <Field.Error className="text-xs text-red-700">
+                                Occasion - This field is required
+                              </Field.Error>
+                            </Field.Root>
 
-                    <div className="h-6" />
+                            <div className="h-6" />
 
-                    <Field.Root name="user_name" className="flex flex-col">
-                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
-                        Name
-                      </Field.Label>
-                      <div className="h-4" />
-                      <Input
-                        required
-                        type="text"
-                        name="user_name"
-                        autoComplete="name"
-                        className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
-                      />
-                      <div className="h-2" />
-                      <Field.Error className="text-xs text-red-700">
-                        Name - This field is required
-                      </Field.Error>
-                    </Field.Root>
+                            <Field.Root
+                              name="user_name"
+                              className="flex flex-col"
+                            >
+                              <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                                Name
+                              </Field.Label>
+                              <div className="h-4" />
+                              <Input
+                                required
+                                type="text"
+                                name="user_name"
+                                autoComplete="name"
+                                className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
+                              />
+                              <div className="h-2" />
+                              <Field.Error className="text-xs text-red-700">
+                                Name - This field is required
+                              </Field.Error>
+                            </Field.Root>
 
-                    <div className="h-6" />
+                            <div className="h-6" />
 
-                    <Field.Root name="user_telephone" className="flex flex-col">
-                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
-                        Phone number
-                      </Field.Label>
-                      <div className="h-4" />
-                      <Input
-                        required
-                        type="tel"
-                        name="user_telephone"
-                        autoComplete="tel"
-                        className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
-                      />
-                      <div className="h-2" />
-                      <Field.Error className="text-xs text-red-700">
-                        Phone number - This field is required
-                      </Field.Error>
-                    </Field.Root>
+                            <Field.Root
+                              name="user_telephone"
+                              className="flex flex-col"
+                            >
+                              <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                                Phone number
+                              </Field.Label>
+                              <div className="h-4" />
+                              <Input
+                                required
+                                type="tel"
+                                name="user_telephone"
+                                autoComplete="tel"
+                                className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
+                              />
+                              <div className="h-2" />
+                              <Field.Error className="text-xs text-red-700">
+                                Phone number - This field is required
+                              </Field.Error>
+                            </Field.Root>
 
-                    <div className="h-6" />
+                            <div className="h-6" />
 
-                    <Field.Root
-                      name="specialRequests"
-                      className="flex flex-col"
-                    >
-                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
-                        Special requests
-                      </Field.Label>
-                      <div className="h-4" />
+                            <Field.Root
+                              name="specialRequests"
+                              className="flex flex-col"
+                            >
+                              <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                                Special requests
+                              </Field.Label>
+                              <div className="h-4" />
 
-                      <Field.Control
-                        name="specialRequests"
-                        render={<textarea />}
-                        className="
+                              <Field.Control
+                                name="specialRequests"
+                                render={<textarea />}
+                                className="
                       p-3 h-48 
                       rounded-md text-sm
                       text-neutral-800 placeholder:text-neutral-600
                       bg-neutral-50 outline-none border-2 border-neutral-400
                       data-invalid:border-red-700 data-focused:border-neutral-800
                     "
+                              />
+                            </Field.Root>
+
+                            <div className="h-12" />
+
+                            <button
+                              type="submit"
+                              className="w-min text-sm whitespace-nowrap bg-secondary py-3 px-4 font-semibold text-neutral-900 rounded-s-full rounded-e-full border border-neutral-600"
+                            >
+                              Complete booking
+                            </button>
+
+                            <div className="h-16" />
+                          </Form>
+                        </ScrollArea.Content>
+                      </ScrollArea.Viewport>
+                    </ScrollArea.Root>
+                  </>
+                )
+              },
+              onSuccess: () => {
+                return (
+                  <>
+                    <Dialog.Title className="px-6 text-xl text-neutral-900 font-black tracking-tight leading-none">
+                      Booking confirmed
+                    </Dialog.Title>
+
+                    <div className="h-6" />
+
+                    <div className="px-6">
+                      <BusinessPreviewCard
+                        business={business}
+                        bookingDetails={details}
                       />
-                    </Field.Root>
-
-                    <div className="h-12" />
-
-                    <button
-                      type="submit"
-                      className="w-min text-sm whitespace-nowrap bg-secondary py-3 px-4 font-semibold text-neutral-900 rounded-s-full rounded-e-full border border-neutral-600"
-                    >
-                      Complete booking
-                    </button>
-
-                    <div className="h-16" />
-                  </Form>
-                </ScrollArea.Content>
-              </ScrollArea.Viewport>
-            </ScrollArea.Root>
+                    </div>
+                  </>
+                )
+              },
+            })}
           </Dialog.Popup>
         </Dialog.Viewport>
       </Dialog.Portal>
