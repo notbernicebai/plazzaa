@@ -152,11 +152,11 @@ export const RECOMMENDATION_MAPPINGS = {
 } as const
 
 export const WEEKDAYS = [
-  "SUNDAY",
   "MONDAY",
   "TUESDAY",
   "WEDNESDAY",
   "THURSDAY",
   "FRIDAY",
   "SATURDAY",
+  "SUNDAY",
 ] as const

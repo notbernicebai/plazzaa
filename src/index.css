@@ -1,7 +1,17 @@
 @import "tailwindcss";
 @import "@fontsource-variable/fredoka";
 @import "@fontsource-variable/sora";
-@import "react-day-picker/style.css";
+@import "@daypicker/react/style.css";
+
+@import "@fontsource/poppins/100.css";
+@import "@fontsource/poppins/200.css";
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/poppins/800.css";
+@import "@fontsource/poppins/900.css";
 
 @theme {
   --color-primary: #0050f1;
@@ -9,6 +19,7 @@
 
   --text-xxs: 10px;
 
+  --font-poppins: "Poppins", sans-serif;
   --font-sora: "Sora Variable", sans-serif;
   --font-fredoka: "Fredoka Variable", system-ui;
 }

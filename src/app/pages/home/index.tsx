@@ -597,7 +597,7 @@ function Planning() {
       <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4">
         <div className="relative">
           <img
-            className="absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
+            className="shadow-md absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
             src={`/images/${city.toLowerCase()}.jpg`}
           />
         </div>

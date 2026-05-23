@@ -1,4 +1,6 @@
 import * as Lucide from "lucide-react"
+import { Dialog } from "@base-ui/react/dialog"
+import * as DayPicker from "@daypicker/react"
 import * as React from "react"
 import * as Wouter from "wouter"
 
@@ -24,6 +26,7 @@ import type { BusinessT } from "@/types/business"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import type { Menu as MenuT } from "@/types/menu"
+import { Temporal } from "temporal-polyfill"
 
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
@@ -331,39 +334,8 @@ function Profile({
 
       <div className="h-4" />
 
-      <div className="p-4 mx-4 rounded-lg border border-neutral-400 shadow-md">
-        <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-base">
-          Reserve a table
-        </h3>
-
-        <div className="h-4" />
-
-        <div className="flex flex-row gap-1">
-          <div className="grow flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-            <Lucide.Calendar className="size-4 text-neutral-800" />
-            <p className="text-xs text-neutral-800 font-semibold">
-              Fri, May 15
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-            <Lucide.Clock className="size-4 text-neutral-800" />
-            <p className="text-xs text-neutral-800 font-semibold">7:30 PM</p>
-          </div>
-
-          <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-            <Lucide.UsersRound className="size-4 text-neutral-800" />
-            <p className="text-xs text-neutral-800 font-semibold">2</p>
-          </div>
-        </div>
-
-        <div className="h-2" />
-
-        <button className="bg-secondary border border-neutral-500 py-2 px-2 rounded-s-full rounded-e-full w-full">
-          <span className="text-sm font-semibold text-neutral-800 tracking-tight leading-tight">
-            Confirm booking
-          </span>
-        </button>
+      <div className="px-4">
+        <ReserveCard business={business} />
       </div>
 
       <div className="h-4" />
@@ -375,7 +347,7 @@ function Profile({
         >
           <div className="relative">
             <img
-              className="absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-8"
+              className="absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-8 shadow-lg"
               src={business.logo}
             />
           </div>
@@ -904,5 +876,336 @@ function Nearby({
         </ScrollArea.Viewport>
       </ScrollArea.Root>
     </section>
+  )
+}
+
+const selectDateDialogHandle = Dialog.createHandle()
+const selectTimeDialogHandle = Dialog.createHandle()
+
+function ReserveCard({ business }: { business: BusinessT }) {
+  const [guests, setGuests] = React.useState(2)
+
+  const [date, setDate] = React.useState<Temporal.PlainDate>(() => {
+    const now = Temporal.Now.plainDateTimeISO()
+    const { closes } = business.hours[now.dayOfWeek - 1]
+
+    const is30MinutesBeforeClosing = Temporal.PlainTime.compare(
+      now,
+      closes.subtract({ minutes: 30 }),
+    )
+
+    if (is30MinutesBeforeClosing === -1) {
+      return Temporal.Now.plainDateISO()
+    }
+
+    return Temporal.Now.plainDateISO().add(Temporal.Duration.from("P24H"))
+  })
+  const [time, setTime] = React.useState<Temporal.PlainTime>(() => {
+    const now = Temporal.Now.plainDateTimeISO()
+
+    const { opens, closes } = business.hours[now.dayOfWeek - 1]
+
+    const is30MinutesBeforeClosing = Temporal.PlainTime.compare(
+      now,
+      closes.subtract({ minutes: 30 }),
+    )
+
+    if (0 <= is30MinutesBeforeClosing) {
+      const tomorrow = now.add(Temporal.Duration.from("P24H"))
+      return business.hours[tomorrow.dayOfWeek - 1].opens
+    }
+
+    if (isOpen(business)) {
+      return Temporal.Now.plainTimeISO().round({
+        smallestUnit: "minutes",
+        roundingIncrement: 30,
+        roundingMode: "ceil",
+      })
+    }
+
+    return opens
+  })
+
+  return (
+    <>
+      <div className="p-4 rounded-lg border border-neutral-400 shadow-md">
+        <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-base">
+          Reserve a table
+        </h3>
+
+        <div className="h-4" />
+
+        <div className="flex flex-row gap-1">
+          <Dialog.Trigger handle={selectDateDialogHandle} className="contents">
+            <div className="grow flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
+              <Lucide.Calendar className="size-4 text-neutral-800" />
+              <p className="text-xs text-neutral-800 font-semibold">
+                {date.toLocaleString(undefined, {
+                  day: "numeric",
+                  month: "short",
+                  weekday: "short",
+                })}
+              </p>
+            </div>
+          </Dialog.Trigger>
+
+          <Dialog.Trigger handle={selectTimeDialogHandle} className="contents">
+            <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
+              <Lucide.Clock className="size-4 text-neutral-800" />
+              <p className="text-xs text-neutral-800 font-semibold">
+                {time
+                  .toLocaleString(undefined, {
+                    timeStyle: "short",
+                    hour12: true,
+                  })
+                  .toUpperCase()}
+              </p>
+            </div>
+          </Dialog.Trigger>
+
+          <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
+            <Lucide.UsersRound className="size-4 text-neutral-800" />
+            <p className="text-xs text-neutral-800 font-semibold">2</p>
+          </div>
+        </div>
+
+        <div className="h-2" />
+
+        <button className="bg-secondary border border-neutral-500 py-2 px-2 rounded-s-full rounded-e-full w-full">
+          <span className="text-sm font-semibold text-neutral-800 tracking-tight leading-tight">
+            Confirm booking
+          </span>
+        </button>
+      </div>
+
+      <SelectDateDialog
+        defaultDate={date}
+        handleDate={(date) => {
+          setDate(date)
+          selectDateDialogHandle.close()
+        }}
+      />
+
+      <SelectTimeDialog
+        start={Temporal.PlainTime.from("09:00:00")}
+        end={Temporal.PlainTime.from("18:00:00")}
+        handleTime={(time) => {
+          setTime(time)
+          selectTimeDialogHandle.close()
+        }}
+      />
+    </>
+  )
+}
+
+function SelectDateDialog({
+  defaultDate,
+  handleDate,
+}: {
+  defaultDate: Temporal.PlainDate
+  handleDate: (date: Temporal.PlainDate) => void
+}) {
+  const defaultStyles = DayPicker.getDefaultClassNames()
+
+  return (
+    <Dialog.Root handle={selectDateDialogHandle}>
+      <Dialog.Portal>
+        <Dialog.Viewport className="z-50 fixed inset-0 h-dvh">
+          <Dialog.Popup className="fixed inset-0 h-dvh bg-white flex flex-col">
+            <Dialog.Close className="contents">
+              <div className="ml-auto p-6">
+                <Lucide.X className="size-5 stroke-neutral-800" />
+              </div>
+            </Dialog.Close>
+
+            <Dialog.Title className="px-6 text-2xl text-neutral-900 font-black tracking-tight leading-none">
+              Pick a date
+            </Dialog.Title>
+
+            <div className="h-12" />
+
+            <div className="px-6">
+              <DayPicker.DayPicker
+                mode="single"
+                disabled={{ before: new Date() }}
+                onDayClick={(legacyDate) => {
+                  if (legacyDate === undefined) return
+
+                  const ms = legacyDate.getTime()
+                  const date = Temporal.Instant.fromEpochMilliseconds(ms)
+                    .toZonedDateTimeISO(Temporal.Now.timeZoneId())
+                    .toPlainDate()
+
+                  handleDate(date)
+                }}
+                selected={
+                  new Date(
+                    defaultDate.toZonedDateTime(
+                      Temporal.Now.timeZoneId(),
+                    ).epochMilliseconds,
+                  )
+                }
+                fixedWeeks={false}
+                startMonth={
+                  new Date(
+                    defaultDate.toZonedDateTime(
+                      Temporal.Now.timeZoneId(),
+                    ).epochMilliseconds,
+                  )
+                }
+                navLayout={"around"}
+                classNames={{
+                  caption_label: `${defaultStyles.caption_label} font-semibold tracking-tight text-neutral-800 px-2 text-sm`,
+                  months: `${defaultStyles.months} w-full max-w-none!`,
+                  month: `${defaultStyles.month} w-full max-w-none!`,
+                  month_grid: `${defaultStyles.month_grid} w-full max-w-none! mt-4`,
+                  weeks: `${defaultStyles.weeks} w-full max-w-none! flex flex-col`,
+                  week: `${defaultStyles.week} w-full max-w-none! grid grid-cols-7`,
+                  weekdays: `${defaultStyles.weekdays} w-full max-w-none! grid grid-cols-7`,
+                }}
+                components={{
+                  PreviousMonthButton: (props) => {
+                    return (
+                      <button {...props}>
+                        <Lucide.ChevronLeft className="size-6 stroke-neutral-600 fill-none" />
+                      </button>
+                    )
+                  },
+                  NextMonthButton: (props) => {
+                    return (
+                      <button {...props}>
+                        <Lucide.ChevronRight className="size-6 stroke-neutral-600 fill-none" />
+                      </button>
+                    )
+                  },
+                  Day: (props) => {
+                    return (
+                      <td {...props} className="aspect-square text-center"></td>
+                    )
+                  },
+                  DayButton: (props) => {
+                    if (props.modifiers.disabled) {
+                      return (
+                        <button
+                          {...props}
+                          className="size-4/5 font-normal text-neutral-400  rounded-full text-xs aspect-square ml-auto outline-2 outline-transparent"
+                        />
+                      )
+                    }
+
+                    if (props.modifiers.selected) {
+                      return (
+                        <button
+                          {...props}
+                          className="size-4/5 font-medium text-white rounded-full text-xs  ml-auto aspect-square bg-primary outline-2 outline-primary/25"
+                        />
+                      )
+                    }
+
+                    if (props.modifiers.today) {
+                      return (
+                        <button
+                          {...props}
+                          className="size-4/5 aspect-square underline font-medium text-neutral-800 rounded-full text-xs  ml-auto  outline-2 outline-transparent"
+                        />
+                      )
+                    }
+
+                    return (
+                      <button
+                        {...props}
+                        className="size-4/5 aspect-square font-medium text-neutral-800 text-xs  ml-auto  outline-2 outline-transparent"
+                      />
+                    )
+                  },
+                }}
+              />
+            </div>
+          </Dialog.Popup>
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}
+
+function SelectTimeDialog({
+  start,
+  end,
+  handleTime,
+}: {
+  start: Temporal.PlainTime
+  end: Temporal.PlainTime
+  handleTime: (time: Temporal.PlainTime) => void
+}) {
+  const startRounded = start.round({
+    smallestUnit: "minutes",
+    roundingIncrement: 30,
+    roundingMode: "ceil",
+  })
+
+  const endRounded = end.round({
+    smallestUnit: "minutes",
+    roundingIncrement: 30,
+    roundingMode: "ceil",
+  })
+
+  const duration = startRounded.until(endRounded).total("minutes")
+
+  const times = Array.from({ length: duration / 30 + 1 }).map((_, index) => {
+    const increment = Temporal.Duration.from({ minutes: index * 30 })
+    return startRounded.add(increment)
+  })
+
+  return (
+    <Dialog.Root handle={selectTimeDialogHandle}>
+      <Dialog.Portal>
+        <Dialog.Viewport className="z-50 fixed inset-0 h-dvh">
+          <Dialog.Popup className="fixed inset-0 h-dvh bg-white flex flex-col">
+            <Dialog.Close className="contents">
+              <div className="ml-auto p-6">
+                <Lucide.X className="size-5 stroke-neutral-800" />
+              </div>
+            </Dialog.Close>
+
+            <Dialog.Title className="px-6 text-2xl text-neutral-900 font-black tracking-tight leading-none">
+              Pick a time
+            </Dialog.Title>
+
+            <div className="h-6" />
+
+            <ScrollArea.Root className="contents">
+              <ScrollArea.Viewport className="px-6 grow">
+                <ScrollArea.Content className="min-h-full overscroll-contain">
+                  <ul className="flex flex-col gap-1">
+                    {times.map((time) => {
+                      return (
+                        <li key={time.toString()}>
+                          <button
+                            type="button"
+                            className="text-left py-2 text-sm text-neutral-800 font-normal"
+                            onClick={() => {
+                              handleTime(time)
+                            }}
+                          >
+                            {time
+                              .toLocaleString("en-NG", {
+                                timeStyle: "short",
+                                hour12: true,
+                              })
+                              .toUpperCase()}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </ScrollArea.Content>
+              </ScrollArea.Viewport>
+            </ScrollArea.Root>
+
+            <div className="h-6" />
+          </Dialog.Popup>
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
