@@ -1,5 +1,9 @@
 import * as Lucide from "lucide-react"
 import { Dialog } from "@base-ui/react/dialog"
+import { Form } from "@base-ui/react/form"
+import { Field } from "@base-ui/react/field"
+import { Input } from "@base-ui/react/input"
+import { Autocomplete } from "@base-ui/react/autocomplete"
 import * as DayPicker from "@daypicker/react"
 import * as React from "react"
 import * as Wouter from "wouter"
@@ -714,7 +718,7 @@ function OfferCard2({ offer }: { offer: OfferT }) {
 }
 
 function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
-  const Icon = ICONS[business.category] ?? ICONS["default"]
+  const [showFullMenu, setShowFullMenu] = React.useState(false)
 
   if (menu.length === 0) return
 
@@ -724,13 +728,12 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
         <h2 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
           Menu
         </h2>
-        <div className="grow h-px bg-neutral-200" />
-        <Icon className="size-5 stroke-neutral-500 " />
       </header>
 
-      <div className="h-4" />
-      <ul className="grid grid-cols-1 ">
-        {menu.map((item) => {
+      <div className="h-8" />
+
+      <ul className="grid grid-cols-1 gap-4">
+        {menu.slice(0, showFullMenu ? undefined : 3).map((item) => {
           const formatter = new Intl.NumberFormat("en-NG", {
             style: "currency",
             currency: item.priceSpecification.priceCurrency,
@@ -741,35 +744,70 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
           })
 
           return (
-            <li
-              key={item.id}
-              className="rounded-lg flex flex-row gap-2 px-2 py-4 justify-between odd:bg-neutral-50 "
-            >
-              <p className="grow text-sm text-neutral-800 font-medium">
-                {item.name.replace(/(\[Discount\]|\(Discount\))/, "")}
+            <li key={item.id}>
+              <div className="flex flex-row justify-between">
+                <p className="grow text-sm text-neutral-900 font-semibold tracking-tight">
+                  {item.name.replace(/(\[Discount\]|\(Discount\))/, "")}
+                </p>
+
+                <p className="w-min whitespace-nowrap text-neutral-900 text-xs font-semibold">
+                  {formatter.format(item.priceSpecification.price)}
+                </p>
+              </div>
+
+              <div className="h-2" />
+
+              <p className="text-sm text-neutral-700 font-normal">
+                {item.description}
               </p>
 
-              <p className="text-neutral-800 text-sm font-semibold">
-                {formatter.format(item.priceSpecification.price)}
-              </p>
+              <div className="h-4" />
+
+              <div className="flex flex-row justify-between">
+                <div className="flex flex-row gap-2 items-center">
+                  <div className="flex flex-row items-center justify-start gap-1">
+                    <Lucide.PhoneOutgoing className="shrink-0 size-3.5 stroke-neutral-800" />
+
+                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+                      <span className="whitespace-nowrap text-neutral-700 font-normal text-xs">
+                        Call
+                      </span>
+                    </div>
+                  </div>
+
+                  <Lucide.CircleSmall className="shrink-0 size-1.5 stroke-neutral-800 fill-neutral-800" />
+
+                  <div className="flex flex-row items-center justify-start gap-1">
+                    <Icons.WhatsApp className="shrink-0 size-3.5 stroke-neutral-800" />
+
+                    <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+                      <span className="whitespace-nowrap text-neutral-700 font-normal text-xs">
+                        Order
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="h-4" />
+
+              <div className="h-px bg-neutral-200" />
             </li>
           )
         })}
       </ul>
 
-      <div className="h-4" />
-      <div className="h-px bg-neutral-200" />
+      <div className="h-8" />
 
-      {/* <div className="px-2 flex flex-row gap-4 items-center justify-start"> */}
-      {/*   <div className="grow h-px bg-neutral-200" /> */}
-      {/*   <a href="#contact" className="flex flex-row gap-1 items-center"> */}
-      {/*     <Lucide.Phone className="size-4 stroke-neutral-600 fill-white" /> */}
-      {/*     <span className="text-neutral-600 text-sm font-semibold"> */}
-      {/*       Get in touch */}
-      {/*     </span> */}
-      {/*   </a> */}
-      {/*   <div className="grow h-px bg-neutral-200" /> */}
-      {/* </div> */}
+      <button
+        type="button"
+        onClick={() => setShowFullMenu((state) => !state)}
+        className="w-full flex flex-row items-center justify-center gap-1 border border-neutral-800 rounded-s-full rounded-e-full px-4 py-3"
+      >
+        <span className="whitespace-nowrap text-neutral-900 font-semibold text-sm tracking-tight">
+          Show full menu
+        </span>
+      </button>
     </section>
   )
 }
@@ -881,12 +919,15 @@ function Nearby({
 
 const selectDateDialogHandle = Dialog.createHandle()
 const selectTimeDialogHandle = Dialog.createHandle()
+const selectGuestsDialogHandle = Dialog.createHandle()
+const confirmBookingDialogHandle = Dialog.createHandle()
 
 function ReserveCard({ business }: { business: BusinessT }) {
+  const now = Temporal.Now.plainDateTimeISO()
+
   const [guests, setGuests] = React.useState(2)
 
   const [date, setDate] = React.useState<Temporal.PlainDate>(() => {
-    const now = Temporal.Now.plainDateTimeISO()
     const { closes } = business.hours[now.dayOfWeek - 1]
 
     const is30MinutesBeforeClosing = Temporal.PlainTime.compare(
@@ -901,8 +942,6 @@ function ReserveCard({ business }: { business: BusinessT }) {
     return Temporal.Now.plainDateISO().add(Temporal.Duration.from("P24H"))
   })
   const [time, setTime] = React.useState<Temporal.PlainTime>(() => {
-    const now = Temporal.Now.plainDateTimeISO()
-
     const { opens, closes } = business.hours[now.dayOfWeek - 1]
 
     const is30MinutesBeforeClosing = Temporal.PlainTime.compare(
@@ -963,19 +1002,27 @@ function ReserveCard({ business }: { business: BusinessT }) {
             </div>
           </Dialog.Trigger>
 
-          <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-            <Lucide.UsersRound className="size-4 text-neutral-800" />
-            <p className="text-xs text-neutral-800 font-semibold">2</p>
-          </div>
+          <Dialog.Trigger
+            handle={selectGuestsDialogHandle}
+            className="contents"
+          >
+            <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
+              <Lucide.UsersRound className="size-4 text-neutral-800" />
+              <p className="text-xs text-neutral-800 font-semibold">{guests}</p>
+            </div>
+          </Dialog.Trigger>
         </div>
 
         <div className="h-2" />
 
-        <button className="bg-secondary border border-neutral-500 py-2 px-2 rounded-s-full rounded-e-full w-full">
+        <Dialog.Trigger
+          handle={confirmBookingDialogHandle}
+          className="bg-secondary border border-neutral-500 py-2 px-2 rounded-s-full rounded-e-full w-full"
+        >
           <span className="text-sm font-semibold text-neutral-800 tracking-tight leading-tight">
             Confirm booking
           </span>
-        </button>
+        </Dialog.Trigger>
       </div>
 
       <SelectDateDialog
@@ -987,12 +1034,26 @@ function ReserveCard({ business }: { business: BusinessT }) {
       />
 
       <SelectTimeDialog
-        start={Temporal.PlainTime.from("09:00:00")}
-        end={Temporal.PlainTime.from("18:00:00")}
+        defaultTime={time}
+        start={business.hours[now.dayOfWeek - 1].opens}
+        end={business.hours[now.dayOfWeek - 1].closes}
         handleTime={(time) => {
           setTime(time)
           selectTimeDialogHandle.close()
         }}
+      />
+
+      <SelectGuestsDialog
+        defaultGuests={guests}
+        handleGuests={(count) => {
+          setGuests(count)
+          selectGuestsDialogHandle.close()
+        }}
+      />
+
+      <ConfirmBookingDialog
+        business={business}
+        details={{ time, date, guests }}
       />
     </>
   )
@@ -1046,13 +1107,7 @@ function SelectDateDialog({
                   )
                 }
                 fixedWeeks={false}
-                startMonth={
-                  new Date(
-                    defaultDate.toZonedDateTime(
-                      Temporal.Now.timeZoneId(),
-                    ).epochMilliseconds,
-                  )
-                }
+                startMonth={new Date(Temporal.Now.instant().epochMilliseconds)}
                 navLayout={"around"}
                 classNames={{
                   caption_label: `${defaultStyles.caption_label} font-semibold tracking-tight text-neutral-800 px-2 text-sm`,
@@ -1097,7 +1152,7 @@ function SelectDateDialog({
                       return (
                         <button
                           {...props}
-                          className="size-4/5 font-medium text-white rounded-full text-xs  ml-auto aspect-square bg-primary outline-2 outline-primary/25"
+                          className="size-4/5 font-medium text-neutral-900 rounded-sm text-xs  ml-auto aspect-square bg-neutral-200"
                         />
                       )
                     }
@@ -1131,8 +1186,10 @@ function SelectDateDialog({
 function SelectTimeDialog({
   start,
   end,
+  defaultTime,
   handleTime,
 }: {
+  defaultTime: Temporal.PlainTime
   start: Temporal.PlainTime
   end: Temporal.PlainTime
   handleTime: (time: Temporal.PlainTime) => void
@@ -1174,15 +1231,18 @@ function SelectTimeDialog({
             <div className="h-6" />
 
             <ScrollArea.Root className="contents">
-              <ScrollArea.Viewport className="px-6 grow">
+              <ScrollArea.Viewport className="px-4 grow">
                 <ScrollArea.Content className="min-h-full overscroll-contain">
                   <ul className="flex flex-col gap-1">
                     {times.map((time) => {
+                      const isSelected =
+                        0 === Temporal.PlainTime.compare(defaultTime, time)
+
                       return (
                         <li key={time.toString()}>
                           <button
                             type="button"
-                            className="text-left py-2 text-sm text-neutral-800 font-normal"
+                            className={`w-full px-2 py-2.5 rounded-sm text-left text-sm font-normal ${isSelected ? "text-neutral-800 bg-neutral-200 font-semibold" : "text-neutral-800"}`}
                             onClick={() => {
                               handleTime(time)
                             }}
@@ -1207,5 +1267,335 @@ function SelectTimeDialog({
         </Dialog.Viewport>
       </Dialog.Portal>
     </Dialog.Root>
+  )
+}
+
+function SelectGuestsDialog({
+  defaultGuests,
+  handleGuests,
+}: {
+  defaultGuests: number
+  handleGuests: (count: number) => void
+}) {
+  const guestsOptions = Array.from({ length: 19 }, (_, i) => i + 2) // 2 to 20
+
+  return (
+    <Dialog.Root handle={selectGuestsDialogHandle}>
+      <Dialog.Portal>
+        <Dialog.Viewport className="z-50 fixed inset-0 h-dvh">
+          <Dialog.Popup className="fixed inset-0 h-dvh bg-white flex flex-col">
+            <Dialog.Close className="contents">
+              <div className="ml-auto p-6">
+                <Lucide.X className="size-5 stroke-neutral-800" />
+              </div>
+            </Dialog.Close>
+
+            <Dialog.Title className="px-6 text-2xl text-neutral-900 font-black tracking-tight leading-none">
+              How many guests?
+            </Dialog.Title>
+
+            <div className="h-6" />
+
+            <ScrollArea.Root className="contents">
+              <ScrollArea.Viewport className="px-4 grow">
+                <ScrollArea.Content className="min-h-full overscroll-contain">
+                  <ul className="flex flex-col gap-1">
+                    {guestsOptions.map((count) => {
+                      const isSelected = count === defaultGuests
+
+                      return (
+                        <li key={count}>
+                          <button
+                            type="button"
+                            className={`w-full px-2 py-2.5 rounded-sm text-left text-sm font-normal ${isSelected ? "text-neutral-800 bg-neutral-200 font-semibold" : "text-neutral-800"}`}
+                            onClick={() => {
+                              handleGuests(count)
+                            }}
+                          >
+                            {count} {count === 1 ? "Guest" : "Guests"}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </ScrollArea.Content>
+              </ScrollArea.Viewport>
+            </ScrollArea.Root>
+
+            <div className="h-6" />
+          </Dialog.Popup>
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}
+
+function ConfirmBookingDialog({
+  business,
+  details,
+}: {
+  business: BusinessT
+  details: {
+    time: Temporal.PlainTime
+    date: Temporal.PlainDate
+    guests: number
+  }
+}) {
+  return (
+    <Dialog.Root handle={confirmBookingDialogHandle}>
+      <Dialog.Portal>
+        <Dialog.Viewport className="z-2 fixed inset-0 h-dvh">
+          <Dialog.Popup className="z-2 fixed inset-0 h-dvh bg-white flex flex-col">
+            <Dialog.Close className="contents">
+              <div className="ml-auto p-6">
+                <Lucide.X className="size-5 stroke-neutral-800" />
+              </div>
+            </Dialog.Close>
+
+            <Dialog.Title className="px-6 text-xl text-neutral-900 font-black tracking-tight leading-none">
+              Confirm your booking
+            </Dialog.Title>
+
+            <div className="h-6" />
+
+            <div className="px-6">
+              <BusinessPreviewCard
+                business={business}
+                bookingDetails={details}
+              />
+            </div>
+
+            <div className="h-8" />
+
+            <div className="mx-6 h-px bg-neutral-200" />
+
+            <div className="h-8" />
+
+            <ScrollArea.Root className="contents">
+              <ScrollArea.Viewport className="grow">
+                <ScrollArea.Content className="min-h-full overscroll-contain">
+                  <Form
+                    className="px-6 flex flex-col"
+                    onFormSubmit={(formData) => {
+                      console.log("[booking form submit]", formData)
+                    }}
+                  >
+                    <Field.Root name="occasion" className="flex flex-col">
+                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                        What is the occasion?
+                      </Field.Label>
+
+                      <div className="h-4" />
+                      <Autocomplete.Root
+                        name="occasion"
+                        required
+                        items={[
+                          "Birthday",
+                          "Solo outing",
+                          "Date night",
+                          "Group hangout",
+                          "Family time out",
+                        ]}
+                        openOnInputClick={true}
+                        mode="both"
+                      >
+                        <Autocomplete.Input
+                          type="text"
+                          className="
+                        p-3 rounded-md text-sm
+                        text-neutral-800 placeholder:text-neutral-600
+                        bg-neutral-50 outline-none border-2 border-neutral-400
+                        data-invalid:border-red-700 data-focused:border-neutral-800
+                      "
+                        />
+                        <Autocomplete.Portal>
+                          <Autocomplete.Positioner
+                            align="start"
+                            sideOffset={4}
+                            className="z-3"
+                          >
+                            <Autocomplete.Popup className="data-empty:hidden w-(--anchor-width) bg-white border border-neutral-400 rounded-md shadow-md px-1 py-2">
+                              <Autocomplete.List>
+                                {(item: string) => {
+                                  return (
+                                    <Autocomplete.Item
+                                      key={item}
+                                      className="text-sm text-neutral-600 px-2 py-2 data-highlighted:bg-neutral-200  data-highlighted:text-neutral-800  rounded-md"
+                                      value={item}
+                                    >
+                                      {item}
+                                    </Autocomplete.Item>
+                                  )
+                                }}
+                              </Autocomplete.List>
+                            </Autocomplete.Popup>
+                          </Autocomplete.Positioner>
+                        </Autocomplete.Portal>
+                      </Autocomplete.Root>
+
+                      <div className="h-2" />
+
+                      <Field.Error className="text-xs text-red-700">
+                        Occasion - This field is required
+                      </Field.Error>
+                    </Field.Root>
+
+                    <div className="h-6" />
+
+                    <Field.Root name="user_name" className="flex flex-col">
+                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                        Name
+                      </Field.Label>
+                      <div className="h-4" />
+                      <Input
+                        required
+                        type="text"
+                        name="user_name"
+                        autoComplete="name"
+                        className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
+                      />
+                      <div className="h-2" />
+                      <Field.Error className="text-xs text-red-700">
+                        Name - This field is required
+                      </Field.Error>
+                    </Field.Root>
+
+                    <div className="h-6" />
+
+                    <Field.Root name="user_telephone" className="flex flex-col">
+                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                        Phone number
+                      </Field.Label>
+                      <div className="h-4" />
+                      <Input
+                        required
+                        type="tel"
+                        name="user_telephone"
+                        autoComplete="tel"
+                        className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
+                      />
+                      <div className="h-2" />
+                      <Field.Error className="text-xs text-red-700">
+                        Phone number - This field is required
+                      </Field.Error>
+                    </Field.Root>
+
+                    <div className="h-6" />
+
+                    <Field.Root
+                      name="specialRequests"
+                      className="flex flex-col"
+                    >
+                      <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                        Special requests
+                      </Field.Label>
+                      <div className="h-4" />
+
+                      <Field.Control
+                        name="specialRequests"
+                        render={<textarea />}
+                        className="
+                      p-3 h-48 
+                      rounded-md text-sm
+                      text-neutral-800 placeholder:text-neutral-600
+                      bg-neutral-50 outline-none border-2 border-neutral-400
+                      data-invalid:border-red-700 data-focused:border-neutral-800
+                    "
+                      />
+                    </Field.Root>
+
+                    <div className="h-12" />
+
+                    <button
+                      type="submit"
+                      className="w-min text-sm whitespace-nowrap bg-secondary py-3 px-4 font-semibold text-neutral-900 rounded-s-full rounded-e-full border border-neutral-600"
+                    >
+                      Complete booking
+                    </button>
+
+                    <div className="h-16" />
+                  </Form>
+                </ScrollArea.Content>
+              </ScrollArea.Viewport>
+            </ScrollArea.Root>
+          </Dialog.Popup>
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}
+
+function BusinessPreviewCard({
+  business,
+  bookingDetails,
+}: {
+  business: Record<"name" | "logo" | "town" | "city" | "street", string>
+  bookingDetails: {
+    time: Temporal.PlainTime
+    date: Temporal.PlainDate
+    guests: number
+  }
+}) {
+  return (
+    <article className="bg-white border-2 border-neutral-500 rounded-md min-h-34 grid grid-cols-[3fr_7fr] gap-4 p-4">
+      <div className="bg-neutral-50 border border-neutral-200 h-full rounded-md overflow-hidden relative">
+        <img
+          src={business.logo}
+          className="size-full absolute top-0 left-0 object-cover object-center"
+        />
+      </div>
+
+      <div className="flex flex-col py-2 justify-start">
+        <h3 className="mtext-neutral-800 tracking-tight leading-tight font-semibold">
+          {business.name}
+        </h3>
+
+        <div className="h-2" />
+
+        <div className="flex flex-row items-center justify-start gap-1">
+          <Lucide.Clock className="shrink-0 size-3.5 stroke-neutral-800" />
+
+          <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+            <span className="whitespace-nowrap text-neutral-700 font-normal text-xs">
+              {bookingDetails.time
+                .toLocaleString(undefined, {
+                  timeStyle: "short",
+                  hour12: true,
+                })
+                .toUpperCase()}
+            </span>
+          </div>
+        </div>
+
+        <div className="h-1" />
+
+        <div className="flex flex-row items-center justify-start gap-1">
+          <Lucide.Calendar className="shrink-0 size-3.5 stroke-neutral-800" />
+
+          <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+            <span className="whitespace-nowrap text-neutral-700 font-normal text-xs">
+              {bookingDetails.date.toLocaleString(undefined, {
+                weekday: "long",
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}
+            </span>
+          </div>
+        </div>
+
+        <div className="h-1" />
+
+        <div className="flex flex-row items-center justify-start gap-1">
+          <Lucide.UsersRound className="shrink-0 size-3.5 stroke-neutral-800" />
+
+          <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
+            <span className="whitespace-nowrap text-neutral-700 font-normal text-xs">
+              Booking for {bookingDetails.guests}
+            </span>
+          </div>
+        </div>
+      </div>
+    </article>
   )
 }
