@@ -603,7 +603,7 @@ function Planning() {
         </div>
         <div className="py-2">
           <p className="font-black tracking-tight leading-none text-neutral-900 text-xl">
-            Make plans <br /> in {city}
+            Trying to plan something in {city}?
           </p>
 
           <div className="h-2" />
@@ -615,12 +615,15 @@ function Planning() {
 
           <div className="h-4" />
 
-          <div className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center outline outline-secondary border border-neutral-600">
+          <Wouter.Link
+            href="/recommendations"
+            className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center outline outline-secondary border border-neutral-600"
+          >
             <Lucide.Sparkles className="stroke-neutral-800 size-3.5" />
             <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
               Get started
             </span>
-          </div>
+          </Wouter.Link>
         </div>
       </div>
     </div>

@@ -1,0 +1,389 @@
+{
+  "theme:romantic-date": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Date Night", "Scenic Views", "Boujee"],
+      "amenities": []
+    }
+  },
+  "theme:celebration": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Celebration", "Boujee", "Instagram Worthy"],
+      "amenities": []
+    }
+  },
+  "theme:casual-hangout": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Chill and Casual", "Local Favourites", "Singles and Mingling"],
+      "amenities": []
+    }
+  },
+  "theme:high-energy-night": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Afrobeats", "Singles and Mingling", "Girls Night Out"],
+      "amenities": []
+    }
+  },
+  "theme:quiet-work-relax": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Remote Work", "Hidden Gems", "Self-Care"],
+      "amenities": []
+    }
+  },
+  "theme:family-fun": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Family Fun"],
+      "amenities": []
+    }
+  },
+  "theme:outdoor-adventure": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Outdoor Adventure"],
+      "amenities": []
+    }
+  },
+  "theme:self-care": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": ["Self-Care"],
+      "amenities": []
+    }
+  },
+  "category:food": {
+    "score": 10,
+    "filter": {
+      "categories": ["Food"],
+      "subcategories": [],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "category:nightlife": {
+    "score": 10,
+    "filter": {
+      "categories": ["Nightlife"],
+      "subcategories": [],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "category:activities": {
+    "score": 10,
+    "filter": {
+      "categories": ["Activities"],
+      "subcategories": [],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "category:beauty": {
+    "score": 10,
+    "filter": {
+      "categories": ["Beauty"],
+      "subcategories": [],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "category:stays": {
+    "score": 10,
+    "filter": {
+      "categories": ["Stays"],
+      "subcategories": [],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:restaurants": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Restaurants"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:coffee-shops": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Coffee Shops"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:cafes-and-bakeries": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Cafes and Bakeries"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:fast-food": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Fast Food"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:bars-and-lounges": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Bars and Lounges"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:nightclubs": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Nightclubs"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:hotels-and-resorts": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Hotels and Resorts"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:vacation-rentals": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Vacation Rentals"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:family-entertainment-centers": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Family Entertainment Centers"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:attractions": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Attractions"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:museums-and-galleries": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Museums and Galleries"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:zoos-and-aquariums": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Zoos and Aquariums"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:outdoor-activities": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Outdoor Activities"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:arcades-and-gaming-centers": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Arcades and Gaming Centers"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:sports-centers": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Sports Centers"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:theme-and-amusement-parks": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Theme and Amusement Parks"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:live-music-venues": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Live Music Venues"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:water-activities": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Water Activities"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:spas-and-wellness-centers": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Spas and Wellness Centers"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:beauty-salons": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Beauty Salons"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:barber-shops": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Barber Shops"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:gyms": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Gyms"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "subcategory:massage-studios": {
+    "score": 10,
+    "filter": {
+      "categories": [],
+      "subcategories": ["Massage Studios"],
+      "tags": [],
+      "amenities": []
+    }
+  },
+  "features:outdoor-seating": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": [],
+      "amenities": ["Outdoor Seating"]
+    }
+  },
+  "features:rooftop": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": [],
+      "amenities": ["Rooftop"]
+    }
+  },
+  "features:live-music": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": [],
+      "amenities": ["Live Music"]
+    }
+  },
+  "features:swimming-pool": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": [],
+      "amenities": ["Swimming Pool"]
+    }
+  },
+  "features:wi-fi": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": [],
+      "amenities": ["Wi-Fi"]
+    }
+  },
+  "features:pet-friendly": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": [],
+      "amenities": ["Pet-Friendly"]
+    }
+  },
+  "features:parking": {
+    "score": 5,
+    "filter": {
+      "categories": [],
+      "subcategories": [],
+      "tags": [],
+      "amenities": ["Parking"]
+    }
+  }
+}

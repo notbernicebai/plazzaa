@@ -940,7 +940,9 @@ function ReserveCard({ business }: { business: BusinessT }) {
       return Temporal.Now.plainDateISO()
     }
 
-    return Temporal.Now.plainDateISO().add(Temporal.Duration.from("P24H"))
+    return Temporal.Now.plainDateISO().add(
+      Temporal.Duration.from({ hours: 24 }),
+    )
   })
   const [time, setTime] = React.useState<Temporal.PlainTime>(() => {
     const { opens, closes } = business.hours[now.dayOfWeek - 1]
@@ -951,7 +953,7 @@ function ReserveCard({ business }: { business: BusinessT }) {
     )
 
     if (0 <= is30MinutesBeforeClosing) {
-      const tomorrow = now.add(Temporal.Duration.from("P24H"))
+      const tomorrow = now.add(Temporal.Duration.from({ hours: 24 }))
       return business.hours[tomorrow.dayOfWeek - 1].opens
     }
 

@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "occasion",
+    "title": "What’s the Occasion?",
+    "answers": [
+      { "slug": "solo-time", "title": "Solo Time" },
+      { "slug": "birthday", "title": "Birthday" },
+      { "slug": "date-night", "title": "Date Night" },
+      { "slug": "group-hangout", "title": "Group Hangout" },
+      { "slug": "family-time-out", "title": "Family Time Out" },
+      { "slug": "girls-guys-hangout", "title": "Girls / Guys Hang Out" },
+      { "slug": "professional-meetup", "title": "Professional Meet-up" }
+    ]
+  },
+  {
+    "slug": "location",
+    "title": "What’s your location?",
+    "answers": [
+      { "slug": "abuja", "title": "Abuja" },
+      { "slug": "lagos-island", "title": "Lagos Island" },
+      { "slug": "lagos-mainland", "title": "Lagos Mainland" }
+    ]
+  },
+  {
+    "slug": "group-size",
+    "title": "Who are you going with?",
+    "answers": [
+      { "slug": "just-me", "title": "Just me" },
+      { "slug": "2-people", "title": "2 people" },
+      { "slug": "small-group", "title": "Small group (3–5)" },
+      { "slug": "large-group", "title": "Large group (5+)" }
+    ]
+  },
+  {
+    "slug": "budget",
+    "title": "What’s your budget?",
+    "answers": [
+      { "slug": "under-30k", "title": "Under 30k" },
+      { "slug": "30-50k", "title": "30 - 50k" },
+      { "slug": "50-100k", "title": "50 - 100k" },
+      { "slug": "above-100k", "title": "Above 100k" }
+    ]
+  },
+  {
+    "slug": "venue-type",
+    "title": "What kind of place do you want?",
+    "answers": [
+      { "slug": "restaurant", "title": "Restaurant" },
+      { "slug": "lounge-bar", "title": "Lounge / Bar" },
+      { "slug": "cafe", "title": "Cafe" },
+      { "slug": "outdoor-nature", "title": "Outdoor / Nature" },
+      { "slug": "activity", "title": "Activity" }
+    ]
+  },
+  {
+    "slug": "preferences",
+    "title": "Any specific preference?",
+    "answers": [
+      { "slug": "live-music", "title": "Live music" },
+      { "slug": "afrobeats", "title": "Afrobeats" },
+      { "slug": "outdoor-seating", "title": "Outdoor seating" },
+      { "slug": "instagram-worthy", "title": "Instagram-worthy" },
+      { "slug": "sports-screening", "title": "Sports screening" }
+    ]
+  }
+]

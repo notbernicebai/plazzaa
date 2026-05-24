@@ -81,9 +81,16 @@ export default function SidebarDialog() {
             <div className="h-3" />
 
             <button
-              onClick={() => setCity(city === "Lagos" ? "Abuja" : "Lagos")}
+              onClick={() => {
+                setCity(city === "Lagos" ? "Abuja" : "Lagos")
+                // sidebarDialogHandle.close()
+              }}
             >
-              <Item icon={Lucide.MapPinned} title={`${city}, Nigeria`} />
+              <Item
+                icon={Lucide.MapPinned}
+                title={`${city}, Nigeria`}
+                iconOther={Lucide.ArrowRightLeft}
+              />
             </button>
           </Dialog.Popup>
         </Dialog.Backdrop>
@@ -94,9 +101,11 @@ export default function SidebarDialog() {
 
 function Item({
   icon: Icon,
+  iconOther: IconOther,
   title,
 }: {
   icon: Lucide.LucideIcon
+  iconOther?: Lucide.LucideIcon
   title: string
 }) {
   return (
@@ -107,6 +116,12 @@ function Item({
       <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
         {title}
       </p>
+      <div className="grow" />
+      {IconOther && (
+        <div className="">
+          <IconOther className="size-4.5 stroke-neutral-700" />
+        </div>
+      )}
     </div>
   )
 }
