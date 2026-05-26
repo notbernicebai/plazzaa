@@ -95,18 +95,13 @@ export function Router() {
               />
 
               <Route
-                path="/recommendations"
-                component={Recommendations.Recommendations}
+                path="/recommendations/questions"
+                component={Recommendations.Questions}
               />
 
               <Route
-                path="/recommendations/picks"
-                component={Recommendations.Picks}
-              />
-
-              <Route
-                path="/recommendations/picks/filters"
-                component={Recommendations.PicksFilters}
+                path="/recommendations/results"
+                component={Recommendations.Results}
               />
 
               <Route path="/business/:id" component={Business.Index} />

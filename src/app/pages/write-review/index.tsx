@@ -44,7 +44,7 @@ export default function WriteReview() {
     { min: 8, max: Infinity, label: "Large", value: "large(8+)" },
   ]
 
-  const [rating, setRating] = React.useState<number>(3)
+  const [rating, setRating] = React.useState<undefined | number>(undefined)
 
   const [, addReview] = useReviews()
   const formRef = React.useRef<null | HTMLFormElement>(null)
@@ -230,7 +230,6 @@ export default function WriteReview() {
                     <div className="h-4" />
                     <Autocomplete.Root
                       name="city"
-                      required
                       items={[
                         "Birthday",
                         "Solo outing",
@@ -283,7 +282,7 @@ export default function WriteReview() {
                   <Field.Root
                     name="date"
                     className="flex flex-col"
-                    render={<Select.Root required items={dates} name="date" />}
+                    render={<Select.Root items={dates} name="date" />}
                   >
                     <Field.Label>
                       <Select.Label>
@@ -359,9 +358,7 @@ export default function WriteReview() {
                   <Field.Root
                     name="group"
                     className="flex flex-col"
-                    render={
-                      <Select.Root required items={groupSizes} name="group" />
-                    }
+                    render={<Select.Root items={groupSizes} name="group" />}
                   >
                     <Field.Label>
                       <Select.Label>
@@ -430,7 +427,7 @@ export default function WriteReview() {
                     <div className="h-2" />
 
                     <Field.Error className="text-xs text-red-700">
-                      Date - This field is required
+                      Group size - This field is required
                     </Field.Error>
                   </Field.Root>
 
@@ -568,27 +565,27 @@ export default function WriteReview() {
                           <div className="flex flex-row gap-0.5">
                             <button type="button" onClick={() => setRating(1)}>
                               <Lucide.Star
-                                className={`size-8 stroke-neutral-800 ${0 < rating && "fill-secondary"}`}
+                                className={`size-8 stroke-neutral-800 ${0 < (rating ?? 0) && "fill-secondary"}`}
                               />
                             </button>
                             <button type="button" onClick={() => setRating(2)}>
                               <Lucide.Star
-                                className={`size-8 stroke-neutral-800 ${1 < rating && "fill-secondary"}`}
+                                className={`size-8 stroke-neutral-800 ${1 < (rating ?? 0) && "fill-secondary"}`}
                               />
                             </button>
                             <button type="button" onClick={() => setRating(3)}>
                               <Lucide.Star
-                                className={`size-8 stroke-neutral-800 ${2 < rating && "fill-secondary"}`}
+                                className={`size-8 stroke-neutral-800 ${2 < (rating ?? 0) && "fill-secondary"}`}
                               />
                             </button>
                             <button type="button" onClick={() => setRating(4)}>
                               <Lucide.Star
-                                className={`size-8 stroke-neutral-800 ${3 < rating && "fill-secondary"}`}
+                                className={`size-8 stroke-neutral-800 ${3 < (rating ?? 0) && "fill-secondary"}`}
                               />
                             </button>
                             <button type="button" onClick={() => setRating(5)}>
                               <Lucide.Star
-                                className={`size-8 stroke-neutral-800 ${4 < rating && "fill-secondary"}`}
+                                className={`size-8 stroke-neutral-800 ${4 < (rating ?? 0) && "fill-secondary"}`}
                               />
                             </button>
                           </div>
@@ -611,7 +608,6 @@ export default function WriteReview() {
                     <div className="h-4" />
                     <Autocomplete.Root
                       name="likes"
-                      required
                       items={[
                         "Food / Drinks",
                         "Ambience / Atmosphere",
@@ -671,7 +667,6 @@ export default function WriteReview() {
                     <div className="h-4" />
                     <Autocomplete.Root
                       name="improvements"
-                      required
                       items={[
                         "Food / Drinks quality",
                         "Service / Staff attitude",
@@ -784,7 +779,6 @@ export default function WriteReview() {
                     </Field.Label>
                     <div className="h-4" />
                     <Input
-                      required
                       type="text"
                       name="user_name"
                       autoComplete="name"
@@ -800,7 +794,7 @@ export default function WriteReview() {
 
                   <div className="grid grid-cols-2 gap-2">
                     <Field.Root
-                      render={<NumberField.Root required min={18} />}
+                      render={<NumberField.Root min={18} />}
                       name="user_age"
                       className="flex flex-col"
                     >
@@ -823,7 +817,6 @@ export default function WriteReview() {
                       className="flex flex-col"
                       render={
                         <Select.Root
-                          required
                           items={[
                             { label: "Male", value: "male" },
                             { label: "Female", value: "female" },
@@ -890,7 +883,6 @@ export default function WriteReview() {
                     </Field.Label>
                     <div className="h-4" />
                     <Input
-                      required
                       type="tel"
                       name="user_telephone"
                       autoComplete="tel"
@@ -910,7 +902,6 @@ export default function WriteReview() {
                     </Field.Label>
                     <div className="h-4" />
                     <Input
-                      required
                       type="email"
                       name="user_email"
                       autoComplete="email"
@@ -1107,16 +1098,12 @@ function SelectWhatToReview({
 
       <div className="h-16" />
 
-      <div className="px-6">
-        <h3 className="tracking-tight text-neutral-800 text-lg font-bold mb-6">
-          Your reviews
-        </h3>
+      {0 < reviews.length && (
+        <div className="px-6">
+          <h3 className="tracking-tight text-neutral-800 text-lg font-bold mb-6">
+            Your reviews
+          </h3>
 
-        {reviews.length === 0 ? (
-          <p className="text-neutral-600 text-sm">
-            You haven't written any reviews yet.
-          </p>
-        ) : (
           <ul className="flex flex-col">
             {reviews.map((review) => {
               const business = allBusinesses.find(
@@ -1124,9 +1111,12 @@ function SelectWhatToReview({
               )
               if (!business) return null
 
-              const date = Temporal.PlainYearMonth.from(
-                review.date.replaceAll('"', ""),
-              )
+              const date =
+                review.date !== undefined
+                  ? Temporal.PlainYearMonth.from(
+                      review.date.replaceAll('"', ""),
+                    )
+                  : undefined
 
               return (
                 <li key={review.id}>
@@ -1140,7 +1130,7 @@ function SelectWhatToReview({
                         <li key={i}>
                           <Lucide.Star
                             className={`size-4 stroke-neutral-800 ${
-                              i < review.rating
+                              i < (review.rating ?? 0)
                                 ? "fill-secondary"
                                 : "fill-white"
                             }`}
@@ -1157,13 +1147,15 @@ function SelectWhatToReview({
 
                     <div className="h-2" />
 
-                    <p className="text-neutral-700 text-sm">
-                      {date.toLocaleString("en-US", {
-                        calendar: date.calendarId,
-                        year: "numeric",
-                        month: "long",
-                      })}
-                    </p>
+                    {date !== undefined && (
+                      <p className="text-neutral-700 text-sm">
+                        {date.toLocaleString("en-US", {
+                          calendar: date.calendarId,
+                          year: "numeric",
+                          month: "long",
+                        })}
+                      </p>
+                    )}
 
                     <div className="h-2" />
 
@@ -1177,8 +1169,9 @@ function SelectWhatToReview({
               )
             })}
           </ul>
-        )}
-      </div>
+        </div>
+      )}
+      <div className="h-16" />
     </section>
   )
 }

@@ -1,6 +1,6 @@
 import * as React from "react"
 import * as Lucide from "lucide-react"
-import * as DayPicker from "react-day-picker"
+import * as DayPicker from "@daypicker/react"
 import { Progress } from "@base-ui/react/progress"
 import mixpanel from "mixpanel-browser"
 

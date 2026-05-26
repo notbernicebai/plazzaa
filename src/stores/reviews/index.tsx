@@ -1,6 +1,6 @@
 import React from "react"
 
-export type Review = {
+export type Review = Partial<{
   id: string
   businessId: string
   timestamp: number
@@ -18,7 +18,7 @@ export type Review = {
   user_gender: string
   user_telephone: string
   user_email: string
-}
+}>
 
 type Context = {
   reviews: readonly Review[]
@@ -52,7 +52,9 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
   }
 
   return (
-    <Context.Provider value={{ reviews, addReview }}>{children}</Context.Provider>
+    <Context.Provider value={{ reviews, addReview }}>
+      {children}
+    </Context.Provider>
   )
 }
 

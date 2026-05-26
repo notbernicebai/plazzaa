@@ -1,7 +1,10 @@
 [
   {
-    "slug": "theme",
-    "title": "What is the theme of the outing?",
+    "slug": "occasion",
+    "title": "What's the occasion?",
+    "subtitle": "Tell us what you're up to so we can find the best spots for your plans.",
+    "multiple": false,
+    "optional": true,
     "options": [
       {
         "slug": "romantic-date",
@@ -17,7 +20,7 @@
       },
       {
         "slug": "high-energy-night",
-        "title": "A high energy night out"
+        "title": "A fun night out"
       },
       {
         "slug": "quiet-work-relax",
@@ -40,6 +43,9 @@
   {
     "slug": "category",
     "title": "What are you in the mood for?",
+    "subtitle": "Hungry, active, or just looking to relax? Tell us what you have in mind.",
+    "multiple": false,
+    "optional": false,
     "options": [
       {
         "slug": "food",
@@ -65,7 +71,10 @@
   },
   {
     "slug": "subcategory",
-    "title": "What kind of place are you looking for?",
+    "title": "What kind of places are you interested in?",
+    "subtitle": "The more the merrier! Choose as many specific spots as you like.",
+    "multiple": true,
+    "optional": false,
     "options": [
       {
         "slug": "restaurants",
@@ -187,6 +196,9 @@
   {
     "slug": "features",
     "title": "Any specific features you're looking for?",
+    "subtitle": "Little things make a big difference! Pick any features that will make your outing perfect.",
+    "multiple": true,
+    "optional": true,
     "options": [
       {
         "slug": "outdoor-seating",
@@ -221,6 +233,9 @@
   {
     "slug": "group-size",
     "title": "How many people are going?",
+    "subtitle": "Party of one or a big group? We'll find a spot that fits everyone comfortably.",
+    "multiple": false,
+    "optional": false,
     "options": [
       {
         "slug": "solo",

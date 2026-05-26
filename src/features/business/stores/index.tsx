@@ -2,7 +2,10 @@ import React from "react"
 
 import * as RemoteData from "@/lib/remote-data"
 
-import { fetchBusinesses } from "@/features/business/api/endpoints"
+import {
+  fetchBusinesses,
+  // fetchBusinessesStatic,
+} from "@/features/business/api/endpoints"
 import { toBusiness } from "@/features/business/lib/transform"
 import { useEnv } from "@/stores/env"
 import type { BusinessT } from "@/types/business"
@@ -31,31 +34,6 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
 
 export function useBusinesses() {
   const context = React.useContext(Context)
-  // RemoteData.map(context, (businesses) => {
-  // // get amenities
-  // const mapped = businesses.flatMap((b) => b.amenities)
-  // const unique = Array.from(new Set(mapped))
-  // console.log(unique)
-
-  // // get tags
-  // const mapped = businesses.flatMap((b) => b.tags)
-  // const unique = Array.from(new Set(mapped))
-  // console.log(unique)
-
-  // get categories and subcategories
-  //   const mapped = businesses.map((b) => `${b.category}:${b.subcategories[0]}`)
-  //   const unique = Array.from(new Set(mapped))
-  //   const grouped = Object.groupBy(unique, (item) => item.split(":")[0])
-  //
-  //   console.log(
-  //     Object.fromEntries(
-  //       Object.entries(grouped).map(([k, v]) => [
-  //         k,
-  //         v!.map((v) => v.split(":")[1]),
-  //       ]),
-  //     ),
-  //   )
-  // })
   return context
 }
 

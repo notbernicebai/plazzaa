@@ -597,7 +597,7 @@ function Planning() {
       <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4">
         <div className="relative">
           <img
-            className="shadow-md absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
+            className="shadow-lg shadow-neutral-400 absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
             src={`/images/${city.toLowerCase()}.jpg`}
           />
         </div>
@@ -616,8 +616,8 @@ function Planning() {
           <div className="h-4" />
 
           <Wouter.Link
-            href="/recommendations"
-            className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center outline outline-secondary border border-neutral-600"
+            href="/recommendations/questions"
+            className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center shadow-md shadow-secondary border border-neutral-600"
           >
             <Lucide.Sparkles className="stroke-neutral-800 size-3.5" />
             <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">

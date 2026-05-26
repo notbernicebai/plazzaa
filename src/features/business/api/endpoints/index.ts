@@ -1,1 +1,4 @@
-export { fetchBusinesses } from "./catalog/externalorganisation/offerings"
+export {
+  fetchBusinesses,
+  fetchBusinessesStatic,
+} from "./catalog/externalorganisation/offerings"

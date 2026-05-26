@@ -38,7 +38,7 @@ export const ICONS: Record<string, Lucide.LucideIcon> = {
   ["Chill and Casuall"]: Lucide.Coffee,
   ["Date Night"]: Lucide.Heart,
   ["Diverse Cuisine"]: Lucide.Utensils,
-  ["Family Fun"]: Lucide.Users,
+  ["Family Fun"]: Lucide.UsersRound,
   ["Game"]: Lucide.Gamepad2,
   ["Girls Night Out"]: Lucide.Wine,
   ["Hidden Gems"]: Lucide.Diamond,

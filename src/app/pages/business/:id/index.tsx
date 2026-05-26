@@ -576,8 +576,6 @@ function Profile({
         </ul>
       </div>
 
-      <div className="h-12" />
-
       <Menu business={business} menu={menu} />
 
       <div className="h-8" />
@@ -724,7 +722,7 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
   if (menu.length === 0) return
 
   return (
-    <section className="px-6">
+    <section id="menu" className="px-6 pt-16">
       <header className="flex flex-row gap-4 items-center justify-start">
         <h2 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
           Menu
@@ -745,7 +743,7 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
           })
 
           return (
-            <li key={item.id}>
+            <li key={item.id} id={`menu-${item.id}`}>
               <div className="flex flex-row justify-between">
                 <p className="grow text-sm text-neutral-900 font-semibold tracking-tight">
                   {item.name.replace(/(\[Discount\]|\(Discount\))/, "")}
@@ -766,7 +764,10 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
 
               <div className="flex flex-row justify-between">
                 <div className="flex flex-row gap-2 items-center">
-                  <div className="flex flex-row items-center justify-start gap-1">
+                  <a
+                    href={`tel:${business.telephone}`}
+                    className="flex flex-row items-center justify-start gap-1"
+                  >
                     <Lucide.PhoneOutgoing className="shrink-0 size-3.5 stroke-neutral-800" />
 
                     <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
@@ -774,11 +775,18 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
                         Call
                       </span>
                     </div>
-                  </div>
+                  </a>
 
                   <Lucide.CircleSmall className="shrink-0 size-1.5 stroke-neutral-800 fill-neutral-800" />
 
-                  <div className="flex flex-row items-center justify-start gap-1">
+                  <a
+                    href={`https://wa.me/${business.telephone.replace(/\D/g, "")}?text=${encodeURIComponent(
+                      `Hi ${business.name}, I saw your business on Plazzaa!\n\nI would like to order:\n*${item.name.replace(/(\[Discount\]|\(Discount\))/, "")}* at ${formatter.format(item.priceSpecification.price)}\n\nCheck out your page here: ${window.location.origin}/business/${business.id}`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex flex-row items-center justify-start gap-1"
+                  >
                     <Icons.WhatsApp className="shrink-0 size-3.5 stroke-neutral-800" />
 
                     <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
@@ -786,7 +794,7 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
                         Order
                       </span>
                     </div>
-                  </div>
+                  </a>
                 </div>
               </div>
 

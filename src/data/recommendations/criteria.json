@@ -1,5 +1,5 @@
 {
-  "theme:romantic-date": {
+  "occasion:romantic-date": {
     "score": 5,
     "filter": {
       "categories": [],
@@ -8,7 +8,7 @@
       "amenities": []
     }
   },
-  "theme:celebration": {
+  "occasion:celebration": {
     "score": 5,
     "filter": {
       "categories": [],
@@ -17,7 +17,7 @@
       "amenities": []
     }
   },
-  "theme:casual-hangout": {
+  "occasion:casual-hangout": {
     "score": 5,
     "filter": {
       "categories": [],
@@ -26,7 +26,7 @@
       "amenities": []
     }
   },
-  "theme:high-energy-night": {
+  "occasion:high-energy-night": {
     "score": 5,
     "filter": {
       "categories": [],
@@ -35,7 +35,7 @@
       "amenities": []
     }
   },
-  "theme:quiet-work-relax": {
+  "occasion:quiet-work-relax": {
     "score": 5,
     "filter": {
       "categories": [],
@@ -44,7 +44,7 @@
       "amenities": []
     }
   },
-  "theme:family-fun": {
+  "occasion:family-fun": {
     "score": 5,
     "filter": {
       "categories": [],
@@ -53,7 +53,7 @@
       "amenities": []
     }
   },
-  "theme:outdoor-adventure": {
+  "occasion:outdoor-adventure": {
     "score": 5,
     "filter": {
       "categories": [],
@@ -62,7 +62,7 @@
       "amenities": []
     }
   },
-  "theme:self-care": {
+  "occasion:self-care": {
     "score": 5,
     "filter": {
       "categories": [],
