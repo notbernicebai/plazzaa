@@ -29,7 +29,7 @@ export function Card({ business, variant = "default" }: BusinessCardProps) {
   })
 
   const trackClick = (element: string) => {
-    analytics.trackEvent("#BusinessCardAction", {
+    analytics.track("#BusinessCardAction", {
       id: business.id,
       name: business.name,
       element,

@@ -25,7 +25,7 @@ import * as Compare from "../pages/compare"
 import { Home } from "../pages/home"
 import * as Recommended from "../pages/recommended"
 import AddPlace from "../pages/add-place"
-import WriteReview from "../pages/write-review"
+import * as WriteReview from "../pages/write-review"
 import SidebarDialog from "@/components/sidebar"
 import GlobalSearchDialog from "@/components/search"
 import { SearchResults } from "../pages/search/results"
@@ -177,12 +177,12 @@ export function Router() {
               </Route>
 
               <Route path="/write-review">
-                <WriteReview />
+                <WriteReview.Index />
               </Route>
 
-              {/* <Route path="/search"> */}
-              {/*   <Search.default /> */}
-              {/* </Route> */}
+              <Route path="/write-review/edit/:id">
+                <WriteReview.Edit />
+              </Route>
 
               <Route path="/search/results">
                 <SearchResults />

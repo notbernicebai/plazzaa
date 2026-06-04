@@ -8,7 +8,7 @@ export function CompareCta() {
   return (
     <Wouter.Link
       onClick={() => {
-        analytics.trackEvent("#OffersCtaClicked")
+        analytics.track("#OffersCtaClicked")
       }}
       href="/search/results"
     >

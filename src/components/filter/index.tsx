@@ -19,7 +19,7 @@ export function Form({ children, ...props }: PropsWithChildren<FormProps>) {
 type ResetProps = { href: string }
 export function Reset({ href }: ResetProps) {
   const trackFilterReset = () => {
-    analytics.trackEvent("Filter Reset")
+    analytics.track("Filter Reset")
   }
 
   return (

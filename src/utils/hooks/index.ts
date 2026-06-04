@@ -56,15 +56,15 @@ export function useDebounce(
     return () => {
       clearTimeout(timerId)
     }
-  }, [dependencyValue]);
+  }, [dependencyValue])
 }
 //====================================================//
 
 // TODO: Not a hook actually, to be moved from here
 export function useTrackSessionDuration() {
   useEffect(() => {
-    const sessionTime = 1000 * 70;
+    const sessionTime = 1000 * 70
     analytics.timeEvent("Active Guest Session")
-    setTimeout(() => analytics.trackEvent("Active Guest Session"), sessionTime);
+    setTimeout(() => analytics.track("Active Guest Session"), sessionTime)
   }, [])
 }

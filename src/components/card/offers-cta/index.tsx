@@ -9,7 +9,7 @@ export function OffersCta() {
   return (
     <Wouter.Link
       onClick={() => {
-        analytics.trackEvent("#OffersCtaClicked")
+        analytics.track("#OffersCtaClicked")
       }}
       href="/offers-marketplace/all"
     >

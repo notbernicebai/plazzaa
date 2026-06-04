@@ -37,7 +37,7 @@ export function OfferCard({ offer }: { offer: SpecialOffer }) {
   return (
     <Wouter.Link
       onClick={() => {
-        analytics.trackEvent("#OfferCardClicked", {
+        analytics.track("#OfferCardClicked", {
           id: offer.id,
           name: offer.name,
           city: offer.offeredBy.city,

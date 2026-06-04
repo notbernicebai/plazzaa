@@ -1,7 +1,6 @@
 import * as Lucide from "lucide-react"
 import * as Wouter from "wouter"
 import * as React from "react"
-import mixpanel from "mixpanel-browser"
 
 import { Form } from "@base-ui/react/form"
 import { Field } from "@base-ui/react/field"
@@ -20,6 +19,7 @@ import { ICONS } from "@/config"
 import * as BusinessUtils from "@/utils/business"
 import { Checkbox } from "@base-ui/react/checkbox"
 import { useAddedPlaces } from "@/stores/added-places"
+import { analytics } from "@/api/analytics"
 
 type AddedPlace = {
   id: string
@@ -66,7 +66,7 @@ export default function AddPlace() {
     formRef?.current?.reset()
 
     try {
-      mixpanel.track(eventName, payload, (_) => {
+      analytics.track(eventName, payload, (_) => {
         console.log("[submit success]", _)
         setStatus(RemoteData.success(payload))
         appendAddedPlace(payload)

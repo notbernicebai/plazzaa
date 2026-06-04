@@ -144,7 +144,7 @@ export function Step2() {
 
               UserStore.post(API_URL, token, newStore)
                 .then(() => {
-                  analytics.trackEvent("#OnboardingCompletedStep2", formValues)
+                  analytics.track("#OnboardingCompletedStep2", formValues)
                   setStore(newStore)
                   setStatus(RemoteData.success(null))
                 })

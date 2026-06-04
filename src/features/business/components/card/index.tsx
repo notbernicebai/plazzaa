@@ -27,7 +27,7 @@ export function Card({ business }: SmallProps) {
   })
 
   const trackCardClick = () => {
-    analytics.trackEvent("#BusinessCardClicked", {
+    analytics.track("#BusinessCardClicked", {
       id: business.id,
       name: business.name,
       category: business.category,
@@ -44,7 +44,7 @@ export function Card({ business }: SmallProps) {
   const [status, setStatus] = useSavedBusiness(business.id, {
     onSuccess: (status) => {
       const event = status ? "#BusinessCardSaved" : "#BusinessCardUnsaved"
-      analytics.trackEvent(event, {
+      analytics.track(event, {
         id: business.id,
         name: business.name,
         city: business.city,

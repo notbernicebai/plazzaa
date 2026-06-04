@@ -128,7 +128,7 @@ export function Discover() {
                   <ul className="flex flex-row gap-2 w-full overflow-x-scroll no-scrollbar snap-x snap-mandatory">
                     {categories.map((name) => {
                       const trackCategoryClik = () => {
-                        analytics.trackEvent("Category Card Clicked", {
+                        analytics.track("Category Card Clicked", {
                           category_name: name,
                         })
                       }

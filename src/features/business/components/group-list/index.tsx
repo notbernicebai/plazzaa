@@ -27,7 +27,7 @@ export function GroupList({ items }: GroupListProps) {
       {show < items.length && (
         <GL.Control.ShowMore
           onClick={() => {
-            analytics.trackEvent("(Home Page) Show More Clicked")
+            analytics.track("(Home Page) Show More Clicked")
             setShow(show + increment)
           }}
         />

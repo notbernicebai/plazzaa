@@ -4,6 +4,7 @@ import { Form } from "@base-ui/react/form"
 import { Field } from "@base-ui/react/field"
 import { Input } from "@base-ui/react/input"
 import { Autocomplete } from "@base-ui/react/autocomplete"
+import { Temporal } from "temporal-polyfill"
 import * as DayPicker from "@daypicker/react"
 import * as React from "react"
 import * as Wouter from "wouter"
@@ -17,7 +18,7 @@ import { useBusinesses } from "@/features/business/stores"
 import { useMenu } from "@/stores/menu"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { useCompare } from "@/stores/compare"
-// import { isOfferExpired } from "@/utils/offer"
+import { isOfferExpired } from "@/utils/offer"
 
 import { Page } from "@/components/page"
 import { Loading } from "@/components/_pages/business/loading"
@@ -30,9 +31,8 @@ import type { BusinessT } from "@/types/business"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import type { Menu as MenuT } from "@/types/menu"
-import { Temporal } from "temporal-polyfill"
-import mixpanel from "mixpanel-browser"
 
+import { analytics } from "@/api/analytics"
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
 
@@ -62,7 +62,7 @@ export function Index() {
           return RemoteData.of({
             business,
             nearby,
-            offers: offers, //offers.filter(isOfferExpired),
+            offers: offers.filter(isOfferExpired),
             menu,
           })
         })
@@ -347,7 +347,7 @@ function Profile({
 
       <div className="px-4">
         <Wouter.Link
-          href={`/write-review?b=${business.id}`}
+          href={`/write-review/edit/${business.id}`}
           className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4"
         >
           <div className="relative">
@@ -781,7 +781,7 @@ function Menu({ menu, business }: { menu: MenuT; business: BusinessT }) {
 
                   <a
                     href={`https://wa.me/${business.telephone.replace(/\D/g, "")}?text=${encodeURIComponent(
-                      `Hi ${business.name}, I saw your business on Plazzaa!\n\nI would like to order:\n*${item.name.replace(/(\[Discount\]|\(Discount\))/, "")}* at ${formatter.format(item.priceSpecification.price)}\n\nCheck out your page here: ${window.location.origin}/business/${business.id}`
+                      `Hi ${business.name}, I saw your business on Plazzaa!\n\nI would like to order:\n*${item.name.replace(/(\[Discount\]|\(Discount\))/, "")}* at ${formatter.format(item.priceSpecification.price)}\n\nCheck out your page here: ${window.location.origin}/business/${business.id}`,
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -1362,7 +1362,7 @@ function ConfirmBookingDialog({
     setStatus(RemoteData.pending)
 
     try {
-      mixpanel.track(eventName, payload, (_) => {
+      analytics.track(eventName, payload, (_) => {
         console.log("[booking success]", _)
         setStatus(RemoteData.success(payload))
       })
