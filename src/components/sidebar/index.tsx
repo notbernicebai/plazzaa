@@ -5,11 +5,16 @@ import * as Wouter from "wouter"
 import { City } from "@/stores"
 import { ICONS } from "@/config"
 import { searchDialogHandle } from "../search"
+import { useProfile } from "@/stores/user/profile"
+
+import * as RemoteData from "@/lib/remote-data"
 
 export const sidebarDialogHandle = Dialog.createHandle()
 
 export default function SidebarDialog() {
   const [city, setCity] = City.useCity()
+
+  const [profile] = useProfile()
 
   return (
     <Dialog.Root handle={sidebarDialogHandle}>
@@ -20,9 +25,15 @@ export default function SidebarDialog() {
               <Lucide.X className="stroke-neutral-800 stroke-3 size-5" />
             </Dialog.Close>
 
-            <Wouter.Link href={`/user/my-plazzaa`}>
+            <Wouter.Link href={`/user/profile`}>
               <Dialog.Close className="contents">
-                <Item icon={Lucide.UserRound} title="My Plazzaa" />
+                <Item
+                  icon={Lucide.UserRoundCog}
+                  title={RemoteData.fold3Unsafe(profile, {
+                    onNone: () => "Account",
+                    onSuccess: (profile) => `Hi, ${profile.name}`,
+                  })}
+                />
               </Dialog.Close>
             </Wouter.Link>
 
@@ -31,6 +42,12 @@ export default function SidebarDialog() {
             <div className="h-3" />
 
             <div className="">
+              <Wouter.Link href={`/user/my-plazzaa`}>
+                <Dialog.Close className="contents">
+                  <Item icon={Lucide.Birdhouse} title="My Plazzaa" />
+                </Dialog.Close>
+              </Wouter.Link>
+
               <Dialog.Close
                 className="contents"
                 render={<Dialog.Trigger handle={searchDialogHandle} />}
