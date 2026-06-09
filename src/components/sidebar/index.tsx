@@ -109,6 +109,10 @@ export default function SidebarDialog() {
                 iconOther={Lucide.ArrowRightLeft}
               />
             </button>
+
+            <div className="p-2 mt-auto font-semibold tracking-tight text-xs text-neutral-600 flex items-center justify-center gap-1">
+              {__APP_CODENAME__}/{__APP_VERSION__}
+            </div>
           </Dialog.Popup>
         </Dialog.Backdrop>
       </Dialog.Portal>
@@ -128,7 +132,7 @@ function Item({
   return (
     <div className="flex items-center justify-start px-6 py-4 gap-4">
       <div className="">
-        <Icon className="size-4.5 stroke-neutral-700" />
+        <Icon className="size-4.5 stroke-neutral-800" />
       </div>
       <p className="font-medium text-sm tracking-tight text-neutral-800 leading-none">
         {title}
@@ -136,7 +140,7 @@ function Item({
       <div className="grow" />
       {IconOther && (
         <div className="">
-          <IconOther className="size-4.5 stroke-neutral-700" />
+          <IconOther className="size-4.5 stroke-neutral-800" />
         </div>
       )}
     </div>
