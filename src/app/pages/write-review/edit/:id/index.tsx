@@ -938,7 +938,7 @@ function BusinessPreviewCard({
   business: Record<"name" | "logo" | "town" | "city" | "street", string>
 }) {
   return (
-    <article className="bg-white border-2 border-neutral-500 rounded-md min-h-32 grid grid-cols-[min-content_auto] gap-4 p-4">
+    <article className="bg-white border-2 border-neutral-500 rounded-md min-h-34 grid grid-cols-[3fr_7fr] gap-4 p-4">
       <div className="aspect-square bg-neutral-50 border border-neutral-200 h-full rounded-md overflow-hidden relative">
         <img
           src={business.logo}

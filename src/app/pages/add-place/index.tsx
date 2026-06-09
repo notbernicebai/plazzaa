@@ -261,11 +261,12 @@ export default function AddPlace() {
                     </h1>
 
                     <article className="border-2 border-neutral-500 rounded-md grid grid-cols-[min-content_auto] gap-4 p-4">
-                      <div className="aspect-square bg-neutral-50 border border-neutral-200 h-full rounded-md overflow-hidden relative">
-                        <img
-                          src={previewImage ?? "/images/arboreal-bridge.jpg"}
-                          className="size-full absolute top-0 left-0 object-cover object-center"
-                        />
+                      <div className="aspect-square bg-neutral-50 border border-neutral-200 h-full rounded-md overflow-hidden relative flex items-center justify-center">
+                        {/* <img */}
+                        {/*   src={previewImage ?? "/images/arboreal-bridge.jpg"} */}
+                        {/*   className="size-full absolute top-0 left-0 object-cover object-center" */}
+                        {/* /> */}
+                        <Lucide.ImagePlus className="stroke-neutral-600 size-6" />
                       </div>
                       <div className="flex flex-col py-2 justify-center">
                         <p className="mb-2 text-neutral-800 tracking-tight leading-tight font-medium">

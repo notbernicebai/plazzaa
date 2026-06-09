@@ -94,7 +94,7 @@ export default function SearchDialog() {
                                         value={item}
                                       >
                                         <Wouter.Link
-                                          href={`/write-review?b=${item.id}`}
+                                          href={`/write-review/edit/${item.id}`}
                                         >
                                           <Dialog.Close>
                                             <BusinessCard business={item} />
@@ -191,7 +191,7 @@ function Preview({ recents }: { recents: readonly BusinessT[] }) {
           {recents.slice(0, 3).map((business) => {
             return (
               <li key={business.id}>
-                <Wouter.Link href={`/write-review?b=${business.id}`}>
+                <Wouter.Link href={`/write-review/edit/${business.id}`}>
                   <Dialog.Close className="contents">
                     <BusinessCard business={business} />
                   </Dialog.Close>
