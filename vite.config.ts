@@ -13,7 +13,7 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     allowedHosts: ["jupiter"],
-    port: 5173,
+    port: 8000,
     strictPort: true,
   },
   plugins: [
