@@ -14,7 +14,7 @@ import { WithControls as Header } from "@/components/header"
 import { Chips } from "@/features/business/components/filter"
 import { Url, Filter, Search, Sort } from "@/features/business/lib"
 
-export function Results() {
+export function SearchResults() {
   const [params] = useSearchParams()
   const term = params.get("term")
 
@@ -41,7 +41,7 @@ export function Results() {
       <section className="p-4 flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <Breadcrumbs.Root>
-            <Breadcrumbs.Crumb href="/search">Search</Breadcrumbs.Crumb>
+            <Breadcrumbs.Crumb href="#">Search</Breadcrumbs.Crumb>
             <Breadcrumbs.Divider />
             <Breadcrumbs.Crumb href="#" active>
               Results

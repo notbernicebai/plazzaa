@@ -5,7 +5,7 @@ import { Badge } from "@/components/badge"
 export function RecommendationsCta() {
   return (
     <Wouter.Link href="/recommendations">
-      <div className="rounded-xl p-4 border border-neutral-100 bg-[#fffbed] w-64">
+      <div className="rounded-xl p-4 border-0 border-neutral-100 bg-[#fffbed] w-80 shadow-md h-full">
         <div className="flex gap-1">
           <div className="grow">
             <h3 className="font-sora font-medium text-neutral-700 leading-none">
@@ -20,14 +20,14 @@ export function RecommendationsCta() {
               suggest the perfect spot.
             </p>
           </div>
-          {/**/}
-          {/* <div className="shrink-0 flex justify-center items-center"> */}
-          {/*   <img */}
-          {/*     src={`${APP_ROOT}/images/recommendations-card-graphic.png`} */}
-          {/*     alt="thumbs up" */}
-          {/*     className="size-24 object-cover" */}
-          {/*   /> */}
-          {/* </div> */}
+
+          <div className="shrink-0 flex justify-center items-center">
+            <img
+              src={`/images/recommendations-card-graphic.png`}
+              alt="thumbs up"
+              className="size-24 object-cover"
+            />
+          </div>
         </div>
 
         <div className="h-2" />

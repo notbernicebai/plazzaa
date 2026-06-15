@@ -9,16 +9,14 @@ import * as Scroll from "@/components/scroll"
 import * as Business from "@/features/business/components"
 import * as Hero from "./hero"
 
-import { Menu } from "@/components/menu"
-
 import { Extract, Filter, Group } from "@/features/business/lib"
 import { SearchIcon } from "lucide-react"
 import { ICONS } from "@/config"
-import { RecommendationsCta, OffersCta } from "@/components/card"
+import { RecommendationsCta, OffersCta, CompareCta } from "@/components/card"
 import { analytics } from "@/api/analytics"
 import { useCity } from "@/hooks"
 import { preferentialSort } from "@/lib/array"
-import { ScrollArea } from "@base-ui-components/react/scroll-area"
+import { ScrollArea } from "@base-ui/react"
 
 export { SpecialOffers } from "./special-offers"
 
@@ -71,9 +69,9 @@ export function Discover() {
             ),
           })}
 
-          <div className="place-self-end">
-            <Menu color="white" />
-          </div>
+          {/* <div className="place-self-end"> */}
+          {/*   <NavigationMenu color="white" /> */}
+          {/* </div> */}
         </div>
 
         <div className="h-8" />
@@ -130,7 +128,7 @@ export function Discover() {
                   <ul className="flex flex-row gap-2 w-full overflow-x-scroll no-scrollbar snap-x snap-mandatory">
                     {categories.map((name) => {
                       const trackCategoryClik = () => {
-                        analytics.trackEvent("Category Card Clicked", {
+                        analytics.track("Category Card Clicked", {
                           category_name: name,
                         })
                       }
@@ -167,6 +165,9 @@ export function Discover() {
                   </li>
                   <li className="snap-start">
                     <OffersCta />
+                  </li>
+                  <li className="snap-start">
+                    <CompareCta />
                   </li>
                 </ul>
               </ScrollArea.Content>

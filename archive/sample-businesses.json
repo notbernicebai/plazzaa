@@ -1,0 +1,2993 @@
+[
+  {
+    "amenities": ["Air Conditioning", "Reservations", "Restrooms", "Parking"],
+    "category": "Beauty",
+    "subcategories": ["Spas and Wellness Centers"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.9,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Catherine Spa",
+    "id": "c6a7e79b-93b9-497f-8d52-d208feea0e32",
+    "telephone": "+2348188004836",
+    "tags": ["Self-Care"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/d91d8ab0-7f7e-4b81-a542-3b4dbc61f065/20251011080631865/WhatsApp%20Image%202025-10-11%20at%2009.05.28_edcd4c75.jpg",
+    "description": "Indulge in the ultimate retreat for mind, body, and soul at Catherine Spa, a serene oasis nestled in the heart of Abuja. Our spa is a haven of tranquility where you can escape the chaos of everyday life and embark on a journey of relaxation and rejuvenation. At Catherine Spa, we believe in the power of holistic wellness, and our expert therapists are dedicated to nurturing your well-being from the inside out. From soothing massages to rejuvenating facials, our luxurious treatments are designed to pamper your body, calm your mind, and soothe your soul.",
+    "street": "FHA, 10, 3 Quito St, Und Str,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Outdoor Seating", "Televisions", "Reservations", "Parking"],
+    "category": "Food",
+    "subcategories": ["Restaurants", "Bars and Lounges"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "The Angler Restaurant",
+    "id": "c06c8aa9-9310-4b17-82d4-9666ac3796aa",
+    "telephone": "+2349122427876",
+    "tags": ["Scenic Views", "International Cuisine", "Boujee", "Family Fun"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/000f7c09-39aa-490c-923f-1afef414295f/20250828112423873/A-Blend-of-Culinary-Mastery-and-Scenic-Beauty.png",
+    "description": "The Angler Restaurant in Lagos is a delightful experience for seafood lovers. The establishment has been commended for its exceptional Red Snapper fish dish, which is highly recommended by guests for being the best in the city. Our talented chef is dedicated to delivering an unrivaled dining experience that you won't forget",
+    "street": "Wole Olateju Cres, off Admiralty Way, Lekki Phase 1, Eti Osa 105102, Lagos",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Art Cafe Lagos",
+    "id": "08e1de41-dc27-46be-9dee-dde7742ffc0e",
+    "telephone": "+2348118888887",
+    "tags": ["Budget Friendly"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/fce88b73-e1e1-42db-8091-7ede9e72cf3e/20250902031912294/art-cafe-indoor.jpg",
+    "description": "Welcome to our unique, lovely and delicious cafe. We are here to serve you and hope you enjoy this experience with us. We offer a great selection from our wide range of coffees and teas, and we hope you enjoy our home made cakes, sandwiches, hukkas (hubbly bubbly, narguile) and more. Our new bar has just opened and we hope you will enjoy that too. Look out for our new constant additions to our menu. Food and drinks are not allowed in our place, and we sincerely hope you can find what it is you want instead.",
+    "street": "282 Akin Olugbade St.",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Outdoor Seating", "Reservations", "Restrooms", "Parking"],
+    "category": "Activities",
+    "subcategories": ["Water Activities"],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 4.9,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Laygos Watercrafts",
+    "id": "d8c015af-cb25-4c67-bf30-ddf9a7b577d7",
+    "telephone": "+2348099997227",
+    "tags": ["Outdoor Adventure", "Date Night", "Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/baead99f-d921-4e49-8331-ece411c8e729/20250908100309339/images%20%2817%29.jpeg",
+    "description": "Welcome to Laygos Watercrafts: Your premier destination for Luxurious Water Sports and Unforgettable Adventures, located in the prestigious Wings at 17A Ozumba Mbadiwe Ave Eti-Osa, Lagos, Laygos Watercrafts invites you to experience the epitome of luxury on the water. Our elite services include jet ski rentals, private boat cruises, banana boat rides, kayaking, and many more activities all designed to provide you with an unparalleled aquatic adventure. We understand the growing desire for exceptional water sports in Lagos, Nigeria and the limited options available for those seeking a truly lavish experience. Laygos Watercrafts fills this gap by offering extraordinary, safe, and tailored experiences that exceed your expectations.",
+    "street": "The Wings Complex, 17a Ozumba Mbadiwe Ave",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Nightlife",
+    "subcategories": ["Nightclubs", "Bars and Lounges"],
+    "city": "Lagos",
+    "town": "Amuwo Odofin",
+    "rating": 4.6,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Cage Lagos",
+    "id": "9b996d0f-2521-43c5-8370-acedd9938a71",
+    "telephone": "+2347067386814",
+    "tags": ["Local Favourites", "Chill and Casual", "Hidden Gems"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/09131010-bf7b-4b9a-bff6-a553765216d6/20250829093528291/355group_cover.jpeg",
+    "description": "Welcome to Cage Lagos | LaBelle Lifestyle, an enchanting poolside oasis in Nigeria that promises a dining experience like no other. From the moment you step in, you will be enveloped by the charm of paradise. The restaurant is renowned for its warm hospitality, inviting ambiance, and breathtaking views that combine to offer you an unforgettable gastronomic journey. At Cage Lagos, we cater to all, be it food enthusiasts, cocktail lovers, or those simply seeking a tranquil escape. Our restaurant prides itself on its refined decor, exceptional cuisine, and a cozy atmosphere that promises a memorable dining experience. The affordable prices and attentive, well-coordinated staff add to the overall charm and make our restaurant a must-visit destination. Our vibrant atmosphere and top-notch service set us apart. With a diverse menu that caters to all, whether you're in the mood for something hearty or a light bite, we have it all. Our signature dishes, in particular, are a hit among our guests and will leave you craving for more. We are not just a restaurant; we are a culinary gem that offers a perfect blend of great food and topnotch services. Whether you’re planning a birthday or a special event, Cage Lagos is the place to be",
+    "street": "Ago Palace Way, Amuwo Odofin Estate, Lagos 102102, Lagos",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Credit Card Accepted"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.6,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Zuma Grill",
+    "id": "8bbe372e-b3fa-4d9a-a80f-762f26073925",
+    "telephone": "+2348039013000",
+    "tags": ["Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/c1052fda-cfaa-4418-ae93-328c7a62623c/20251017083855547/instasave.website_483018650_18305777998233049_8014612514915094021_n.jpg",
+    "description": "Zuma Grill is Transcorp Hilton Abuja's fine dining restaurant. It offers a rich a la carte menu of steaks (best in town), premium wines, seafood, pastas, soups and meat dishes perfectly grilled to your taste",
+    "street": "Floor, 01, Transcorp Hilton Hotel, No.1, Aguiyi Ironsi Street,T",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Outdoor Seating",
+      "Live Music",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Swimming Pool"
+    ],
+    "category": "Activities",
+    "subcategories": [
+      "Sports Centers",
+      "Live Music Venues",
+      "Family Entertainment Centers",
+      "Kids Activities",
+      "Outdoor Activities",
+      "Water Activities",
+      "Attractions",
+      "Restaurants",
+      "Fast Food",
+      "Nightclubs",
+      "Late Night Entertainment",
+      "Bars and Lounges"
+    ],
+    "city": "Lagos",
+    "town": "Akesan",
+    "rating": 1,
+    "payments": ["CASH", "CARD", "ONLINE", "TRANSFER"],
+    "name": "Varuna by Goodbeach",
+    "id": "ba555620-b655-4dad-92bb-9675eff5e5c4",
+    "telephone": "+2349165787474",
+    "tags": [
+      "Instagram Worthy",
+      "Singles and Mingling",
+      "Chill and Casua",
+      "Afrobeats",
+      "Outdoor Adventure",
+      "Family Fun",
+      "Plazzaa Picks",
+      "Diverse Cuisine",
+      "Girls Night Out",
+      "Scenic Views",
+      "Date Night",
+      "Chill and Casual",
+      "Live Music",
+      "Hidden Gems"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/392d5a9f-af33-449c-9cb3-d9e11a0b7c3a/20260222093431147/instasave.website_623961372_18055506314690115_3562595976477522804_n.jpg",
+    "description": "Good Food • Relaxing Atmosphere • Good Vibes",
+    "street": "1561 Ahmadu Bello Wy, opposite Los Angeles Mall, Mabushi, Abuja 900108, Federal Capital Territory",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Televisions",
+      "Live Music",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Wuse 2",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Puzzo's Restaurant Abuja",
+    "id": "22984171-5e1a-4e5d-8aeb-ef07a24583f3",
+    "telephone": "+2348112233689",
+    "tags": ["Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/5280f9f9-9580-41c5-bd59-a93b1219356f/20251017063335829/WhatsApp%20Image%202025-10-17%20at%2007.32.12_62167e18.jpg",
+    "description": "Puzzo’s Restaurant Abuja is a perfect blend of Alfresco dining as well as indoor intimate dining experiences accompanied by the finest fusion of Nigerian, Indian & Chinese cuisine. We provide the perfect ambiance for a great time with friends, romantic dinners, anniversary celebrations, small weddings or even closing business deals in our executive private dinning area",
+    "street": "170 Adetokunbo Ademola Cres, opp. Peniel Apartment,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Restrooms", "Delivery"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 3.5,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Smalliez DIner",
+    "id": "587181c8-6d0e-4b8e-b426-23ae285493e1",
+    "telephone": "+2349040676038",
+    "tags": ["Budget Friendly"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/13dff48b-4dd4-4ed8-ae61-b777edb86cfb/20250828103700895/cocktail.jpg",
+    "description": "Established in 2023. Smalliez is the destination that provides our customers with the ultimate diner experience and picture-perfect moment. Our menu consists of fresh modern comfort meals, separating us from the restaurant scene. We offer our famous Milkshakes, Juicy Burgers, American Breakfast, loaded sandwiches, homemade pizza, and other restaurant specialties in a classic fun setting. We are Lagos’s best Instagrammable, best at breakfast, brunch, dining, ambiance.",
+    "street": "181B moshood olugbani",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Credit Card Accepted"
+    ],
+    "category": "Beauty",
+    "subcategories": ["Spas and Wellness Centers"],
+    "city": "Lagos",
+    "town": "Ikoyi",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Clear Essence",
+    "id": "d71f7fd2-cfb7-4771-aadc-bfc0ae585445",
+    "telephone": "+2348085867565",
+    "tags": ["Local Favourites", "Self-Care", "Plazzaa Picks"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/67da96fc-56b1-4941-902b-66517009b917/20250906080048724/468231930_18336221203145365_5068822606317993877_n.jpg",
+    "description": "Clear Essence California Spa and Wellness Resort located on 13 Alexander Road is a boutique hotel and spa catering to enrich the lives of the affluent. Positioned in heart of Ikoyi, the resort provides an easy access and a welcoming ambience to refresh, renew, and restore oneself. The cosmetics brand Clear Essence has expanded their horizons into the hospitality industry providing the African community with an exclusive five star experience. Our core philosophy is to be much more than a spa or resort and to center on exclusivity, care, pampering and outstanding service. Upon entering the property, your guests will be enveloped into a stylish, chic atmosphere, embellished by highly trained and specialized staff. Based on a Californian concept, the resort will transport your guests into a place far away from stress of the busy Lagos life.",
+    "street": "13 Alexander Road, Ikoyi, Lagos, Nigeria",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Ikeja",
+    "rating": 4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Westend Sports Bar",
+    "id": "13cb26f2-59b2-4e6c-ae19-0042bbd39c1e",
+    "telephone": "+2348163573293",
+    "tags": ["Budget Friendly", "Local Favourites"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/395c8537-19cd-45c6-9e37-87b8bbf3f35a/20250908012727173/2019-05-18.jpg",
+    "description": "Westend Sports Bar is your one-stop bar for relaxation. We offer the best meals, drinks, karaoke",
+    "street": "15a Oduduwa Way, Ikeja GRA",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Credit Card Accepted",
+      "Delivery"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Ikeja",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Yellow Chili",
+    "id": "3bc3d948-e4dc-437f-af65-fef0ea036076",
+    "telephone": "+2348141130890",
+    "tags": ["Budget Friendly", "Local Favourites", "Plazzaa Picks"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/755f76aa-2681-44c8-9d8e-328a8513f25f/20250912091544930/instasave.website_123942206_667322694150393_7390439769126554555_n.jpg",
+    "description": "The Yellow Chilli Restaurant and Bar goes beyond being just a restaurant. It is a social movement with a mission to preserve\nand highlight the best of Nigerian cultures through an experiential dining experience.",
+    "street": "35, Joel Ogunnaike Street, GRA",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Televisions"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Victoria island",
+    "rating": 4.1,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Piano bistro",
+    "id": "e5d97b77-37c7-4903-9d58-ae054699ccf3",
+    "telephone": "+2348100000000",
+    "tags": ["Budget Friendly", "Local Favourites"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/94a80553-6b6e-48a8-aeb1-4a55ecb84800/20250902011026759/PianoBistroRestaurant.png",
+    "description": "Enjoy the medley of fine music and hearty All-Day dining of Bistro favorites, set in an elegant yet comfortable cafe atmosphere.",
+    "street": "563 Bishop Aboyade Cole St",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Restrooms", "Parking", "Reservations"],
+    "category": "Nightlife",
+    "subcategories": ["Nightclubs"],
+    "city": "Abuja",
+    "town": "Wuse 2",
+    "rating": 4.1,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Sofa Lounge",
+    "id": "df169deb-5637-4918-8d5a-99b9e0aaca58",
+    "telephone": "+2348037232909",
+    "tags": ["Chill and Casual", "Celebration"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/c4183bc8-96d4-4225-ac7b-8acdca575c59/20251015043750601/images%20%2821%29.jpeg",
+    "description": "We are a Furniture, Lounge/Night Club, Restaurant and Event Management outfit.\nSofa Lounge is located at plot 81 Ademola Adetokunbo Crescent Wuse 2 Abuja, we are leading the pack in nighttime entertainment and recreation in the FCT, our establishment is arguably the classiest lounge/club location in the city of Abuja, styled with high quality collectors sofa’s and highly trained staff providing a range of hospitality services equipped with high-speed internet connections. We opened our doors to business since 2011. Sofa Lounge has since its inception attracted a host of celebrities from all over the world, owing to our classy lounging expertise and top of the range acoustic details. The Lounge has the best DJs in all of Abuja and beyond, most secure and serene environment with drinks sold at affordable prices. Our is a non-smoking lounge with well marked out designated smoking areas. We have karaoke nights every Thursday and Sunday 7pm till Dawn. Our state-of-the-art karaoke facility still remains the most user-friendly and technology advanced in this part of the country. With a robust archive of songs list both local and international, Guest can request for their favorite tracks from the comfort of their seats. It has never been this easy. Yet we develop even more ways to serve our guests better.",
+    "street": "81 Adetokunbo Ademola Cres,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Televisions",
+      "Live Music",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Nightlife",
+    "subcategories": ["Bars and Lounges"],
+    "city": "Abuja",
+    "town": "Wuse 2",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "The Caribbean Lounge",
+    "id": "120c807c-bf6c-4a31-b1d1-d8a7beef3cf0",
+    "telephone": "+2349121212205",
+    "tags": [
+      "International Cuisine",
+      "Chill and Casual",
+      "Date Night",
+      "Boujee"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/7e71aae9-bb90-4310-bb4b-3a8d7f892938/20251011071800494/download.jpeg",
+    "description": "Experience The Difference",
+    "street": "Oti Carpet Plaza, Adetokunbo Ademola Cres, Wuse 2,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Restrooms", "Parking"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Central Business District",
+    "rating": 4.5,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Casa Mexicana the Restaurant",
+    "id": "1c509b97-3d0e-46bc-a9f7-72ab5fbf1ba6",
+    "telephone": "+2348176333111",
+    "tags": [
+      "International Cuisine",
+      "Chill and Casual",
+      "Date Night",
+      "Boujee"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/20e4d57b-029a-4222-be8e-8174a13af05c/20251017070520314/WhatsApp%20Image%202025-10-17%20at%2008.04.12_8a48253e.jpg",
+    "description": "Welcome to Casa Mexicana, a vibrant and colorful Mexican restaurant located in Abuja! Here, we strive to provide an authentic experience, full of Mexican flavors, culture, and tradition. We offer a wide range of Mexican dishes, including tacos, quesadillas, burritos, and tortillas. Our menu also includes a variety of frozen margaritas that are sure to tantalize your taste buds! Our staff are friendly and attentive, ensuring that you have the best experience in our restaurant. In addition to our delicious food, our restaurant is also decked out with traditional Mexican decor, including colorful sombreros, that will transport you straight to Mexico! The reviews of our restaurant speak for themselves. Our guests have enjoyed the frozen margaritas, fajitas, chicken quesadillas, and tacos. Our guests have also enjoyed our selection of Mexican treats, as well as our vibrant and welcoming atmosphere. Our guests have also enjoyed our signature drink, the horchata, which is a refreshing rice milk drink. At Casa Mexicana, we strive to provide our guests with a memorable experience, full of Mexican flavors, culture, and tradition. So come join us and experience a little Mexico in Abuja!",
+    "street": "264 Tafawa Balewa Rd,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Restrooms", "Parking", "Reservations"],
+    "category": "Beauty",
+    "subcategories": ["Spas and Wellness Centers"],
+    "city": "Lagos",
+    "town": "Ikeja",
+    "rating": 4.9,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Oriki Spa",
+    "id": "9b50d48b-fdba-413c-8bfa-935e3e27aa11",
+    "telephone": "+2348077719360",
+    "tags": ["Self-Care"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/93b79e5d-5a2f-476a-919c-7ce929036f98/20250903042514728/ConvertOut-Resized-Oriki-Oriental-3_2048x2048.webp",
+    "description": "ORÍKÌ, a Nigerian word from the Yoruba tribe, meaning your crown, your heritage and your inspiration is a product range created to make women and men 'skinfident' utilizing only the best, efficient & potent natural ingredients & skin secrets from the richest resource Continent in the world, Africa. ORÍKÌ Group comprises of a multi-channel spa, farm to skin retail product company and a wholesale & amenity product line for spa's, hotels, and airlines.",
+    "street": "Plot 7, Number 7 Acme Road (next to IFitness) Ogba",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Restrooms",
+      "Delivery"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Ikoyi",
+    "rating": 4.5,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "The GRILL by Yanna",
+    "id": "7d6a0859-7a37-4c3f-8ee0-26eac884d674",
+    "telephone": "+2348100000637",
+    "tags": [
+      "Singles and Mingling",
+      "Budget Friendly",
+      "Chill and Casual",
+      "Hidden Gems"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/1e45c350-fedb-40fc-93f4-e05d59ec93e0/20250903035622819/UijVd8MLQllCzp60D2Dsvf3wmOahP4YtD7UuBUwj.jpg",
+    "description": "Welcome to The Grill by Yanna, a restaurant located in the heart of Lagos. Our restaurant is a celebration of the rich cultural and culinary diversity of the city, offering a range of cuisines from Nigerian Comfort Food and Continental dishes to Steakhouse and Barbecue fare. At The Grill by Yanna we take pride in our commitment to quality and freshness. We source only the finest ingredients and create classic dishes with a modern twist, offering something for everyone. All of our dishes are prepared with love and care and cooked to perfection.\nOur menu has something for everyone, whether you’re looking for a light bite or something more substantial. From our signature Nigerian Comfort Food to our succulent steaks, our menu is sure to please. Our barbecued dishes are cooked over a wood-fired grill, offering a taste of the smoky flavors of the outdoors. If you’re looking for something a little different, we also offer a range of Bistro dishes, all of which are made with the same attention to quality and flavor. At The Grill by Yanna, we believe that dining should be an experience and so we strive to create an atmosphere where you can relax and enjoy great food and conversation. We look forward to welcoming you to our restaurant soon.",
+    "street": "1B Adeyemi Lawson St.",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Pet-Friendly"
+    ],
+    "category": "Stays",
+    "subcategories": ["Vacation Rentals"],
+    "city": "Abuja",
+    "town": "Guzape",
+    "rating": 4.6,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "The 9 by Naiji",
+    "id": "782f881b-1e01-46f0-94c0-50a99aa23f8f",
+    "telephone": "+2349088437357",
+    "tags": ["Self-Care"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/5b9b5fc1-7679-45cc-9d02-0acc1368598a/20251015025759886/b068b7e9fa8f36f8371f73b0c171c6e032313608.jpeg",
+    "description": "The 9 By Naji Apartment Abuja is located 3.4 km from Shoprite and 15 minutes by car from Big Church. Abuja National Mosque is 15 minutes' drive from this apartment. The 9-room apartment has a balcony and provides guests with climate control, a flat-screen TV with satellite channels for a more enjoyable stay. Nnamdi Azikiwe International airport lies within 50 km from the property.",
+    "street": "Plot 557, Oladunmi Ayandipo Close,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Reservations",
+      "Live Music",
+      "Parking",
+      "Restrooms",
+      "Credit Card Accepted"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Orchid House",
+    "id": "e8face2f-bab4-4cc3-a760-84fc3d41d721",
+    "telephone": "+2348145290529",
+    "tags": ["Budget Friendly", "Local Favourites"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/c89cdc10-b906-49b3-8252-36f73b8bceda/20250906094411321/instasave.website_94245121_502610077287874_6124042444117283099_n.jpg",
+    "description": "Tukie’s love affair with food started as a small girl on a farm where she was tasked to cook for the family while they were working in the rice fields. With a passion for cooking and preparing food for loved ones stayed with her until a few years ago when she opened her first small restaurant in Lagos near the Kirikiri container terminal, just so that she could learn the basics. When she felt comfortable we opened the first restaurant in Apapa where Tukie could pursue her 3 passions in life, food, flowers and friends and that is at the heart of the whole Orchid House restaurant business",
+    "street": "1B Oduduwa Way, off Isaac John Street, GRA Ikeja.",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Restrooms", "Parking"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Wuse",
+    "rating": 4.2,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Salamander Cafe",
+    "id": "6f032e58-cef7-44f3-b42f-bf3645a53f70",
+    "telephone": "+2348092204424",
+    "tags": ["Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/b9630249-33b2-4dfc-bc07-84b5255c52e4/20251017062741390/instasave.website_10946626_582395555224663_1706899521_n.jpg",
+    "description": "Salamander Café is a wonderful restaurant located in Abuja that offers a great atmosphere, excellent service and a unique and delicious menu. Whether you choose to sit indoors or outdoors, you will be surrounded by the lush greenery and beautiful colours that give the space a pleasant and inviting vibe.",
+    "street": "15b Parakou St,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Televisions",
+      "Outdoor Seating",
+      "Reservations",
+      "Live Music",
+      "Parking"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "New Yorker Restaurant",
+    "id": "30859a49-d2de-4eb4-9c2c-08147be1c126",
+    "telephone": "+2347046620000",
+    "tags": [
+      "International Cuisine",
+      "Chill and Casual",
+      "Date Night",
+      "Boujee"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/ebae7e22-cb22-4e74-aae0-f75c49041fe7/20251017062104625/instasave.website_49806262_141783450160839_2830288005517549399_n.jpg",
+    "description": "Newyorker Restaurant, a full service-catering outfit, is specialized in the exquisite art of unveiling African cuisines in its finest forms and tastes. Having wind-swept our beautiful continent for recipes, Newyorker Restaurant has arrived at various dishes both traditional and contemporary that have rapidly gained a strong following amongst its individual and corporate clientele.",
+    "street": "2787 Shehu Shagari Wy,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Parking", "Restrooms"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.7,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Fulani Poolbar",
+    "id": "6f601e79-d665-4868-a4e1-ceca743a1e49",
+    "telephone": "+2348039013000",
+    "tags": ["Chill and Casual", "Date Night"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/b760e30a-5900-4d60-b50b-436710fc8082/20251017090240446/instasave.website_313978684_1112674182712326_5548385993163740627_n.jpg",
+    "description": "Fulani Pool Restaurant is a poolside casual dining outlet featuring comfort food - burgers, ribs, steaks and seafood. The restaurant offers barbeque and a la carte from 9:00AM until 10:30PM daily. The restaurant is also famous for weekly combos like Shawarma & Beer Monday, Peppered Wednesdays and Burger & Beer Fridays.",
+    "street": "1 Aguiyi Ironsi Street",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Reservations", "Restrooms", "Parking"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.1,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Luigi's Italian Restaurant",
+    "id": "d631a12b-cc04-461d-be8f-3eacbc36f3b4",
+    "telephone": "+2347084768369",
+    "tags": [
+      "International Cuisine",
+      "Chill and Casual",
+      "Date Night",
+      "Boujee"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/53431bee-f134-430a-a906-2d9cf47edac4/20251017070823704/luigis-italian-restaurant-138894.jpg",
+    "description": "Luigi's Restaurant at the Sheraton Hotel in Abuja is an exceptional Italian eatery that offers an unforgettable dining experience. From the moment you step inside, you are surrounded by the warm and inviting atmosphere. The restaurant is beautifully decorated with Italian-inspired furnishings and the staff are friendly and attentive. The menu is full of delicious Italian dishes, from classic pastas and pizzas to unique regional specialties. The portions are generous and the flavours are bold and vibrant. Whether you are looking for a romantic dinner for two or an intimate gathering with friends and family, Luigi's has something for everyone. The restaurant also offers outdoor seating on the patio, so you can enjoy the warm Abuja weather while you dine. Whether you're looking for a quick lunch or a leisurely dinner, you'll be sure to find something to please everyone. The cocktails and wine list is vast, with a wide selection of Italian and international wines. The desserts are also not to be missed, with delectable creations such as Italian tiramisu, panna cotta, and homemade gelato. Luigi's is the perfect destination for any occasion. From the exquisite food and delightful atmosphere to the attentive service, it is sure to be an unforgettable experience.",
+    "street": "Sheraton Abuja Hotel, Ladi Kwali Way,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Wi-Fi",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Stays",
+    "subcategories": ["Hotels and Resorts", "Restaurants"],
+    "city": "Lagos",
+    "town": "Ikoyi",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Bogobiri House",
+    "id": "334c175a-d76a-4817-a488-ba2d01ae3588",
+    "telephone": "+2347068176454",
+    "tags": ["Chill and Casual", "Family Fun"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/365a7205-027e-473a-b10d-c544d2312f31/20250907031616653/c5f50794.jpg",
+    "description": "Bogobiri House is much more than a boutique hotel in high brow Ikoyi, Lagos. We offer friends and visitors a unique opportunity to interface with the creative soul of Africa’s most vibrant city. Our recent expansion and newly upgraded rooms are perfect for business and leisure Staysers. In close to two decades of operation, We have become a hub for the promotion and appreciation of art, music and local knowledge whilst not compromising our core values: First class service, security and your utmost comfort. Bogobiri is the ancient birthplace of Uthman dan Fodio where scholarly and artistic knowledge is said to have spread like wild fire through Northern Nigeria. It is also the name of a popular district in Calabar where people from all over Africa converge and where the saying “there are no strangers in Bogobiri” was born. All in all the playful onomatopoeic feel of BOGOBIRI resonates greatly with the character and mood of this eclectic hub set in the heart of Lagos. Bogobiri brings home the true meaning of Afroliciousness!",
+    "street": "No. 9 Maitama Sule street, off Awolowo road",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Outdoor Seating",
+      "Parking",
+      "Restrooms",
+      "Credit Card Accepted"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Wuse 2",
+    "rating": 4.2,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "wakkis",
+    "id": "62fd4761-5042-447b-bb5b-2a19bc11904b",
+    "telephone": "+2348058999009",
+    "tags": ["International Cuisine", "Chill and Casual", "Date Night"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/91c1e04d-b78f-478c-8458-d2504e7c6195/20251017091325222/instasave.website_290403151_428636275803762_6306944188548534542_n.jpg",
+    "description": "Wakkis Food is a charming and cozy restaurant nestled in the heart of Wuse, Abuja. Offering a delightful experience of authentic Indian cuisine, it is known for its homely atmosphere and cordial staff. The rustic vibe adds a unique touch to the dining experience, making it a destination worth driving to. The restaurant prides itself on serving healthy, natural foods, including an array of tasty Indian delicacies and fresh fruit punches. The staff, particularly noted for their exceptional service, are well-trained, polite, and always ready to assist with your orders. The restaurant is also celebrated for its attention to special occasions, ensuring a memorable experience for guests. Despite its need for a slight upgrade, the overall ambience and quality of meals have remained consistently commendable over the years. First-time visitors and regulars alike praise the great food and warm, helpful service. Wakkis Food offers a dining experience that is not only within a reasonable price range but also absolutely worth it",
+    "street": "171 Aminu Kano Cres,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Credit Card Accepted"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.2,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "355 Steakhouse and Lounge",
+    "id": "9816f70f-cdf5-40ff-845f-77ea445c9977",
+    "telephone": "+2349098543584",
+    "tags": ["Chill and Casual", "Date Night", "Boujee"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/43cbab80-0e47-44c3-bc18-6e2058ea9c47/20251017085938982/instasave.website_475943876_18083925112584753_236979637212109206_n.jpg",
+    "description": "355 Steakhouse & Lounge offers an exceptional dining experience in the heart of Maitama, Abuja. This elegant restaurant is renowned for its fresh, flavorful meals, and top-notch customer service. The staff are attentive and go above and beyond to ensure guests have a memorable experience. The restaurant is known for its delicious steaks, though the lamb shank and surf and turf come highly recommended as well. The appetizers, particularly the prawn spring rolls, are lauded for their quick serving time and exquisite taste. 355 Steakhouse & Lounge also offers a fine selection of beverages, with the whiskey sour and Daiquiri earning high praise from customers. The ambiance is perfect for a romantic date night, featuring soft music that allows for comfortable conversation. Despite its premium pricing, customers agree that the quality of the food and the overall dining experience make it worth every penny. The restaurant also has a cozy, private indoor area for those seeking a more intimate dining experience. Although parking is limited, the on-site security personnel are always ready to assist. For a luxurious dining experience complete with excellent service, delicious food, and a beautiful atmosphere, 355 Steakhouse & Lounge is a perfect choice.Less",
+    "street": "38 Osun Cres",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Reservations", "Restrooms", "Parking"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Wuse",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Woks And Koi",
+    "id": "9f370f63-df01-491e-b4bf-a87bca67cc41",
+    "telephone": "+2349093476816",
+    "tags": [
+      "Instagram Worthy",
+      "International Cuisine",
+      "Chill and Casual",
+      "Boujee"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/a928ffa4-1701-4de9-b2e4-49773f53b309/20251017071734921/f351a799-ab7f-4a20-9367-44bde9180fe9.jpg",
+    "description": "Founded in 2010, This sensational restaurant commits to provoking traditional Asian Cuisine alongside a contemporary ambience. Woks & Koi offers a hip and trendy take on traditional Chinese cuisine It is the “little black dress” of chinese restaurants, alluring in its Asian simplicity and minimalist elegance.",
+    "street": "18 Durban St,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Wuse",
+    "rating": 4.1,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Obudu Grill House",
+    "id": "7ac8a10f-d3a9-4353-ba11-f797e281e06d",
+    "telephone": "+2348074090972",
+    "tags": ["Instagram Worthy", "Chill and Casual", "Boujee", "Date Night"],
+    "logo": "/images/missing.jpg",
+    "description": "Obudu Grill is a restaurant located in Abuja that offers an unforgettable dining experience. Its inviting atmosphere is perfect for hosting groups of friends or colleagues for dinner. The setting is large and cosy, creating the perfect ambiance for an enjoyable evening. When it comes to food, Obudu Grill does not disappoint. Whether you are looking for something light or something more substantial, they have something for everyone. Start with their array of starters, before moving on to their entrees. The Nile Perch dish is always a favourite, and the ratatouille is a great choice. The service at Obudu Grill is also top-notch. The waitstaff are attentive and friendly, and always willing to answer any questions you may have. The staff are also well-trained in providing good customer service. When it comes to steak, Obudu Grill is the place to go. Their steak is so good, it will literally melt in your mouth. No matter what type of cuisine you are looking for, Obudu Grill has something to satisfy all tastes. The food is delicious, and the atmosphere is pleasant and inviting. It is also a great place to host meetings and events, as it is located away from the hustle and bustle of the city, allowing for a peaceful and distraction-free environment.",
+    "street": "ladi Kwali St,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants", "Bars and Lounges"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "The Shark Express",
+    "id": "5d7064fd-89dd-4818-8ee2-d618f83d82c2",
+    "telephone": "+2348093065555",
+    "tags": ["Chill and Casual", "Family Fun"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/83d30d51-2bf3-476b-b516-d7ed38fa0671/20250903105725050/Shark-House-101-Lekki-2-1024x768.jpg",
+    "description": "SHARKHOUSE 101 is the leading seafood restaurant in the country. We offer nutritious ocean-fresh seafood/spices from around Nigeria. We have seafood boils, seafood platters, crawfish, prawns, oyster, delectable giant shrimps, periwinkle, lobster, calamari, snails, ocean-fresh fish, salmon and shell seafood among others. Since 2017, we have been spreading the seafood stories, experiences, memories and victories to millions of people nationwide. Shark is the leader and pathfinder when it comes to exploring and supporting seafood life.",
+    "street": "No 12 Olubunmi Owa Street , off Admiralty Way Lekki Phase 1",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Gwarinpa",
+    "rating": 4.2,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Crush Café",
+    "id": "cf5ae066-c21e-4f6f-a89a-ea3c2a7c4140",
+    "telephone": "+2347052244400",
+    "tags": [
+      "Girls Night Out",
+      "International Cuisine",
+      "Chill and Casual",
+      "Date Night",
+      "Boujee"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/6b7ff400-5a0c-41b5-9e24-694462d99340/20251015040158577/fy0ersgcCVdxekAm5j6momm7eEQxDvoMekExAZRE.png",
+    "description": "Trendy, opulent Chill spot where we we are seriously passionate about good food and good music and DJs spin at parties that attract celebs & VIPs.",
+    "street": "55 1st Avenue",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Outdoor Seating",
+      "Air Conditioning",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Credit Card Accepted"
+    ],
+    "category": "Activities",
+    "subcategories": [
+      "Outdoor Activities",
+      "Water Activities",
+      "Attractions",
+      "Restaurants"
+    ],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 4.4,
+    "payments": ["ONLINE", "TRANSFER", "CARD"],
+    "name": "Salmas Lagos",
+    "id": "f6de2818-39b3-4462-8623-51af805c21e0",
+    "telephone": "+2349126662555",
+    "tags": [
+      "Diverse Cuisine",
+      "Singles and Mingling",
+      "Outdoor Adventure",
+      "Scenic Views",
+      "International Cuisine",
+      "Boujee",
+      "Hidden Gems"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/1aaa2832-7f73-4358-8023-7ed301a217cd/20260222105302163/instasave.website_632393432_18358519357203849_1673472813526855213_n.jpg",
+    "description": "Fine-dining restaurant serving authentic Lebanese cuisine in the heart of Lagos, Nigeria",
+    "street": "20-24 Ozumba Mbadiwe, Lagos, Nigeria",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "17:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Live Music",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Wuse",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Gusto Abuja",
+    "id": "ba4ff6e8-2344-489d-b4e1-65213cfd4f81",
+    "telephone": "+2348096666344",
+    "tags": ["International Cuisine", "Chill and Casual", "Date Night"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/c5e6fc23-c8f7-416e-93e6-2c9576750bf4/20251017083302868/instasave.website_563949870_18053924993635683_895145065186332260_n.jpg",
+    "description": "Gusto Abuja is an unforgettable dining experience located in the heart of Abuja. Our restaurant is known for its exquisite Nigerian, Japanese, and Pizzeria cuisines. We pride ourselves in serving only the freshest ingredients, carefully sourced from local Nigerian markets. Enjoy a romantic night out or a family gathering here at Gusto Abuja. Our welcoming atmosphere and attentive staff will ensure that your meal is one to remember. Start your meal with one of our exquisite appetizers, such as our assorted sushi sampler or the divine kokoro-age fried chicken. Then, choose from a selection of flavorful main courses, like our creamy jollof rice or succulent beef suya. For a truly unique experience, try our signature pizzas, crafted with locally-sourced ingredients and cooked fresh to order. No meal is complete without a sweet finish. Our selection of delectable desserts is sure to satisfy your sweet tooth. Try our fluffy offodu-style donuts or our creamy mango ice cream. Visit us at Gusto Abuja and let us take you on an unforgettable culinary journey",
+    "street": "42 Adetokunbo Ademola Cres,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "La Veranda",
+    "id": "ee8088c8-c29c-4533-9f8c-8e252fa7486e",
+    "telephone": "+2348121111222",
+    "tags": ["Instagram Worthy", "International Cuisine", "Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/f926f1ed-8bc0-450a-9798-0a65564177fc/20250902040907658/header_la-veranda-lagos.jpg",
+    "description": "La Veranda is located at The BlowFish Hotel, Lagos and is a delightful restaurant with comfortable and stylish furniture. The decor is artistic, interspersed with mirrors, and with great ambiance. Its own “la fresco terrace”, is an ideal place for a great daytime business lunch or just a casual affair with friends! The Italian menu is thoughtfully tailored to tempt, with an eye for wholesome organic options which are healthy, tasty and beautifully presented. Enjoy the opportunity to please your taste buds La Veranda‘s classic pizza cooked in an Italian wood burning oven. The La Veranda restaurant also offers a wide variety of wines.",
+    "street": "19B Idejo Street",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Restrooms", "Parking"],
+    "category": "Activities",
+    "subcategories": ["Museums and Galleries"],
+    "city": "Abuja",
+    "town": "Wuse 2",
+    "rating": 4.5,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Discovery Museum Abuja",
+    "id": "45b4ca65-d93b-4775-a396-d9af861101ab",
+    "telephone": "+2347062951710",
+    "tags": ["Family Fun", "Hidden Gems"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/e3be3b40-b9ec-4749-bf19-743abab9f2d1/20251015033236489/IMG_20220504_113515.jpg",
+    "description": "Discovery Museum Abuja is Nigeria's first digital museum, seamlessly integrating history, technology, and art to present the nation's rich cultural heritage. Located in the Art Tech District of Abuja, the museum offers interactive exhibits such as virtual reality experiences, a 360-degree room, and a digital gallery showcasing artworks from Nigerian and international artists. A replica gallery displays accurate replicas of stolen Nigerian artifacts, highlighting their cultural significance and the importance of their recovery. The museum aims to foster a digital community of artists, storytellers, and tech enthusiasts, promoting innovation and creativity.",
+    "street": "7 Hombari Cresent, Adetokunbo Ademola Cres,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Reservations", "Parking"],
+    "category": "Activities",
+    "subcategories": [
+      "Arcades and Gaming Centers",
+      "Family Entertainment Centers",
+      "Kids Activities",
+      "Outdoor Activities"
+    ],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 4.6,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "VR Place Nigeria",
+    "id": "7c77a7e6-1f9b-4f39-88ba-8701b8a8041b",
+    "telephone": "+2349167417758",
+    "tags": [
+      "Instagram Worthy",
+      "Outdoor Adventure",
+      "Game",
+      "Chill and Casual"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/a02f4c35-1b94-42dc-9a35-499fa2b58a92/20250829105227539/instasave.website_526227316_18040985462649235_4114113808719044054_n.jpg",
+    "description": "VRPLACE NIGERIA is a virtual reality game company that develops and create immersive virtual reality experiences, combining technology, art in VR platforms. our games cuts across different age groups . giving users maximum virtual reality experience in a way that defies reality, our user ,experience thier imagination as good as it is almost real. Our core values is strictly virtual reality games We go through deep lengths to ensure our users have the best virtual reality experience.",
+    "street": "14b karimu kotun victoria island by olosa entrance, Lagos, Nigeria Enter through olosa",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Restrooms", "Parking"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.2,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Marcoriano Chinese Restaurant",
+    "id": "25b825ed-e8ac-47ca-b555-0960d25570a6",
+    "telephone": "+2348188898821",
+    "tags": ["International Cuisine"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/edbad268-3298-44a5-8e48-a2bb9686d178/20251017074613759/WhatsApp%20Image%202025-10-17%20at%2008.44.18_bfc4eca0.jpg",
+    "description": "Whether you fancy a real seasonal cuisine , drink a homemade cocktail , or participate in one of our many evenings, there is bound to be something for you at Marcoriano.",
+    "street": "33 Gana St,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Credit Card Accepted"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Ikosi Ketu",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Sycamore",
+    "id": "95d74a78-5935-4975-adeb-a297a354378c",
+    "telephone": "+2347040400299",
+    "tags": ["Budget Friendly", "Local Favourites", "International Cuisine"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/003b1a78-1c98-4226-b25c-59a758c3c6ae/20250912094831759/instasave.website_350599758_1890676024637540_4142070958621468341_n.jpg",
+    "description": "A hybrid space that contains 5 different rooms with their own personalities. Our food ranges from traditional to continental for a wide palette.\nSalsa and urban Fridays - 7pm till dawn\nBottomless brunch Saturdays and Sundays - 12-4pm",
+    "street": "30a Bashiru Shittu Ave.",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Reservations", "Restrooms", "Parking"],
+    "category": "Beauty",
+    "subcategories": ["Spas and Wellness Centers"],
+    "city": "Lagos",
+    "town": "Ogudu",
+    "rating": 4.9,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Organique Spa",
+    "id": "1c6606ac-7ecd-4abd-bb1e-3c2de0a0b94d",
+    "telephone": "+2348165533573",
+    "tags": ["Budget Friendly"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/ed01e692-c760-4e32-9db5-a22172a4f430/20250907033115859/Organique-Spa-Lagos-Nigeria-AskAnnie-TortoisePathcom-13.jpeg",
+    "description": "At Organique Spa, we understand the demands of a busy life. That's why we offer a haven of relaxation and rejuvenation at discounted prices, allowing ambitious individuals like you to prioritize self-care without breaking the bank. Welcome to the best Massage services in lagos!!! Because of our unique focus on balance, we believe in creating a space where you can recharge and return to your loved ones feeling refreshed and invigorated.",
+    "street": "84/86 Victoria Street, Ogudu Ojota",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Wi-Fi",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Stays",
+    "subcategories": ["Hotels and Resorts"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 3.8,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Box Resident",
+    "id": "c4e1d239-8b52-468c-bb17-875d5695ceae",
+    "telephone": "+2349021530929",
+    "tags": ["Local Favourites", "Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/bb7ea01d-87a7-429c-94a3-91a576efe539/20250902093310323/557030538%20%281%29.jpg",
+    "description": "Boutique Hotel & Apartment in the heart of Lekki 1, Rooms, apartment, lounge,swimming pool, Gym,Spa.",
+    "street": "Plot 26B Oladimeji Alo Street, Off Freedom Road, Lekki, Lagos, Nigeria",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Outdoor Seating", "Reservations"],
+    "category": "Activities",
+    "subcategories": ["Attractions"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Gel Ball",
+    "id": "92fa482c-d0d3-47aa-8ca5-c2891525f4e1",
+    "telephone": "+2349120944251",
+    "tags": ["Outdoor Adventure", "Chill and Casual", "Celebration"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/24265080-a302-4b31-b30b-43636d43c541/20250828111036131/images%20%289%29.jpeg",
+    "description": "Join us for an exciting and memorable experience filled with fun and adventure through the thrilling world of Gelballng Book a session now and don’t miss out the fun..!",
+    "street": "1 Bisway St, Maroko, Palms mall Lekki.",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Outdoor Seating",
+      "Live Music",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Credit Card Accepted",
+      "Swimming Pool"
+    ],
+    "category": "Activities",
+    "subcategories": ["Attractions"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 4.2,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Lekki Leisures",
+    "id": "470ca6ab-92b8-41c6-8330-826c36a25ff7",
+    "telephone": "+2349043550000",
+    "tags": ["Budget Friendly", "Local Favourites"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/4fa38724-f7df-4a50-958b-5a4f7bb32233/20250906101246666/instasave.website_464153130_1085396979958500_842347654205506576_n.jpg",
+    "description": "Lekki Leisure is your No.1 and cleanest premier private beachfront in Lagos with a serene and beautiful environment",
+    "street": "Lekki Leisure Lake, Adekunle Animashaun Drive, Marwa, Off Lekki Phase 1",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Outdoor Seating", "Restrooms", "Parking"],
+    "category": "Activities",
+    "subcategories": ["Outdoor Activities"],
+    "city": "Abuja",
+    "town": "Wuse",
+    "rating": 4.4,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Wakanda Park",
+    "id": "31bd2f8b-801b-4433-b8c2-9b617c9d2dbb",
+    "telephone": "+2349071888000",
+    "tags": ["Outdoor Adventure", "Family Fun", "Hidden Gems", "Celebration"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/396d6a7d-9264-42b6-b277-50cbcf5250ac/20251013042411570/301630192_190680076737989_200500647918555004_n.jpg",
+    "description": "Trails, baseball fields, play equipment, an 18-hole disc-golf course, and a seasonal water park.",
+    "street": "40 Accra St,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Televisions",
+      "Restrooms",
+      "Parking",
+      "Delivery"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants", "Fast Food"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Olaiya Foods",
+    "id": "200da75a-15e8-4067-bed5-babbd3c7f7a6",
+    "telephone": "+2348070723363",
+    "tags": ["Budget Friendly"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/ff45489c-fb17-4dd9-b1db-c2a90c524ff9/20250903032912236/Surulere-1-scaled.jpg",
+    "description": "Olaiya Foods, your number one plug for local meals and delicacies",
+    "street": "64B, Fola Osibo RD, Lekki Phase1",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Wi-Fi",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Stays",
+    "subcategories": ["Hotels and Resorts"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 4.6,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Aylesbury Homes Luxury Apartment",
+    "id": "e7f7fca1-75cf-4af8-9455-58f5373f73fa",
+    "telephone": "+2349068966201",
+    "tags": ["Local Favourites", "Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/10e4b4af-2f7f-40c8-a5d6-dbb21963e72a/20250902092842068/564780135.jpg",
+    "description": "Whether you’re here for a weekend getaway or an extended stay, our well-appointed apartments are designed to make you feel at ease. With spacious living areas, fully equipped kitchens and all the amenities you need to self cater for yourself, you’ll have everything you need to relax and unwind.",
+    "street": "9A George Bassey Close, Agungi, Lekki, Lagos.",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Restrooms",
+      "Parking"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Jabi",
+    "rating": 4.9,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Ocean Basket Abuja",
+    "id": "33be2215-1fc9-4086-8cca-142ab5d67f56",
+    "telephone": "+2347056521158",
+    "tags": ["Girls Night Out", "International Cuisine", "Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/d65a7cd4-a87c-43f2-8e2a-fd9b1353ac6f/20251016092109625/538262-1200x900-1.jpg",
+    "description": "We’re mad about seafood, family and feeling at home. Generosity is at  the core of everything we do and can be felt in our abundant portions, complimentary bread and sauces, and quality, affordable meals.",
+    "street": "Jabi Lake Mall, L34 Bala Sokoto Wy,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Televisions"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Lagos",
+    "town": "Ikoyi",
+    "rating": 4.6,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Sora Lagos",
+    "id": "7b2e40e4-8f20-47c4-8afa-50cb68b11cd6",
+    "telephone": "+2349081900900",
+    "tags": ["Budget Friendly", "Local Favourites"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/78efc04e-0160-4d3f-93b2-b862c55d79e7/20250902013013301/Sora%20Restaurant.png",
+    "description": "Sora Restaurant is an exquisite dining experience situated on the 15th floor of the Trinity Towers in Lagos. This premier location boasts an excellent ambiance, making it an ideal spot for date nights or intimate gatherings. Sora offers an array of delicious Asian cuisine that is sure to delight your taste buds. Though the servings may seem small, each dish is packed with incredible flavor that will leave you relishing in the experience for days. The staff at Sora are not only neat and professional, but they also exude warmth, ensuring every guest feels welcome. A reservation is recommended to secure your spot at this top-notch restaurant. With great food and exceptional service, a visit to Sora is truly a must for all food lovers.",
+    "street": "15th floor, Trinity Towers, Chief Yesufu Abiodun Oniru Rd, Maroko",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Wi-Fi",
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Swimming Pool"
+    ],
+    "category": "Stays",
+    "subcategories": ["Hotels and Resorts"],
+    "city": "Lagos",
+    "town": "Victoria Island",
+    "rating": 4.9,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Aij Residence",
+    "id": "0aacd70c-c6eb-41b2-85fc-72b7a7330f03",
+    "telephone": "+2347026168111",
+    "tags": ["Local Favourites", "Chill and Casual"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/720645ae-2e50-4608-9450-fad0fbf7ad64/20250902032505922/AIJ-Residence-Victoria-Island-Lagos-Nigeria-1.webp",
+    "description": "AIJ Residence is committed to delivering a high level of luxury, hospitality, and providing you with a beautiful stay experience.",
+    "street": "Estate, Oba Oniru Palace, 26 Abisogun Rd, Victoria Island, Maroko, Lago",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Outdoor Seating", "Parking"],
+    "category": "Activities",
+    "subcategories": ["Outdoor Activities", "Water Activities"],
+    "city": "Abuja",
+    "town": "Jabi",
+    "rating": 4.1,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Amazon kayak",
+    "id": "59b22b37-6895-4ec0-b8ce-eaec7209fdf9",
+    "telephone": "+2348133380369",
+    "tags": ["Outdoor Adventure", "Family Fun", "Hidden Gems", "Celebration"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/5087b69e-9c37-4f72-8d68-cc95a4bab222/20251015033659502/A-Kayaking-Paradise.png",
+    "description": "Experience the tranquility and adventure at Amazon Kayak Jabi, a premier kayaking destination in Abuja, Nigeria, surrounded by stunning natural beauty.",
+    "street": "3C78+W5G, Obafemi Awolowo Way,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": [
+      "Air Conditioning",
+      "Outdoor Seating",
+      "Televisions",
+      "Reservations",
+      "Restrooms",
+      "Parking",
+      "Delivery"
+    ],
+    "category": "Food",
+    "subcategories": ["Restaurants", "Bars and Lounges"],
+    "city": "Lagos",
+    "town": "Lekki",
+    "rating": 4.6,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Desector pub",
+    "id": "d9d10cc4-848b-4e4e-a070-80a248d67eb9",
+    "telephone": "+2348062874382",
+    "tags": [
+      "Instagram Worthy",
+      "Singles and Mingling",
+      "Budget Friendly",
+      "Chill and Casual",
+      "Sports and Football"
+    ],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/c5aae17e-ed5f-4697-8ec9-1c29c4f3caf1/20250903033512058/2024-04-15.webp",
+    "description": "Complete your dining experience on a sweet note with our decadent dessert offerings. Each creation is a celebration of indulgence.",
+    "street": "Plot 7 QMB Builders road, off elf bustop, Ikate Elegushi",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  },
+  {
+    "amenities": ["Air Conditioning", "Reservations", "Restrooms", "Parking"],
+    "category": "Food",
+    "subcategories": ["Restaurants"],
+    "city": "Abuja",
+    "town": "Maitama",
+    "rating": 4.3,
+    "payments": ["CARD", "TRANSFER"],
+    "name": "Cantina Restaurant",
+    "id": "12d629d0-01c7-45ca-a1b0-415b7cd49d6f",
+    "telephone": "+2347040002111",
+    "tags": ["Chill and Casual", "Date Night"],
+    "logo": "https://s3.eu-west-2.amazonaws.com/dev.pinnacl.dev/asset/d0175563-ceb5-41a9-ab24-8f45c1645932/20251017074136533/restaurant-dining-area.jpg",
+    "description": "Cantina Restaurant is a one-of-a-kind dining experience located in Abuja. From the moment you step in the door, you'll be surrounded by a wonderful ambience and friendly service. Every detail of the restaurant has been carefully crafted to create a cozy and welcoming atmosphere. The menu is filled with delicious Italian cuisine, from classic dishes like pizza and pasta, to more unique options like fish and chips. All dishes are made with the freshest ingredients and cooked to perfection. The pizzas come in a variety of styles and flavors, and the house-special lasagne is the perfect combination of savory and cheesy. The restaurant also offers a great selection of drinks, from craft beers to specialty cocktails. Whether you're looking for a quick bite or a romantic dinner, Cantina Restaurant is the perfect spot. With its cozy atmosphere and delicious food, this restaurant is sure to be an unforgettable dining experience.",
+    "street": "30 Yedseram St, Maitama,",
+    "hours": [
+      {
+        "day": "MONDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "TUESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "WEDNESDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "THURSDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "FRIDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SATURDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      },
+      {
+        "day": "SUNDAY",
+        "opens": "09:00:00",
+        "closes": "18:00:00"
+      }
+    ]
+  }
+]

@@ -1,3 +1,5 @@
+import type { Weekday } from "@/types/weekday"
+
 export type Business = {
   amenities: Readonly<Record<"name", string>[]>
   businessCategory: [string, ...string[]]
@@ -13,4 +15,5 @@ export type Business = {
   telephone: string
   themes: Readonly<Record<"id" | "name", string>[]>
   town: string
+  openingHours: readonly { opens: string; closes: string; dayOfWeek: Weekday }[]
 }

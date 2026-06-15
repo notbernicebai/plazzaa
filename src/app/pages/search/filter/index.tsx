@@ -9,7 +9,7 @@ import * as Filter from "@/features/business/components/filter"
 
 import * as Scroll from "@/components/scroll"
 
-export function Filters() {
+export function SearchFilters() {
   const [params] = useSearchParams()
   const term = params.get("term")
   const base = "/search"
@@ -29,7 +29,10 @@ export function Filters() {
         : Extract.subcategories(F.byCategory(category, businesses))
 
     const city = params.get("city")
+
     const towns = city === null ? [] : Extract.towns(F.byCity(city, businesses))
+
+    console.log(tags)
 
     return {
       tags,

@@ -9,7 +9,7 @@ import { Centered as Header } from "@/components/header"
 import { Question, Prompt, Choice } from "@/components/recommendations"
 
 import * as Form from "@/components/form"
-import { Form as BaseUIForm } from "@base-ui-components/react/form"
+import { Form as BaseUIForm } from "@base-ui/react/form"
 import { MarsIcon, VenusIcon } from "lucide-react"
 import { useToken } from "@/stores/token"
 import { Redirect, useSearchParams } from "wouter"
@@ -117,7 +117,7 @@ export function Step1() {
 
               UserStore.post(API_URL, token, newStore)
                 .then(() => {
-                  analytics.trackEvent("#OnboardingCompletedStep1", formValues)
+                  analytics.track("#OnboardingCompletedStep1", formValues)
                   setStore(newStore)
                   setStatus(RemoteData.success(null))
                 })

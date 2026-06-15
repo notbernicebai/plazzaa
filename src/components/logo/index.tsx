@@ -42,7 +42,7 @@ const text = (function () {
   const primary = tw`text-primary`
   const white = tw`text-white`
   const light = tw`text-neutral-200`
-  const black = tw`text-neutral-600`
+  const black = tw`text-neutral-800`
 
   const color = { white, primary, light, black } as const
 

@@ -63,7 +63,7 @@ export function SignUp() {
       setToken(token)
       setStatus(RemoteData.success(null))
 
-      analytics.trackEvent("#SignupCompleted", {
+      analytics.track("#SignupCompleted", {
         email: formValues.email,
         name: formValues.name,
       })

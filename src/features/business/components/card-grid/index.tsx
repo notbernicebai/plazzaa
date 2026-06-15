@@ -7,9 +7,9 @@ import {
 import { ButtonBadge } from "@/components/button"
 
 import { Card } from "@/features/business/components"
-import type { Business } from "@/features/business/types/"
+import type { BusinessT } from "@/types/business"
 
-type GridProps = { businesses: readonly Business[] }
+type GridProps = { businesses: readonly BusinessT[] }
 
 export function CardGrid({ businesses }: GridProps) {
   const increment = 16

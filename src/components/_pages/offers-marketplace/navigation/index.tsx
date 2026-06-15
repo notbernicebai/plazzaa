@@ -1,6 +1,6 @@
 import { Chip } from "@/components/chip"
 import { useOffersTab } from "@/hooks/offers"
-import { ScrollArea } from "@base-ui-components/react/scroll-area"
+import { ScrollArea } from "@base-ui/react/scroll-area"
 import * as Wouter from "wouter"
 
 export function Navigation() {

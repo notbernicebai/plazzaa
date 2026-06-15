@@ -1,5 +1,5 @@
 import { type PropsWithChildren } from "react"
-import { Fieldset } from "@base-ui-components/react/fieldset"
+import { Fieldset } from "@base-ui/react/fieldset"
 
 export * as Skeleton from "./skeleton"
 

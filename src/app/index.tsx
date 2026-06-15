@@ -1,6 +1,16 @@
-import { Env, SpecialOffers, Token, User } from "@/stores"
+import {
+  AddedPlaces,
+  City,
+  Compare,
+  Env,
+  Recommendations,
+  Reviews,
+  SpecialOffers,
+  Token,
+  User,
+} from "@/stores"
 import * as Business from "@/features/business/stores"
-import * as Menu from "@/features/menu/stores"
+import * as Menu from "@/stores/menu"
 import "@/api/analytics"
 
 import { Router } from "./router"
@@ -10,21 +20,31 @@ export function App() {
   return (
     <ErrorBoundary>
       <Env.Provider>
-        <Token.Provider>
-          <Business.Provider>
-            <SpecialOffers.Provider>
-              <Menu.Provider>
-                <User.Store.Provider>
-                  <User.Profile.Provider>
-                    <User.Saved.Business.Provider>
-                      <Router />
-                    </User.Saved.Business.Provider>
-                  </User.Profile.Provider>
-                </User.Store.Provider>
-              </Menu.Provider>
-            </SpecialOffers.Provider>
-          </Business.Provider>
-        </Token.Provider>
+        <AddedPlaces.Provider>
+          <Reviews.Provider>
+            <City.Provider>
+              <Recommendations.Criteria.Provider>
+                <Token.Provider>
+                  <Business.Provider>
+                    <Compare.Provider>
+                      <SpecialOffers.Provider>
+                        <Menu.Provider>
+                          <User.Store.Provider>
+                            <User.Profile.Provider>
+                              <User.Saved.Business.Provider>
+                                <Router />
+                              </User.Saved.Business.Provider>
+                            </User.Profile.Provider>
+                          </User.Store.Provider>
+                        </Menu.Provider>
+                      </SpecialOffers.Provider>
+                    </Compare.Provider>
+                  </Business.Provider>
+                </Token.Provider>
+              </Recommendations.Criteria.Provider>
+            </City.Provider>
+          </Reviews.Provider>
+        </AddedPlaces.Provider>
       </Env.Provider>
     </ErrorBoundary>
   )

@@ -1,14 +1,13 @@
+import type { BusinessT } from "@/types/business"
 import Fuse from "fuse.js"
-
-import type { Business } from "@/features/business/types"
 
 export function forTerm(
   term: string,
-  businesses: readonly Business[],
-): readonly Business[] {
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
   if (term.trim() === "") return []
 
-  const keys = ["name"]
+  const keys = ["name", "description", "city", "town"]
 
   const threshold = 0.4
   const fuse = new Fuse(businesses, { keys, threshold })

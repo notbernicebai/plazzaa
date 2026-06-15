@@ -35,7 +35,7 @@ export function SignOut() {
       await logout(API_URL, formValues.token)
       setToken(null)
       setStatus(RemoteData.success(null))
-      analytics.trackEvent("#LogoutSuccessful", {})
+      analytics.track("#LogoutSuccessful", {})
     } catch (error) {
       if (ProblemDetail.isProblemDetail(error)) {
         setStatus(RemoteData.failure(error))

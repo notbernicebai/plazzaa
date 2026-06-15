@@ -1,0 +1,270 @@
+[
+  {
+    "slug": "occasion",
+    "title": "What's the occasion?",
+    "subtitle": "Tell us what you're up to so we can find the best spots for your plans.",
+    "multiple": false,
+    "optional": true,
+    "options": [
+      {
+        "slug": "romantic-date",
+        "title": "A romantic date night"
+      },
+      {
+        "slug": "celebration",
+        "title": "A celebration or special occasion"
+      },
+      {
+        "slug": "casual-hangout",
+        "title": "A casual hangout with friends"
+      },
+      {
+        "slug": "high-energy-night",
+        "title": "A fun night out"
+      },
+      {
+        "slug": "quiet-work-relax",
+        "title": "A quiet spot to work or relax"
+      },
+      {
+        "slug": "family-fun",
+        "title": "A fun activity for the family"
+      },
+      {
+        "slug": "outdoor-adventure",
+        "title": "An outdoor adventure"
+      },
+      {
+        "slug": "self-care",
+        "title": "A bit of self-care and wellness"
+      }
+    ]
+  },
+  {
+    "slug": "category",
+    "title": "What are you in the mood for?",
+    "subtitle": "Hungry, active, or just looking to relax? Tell us what you have in mind.",
+    "multiple": false,
+    "optional": false,
+    "options": [
+      {
+        "slug": "food",
+        "title": "Food and dining"
+      },
+      {
+        "slug": "nightlife",
+        "title": "Drinks and nightlife"
+      },
+      {
+        "slug": "activities",
+        "title": "Fun and activities"
+      },
+      {
+        "slug": "beauty",
+        "title": "Relaxation and wellness"
+      },
+      {
+        "slug": "stays",
+        "title": "A staycation"
+      }
+    ]
+  },
+  {
+    "slug": "subcategory",
+    "title": "What kind of places are you interested in?",
+    "subtitle": "The more the merrier! Choose as many specific spots as you like.",
+    "multiple": true,
+    "optional": false,
+    "options": [
+      {
+        "slug": "restaurants",
+        "title": "A nice restaurant",
+        "categories": ["food", "nightlife"]
+      },
+      {
+        "slug": "coffee-shops",
+        "title": "A coffee shop",
+        "categories": ["food"]
+      },
+      {
+        "slug": "cafes-and-bakeries",
+        "title": "A cafe or bakery",
+        "categories": ["food"]
+      },
+      {
+        "slug": "fast-food",
+        "title": "Quick service or fast food",
+        "categories": ["food"]
+      },
+      {
+        "slug": "bars-and-lounges",
+        "title": "A bar or lounge",
+        "categories": ["food", "nightlife"]
+      },
+      {
+        "slug": "nightclubs",
+        "title": "A nightclub",
+        "categories": ["nightlife"]
+      },
+      {
+        "slug": "hotels-and-resorts",
+        "title": "A hotel or resort",
+        "categories": ["stays"]
+      },
+      {
+        "slug": "vacation-rentals",
+        "title": "A vacation rental or apartment",
+        "categories": ["stays"]
+      },
+      {
+        "slug": "family-entertainment-centers",
+        "title": "A family fun center",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "attractions",
+        "title": "A local attraction",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "museums-and-galleries",
+        "title": "A museum or gallery",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "zoos-and-aquariums",
+        "title": "A zoo or aquarium",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "outdoor-activities",
+        "title": "An outdoor adventure",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "arcades-and-gaming-centers",
+        "title": "An arcade or gaming center",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "sports-centers",
+        "title": "A sports center",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "theme-and-amusement-parks",
+        "title": "A theme park",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "live-music-venues",
+        "title": "A live music venue",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "water-activities",
+        "title": "Water sports and activities",
+        "categories": ["activities"]
+      },
+      {
+        "slug": "spas-and-wellness-centers",
+        "title": "A spa or wellness center",
+        "categories": ["beauty"]
+      },
+      {
+        "slug": "beauty-salons",
+        "title": "A beauty salon",
+        "categories": ["beauty"]
+      },
+      {
+        "slug": "barber-shops",
+        "title": "A barber shop",
+        "categories": ["beauty"]
+      },
+      {
+        "slug": "gyms",
+        "title": "A gym or fitness center",
+        "categories": ["beauty"]
+      },
+      {
+        "slug": "massage-studios",
+        "title": "A massage studio",
+        "categories": ["beauty"]
+      }
+    ]
+  },
+  {
+    "slug": "features",
+    "title": "Any specific features you're looking for?",
+    "subtitle": "Little things make a big difference! Pick any features that will make your outing perfect.",
+    "multiple": true,
+    "optional": true,
+    "options": [
+      {
+        "slug": "outdoor-seating",
+        "title": "Outdoor seating"
+      },
+      {
+        "slug": "rooftop",
+        "title": "A nice rooftop"
+      },
+      {
+        "slug": "live-music",
+        "title": "Live music"
+      },
+      {
+        "slug": "swimming-pool",
+        "title": "A swimming pool"
+      },
+      {
+        "slug": "wi-fi",
+        "title": "Good for working (wi-fi)"
+      },
+      {
+        "slug": "pet-friendly",
+        "title": "Pet-friendly"
+      },
+      {
+        "slug": "parking",
+        "title": "Secure parking"
+      }
+    ]
+  },
+  {
+    "slug": "group-size",
+    "title": "How many people are going?",
+    "subtitle": "Party of one or a big group? We'll find a spot that fits everyone comfortably.",
+    "multiple": false,
+    "optional": false,
+    "options": [
+      {
+        "slug": "solo",
+        "title": "Just myself",
+        "metadata": {
+          "range": "1"
+        }
+      },
+      {
+        "slug": "small",
+        "title": "A small group",
+        "metadata": {
+          "range": "2-4"
+        }
+      },
+      {
+        "slug": "medium",
+        "title": "A medium group",
+        "metadata": {
+          "range": "4-8"
+        }
+      },
+      {
+        "slug": "large",
+        "title": "A large group",
+        "metadata": {
+          "range": "8+"
+        }
+      }
+    ]
+  }
+]

@@ -66,3 +66,10 @@ export async function fetchBusinesses(
 
   return parsedBusinessesSuccess
 }
+
+export async function fetchBusinessesStatic() {
+  const headers = { "Content-Type": "application/json" }
+  const response = await fetch("/data/businesses.json", { headers })
+  const json: Array<any> = await response.json()
+  return json
+}

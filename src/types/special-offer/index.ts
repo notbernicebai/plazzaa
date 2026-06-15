@@ -13,6 +13,7 @@ export type SpecialOffer = Readonly<{
     logo: string
     city: string
     town: string
+    category: string
   }>
   endDate?: Date
   startDate?: Date

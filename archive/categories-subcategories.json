@@ -1,0 +1,30 @@
+{
+  "Food": [
+    "Restaurants",
+    "Coffee Shops",
+    "Cafes and Bakeries",
+    "Fast Food",
+    "Bars and Lounges"
+  ],
+  "Stays": ["Hotels and Resorts", "Vacation Rentals"],
+  "Activities": [
+    "Family Entertainment Centers",
+    "Attractions",
+    "Museums and Galleries",
+    "Zoos and Aquariums",
+    "Outdoor Activities",
+    "Arcades and Gaming Centers",
+    "Sports Centers",
+    "Theme and Amusement Parks",
+    "Live Music Venues",
+    "Water Activities"
+  ],
+  "Nightlife": ["Bars and Lounges", "Nightclubs", "Restaurants"],
+  "Beauty": [
+    "Spas and Wellness Centers",
+    "Beauty Salons",
+    "Barber Shops",
+    "Gyms",
+    "Massage Studios"
+  ]
+}

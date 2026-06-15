@@ -1,6 +1,7 @@
 import type { ComponentProps, PropsWithChildren } from "react"
 import {
   CheckCheckIcon,
+  CheckIcon,
   CopyIcon,
   HeartIcon,
   LoaderCircleIcon,
@@ -10,6 +11,8 @@ import {
 
 import { Badge, type BadgeVariantProps } from "@/components/badge"
 import { Pill, type PillVariantProps } from "@/components/pill"
+import CompareIcon from "@/assets/icons/compare.svg?react"
+import { Full } from "../compare/full"
 
 type ButtonBadgeProps = ComponentProps<"button"> & BadgeVariantProps
 
@@ -133,5 +136,37 @@ export function ButtonText({ children, ...props }: ButtonTextProps) {
         {children}
       </span>
     </button>
+  )
+}
+
+type ButtonCompareProps = {
+  selected: boolean
+} & ComponentProps<"button">
+export function ButtonCompare({
+  selected,
+  ...props
+}: PropsWithChildren<ButtonCompareProps>) {
+  if (selected) {
+    return (
+      <button type="button" className="rounded-full bg-primary p-2" {...props}>
+        <CheckIcon className="size-4 stroke-white" />
+      </button>
+    )
+  }
+
+  return (
+    <button type="button" className="rounded-full bg-[#FF6B6B] p-2" {...props}>
+      <CompareIcon className="size-4 stroke-white" />
+    </button>
+  )
+}
+
+export function ButtonCompareFull() {
+  return (
+    <Full>
+      <div className="rounded-full bg-[#FF6B6B]/20  p-2">
+        <CompareIcon className="size-4 stroke-red-100/50 fill-red-500/0" />
+      </div>
+    </Full>
   )
 }

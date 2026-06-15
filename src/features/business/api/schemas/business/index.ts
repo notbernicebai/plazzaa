@@ -28,4 +28,19 @@ export const Schema = Zod.object({
         contentUrl: { url: `${import.meta.env.BASE_URL}images/missing.jpg` },
       },
   ),
+  openingHours: Zod.array(
+    Zod.object({
+      closes: Zod.string(),
+      opens: Zod.string(),
+      dayOfWeek: Zod.union([
+        Zod.literal("MONDAY"),
+        Zod.literal("TUESDAY"),
+        Zod.literal("WEDNESDAY"),
+        Zod.literal("THURSDAY"),
+        Zod.literal("FRIDAY"),
+        Zod.literal("SATURDAY"),
+        Zod.literal("SUNDAY"),
+      ]),
+    }),
+  ),
 }) satisfies Zod.ZodType<Business>

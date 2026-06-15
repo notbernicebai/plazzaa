@@ -3,11 +3,11 @@ import { useState } from "react"
 import * as GL from "@/components/group-list"
 
 import { Group } from "@/features/business/components/group"
-import type { Business } from "@/features/business/types"
-import { analytics } from "@/api/analytics";
+import type { BusinessT } from "@/types/business/"
+import { analytics } from "@/api/analytics"
 
 type GroupListProps = {
-  items: readonly (readonly [string, string, readonly Business[]])[]
+  items: readonly (readonly [string, string, readonly BusinessT[]])[]
 }
 
 export function GroupList({ items }: GroupListProps) {
@@ -25,10 +25,12 @@ export function GroupList({ items }: GroupListProps) {
       })}
 
       {show < items.length && (
-        <GL.Control.ShowMore onClick={() => {
-          analytics.trackEvent("(Home Page) Show More Clicked");
-          setShow(show + increment);
-        }} />
+        <GL.Control.ShowMore
+          onClick={() => {
+            analytics.track("(Home Page) Show More Clicked")
+            setShow(show + increment)
+          }}
+        />
       )}
     </GL.Root>
   )

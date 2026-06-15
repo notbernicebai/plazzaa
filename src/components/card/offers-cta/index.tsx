@@ -9,11 +9,11 @@ export function OffersCta() {
   return (
     <Wouter.Link
       onClick={() => {
-        analytics.trackEvent("#OffersCtaClicked")
+        analytics.track("#OffersCtaClicked")
       }}
       href="/offers-marketplace/all"
     >
-      <div className="rounded-xl p-4 border border-neutral-100 bg-neutral-50 w-80">
+      <div className="rounded-xl p-4 border-0 border-neutral-100 bg-neutral-50 w-80 shadow-sm h-full">
         <div className="flex gap-1">
           <div className="grow">
             <h3 className="font-sora font-medium text-neutral-700 leading-none">
@@ -38,7 +38,7 @@ export function OffersCta() {
           </div>
         </div>
 
-        <div className="h-2" />
+        <div className="h-4" />
 
         <div className="w-min">
           <Badge color="black" size="md">

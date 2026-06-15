@@ -273,7 +273,7 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
 
       <div className="h-2" />
 
-      <Wouter.Link href={`/business/${offer.offeredBy.id}/profile/menu`}>
+      <Wouter.Link href={`/business/${offer.offeredBy.id}`}>
         <div className="bg-primary p-4 rounded-xl flex gap-4 items-center justify-center">
           <span className="text-white">View Business Menu</span>
           <Lucide.MoveRight className="stroke-white size-6" />

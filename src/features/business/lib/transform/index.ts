@@ -1,7 +1,24 @@
-import type { Business } from "@/features/business/types"
-import type { Business as BusinessApi } from "@/features/business/api/types"
+import { Temporal } from "temporal-polyfill"
 
-export function toBusiness(business: BusinessApi): Business {
+import type { Business as BusinessApi } from "@/features/business/api/types"
+import type { BusinessT } from "@/types/business"
+
+const parse = (time: string) => {
+  const regexp = /^T(?<hours>\d\d):(?<minutes>\d\d):(?<seconds>\d\d)Z$/m
+  const match = time.match(regexp)
+
+  if (match === null || match.groups === undefined) {
+    throw new Error(`failed to parse business hours ${time}`)
+  }
+
+  const hours = parseInt(match.groups.hours)
+  const minutes = parseInt(match.groups.minutes)
+  const seconds = parseInt(match.groups.seconds)
+
+  return new Temporal.PlainTime(hours, minutes, seconds)
+}
+
+export function toBusiness(business: BusinessApi): BusinessT {
   const amenities = business.amenities.map((item) => item.name.trim())
   const [category] = business.businessCategory.map((item) => item.trim())
   const tags = business.themes
@@ -19,6 +36,16 @@ export function toBusiness(business: BusinessApi): Business {
   const telephone = business.telephone.trim()
   const description = business.description.trim()
   const street = business.street.trim()
+  const hours = business.openingHours.map((hours) => {
+    const opens = parse(hours.opens)
+    const closes = parse(hours.closes)
+
+    return {
+      day: hours.dayOfWeek,
+      opens: opens,
+      closes: closes,
+    }
+  })
 
   return {
     amenities,
@@ -35,5 +62,6 @@ export function toBusiness(business: BusinessApi): Business {
     logo,
     description,
     street,
+    hours,
   }
 }

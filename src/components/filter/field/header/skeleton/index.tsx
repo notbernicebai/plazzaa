@@ -1,4 +1,4 @@
-import { Fieldset } from "@base-ui-components/react/fieldset"
+import { Fieldset } from "@base-ui/react/fieldset"
 
 export function Title() {
   return (

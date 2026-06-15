@@ -51,7 +51,7 @@ export function SignIn() {
       setToken(token)
       setStatus(RemoteData.success(null))
 
-      analytics.trackEvent("#LoginSuccessful", {
+      analytics.track("#LoginSuccessful", {
         email: formValues.email,
       })
     } catch (error) {

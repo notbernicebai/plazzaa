@@ -1,4 +1,4 @@
-import { Select } from "@base-ui-components/react/select"
+import { Select } from "@base-ui/react/select"
 import type { PropsWithChildren } from "react"
 import { ChevronDownIcon, LoaderCircleIcon } from "lucide-react"
 
@@ -54,7 +54,12 @@ export function SelectCity({
       id="city"
       value={city}
       onValueChange={(value) => {
-        analytics.trackEvent("Location Changed", { city })
+        analytics.track("Location Changed", { city })
+        if (value === null) {
+          throw new Error(
+            "[component:SelectCity]: onValueChange 'value' is null",
+          )
+        }
         handleCityChange(value)
       }}
     >

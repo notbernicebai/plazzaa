@@ -44,7 +44,7 @@ export function RateUs() {
     setStatus(RemoteData.pending)
 
     try {
-      analytics.trackEvent("Anonymous Feedback Submitted", {
+      analytics.track("Anonymous Feedback Submitted", {
         Rating: formValues.rating,
         "Likelihood of Recommendation": formValues.likelihood || "Not filled",
         Feedback: formValues.feedback || "Not filled",
