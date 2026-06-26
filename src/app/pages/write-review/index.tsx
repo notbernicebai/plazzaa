@@ -15,6 +15,7 @@ import { Dialog } from "@base-ui/react/dialog"
 import { searchDialogHandle } from "@/components/_pages/write-review/search-dialog"
 
 export { Edit } from "./edit/:id"
+export { Success } from "./edit/success"
 
 export function Index() {
   const businesses = useBusinesses()
@@ -213,8 +214,10 @@ function SelectWhatToReview({
               )
               if (!business) return null
 
+              console.log(review.date)
+
               const date =
-                review.date !== undefined
+                review.date !== undefined && review.date !== ""
                   ? Temporal.PlainYearMonth.from(
                       review.date.replaceAll('"', ""),
                     )

@@ -64,8 +64,9 @@ export function Edit() {
     try {
       analytics.track(eventName, payload, (_) => {
         console.log("[submit success]", _)
-        setStatus(RemoteData.success(payload))
+        setStatus(RemoteData.initial)
         addReview(payload)
+        setLocation(`/write-review/edit/success?b=${payload.businessId}`)
       })
     } catch (error) {
       console.error("[submit failure]", error)
@@ -147,38 +148,7 @@ export function Edit() {
               )
             },
             onSuccess: () => {
-              return (
-                <div className="flex flex-col p-6 bg-neutral-50">
-                  <div className="h-10" />
-
-                  <h3 className="font-black text-neutral-800 tracking-tight text-3xl text-center leading-tight mb-4">
-                    Thank you for <br />
-                    your review!
-                  </h3>
-
-                  <p className="text-neutral-700 text-base text-center mb-8">
-                    Your insights help the community discover the best spots
-                    across the city. We've received your review for{" "}
-                    <strong>{target.name}</strong>.
-                  </p>
-
-                  <div className="flex justify-center">
-                    <button
-                      onClick={() => {
-                        setStatus(RemoteData.initial)
-                        setLocation("/write-review")
-                      }}
-                      className="text-sm bg-neutral-900 py-3 px-6 font-medium text-white rounded-s-full rounded-e-full w-min whitespace-nowrap"
-                    >
-                      Write another review
-                    </button>
-                  </div>
-
-                  <div className="h-20" />
-
-                  <BusinessPreviewCard business={target} />
-                </div>
-              )
+              return null
             },
             onInitial: () => {
               return (
@@ -436,7 +406,7 @@ export function Edit() {
                     name="photo"
                     className="flex flex-col"
                     validationMode="onChange"
-                    validate={(_value) => {
+                    validate={() => {
                       const file = imageInputRef?.current?.files?.[0]
                       if (file == undefined) {
                         return null

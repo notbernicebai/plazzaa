@@ -180,6 +180,10 @@ export function Router() {
                 <WriteReview.Index />
               </Route>
 
+              <Route path="/write-review/edit/success">
+                <WriteReview.Success />
+              </Route>
+
               <Route path="/write-review/edit/:id">
                 <WriteReview.Edit />
               </Route>
