@@ -17,13 +17,23 @@ import { NumberField } from "@base-ui/react/number-field"
 import { useReviews, type Review } from "@/stores/reviews"
 import { analytics } from "@/api/analytics"
 import { useToken } from "@/stores/token"
+import { useProfile } from "@/stores/user/profile"
 
-export function Edit() {
-  const [token] = useToken()
+const GROUP_SIZES = [
+  { min: 1, max: 4, label: "Small", value: "small(1-4)" },
+  { min: 4, max: 8, label: "Medium", value: "mediuma(4-8)" },
+  { min: 8, max: Infinity, label: "Large", value: "large(8+)" },
+]
 
+type DateDropdownItem = Readonly<{
+  value: Temporal.PlainYearMonth
+  label: string
+}>
+
+function getDateDropdownItems(): readonly DateDropdownItem[] {
   const today = Temporal.PlainYearMonth.from(Temporal.Now.zonedDateTimeISO())
 
-  const dates = Array.from({ length: 6 }).map((_, index) => {
+  return Array.from({ length: 6 }).map((_, index) => {
     const past = today.subtract({ months: index })
     return {
       value: past,
@@ -34,20 +44,45 @@ export function Edit() {
       }),
     }
   })
+}
 
-  const groupSizes = [
-    { min: 1, max: 4, label: "Small", value: "small(1-4)" },
-    { min: 4, max: 8, label: "Medium", value: "mediuma(4-8)" },
-    { min: 8, max: Infinity, label: "Large", value: "large(8+)" },
-  ]
+export function Edit() {
+  type SubmitStatus = RemoteData.RemoteData<unknown, Review>
 
-  const [rating, setRating] = React.useState<undefined | number>(undefined)
+  const { id } = Wouter.useParams()
+  const [, navigate] = Wouter.useLocation()
 
+  const [token] = useToken()
+  const [userProfile] = useProfile()
+  const businesses = useBusinesses()
+  const [addedPlaces] = useAddedPlaces()
   const [, addReview] = useReviews()
-  const formRef = React.useRef<null | HTMLFormElement>(null)
-  const [status, setStatus] = React.useState<
-    RemoteData.RemoteData<unknown, Review>
-  >(RemoteData.initial)
+  const [status, setStatus] = React.useState<SubmitStatus>(RemoteData.initial)
+
+  const dateDropdownItems = getDateDropdownItems()
+  const [rating, setRating] = React.useState<undefined | number>(undefined)
+  const [previewImage, setPreviewImage] = React.useState<null | string>(null)
+  const refPreviewImageInput = React.useRef<null | HTMLInputElement>(null)
+  const refForm = React.useRef<null | HTMLFormElement>(null)
+
+  const data = RemoteData.bind(businesses, (businesses) => {
+    return RemoteData.bind(userProfile, (userProfile) => {
+      const reviewTarget =
+        id === null
+          ? undefined
+          : (businesses.find((b) => b.id === id) ??
+            addedPlaces.find((b) => b.id === id))
+
+      return RemoteData.of({
+        userProfile,
+        reviewTarget,
+      })
+    })
+  })
+
+  React.useEffect(() => {
+    scrollTo({ behavior: "smooth", top: 0 })
+  }, [id])
 
   async function submit(payload: Review): Promise<void> {
     const eventName = "#UserAddedReview"
@@ -55,50 +90,22 @@ export function Edit() {
     setStatus(RemoteData.pending)
     setPreviewImage(null)
 
-    if (imageInputRef.current) {
-      imageInputRef.current.value = ""
+    if (refPreviewImageInput.current) {
+      refPreviewImageInput.current.value = ""
     }
 
-    formRef?.current?.reset()
+    refForm?.current?.reset()
 
     try {
-      analytics.track(eventName, payload, (_) => {
-        console.log("[submit success]", _)
+      analytics.track(eventName, payload, () => {
         setStatus(RemoteData.initial)
         addReview(payload)
-        setLocation(`/write-review/edit/success?b=${payload.businessId}`)
+        navigate(`/write-review/edit/success?b=${payload.businessId}`)
       })
     } catch (error) {
-      console.error("[submit failure]", error)
       setStatus(RemoteData.failure(error))
     }
   }
-
-  const [, setLocation] = Wouter.useLocation()
-  const businesses = useBusinesses()
-  const [addedPlaces] = useAddedPlaces()
-  const { id } = Wouter.useParams()
-
-  const [previewImage, setPreviewImage] = React.useState<null | string>(null)
-  const imageInputRef = React.useRef<null | HTMLInputElement>(null)
-
-  React.useEffect(() => {
-    scrollTo({ behavior: "smooth", top: 0 })
-  }, [id])
-
-  const data = RemoteData.map(businesses, (businesses) => {
-    const target =
-      id === null
-        ? undefined
-        : (businesses.find((b) => b.id === id) ??
-          addedPlaces.find((b) => b.id === id))
-
-    const recents = businesses.slice(0, 3)
-    const added = addedPlaces
-    const all = [...businesses, ...added]
-
-    return { target, recents, added, all }
-  })
 
   if (token === null) {
     return (
@@ -126,9 +133,10 @@ export function Edit() {
             </div>
           )
         },
-        onSuccess: ({ target }) => {
-          if (target === undefined) {
-            setLocation(`/write-review`)
+        onSuccess: ({ reviewTarget, userProfile }) => {
+          console.log(userProfile)
+          if (reviewTarget === undefined) {
+            navigate(`/write-review`)
             return
           }
 
@@ -153,12 +161,12 @@ export function Edit() {
             onInitial: () => {
               return (
                 <Form
-                  ref={formRef}
+                  ref={refForm}
                   className="p-6 flex flex-col"
                   onFormSubmit={(formData) => {
                     const review: Review = {
                       id: crypto.randomUUID(),
-                      businessId: target.id,
+                      businessId: reviewTarget.id,
                       timestamp: Date.now(),
                       occasion: formData.occasion,
                       date: formData.date.toString(),
@@ -185,7 +193,7 @@ export function Edit() {
                     </h1>
                   </header>
 
-                  <BusinessPreviewCard business={target} />
+                  <BusinessPreviewCard business={reviewTarget} />
 
                   <div className="h-12" />
                   <div className="h-px bg-neutral-200" />
@@ -251,7 +259,9 @@ export function Edit() {
                   <Field.Root
                     name="date"
                     className="flex flex-col"
-                    render={<Select.Root items={dates} name="date" />}
+                    render={
+                      <Select.Root items={dateDropdownItems} name="date" />
+                    }
                   >
                     <Field.Label>
                       <Select.Label>
@@ -299,7 +309,7 @@ export function Edit() {
                       <Select.Positioner align="start" sideOffset={8}>
                         <Select.Popup className="data-empty:hidden min-w-(--anchor-width) bg-white border border-neutral-400 rounded-md shadow-md px-1 py-2">
                           <Select.List>
-                            {dates.map(({ label, value }) => {
+                            {dateDropdownItems.map(({ label, value }) => {
                               return (
                                 <Select.Item
                                   key={label}
@@ -327,7 +337,7 @@ export function Edit() {
                   <Field.Root
                     name="group"
                     className="flex flex-col"
-                    render={<Select.Root items={groupSizes} name="group" />}
+                    render={<Select.Root items={GROUP_SIZES} name="group" />}
                   >
                     <Field.Label>
                       <Select.Label>
@@ -371,7 +381,7 @@ export function Edit() {
                       <Select.Positioner align="start" sideOffset={8}>
                         <Select.Popup className="data-empty:hidden min-w-(--anchor-width) bg-white border border-neutral-400 rounded-md shadow-md px-2 py-2">
                           <Select.List>
-                            {groupSizes.map((value) => {
+                            {GROUP_SIZES.map((value) => {
                               return (
                                 <Select.Item
                                   key={value.value}
@@ -407,7 +417,7 @@ export function Edit() {
                     className="flex flex-col"
                     validationMode="onChange"
                     validate={() => {
-                      const file = imageInputRef?.current?.files?.[0]
+                      const file = refPreviewImageInput?.current?.files?.[0]
                       if (file == undefined) {
                         return null
                       }
@@ -433,7 +443,7 @@ export function Edit() {
                         accept="image/*"
                         className="hidden"
                         aria-hidden
-                        ref={imageInputRef}
+                        ref={refPreviewImageInput}
                         onChange={(event) => {
                           const file = event.target.files?.[0]
                           if (!file) {
@@ -446,7 +456,7 @@ export function Edit() {
                             // Only update if the file is still in the input
                             if (
                               typeof reader.result === "string" &&
-                              imageInputRef.current?.files?.[0] === file
+                              refPreviewImageInput.current?.files?.[0] === file
                             ) {
                               setPreviewImage(reader.result)
                             }
@@ -468,8 +478,8 @@ export function Edit() {
                                 event.preventDefault()
                                 event.stopPropagation()
                                 setPreviewImage(null)
-                                if (imageInputRef.current) {
-                                  imageInputRef.current.value = ""
+                                if (refPreviewImageInput.current) {
+                                  refPreviewImageInput.current.value = ""
                                 }
                               }}
                               className="flex items-center justify-center size-8 bg-white border border-neutral-700 rounded-full"
@@ -750,6 +760,7 @@ export function Edit() {
                     <Input
                       type="text"
                       name="user_name"
+                      defaultValue={userProfile.name}
                       autoComplete="name"
                       className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
                     />
@@ -873,6 +884,7 @@ export function Edit() {
                     <Input
                       type="email"
                       name="user_email"
+                      defaultValue={userProfile.email}
                       autoComplete="email"
                       className="p-3 rounded-md text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800"
                     />
