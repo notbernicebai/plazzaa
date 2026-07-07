@@ -1,7 +1,7 @@
 import mixpanel from "mixpanel-browser"
 
-const TOKEN_DEV = "bc41bd934d0de20c7ced35d65ffa12f3"
-const TOKEN_PROD = "a6a4c7779dbf73353d5fd916865965e7"
+const TOKEN_PROD = "bc41bd934d0de20c7ced35d65ffa12f3"
+const TOKEN_DEV = "a6a4c7779dbf73353d5fd916865965e7"
 const TOKEN =
   window.location.hostname === "plazzaa.com" ? TOKEN_PROD : TOKEN_DEV
 
