@@ -13,10 +13,9 @@ import { Page } from "@/components/page"
 import guides from "@/data/guides.json"
 import { formatRating, isOpen } from "@/utils/business"
 import { useOffers } from "@/stores/special-offers"
-import { searchDialogHandle } from "@/components/search"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
-import { Dialog } from "@base-ui/react/dialog"
 import { useCity } from "@/stores/city"
+import { analytics } from "@/api/analytics"
 
 export function Home() {
   return (
@@ -24,21 +23,7 @@ export function Home() {
       <main>
         <div className="h-8" />
 
-        <h1 className="text-center text-3xl font-black text-neutral-900 tracking-tight">
-          Where to next?
-        </h1>
-
-        <div className="h-4" />
-
-        <PreviewCategoriesCondensed />
-
-        <div className="h-4" />
-
-        <Search />
-
-        <div className="h-8" />
-
-        <Planning />
+        <Recommendations />
 
         <div className="h-8" />
 
@@ -65,65 +50,6 @@ export function Home() {
         <Guides />
       </main>
     </Page>
-  )
-}
-
-function PreviewCategoriesCondensed() {
-  const [city] = useCity()
-
-  return (
-    <section className="pl-6 relative">
-      <ScrollArea.Root className="">
-        <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
-          <ScrollArea.Content
-            className="flex flex-row gap-6 mr-6"
-            render={<ul></ul>}
-          >
-            {["Food", "Activities", "Beauty", "Stays", "Nightlife"].map(
-              (item) => {
-                const Icon = ICONS[item] ?? ICONS["default"]
-                return (
-                  <li key={item}>
-                    <Wouter.Link href={`/discover/${city}/categories/${item}`}>
-                      <div className="snap-start px-0 py-2 rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center">
-                        <Icon className="stroke-neutral-600 size-5" />
-                        <span className="text-sm text-neutral-700 font-normal tracking-tight border-b border-neutral-700">
-                          {item}
-                        </span>
-                      </div>
-                    </Wouter.Link>
-                  </li>
-                )
-              },
-            )}
-          </ScrollArea.Content>
-        </ScrollArea.Viewport>
-      </ScrollArea.Root>
-      <div className="absolute top-0 right-0 h-full w-8 bg-linear-to-r from-white/0 to-white" />
-    </section>
-  )
-}
-
-function Search() {
-  return (
-    <section className="px-6">
-      <Dialog.Trigger handle={searchDialogHandle}>
-        <div className="rounded-xl border border-neutral-400 px-4 py-6 shadow-md">
-          <div className="flex items-center gap-2 border-b border-neutral-200 pb-4 mb-4">
-            <Lucide.Search className="size-5 stroke-neutral-700" />
-            <p className="text-left text-sm text-neutral-500 line-clamp-1">
-              Find places to go, things to do, cafes, hotels...
-            </p>
-          </div>
-
-          <div>
-            <div className="w-full bg-secondary py-3 px-3 rounded-s-full rounded-e-full flex flex-row gap-1 items-center border border-neutral-500 justify-center">
-              <span className="text-sm text-neutral-800 font-bold">Search</span>
-            </div>
-          </div>
-        </div>
-      </Dialog.Trigger>
-    </section>
   )
 }
 
@@ -154,6 +80,12 @@ function ShareExeperience() {
           <Wouter.Link
             href="/write-review"
             className="text-sm whitespace-nowrap bg-secondary py-4 px-6 font-bold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto"
+            onClick={() => {
+              const eventName = "#ShareExperienceCtaClicked"
+              analytics.track(eventName, {}, () => {
+                console.log("tracking event", eventName)
+              })
+            }}
           >
             Review & Win
           </Wouter.Link>
@@ -589,43 +521,53 @@ function AddPlace2() {
   )
 }
 
-function Planning() {
+function Recommendations() {
   const [city] = useCity()
 
   return (
-    <div className="px-6">
-      <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[4fr_6fr] p-4">
-        <div className="relative">
+    <section className="px-6">
+      <article className="rounded-md bg-amber-200 p-5 flex flex-col">
+        <div className="relative h-64 rounded-sm overflow-hidden">
           <img
-            className="shadow-lg shadow-neutral-400 absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
+            alt={city}
             src={`/images/${city.toLowerCase()}.jpg`}
+            className="size-full object-center object-cover absolute top-0 left-0"
           />
         </div>
-        <div className="py-2">
-          <p className="font-black tracking-tight leading-none text-neutral-900 text-xl">
-            Trying to plan something in {city}?
-          </p>
 
-          <div className="h-2" />
+        <div className="h-8" />
 
-          <p className="text-sm text-neutral-700 font-medium">
-            Answer a few questions and we'll find places across {city} that
-            match your vibe and budget
-          </p>
+        <header>
+          <h2 className="text-center font-extrabold tracking-tighter leading-none text-neutral-900 text-4xl font-poppins">
+            Dive into {city}!
+          </h2>
+        </header>
 
-          <div className="h-4" />
+        <div className="h-4" />
 
-          <Wouter.Link
-            href="/recommendations/questions"
-            className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center shadow-md shadow-secondary border border-neutral-600"
-          >
-            <Lucide.Sparkles className="stroke-neutral-800 size-3.5" />
-            <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
-              Get started
-            </span>
-          </Wouter.Link>
-        </div>
-      </div>
-    </div>
+        <p className="text-base/6 text-neutral-800 text-center font-poppins mx-auto">
+          Planning a self-care day, a fun family weekend, or a night out? Answer
+          a few questions and we'll find places in {city} that match your vibe
+          and budget.
+        </p>
+
+        <div className="h-4" />
+
+        <Wouter.Link
+          href="/recommendations/questions"
+          className="text-sm whitespace-nowrap bg-neutral-900 py-4 px-6 font-semibold text-white w-min rounded-s-full rounded-e-full mx-auto font-poppins"
+          onClick={() => {
+            const eventName = "#RecommendationsCtaClicked"
+            analytics.track(eventName, {}, () => {
+              console.log("tracking event", eventName)
+            })
+          }}
+        >
+          Start planning
+        </Wouter.Link>
+
+        <div className="h-4" />
+      </article>
+    </section>
   )
 }
