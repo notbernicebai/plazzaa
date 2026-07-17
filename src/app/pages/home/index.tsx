@@ -546,9 +546,9 @@ function Recommendations() {
         <div className="h-4" />
 
         <p className="text-base/6 text-neutral-800 text-center font-poppins mx-auto">
-          Planning a self-care day, a fun family weekend, or a night out? Answer
-          a few questions and we'll find places in {city} that match your vibe
-          and budget.
+          Answer a few quick questions and we'll find places across Lagos that
+          match your budget, vibe, and group size &mdash; then compare them side
+          by side.
         </p>
 
         <div className="h-4" />
