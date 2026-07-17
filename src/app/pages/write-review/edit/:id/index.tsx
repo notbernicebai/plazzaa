@@ -82,7 +82,26 @@ export function Edit() {
 
   React.useEffect(() => {
     scrollTo({ behavior: "smooth", top: 0 })
-  }, [id])
+
+    if (RemoteData.isSuccess(businesses) && RemoteData.isSuccess(userProfile)) {
+      const { email, name } = userProfile.value
+      const targeted = businesses.value.find((b) => b.id === id)
+      if (targeted === undefined) return undefined
+      const eventName = "#StartReview"
+      const payload = {
+        business_id: targeted.id,
+        business_name: targeted.name,
+        business_city: targeted.city,
+        business_town: targeted.town,
+        user_name: name,
+        user_email: email,
+      }
+
+      analytics.track(eventName, payload, () => {
+        console.log("tracking event:", eventName, payload)
+      })
+    }
+  }, [id, businesses, userProfile])
 
   async function submit(payload: Review): Promise<void> {
     const eventName = "#UserAddedReview"
@@ -134,7 +153,6 @@ export function Edit() {
           )
         },
         onSuccess: ({ reviewTarget, userProfile }) => {
-          console.log(userProfile)
           if (reviewTarget === undefined) {
             navigate(`/write-review`)
             return

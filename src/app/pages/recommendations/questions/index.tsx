@@ -6,6 +6,7 @@ import * as Lucide from "lucide-react"
 import questionsData from "@/data/recommendations/questions.json"
 import { useRecommendationCriteria } from "@/stores/recommendations/criteria"
 import { toggle } from "@/utils/recommendations/criteria"
+import { analytics } from "@/api/analytics"
 
 // Type definitions based on our JSON structure
 type Option = {
@@ -122,8 +123,18 @@ export function Questions() {
         toAdd,
       ]
 
-      console.log("next", updated)
       return updated
+    })
+  }
+
+  function handleAnalytics() {
+    const eventName = "#RecommendationsQuestionnaireCompleted"
+    const payload = {
+      ...Object.fromEntries(selected.map((item) => item.split(":"))),
+    }
+
+    analytics.track(eventName, payload, () => {
+      console.log("tracking event:", eventName, payload)
     })
   }
 
@@ -241,6 +252,7 @@ export function Questions() {
               if (currentStep < questions.length - 1) {
                 setCurrentStep((step) => step + 1)
               } else {
+                handleAnalytics()
                 setLocation("/recommendations/results")
               }
             }}
@@ -257,6 +269,7 @@ export function Questions() {
               if (currentStep < questions.length - 1) {
                 setCurrentStep((step) => step + 1)
               } else {
+                handleAnalytics()
                 setLocation("/recommendations/results")
               }
             }}
