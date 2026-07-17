@@ -54,32 +54,33 @@ export function Home() {
 }
 
 function ShareExeperience() {
+  const formatter = new Intl.NumberFormat(undefined, {
+    currencyDisplay: "symbol",
+    currency: "NGN",
+    style: "currency",
+    minimumFractionDigits: 0,
+  })
+
   return (
     <section className="px-6">
       <div className="flex flex-col bg-neutral-900 rounded-lg gap-4 py-6">
         <div className="grow py-4 px-6">
-          <div className="mb-4 relative bg-neutral-50 overflow-hidden">
+          <div className="relative bg-neutral-50 overflow-hidden w-4/5 mx-auto">
             <img
               src={"/images/share-your-experience-asset.png"}
               className="bg-neutral-900 size-full object-center object-contain"
             />
           </div>
-
-          <div className="relative rounded-md bg-neutral-900 overflow-hidden">
-            <img
-              src={"/images/share-your-experience-assets/image-grid-one.png"}
-              className="size-full object-center object-contain"
-            />
-          </div>
         </div>
 
         <div className="flex flex-col mb-4 px-4">
-          <p className="mb-4 text-white/90 text-lg text-center font-medium leading-6">
-            Write a review about your recent outing and stand a chance to win!
+          <p className="mb-4 text-white/90 text-base text-center font-medium leading-6">
+            Write a review about your recent outing and stand a chance to win{" "}
+            {formatter.format(20000)}!
           </p>
           <Wouter.Link
             href="/write-review"
-            className="text-sm whitespace-nowrap bg-secondary py-4 px-6 font-bold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto"
+            className="text-xs whitespace-nowrap bg-secondary py-3 px-5 font-bold text-neutral-800 w-min rounded-s-full rounded-e-full mx-auto"
             onClick={() => {
               const eventName = "#ShareExperienceCtaClicked"
               analytics.track(eventName, {}, () => {
@@ -525,49 +526,45 @@ function Recommendations() {
   const [city] = useCity()
 
   return (
-    <section className="px-6">
-      <article className="rounded-md bg-amber-200 p-5 flex flex-col">
-        <div className="relative h-64 rounded-sm overflow-hidden">
+    <div className="px-6">
+      <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[35fr_65fr] px-3 py-4">
+        <div className="relative">
           <img
-            alt={city}
+            className="shadow-lg shadow-neutral-400 absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
             src={`/images/${city.toLowerCase()}.jpg`}
-            className="size-full object-center object-cover absolute top-0 left-0"
           />
         </div>
+        <div className="py-2">
+          <p className="font-black tracking-tight leading-none text-neutral-900 text-base">
+            Get recommendations
+          </p>
 
-        <div className="h-8" />
+          <div className="h-2" />
 
-        <header>
-          <h2 className="text-center font-extrabold tracking-tighter leading-none text-neutral-900 text-4xl font-poppins">
-            Dive into {city}!
-          </h2>
-        </header>
+          <p className="text-xs text-neutral-700 font-medium">
+            Answer a few questions and we'll find places across {city} that
+            match your vibe and budget
+          </p>
 
-        <div className="h-4" />
+          <div className="h-4" />
 
-        <p className="text-base/6 text-neutral-800 text-center font-poppins mx-auto">
-          Answer a few quick questions and we'll find places across Lagos that
-          match your budget, vibe, and group size &mdash; then compare them side
-          by side.
-        </p>
-
-        <div className="h-4" />
-
-        <Wouter.Link
-          href="/recommendations/questions"
-          className="text-sm whitespace-nowrap bg-neutral-900 py-4 px-6 font-semibold text-white w-min rounded-s-full rounded-e-full mx-auto font-poppins"
-          onClick={() => {
-            const eventName = "#RecommendationsCtaClicked"
-            analytics.track(eventName, {}, () => {
-              console.log("tracking event", eventName)
-            })
-          }}
-        >
-          Start planning
-        </Wouter.Link>
-
-        <div className="h-4" />
-      </article>
-    </section>
+          <Wouter.Link
+            href="/recommendations/questions"
+            className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center shadow-md shadow-secondary border border-neutral-600"
+            onClick={() => {
+              const eventName = "#RecommendationsCtaClicked"
+              analytics.track(eventName, {}, () => {
+                console.log("tracking event", eventName)
+              })
+            }}
+          >
+            <Lucide.Sparkles className="stroke-neutral-800 size-3.5" />
+            <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
+              Start here
+            </span>
+          </Wouter.Link>
+        </div>
+      </div>
+    </div>
   )
 }
