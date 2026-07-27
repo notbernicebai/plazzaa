@@ -26,7 +26,7 @@ import { NotFound } from "@/components/_pages/business/not-found"
 import { Full } from "@/components/compare/full"
 
 import * as Icons from "@/assets/icons"
-import { formatHours, formatRating, getHours, isOpen } from "@/utils/business"
+import { formatRating, isOpen } from "@/utils/business"
 import type { BusinessT } from "@/types/business"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { ScrollArea } from "@base-ui/react/scroll-area"
@@ -156,7 +156,7 @@ function Profile({
   }
 
   const CategoryIcon = ICONS[business.category] ?? ICONS["default"]
-  const hours = getHours(business, "today")
+  // const hours = getHours(business, "today")
 
   return (
     <section>
