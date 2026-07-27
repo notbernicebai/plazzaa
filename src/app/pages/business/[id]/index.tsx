@@ -18,7 +18,7 @@ import { useBusinesses } from "@/features/business/stores"
 import { useMenu } from "@/stores/menu"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { useCompare } from "@/stores/compare"
-import { isOfferExpired } from "@/utils/offer"
+import { isOfferNotExpired } from "@/utils/offer"
 
 import { Page } from "@/components/page"
 import { Loading } from "@/components/_pages/business/loading"
@@ -31,8 +31,8 @@ import type { BusinessT } from "@/types/business"
 import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import type { Menu as MenuT } from "@/types/menu"
-
 import { analytics } from "@/api/analytics"
+
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
 
@@ -62,13 +62,13 @@ export function Index() {
           return RemoteData.of({
             business,
             nearby,
-            offers: offers.filter(isOfferExpired),
+            offers: offers.filter(isOfferNotExpired),
             menu,
           })
         })
       })
     })
-  }, [id, businesses.tag, offers.tag, menu.tag])
+  }, [id, businesses, offers, menu])
 
   React.useEffect(() => {
     scrollTo({ behavior: "smooth", top: 0 })
@@ -121,7 +121,6 @@ function Profile({
 
     const shareData = { url, title, text }
 
-    // @ts-ignore
     if (
       navigator.canShare &&
       navigator.share &&
@@ -170,7 +169,7 @@ function Profile({
 
         <div className="h-2" />
 
-        <div className="flex gap-1 items-center">
+        <div className="flex gap-2 items-center">
           <div className="flex flex-row items-center justify-start gap-1">
             <CategoryIcon className="shrink-0 size-4 stroke-neutral-800" />
 
@@ -196,38 +195,48 @@ function Profile({
           <Lucide.CircleSmall className="size-1.5 stroke-neutral-700 fill-neutral-700" />
 
           <div className="flex flex-row items-center justify-start gap-1">
-            <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
+            <Lucide.MapPinned className="shrink-0 size-4 stroke-neutral-800" />
 
-            {isOpen(business) && (
-              <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                <span className="whitespace-nowrap text-green-700 font-normal text-sm">
-                  Open until {formatHours(hours.closes)}
-                </span>
-              </div>
-            )}
-
-            {!isOpen(business) && (
-              <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                <span className="whitespace-nowrap text-red-700 font-normal text-sm">
-                  Closed now
-                </span>
-              </div>
-            )}
+            <div className="flex gap-1 items-center border-b border-neutral-600">
+              <span className="text-neutral-700 font-normal text-sm line-clamp-1">
+                {business.town}, {business.city}
+              </span>
+            </div>
           </div>
+
+          {/* <div className="flex flex-row items-center justify-start gap-1"> */}
+          {/*   <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" /> */}
+          {/**/}
+          {/*   {isOpen(business) && ( */}
+          {/*     <div className="flex gap-1 items-center border-b border-neutral-600 w-min"> */}
+          {/*       <span className="whitespace-nowrap text-green-700 font-normal text-sm"> */}
+          {/*         Open until {formatHours(hours.closes)} */}
+          {/*       </span> */}
+          {/*     </div> */}
+          {/*   )} */}
+          {/**/}
+          {/*   {!isOpen(business) && ( */}
+          {/*     <div className="flex gap-1 items-center border-b border-neutral-600 w-min"> */}
+          {/*       <span className="whitespace-nowrap text-red-700 font-normal text-sm"> */}
+          {/*         Closed now */}
+          {/*       </span> */}
+          {/*     </div> */}
+          {/*   )} */}
+          {/* </div> */}
         </div>
 
         <div className="h-2" />
 
         <div className="flex flex-row items-center justify-start gap-1">
-          <Lucide.MapPinned className="shrink-0 size-4 stroke-neutral-800" />
+          <Lucide.Building2 className="shrink-0 size-4 stroke-neutral-800" />
 
           <div className="flex gap-1 items-center border-b border-neutral-600">
             <span className="text-neutral-700 font-normal text-sm line-clamp-1">
-              {business.street.replace(/(,|.)$/, "")}, {business.town},{" "}
-              {business.city}
+              {business.street.replace(/(,|.)$/, "")}{" "}
             </span>
           </div>
         </div>
+
         <div className="h-4" />
       </header>
 
@@ -396,28 +405,28 @@ function Profile({
           {business.description}
         </p>
 
-        <div className="h-4" />
-
-        <div className="flex flex-row items-center justify-start gap-1">
-          <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
-
-          {isOpen(business) && (
-            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-              <span className="whitespace-nowrap text-green-700 font-normal text-sm">
-                Open until {formatHours(hours.closes)}
-              </span>
-            </div>
-          )}
-
-          {!isOpen(business) && (
-            <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-              <span className="whitespace-nowrap text-red-700 font-normal text-sm">
-                Closed now
-              </span>
-            </div>
-          )}
-        </div>
-
+        {/* <div className="h-4" /> */}
+        {/**/}
+        {/* <div className="flex flex-row items-center justify-start gap-1"> */}
+        {/*   <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" /> */}
+        {/**/}
+        {/*   {isOpen(business) && ( */}
+        {/*     <div className="flex gap-1 items-center border-b border-neutral-600 w-min"> */}
+        {/*       <span className="whitespace-nowrap text-green-700 font-normal text-sm"> */}
+        {/*         Open until {formatHours(hours.closes)} */}
+        {/*       </span> */}
+        {/*     </div> */}
+        {/*   )} */}
+        {/**/}
+        {/*   {!isOpen(business) && ( */}
+        {/*     <div className="flex gap-1 items-center border-b border-neutral-600 w-min"> */}
+        {/*       <span className="whitespace-nowrap text-red-700 font-normal text-sm"> */}
+        {/*         Closed now */}
+        {/*       </span> */}
+        {/*     </div> */}
+        {/*   )} */}
+        {/* </div> */}
+        {/**/}
         <div className="h-4" />
 
         {/* <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm"> */}
@@ -641,12 +650,22 @@ function OfferCard2({ offer }: { offer: OfferT }) {
     }),
   }
 
+  const mapping: Record<string, string> = {
+    MONDAY: "mon",
+    TUESDAY: "tue",
+    WEDNESDAY: "wed",
+    THURSDAY: "thu",
+    FRIDAY: "fri",
+    SATURDAY: "sat",
+    SUNDAY: "sun",
+  }
+
   const Icon = ICONS[offer.offeredBy.category] ?? ICONS["default"]
 
   return (
     <article
       key={offer.id}
-      className="snap-start h-104 w-72 flex flex-col rounded-lg"
+      className="snap-start h-114 w-72 flex flex-col rounded-lg"
     >
       <div className="relative h-48 rounded-t-md overflow-hidden">
         <img
@@ -666,14 +685,16 @@ function OfferCard2({ offer }: { offer: OfferT }) {
             </p>
           </div>
 
-          <div className="flex gap-0.5 items-center">
-            <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
-            <p className="leading-none text-xs font-medium text-neutral-700">
-              {offer.startDate && formatter.date.format(offer.startDate)}
-              {offer.endDate && <span> &mdash; </span>}
-              {offer.endDate && formatter.date.format(offer.endDate)}
-            </p>
-          </div>
+          {offer.endDate !== undefined && (
+            <div className="flex gap-0.5 items-center">
+              <Lucide.Calendar className="shrink-0 size-3 stroke-neutral-700" />
+              <p className="leading-none text-xs font-medium text-neutral-700">
+                {offer.startDate && formatter.date.format(offer.startDate)}
+                {offer.endDate && <span> &mdash; </span>}
+                {offer.endDate && formatter.date.format(offer.endDate)}
+              </p>
+            </div>
+          )}
         </div>
 
         <header className="flex flex-col px-2 mt-1 mb-2">
@@ -688,11 +709,28 @@ function OfferCard2({ offer }: { offer: OfferT }) {
           </p>
         </header>
 
-        {/* <p className="px-2 mb-4 line-clamp-3 text-xs font-normal text-neutral-600"> */}
-        {/*   {offer.description} */}
-        {/* </p> */}
+        <div className="grow" />
 
-        <div className="grow h-2" />
+        <div className="px-2 flex flex-row gap-1 items-center">
+          {offer.recurrentDaysOfWeek.length === 7 ? (
+            <p className="bg-neutral-100 rounded-xs p-1 leading-none text-xs font-medium text-neutral-700 capitalize">
+              All week
+            </p>
+          ) : (
+            offer.recurrentDaysOfWeek.map((day) => {
+              return (
+                <>
+                  <p className="bg-neutral-100 rounded-xs p-1 leading-none text-xs font-medium text-neutral-700 capitalize">
+                    {mapping[day]}
+                  </p>
+                  {/* <Lucide.CircleSmall className="size-2 last:hidden" /> */}
+                </>
+              )
+            })
+          )}
+        </div>
+
+        <div className="h-2" />
         <div className="h-px bg-neutral-200" />
         <div className="h-2" />
 
@@ -1356,7 +1394,7 @@ function ConfirmBookingDialog({
     RemoteData.RemoteData<unknown, unknown>
   >(RemoteData.initial)
 
-  async function submit(payload: Record<string, any>): Promise<void> {
+  async function submit(payload: Record<string, unknown>): Promise<void> {
     const eventName = "#BookingCompleted"
 
     setStatus(RemoteData.pending)

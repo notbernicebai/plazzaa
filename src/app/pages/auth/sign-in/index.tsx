@@ -27,7 +27,7 @@ const defaultValues: FormValues = {
 
 export function SignIn() {
   const [params] = useSearchParams()
-  const redirect = params.get("redirect") ?? "/discover/"
+  const redirect = params.get("redirect") ?? "/"
   const [token, setToken] = useToken()
 
   const { API_URL } = useEnvUnsafe()

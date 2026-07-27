@@ -16,14 +16,13 @@ import * as Logo from "@/components/logo"
 import { useTrackSessionDuration } from "@/utils/hooks"
 import { useCity } from "@/hooks"
 import { OffersMarketplace } from "@/app/pages/offers-marketplace"
-import { OfferProfile } from "@/app/pages/offers-marketplace/offer/:id"
+import { OfferProfile } from "@/app/pages/offers-marketplace/offer/[id]"
 import { OffersFilters } from "@/app/pages/offers-marketplace/search/results/filters"
 import { OffersSearchResults } from "@/app/pages/offers-marketplace/search/results"
 import { ViewSelected } from "@/components/compare"
 import * as Compare from "../pages/compare"
 
 import { Home } from "../pages/home"
-import * as Recommended from "../pages/recommended"
 import AddPlace from "../pages/add-place"
 import * as WriteReview from "../pages/write-review"
 import SidebarDialog from "@/components/sidebar"
@@ -87,11 +86,6 @@ export function Router() {
               <Route
                 path="/discover/:city/categories/:name/filters"
                 component={Discover.CategoryFilters}
-              />
-
-              <Route
-                path="/recommended/results"
-                component={Recommended.Results}
               />
 
               <Route

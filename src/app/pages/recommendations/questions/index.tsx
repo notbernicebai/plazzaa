@@ -109,12 +109,10 @@ export function Questions() {
 
   function handleSelect(question: Question, option: Option) {
     setSelected((_criteria) => {
-      console.log("prev", selected)
       const toAdd = `${question.slug}:${option.slug}`
 
       if (question.multiple) {
         const updated = toggle(_criteria, toAdd)
-        console.log("next", updated)
         return updated
       }
 

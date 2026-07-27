@@ -47,7 +47,7 @@ export function SignOut() {
   }
 
   if (token === null) {
-    return <Redirect to="/discover" replace />
+    return <Redirect to="/" replace />
   }
 
   if (RemoteData.isFailure(status)) {

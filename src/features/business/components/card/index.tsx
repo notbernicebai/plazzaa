@@ -16,7 +16,7 @@ import { useSavedBusiness } from "@/stores/user/saved/business"
 import { ButtonFailure, ButtonLike, ButtonLoading } from "@/components/button"
 import { useCompare } from "@/stores/compare"
 import { Full } from "@/components/compare/full"
-import { isOfferExpired } from "@/utils/offer"
+import { isOfferNotExpired } from "@/utils/offer"
 
 type SmallProps = { business: BusinessT }
 
@@ -38,7 +38,7 @@ export function Card({ business }: SmallProps) {
 
   const remoteSpecialOffers = useOffersFromBusiness(business.id)
   const specialOfferCount = RemoteData.map(remoteSpecialOffers, (offers) => {
-    return offers.filter(isOfferExpired).length
+    return offers.filter(isOfferNotExpired).length
   })
 
   const [status, setStatus] = useSavedBusiness(business.id, {
@@ -57,10 +57,10 @@ export function Card({ business }: SmallProps) {
 
   return (
     <article
-      className="w-full h-full relative rounded-xl border border-neutral-100"
+      className="w-full h-full relative rounded-md border border-neutral-200"
       onClick={trackCardClick}
     >
-      <div className="w-full absolute top-0 left-0 p-2 rounded-xl flex flex-row-reverse justify-between items-center">
+      <div className="w-full absolute top-0 left-0 p-2 rounded-md flex flex-row-reverse justify-between items-center">
         {RemoteData.fold(status, {
           onInitial: () => <></>,
           onPending: () => <ButtonLoading />,
@@ -78,7 +78,7 @@ export function Card({ business }: SmallProps) {
             if (0 < count)
               return (
                 <LinkWouter href={`/business/${business.id}`}>
-                  <div className="py-1 px-1.5 rounded-lg bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
+                  <div className="py-1 px-1.5 rounded-md bg-secondary w-min flex flex-row gap-0.5 justify-center items-center">
                     <BadgeCheckIcon className="stroke-secondary fill-primary size-4.5" />
                     <span className="font-sora font-medium font-neutral-700 text-xs whitespace-nowrap">
                       Offers Available
@@ -94,15 +94,15 @@ export function Card({ business }: SmallProps) {
 
       <LinkWouter href={`/business/${business.id}`}>
         <div className="flex flex-col h-full w-full">
-          <div className="rounded-t-xl grow min-h-0 w-full bg-neutral-50">
+          <div className="overflow-hidden rounded-t-md grow min-h-0 w-full bg-neutral-50">
             <img
               src={business.logo}
               alt={`cover photo of ${business.name}`}
-              className="rounded-t-xl h-full w-full object-cover block"
+              className="h-full w-full object-cover block"
             />
           </div>
 
-          <div className="p-4 pt-2">
+          <div className="px-2 pt-2 pb-4">
             <div className="flex flex-row justify-between items-center">
               <header className="truncate">
                 <h2 className="text-sm font-sora font-medium text-neutral-700 truncate max-w-40">

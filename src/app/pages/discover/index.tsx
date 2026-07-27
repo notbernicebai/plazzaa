@@ -1,5 +1,4 @@
-import { type ReactNode } from "react"
-import { Link as LinkWouter, useLocation } from "wouter"
+import * as Wouter from "wouter"
 
 import { useBusinesses } from "@/features/business/stores"
 
@@ -7,16 +6,12 @@ import * as RemoteData from "@/lib/remote-data"
 
 import * as Scroll from "@/components/scroll"
 import * as Business from "@/features/business/components"
-import * as Hero from "./hero"
 
 import { Extract, Filter, Group } from "@/features/business/lib"
-import { SearchIcon } from "lucide-react"
-import { ICONS } from "@/config"
-import { RecommendationsCta, OffersCta, CompareCta } from "@/components/card"
-import { analytics } from "@/api/analytics"
-import { useCity } from "@/hooks"
+import { useCity } from "@/stores/city"
 import { preferentialSort } from "@/lib/array"
 import { ScrollArea } from "@base-ui/react"
+import { Page } from "@/components/page"
 
 export { SpecialOffers } from "./special-offers"
 
@@ -29,10 +24,8 @@ export { Category } from "./categories/[name]"
 export { Filters as CategoryFilters } from "./categories/[name]/filters"
 
 export function Discover() {
-  const [, setLocation] = useLocation()
+  const [city] = useCity()
   const remoteData = useBusinesses()
-
-  const city = useCity()
 
   const data = RemoteData.map(remoteData, (businesses) => {
     const cities = Extract.cities(businesses)
@@ -51,147 +44,79 @@ export function Discover() {
   })
 
   return (
-    <section className="relative flex flex-col">
-      <Scroll.Button.Top />
+    <Page>
+      <section className="relative flex flex-col">
+        <Scroll.Button.Top />
 
-      <Hero.Root>
-        <div className="flex justify-between items-center">
-          {RemoteData.fold3Unsafe(data, {
-            onNone: (): ReactNode => <Hero.SelectCitySkeleton />,
-            onSuccess: ({ cities }): ReactNode => (
-              <Hero.SelectCity
-                city={city}
-                cities={cities}
-                handleCityChange={(city) => {
-                  setLocation(`/discover/${city}`)
-                }}
-              />
-            ),
-          })}
+        <div className="h-12" />
 
-          {/* <div className="place-self-end"> */}
-          {/*   <NavigationMenu color="white" /> */}
-          {/* </div> */}
-        </div>
+        <FindThingsToDo />
 
         <div className="h-8" />
 
-        <Hero.Preface city={city} />
+        <section className="px-6">
+          <div className="flex flex-col gap-4">
+            {RemoteData.fold3Unsafe(data, {
+              onNone: () => {
+                return <Business.Skeleton.GroupList />
+              },
+              onSuccess: ({ groups }) => {
+                const items = groups.map(([name, businesses]) => {
+                  return [
+                    name,
+                    `/discover/${city}/tags/${name}`,
+                    businesses,
+                  ] as const
+                })
 
-        <div className="h-6" />
-
-        <div className="flex gap-2 items-center justify-center">
-          <LinkWouter
-            href="/search"
-            className="bg-secondary px-4 py-2 rounded-full flex flex-row gap-2 justify-center items-center"
-          >
-            <SearchIcon className="text-black size-5" />
-            <span className="font-sora font-semibold text-sm text-black">
-              Search Plazzaa
-            </span>
-          </LinkWouter>
-        </div>
-      </Hero.Root>
-
-      <section className="p-4">
-        <div className="flex flex-col gap-4">
-          {RemoteData.fold3Unsafe(data, {
-            onNone: (): ReactNode => {
-              return (
-                <>
-                  <div />
-                  <div className="flex flex-row gap-2 w-full overflow-x-scroll no-scrollbar">
-                    {Array(20)
-                      .fill(0)
-                      .map((_, index) => {
-                        const count = 5 + Math.floor(Math.random() * 8)
-                        const text = "x".repeat(count)
-                        return (
-                          <div key={index}>
-                            <div className="flex gap-2 items-center p-4 bg-neutral-50 border-1 border-neutral-100 rounded-lg">
-                              <div className="text-transparent size-4" />
-                              <div className="whitespace-nowrap capitalize font-sora text-xs text-transparent">
-                                {text}
-                              </div>
-                            </div>
-                          </div>
-                        )
-                      })}
-                  </div>
-                </>
-              )
-            },
-            onSuccess: ({ categories }): ReactNode => {
-              return (
-                <>
-                  <div />
-                  <ul className="flex flex-row gap-2 w-full overflow-x-scroll no-scrollbar snap-x snap-mandatory">
-                    {categories.map((name) => {
-                      const trackCategoryClik = () => {
-                        analytics.track("Category Card Clicked", {
-                          category_name: name,
-                        })
-                      }
-                      const Icon = ICONS[name] ?? ICONS["default"]
-
-                      return (
-                        <li key={name} className="snap-start">
-                          <LinkWouter
-                            onClick={trackCategoryClik}
-                            href={`/discover/${city}/categories/${name}`}
-                          >
-                            <div className="flex gap-2 items-center p-4 bg-neutral-50 border-1 border-neutral-100 rounded-lg">
-                              <Icon className="text-neutral-400 size-4" />
-                              <div className="whitespace-nowrap capitalize font-sora text-xs text-neutral-400">
-                                {name}
-                              </div>
-                            </div>
-                          </LinkWouter>
-                        </li>
-                      )
-                    })}
-                  </ul>
-                </>
-              )
-            },
-          })}
-
-          <ScrollArea.Root>
-            <ScrollArea.Viewport className="snap-x snap-mandatory flex gap-2">
-              <ScrollArea.Content className="contents">
-                <ul className="contents">
-                  <li className="snap-start">
-                    <RecommendationsCta />
-                  </li>
-                  <li className="snap-start">
-                    <OffersCta />
-                  </li>
-                  <li className="snap-start">
-                    <CompareCta />
-                  </li>
-                </ul>
-              </ScrollArea.Content>
-            </ScrollArea.Viewport>
-          </ScrollArea.Root>
-
-          {RemoteData.fold3Unsafe(data, {
-            onNone: (): ReactNode => {
-              return <Business.Skeleton.GroupList />
-            },
-            onSuccess: ({ groups }): ReactNode => {
-              const items = groups.map(([name, businesses]) => {
-                return [
-                  name,
-                  `/discover/${city}/tags/${name}`,
-                  businesses,
-                ] as const
-              })
-
-              return <Business.GroupList items={items} />
-            },
-          })}
-        </div>
+                return <Business.GroupList items={items} />
+              },
+            })}
+          </div>
+        </section>
       </section>
+    </Page>
+  )
+}
+
+function FindThingsToDo() {
+  const [city] = useCity()
+  return (
+    <section className="px-6">
+      <ScrollArea.Root className="">
+        <ScrollArea.Viewport className="w-full snap-x snap-mandatory overflow-hidden">
+          <ScrollArea.Content className="flex flex-row gap-2">
+            {["Food", "Activities", "Beauty", "Stays", "Nightlife"].map(
+              (category) => {
+                return (
+                  <Wouter.Link
+                    href={`/discover/${city}/categories/${category}`}
+                    key={category}
+                  >
+                    <article className="snap-start w-56 rounded-md">
+                      <div className="relative h-56 rounded-md border border-neutral-100 bg-neutral-50 overflow-hidden mb-2">
+                        <img
+                          alt={`Find businesses about ${category}`}
+                          src={`/images/categories/${category.toLowerCase()}.jpg`}
+                          className="size-full object-center object-cover absolute top-0 left-0"
+                        />
+
+                        <div className="bg-linear-to-b from-black/0 from-50% to-black absolute top-0 left-0 size-full" />
+
+                        <header className="absolute bottom-0 left-0 p-2">
+                          <h3 className="text-2xl text-white font-bold capitalize">
+                            {category}
+                          </h3>
+                        </header>
+                      </div>
+                    </article>
+                  </Wouter.Link>
+                )
+              },
+            )}
+          </ScrollArea.Content>
+        </ScrollArea.Viewport>
+      </ScrollArea.Root>
     </section>
   )
 }

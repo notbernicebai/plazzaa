@@ -67,11 +67,11 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
       return
     }
 
-    const updated = RemoteData.map(saved, (saved) => {
-      return { ...saved, [id]: RemoteData.pending }
+    setSaved((value) => {
+      return RemoteData.map(value, (value) => {
+        return { ...value, [id]: RemoteData.pending }
+      })
     })
-
-    setSaved(updated)
 
     RemoteData.map(env, ({ API_URL }) => {
       ApiUserStore.get(API_URL, token)

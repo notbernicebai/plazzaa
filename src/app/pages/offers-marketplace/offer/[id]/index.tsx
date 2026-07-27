@@ -213,14 +213,16 @@ function OfferDetails({ offer }: { offer: SpecialOffer }) {
             )
           })}
         </div>
-        <div className="flex flex-row gap-1 justify-start items-center">
-          <Lucide.CalendarIcon className="text-neutral-400 size-3.5" />
-          <span className="font-sora font-medium text-xs text-neutral-400">
-            {offer.startDate && dateFormatter.format(offer.startDate)}
-            {offer.endDate && <span> &mdash; </span>}
-            {offer.endDate && dateFormatter.format(offer.endDate)}
-          </span>
-        </div>
+        {offer.endDate !== undefined && (
+          <div className="flex flex-row gap-1 justify-start items-center">
+            <Lucide.CalendarIcon className="text-neutral-400 size-3.5" />
+            <span className="font-sora font-medium text-xs text-neutral-400">
+              {offer.startDate && dateFormatter.format(offer.startDate)}
+              {offer.endDate && <span> &mdash; </span>}
+              {offer.endDate && dateFormatter.format(offer.endDate)}
+            </span>
+          </div>
+        )}
       </div>
       <div className="flex items-start">
         <div className="grow flex flex-col gap-3">
