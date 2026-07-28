@@ -330,9 +330,12 @@ function DiscoverLocalBusinesses() {
 
 function AccessExclusiveOffers() {
   const offers = useOffers()
+  const [city] = useCity()
 
   const active = RemoteData.map(offers, (offers) => {
-    return offers.filter(isOfferNotExpired)
+    return offers.filter(
+      (o) => o.offeredBy.city === city && isOfferNotExpired(o),
+    )
   })
 
   return RemoteData.fold3Unsafe(active, {

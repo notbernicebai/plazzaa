@@ -30,6 +30,7 @@ import GlobalSearchDialog from "@/components/search"
 import { SearchResults } from "../pages/search/results"
 import { SearchFilters } from "../pages/search/filter"
 import SearchDialog from "@/components/_pages/write-review/search-dialog"
+import { SelectCityDialog } from "@/components/city"
 
 export function Router() {
   const env = useEnv()
@@ -198,6 +199,7 @@ export function Router() {
 
           <SidebarDialog />
           <GlobalSearchDialog />
+          <SelectCityDialog />
           <SearchDialog />
         </>
       )

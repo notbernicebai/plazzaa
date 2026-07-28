@@ -5,10 +5,11 @@ import { City } from "@/stores"
 import { useProfile } from "@/stores/user/profile"
 import * as RemoteData from "@/lib/remote-data"
 import { sidebarDialogHandle } from "./handle"
+import { selectCityDialogHandle } from "../city/handle"
 
 export default function SidebarDialog() {
   const [profile] = useProfile()
-  const [city, setCity] = City.useCity()
+  const [city] = City.useCity()
 
   return (
     <Dialog.Root handle={sidebarDialogHandle}>
@@ -79,17 +80,9 @@ export default function SidebarDialog() {
             <div className="h-px mx-6 bg-neutral-200" />
             <div className="my-auto" />
 
-            <button
-              onClick={() => {
-                setCity(city === "Lagos" ? "Abuja" : "Lagos")
-              }}
-            >
-              <Item
-                icon={Lucide.MapPinned}
-                title={`${city}, Nigeria`}
-                iconOther={Lucide.ArrowRightLeft}
-              />
-            </button>
+            <Dialog.Trigger handle={selectCityDialogHandle}>
+              <Item icon={Lucide.MapPinned} title={`${city}, Nigeria`} />
+            </Dialog.Trigger>
 
             <div className="h-3" />
           </Dialog.Popup>
