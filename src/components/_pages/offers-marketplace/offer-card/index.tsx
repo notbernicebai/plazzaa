@@ -66,31 +66,18 @@ export function OfferCard({ offer }: { offer: SpecialOffer }) {
             )}
           </div>
 
-          <div className="flex flex-row">
-            <div className="py-1.5 px-3 flex flex-row gap-1 justify-start items-center">
-              <Lucide.CalendarIcon className="text-neutral-400 size-3.5" />
-              <span className="font-sora font-medium text-xs text-neutral-400">
-                {offer.startDate && dateFormatter.format(offer.startDate)}
-                {offer.endDate && <span> &mdash; </span>}
-                {offer.endDate && dateFormatter.format(offer.endDate)}
-              </span>
+          {offer.endDate !== undefined && (
+            <div className="flex flex-row">
+              <div className="py-1.5 px-3 flex flex-row gap-1 justify-start items-center">
+                <Lucide.CalendarIcon className="text-neutral-400 size-3.5" />
+                <span className="font-sora font-medium text-xs text-neutral-400">
+                  {offer.startDate && dateFormatter.format(offer.startDate)}
+                  {offer.endDate && <span> &mdash; </span>}
+                  {offer.endDate && dateFormatter.format(offer.endDate)}
+                </span>
+              </div>
             </div>
-            {/* <button */}
-            {/*   className="py-1.5 px-3" */}
-            {/*   onClick={(event) => { */}
-            {/*     event.preventDefault() */}
-            {/*     console.log("[save]:", offer.name) */}
-            {/*   }} */}
-            {/* > */}
-            {/*   <Lucide.Heart */}
-            {/*     className={ */}
-            {/*       Math.random() < 0.3 */}
-            {/*         ? `stroke-red-500 fill-red-500 size-5` */}
-            {/*         : `stroke-neutral-200 fill-white size-5` */}
-            {/*     } */}
-            {/*   /> */}
-            {/* </button> */}
-          </div>
+          )}
         </div>
         <div className="p-3 grid grid-cols-[4fr_6fr] gap-2">
           <div className="items-center flex flex-col gap-2">

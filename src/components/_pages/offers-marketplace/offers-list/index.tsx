@@ -5,6 +5,7 @@ import { OffersLoading } from "../offers-loading"
 
 import { useOffers } from "@/stores/special-offers"
 import {
+  isOfferNotExpired,
   isOfferComingSoon,
   isOfferExpiringSoon,
   isOfferRecentlyCreated,
@@ -19,19 +20,21 @@ export function OffersList() {
   const tab = useOffersTab()
 
   const filteredOffers = RD.map(offers, (offers) => {
+    const active = offers.filter(isOfferNotExpired)
+
     switch (tab) {
       case "all":
-        return offers
+        return active
       case "today":
-        return offers.filter(isOfferToday)
+        return active.filter(isOfferToday)
       case "weekend":
-        return offers.filter(isOfferWeekend)
+        return active.filter(isOfferWeekend)
       case "coming-soon":
-        return offers.filter(isOfferComingSoon)
+        return active.filter(isOfferComingSoon)
       case "expiring-soon":
-        return offers.filter(isOfferExpiringSoon)
+        return active.filter(isOfferExpiringSoon)
       case "new":
-        return offers.filter(isOfferRecentlyCreated)
+        return active.filter(isOfferRecentlyCreated)
       default:
         return []
     }

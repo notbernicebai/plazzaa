@@ -9,7 +9,7 @@ import { useBusinesses } from "@/features/business/stores"
 type R = RD.RemoteData<unknown, readonly SpecialOffer[]>
 const Context = React.createContext<R>(RD.initial)
 
-export function Provider({ children }: React.PropsWithChildren<{}>) {
+export function Provider({ children }: React.PropsWithChildren) {
   const env = useEnv()
   const businesses = useBusinesses()
 
@@ -49,7 +49,7 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
     return () => {
       discard = true
     }
-  }, [JSON.stringify(env), businesses])
+  }, [env, businesses])
 
   return <Context.Provider value={specialOffers}>{children}</Context.Provider>
 }

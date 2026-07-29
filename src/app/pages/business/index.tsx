@@ -1,1 +1,1 @@
-export { Index } from "./:id"
+export { Index } from "./[id]"

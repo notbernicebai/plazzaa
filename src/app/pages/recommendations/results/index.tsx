@@ -9,7 +9,7 @@ import * as RemoteData from "@/lib/remote-data"
 import { Loading } from "@/components/loading"
 import { GenericError } from "@/components/generic-error"
 import { ICONS } from "@/config"
-import { formatHours, formatRating, getHours, isOpen } from "@/utils/business"
+import { formatRating } from "@/utils/business"
 import type { BusinessT } from "@/types/business"
 import { useCity } from "@/stores/city"
 import { useSavedBusiness } from "@/stores/user/saved/business"
@@ -18,7 +18,9 @@ import { Full } from "@/components/compare/full"
 import { useRecommendationCriteria } from "@/stores/recommendations/criteria"
 import { calculate } from "@/utils/recommendations/engine"
 import { useOffers } from "@/stores/special-offers"
-import { isOfferExpired } from "@/utils/offer"
+import { isOfferNotExpired } from "@/utils/offer"
+import { analytics } from "@/api/analytics"
+import { useProfile } from "@/stores/user/profile"
 
 export function Results() {
   const [city] = useCity()
@@ -27,17 +29,17 @@ export function Results() {
   const [params, setParams] = Wouter.useSearchParams()
   const offers = useOffers()
 
-  const OPEN_NOW = "open_now"
+  // const OPEN_NOW = "open_now"
   const TOP_RATED = "top_rated"
   const RESERVATIONS = "reservations"
   const OFFERS_AVAILABLE = "offers_available"
   const PLAZZAA_PICKS = "plazzaa_picks"
 
-  const isOpenNow = params.get(OPEN_NOW) === "true"
-  const isTopRated = params.get(TOP_RATED) === "true"
-  const isReservations = params.get(RESERVATIONS) === "true"
-  const isOffersAvailable = params.get(OFFERS_AVAILABLE) === "true"
-  const isPlazzaaPicks = params.get(PLAZZAA_PICKS) === "true"
+  // const isOpenNow = params.get(OPEN_NOW) === "true"
+  const hasSelectedTopRated = params.get(TOP_RATED) === "true"
+  const hasSelectedReservations = params.get(RESERVATIONS) === "true"
+  const hasSelectedOffersAvailable = params.get(OFFERS_AVAILABLE) === "true"
+  const hasSelectedPlazzaaPicks = params.get(PLAZZAA_PICKS) === "true"
 
   const toggleFilter = (key: string) => {
     const next = new URLSearchParams(params)
@@ -56,22 +58,22 @@ export function Results() {
   const filtered = RemoteData.bind(ranked, (scoredBusinesses) => {
     return RemoteData.map(offers, (allOffers) => {
       return scoredBusinesses.filter(({ business }) => {
-        if (isOpenNow && !isOpen(business)) return false
-        if (isTopRated && business.rating < 4.5) return false
+        // if (isOpenNow && !isOpen(business)) return false
+        if (hasSelectedTopRated && business.rating < 4.5) return false
         if (
-          isReservations &&
+          hasSelectedReservations &&
           !business.amenities.some(
             (a) => a.toLowerCase() === "reservations".toLowerCase(),
           )
         )
           return false
-        if (isPlazzaaPicks && !business.tags.includes("Plazzaa Picks"))
+        if (hasSelectedPlazzaaPicks && !business.tags.includes("Plazzaa Picks"))
           return false
 
         if (
-          isOffersAvailable &&
+          hasSelectedOffersAvailable &&
           !allOffers
-            .filter(isOfferExpired)
+            .filter(isOfferNotExpired)
             .some((o) => o.offeredBy.id === business.id)
         )
           return false
@@ -96,8 +98,7 @@ export function Results() {
               <div className="px-6">
                 <header>
                   <h1 className="tracking-tight leading-tight font-medium text-2xl text-neutral-900">
-                    We've picked the best spots across Lagos for the perfect
-                    romantic evening
+                    We've picked the best spots across Lagos that fit your needs
                   </h1>
 
                   {/* <div className="h-4" /> */}
@@ -112,19 +113,19 @@ export function Results() {
               <div className="h-4" />
 
               <div className="flex px-6 flex-wrap gap-x-2 gap-y-2">
-                <button
-                  onClick={() => toggleFilter(OPEN_NOW)}
-                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${isOpenNow ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
-                >
-                  <Lucide.Clock className="size-4 text-neutral-900" />
-                  <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-                    Open Now
-                  </p>
-                </button>
+                {/* <button */}
+                {/*   onClick={() => toggleFilter(OPEN_NOW)} */}
+                {/*   className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${isOpenNow ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`} */}
+                {/* > */}
+                {/*   <Lucide.Clock className="size-4 text-neutral-900" /> */}
+                {/*   <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900"> */}
+                {/*     Open Now */}
+                {/*   </p> */}
+                {/* </button> */}
 
                 <button
                   onClick={() => toggleFilter(TOP_RATED)}
-                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${isTopRated ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
+                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${hasSelectedTopRated ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
                 >
                   <Lucide.Star className="size-4 text-neutral-900" />
                   <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
@@ -134,7 +135,7 @@ export function Results() {
 
                 <button
                   onClick={() => toggleFilter(RESERVATIONS)}
-                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${isReservations ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
+                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${hasSelectedReservations ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
                 >
                   <Lucide.Calendar className="size-4 text-neutral-900" />
                   <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
@@ -144,7 +145,7 @@ export function Results() {
 
                 <button
                   onClick={() => toggleFilter(OFFERS_AVAILABLE)}
-                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${isOffersAvailable ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
+                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${hasSelectedOffersAvailable ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
                 >
                   <Lucide.Tag className="size-4 text-neutral-900" />
                   <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
@@ -154,7 +155,7 @@ export function Results() {
 
                 <button
                   onClick={() => toggleFilter(PLAZZAA_PICKS)}
-                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${isPlazzaaPicks ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
+                  className={`outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors ${hasSelectedPlazzaaPicks ? "outline-neutral-800 border-neutral-800" : "outline-white border-neutral-400"}`}
                 >
                   <Lucide.BadgeCheck className="size-4 text-neutral-900" />
                   <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
@@ -275,7 +276,7 @@ function BusinessCard({
         </div>
       )}
       <div
-        className={`bg-white -mt-2 p-2 rounded-lg ${featured ? "border-2 border-primary" : "border border-neutral-200"} `}
+        className={`bg-white -mt-2 p-2 rounded-lg ${featured ? "border-2 border-primary" : "border border-neutral-300"} `}
       >
         <div className="relative h-64 rounded-md bg-neutral-100 overflow-hidden">
           <img
@@ -339,7 +340,7 @@ function BusinessCard({
 
           <div className="h-2" />
 
-          <div className="flex gap-1 items-center">
+          <div className="flex gap-2 items-center">
             <div className="flex flex-row items-center justify-start gap-1">
               <CategoryIcon className="shrink-0 size-4 stroke-neutral-800" />
 
@@ -362,89 +363,68 @@ function BusinessCard({
             <Lucide.CircleSmall className="shrink-0 size-2 stroke-neutral-400 fill-neutral-700" />
 
             <div className="flex flex-row items-center justify-start gap-1">
-              <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" />
-
-              {isOpen(business) && (
-                <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                  <span className="whitespace-nowrap text-green-700 font-normal text-sm">
-                    Open till {formatHours(getHours(business, "today").closes)}
-                  </span>
-                </div>
-              )}
-
-              {!isOpen(business) && (
-                <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-                  <span className="whitespace-nowrap text-red-700 font-normal text-sm">
-                    Closed now
-                  </span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          <div className="h-1" />
-
-          <div className="flex gap-1 items-center flex-wrap">
-            <div className="flex flex-row items-center justify-start gap-1">
               <Lucide.Building2 className="shrink-0 size-4 stroke-neutral-800" />
 
               <div className="flex gap-1 items-center border-b border-neutral-600">
                 <span className="line-clamp-1 text-neutral-700 font-normal text-sm">
-                  {business.town}, {business.city},
-                  {business.street.replace(/(,|.)$/, "")}.
+                  {business.town}
                 </span>
               </div>
             </div>
+
+            {/* <div className="flex flex-row items-center justify-start gap-1"> */}
+            {/*   <Lucide.Clock className="shrink-0 size-4 stroke-neutral-800" /> */}
+            {/**/}
+            {/*   {isOpen(business) && ( */}
+            {/*     <div className="flex gap-1 items-center border-b border-neutral-600 w-min"> */}
+            {/*       <span className="whitespace-nowrap text-green-700 font-normal text-sm"> */}
+            {/*         Open till {formatHours(getHours(business, "today").closes)} */}
+            {/*       </span> */}
+            {/*     </div> */}
+            {/*   )} */}
+            {/**/}
+            {/*   {!isOpen(business) && ( */}
+            {/*     <div className="flex gap-1 items-center border-b border-neutral-600 w-min"> */}
+            {/*       <span className="whitespace-nowrap text-red-700 font-normal text-sm"> */}
+            {/*         Closed now */}
+            {/*       </span> */}
+            {/*     </div> */}
+            {/*   )} */}
+            {/* </div> */}
           </div>
+
+          {/* <div className="flex gap-1 items-center flex-wrap"> */}
+          {/*   <div className="flex flex-row items-center justify-start gap-1"> */}
+          {/*     <Lucide.Building2 className="shrink-0 size-4 stroke-neutral-800" /> */}
+          {/**/}
+          {/*     <div className="flex gap-1 items-center border-b border-neutral-600"> */}
+          {/*       <span className="line-clamp-1 text-neutral-700 font-normal text-sm"> */}
+          {/*         {business.town}, {business.city}, */}
+          {/*         {business.street.replace(/(,|.)$/, "")}. */}
+          {/*       </span> */}
+          {/*     </div> */}
+          {/*   </div> */}
+          {/* </div> */}
         </header>
 
-        <div className="h-6" />
-        {/* <div className="h-px bg-neutral-200" /> */}
-        {/* <div className="h-4" /> */}
+        <div className="h-4" />
 
         <p className="px-2 text-sm text-neutral-700 line-clamp-4">
           {business.description}
         </p>
 
-        {/* <div className="h-6" /> */}
-        {/* <div className="mx-2 h-px bg-neutral-200" /> */}
-        {/* <div className="h-6" /> */}
-        {/**/}
-        {/* <div className="px-2"> */}
-        {/*   <p className="text-sm text-neutral-900 line-clamp-4 tracking-tight font-semibold"> */}
-        {/*     Menu */}
-        {/*   </p> */}
-        {/**/}
-        {/*   <div className="h-1" /> */}
-        {/* {RemoteData.fold3Unsafe(menu, { */}
-        {/*   onNone: () => { */}
-        {/*     return ( */}
-        {/*       <p className="text-sm text-neutral-500 line-clamp-4"> */}
-        {/*         loading menu summary... */}
-        {/*       </p> */}
-        {/*     ) */}
-        {/*   }, */}
-        {/*   onSuccess: () => { */}
-        {/*     return ( */}
-        {/*       <p className="text-sm text-neutral-700 line-clamp-4"> */}
-        {/*         {" "} */}
-        {/*         {business.description} */}
-        {/*       </p> */}
-        {/*     ) */}
-        {/*   }, */}
-        {/* })} */}
-        {/* </div> */}
+        <div className="h-4" />
+
+        <RecommendationRating business={business} />
 
         <div className="h-6" />
-        <div className="mx-2 h-px bg-neutral-200" />
-        <div className="h-4" />
 
         <div className="flex justify-start px-2 flex-wrap gap-2">
           <Wouter.Link
             href={`/business/${business.id}`}
-            className="bg-secondary border border-neutral-400 rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1"
+            className="bg-secondary border border-neutral-400 rounded-s-full rounded-e-full py-3 px-4 flex items-center gap-1"
           >
-            <Lucide.SquareArrowOutUpRight className="size-4 stroke-neutral-900" />
+            {/* <Lucide.SquareArrowOutUpRight className="size-4 stroke-neutral-900" /> */}
             <p className="text-xs text-neutral-900 font-medium tracking-tight leading-none whitespace-nowrap">
               View details
             </p>
@@ -487,5 +467,63 @@ function BusinessCard({
         <div className="h-2" />
       </div>
     </article>
+  )
+}
+
+function RecommendationRating({ business }: { business: BusinessT }) {
+  const [criteria] = useRecommendationCriteria()
+  const [rating, setRating] = React.useState<number | null>(null)
+  const [profile] = useProfile()
+
+  const handleRate = (value: number) => {
+    setRating(value)
+
+    let userEmail = "anonymous"
+    let userName = "anonymous"
+
+    RemoteData.map(profile, (p) => {
+      userEmail = p.email || "anonymous"
+      userName = p.name || "anonymous"
+    })
+
+    analytics.track("#RecommendationResultsRating", {
+      rating: value,
+      userEmail,
+      userName,
+      businessId: business.id,
+      businessName: business.name,
+      chioces: Object.fromEntries(criteria.map((item) => item.split(":"))),
+    })
+  }
+
+  return (
+    <div className="flex flex-col gap-1 items-start bg-neutral-50 p-3 rounded-md border border-neutral-200 mx-2">
+      <p className="text-xs font-medium text-neutral-700">
+        Rate is this recommendation?
+      </p>
+      <div className="flex gap-1 items-center mt-1">
+        {[1, 2, 3, 4, 5].map((star) => (
+          <button
+            key={star}
+            type="button"
+            onClick={() => handleRate(star)}
+            className="focus:outline-none"
+          >
+            <Lucide.Star
+              className={`size-5 ${
+                (rating ?? 0) >= star
+                  ? "fill-secondary stroke-neutral-600"
+                  : "fill-transparent stroke-neutral-600"
+              }`}
+            />
+          </button>
+        ))}
+        {rating !== null && (
+          <span className="text-xs text-green-600 font-medium ml-2 flex items-center gap-1">
+            <Lucide.Check className="size-3" /> Thanks!
+          </span>
+        )}
+      </div>
+    </div>
   )
 }
