@@ -334,7 +334,7 @@ function AccessExclusiveOffers() {
 
   const active = RemoteData.map(offers, (offers) => {
     return offers.filter(
-      (o) => o.offeredBy.city === city && isOfferNotExpired(o),
+      (o) => o.offeredBy?.city === city && isOfferNotExpired(o),
     )
   })
 
@@ -831,6 +831,26 @@ function BusinessCard({ business }: { business: BusinessT }) {
               src={business.logo}
               className="size-full object-center object-cover absolute top-0 left-0"
             />
+
+            {business.vibes.length !== 0 && (
+              <>
+                <div className="top-0 lef-0 size-full absolute bg-linear-to-tr from-black/0 from-70% via-80% to-black" />
+
+                <div className="absolute top-0 left-0 w-full flex flex-col justify-end items-end gap-1 p-2">
+                  {business.vibes
+                    .slice(0, 3)
+                    .toSorted((a, b) => b.length - a.length)
+                    .map((vibe) => (
+                      <p
+                        key={vibe}
+                        className="text-xxs font-semibold text-white uppercase tracking-widest"
+                      >
+                        {vibe.toLowerCase()}
+                      </p>
+                    ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
 
@@ -897,6 +917,29 @@ function BusinessCard({ business }: { business: BusinessT }) {
               {/*   )} */}
               {/* </div> */}
             </div>
+
+            {business.averageSpent !== null && (
+              <>
+                <div className="h-3" />
+
+                <div className="bg-neutral-100 w-min flex items-center gap-1 p-1 rounded-sm">
+                  <Lucide.Wallet className="size-3.5 stroke-neutral-600" />
+                  <p className="text-xs text-neutral-600 font-medium whitespace-nowrap">
+                    {new Intl.NumberFormat("en-NG", {
+                      style: "currency",
+                      currency: "NGN",
+                      notation: "compact",
+                      maximumFractionDigits: 0,
+                      roundingMode: "ceil",
+                      compactDisplay: "short",
+                    }).format(business.averageSpent.price)}{" "}
+                  </p>
+                  <p className="text-xs whitespace-nowrap text-neutral-600 font-medium">
+                    / person
+                  </p>
+                </div>
+              </>
+            )}
 
             {/* <div className="h-1" /> */}
 

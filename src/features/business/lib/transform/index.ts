@@ -47,6 +47,17 @@ export function toBusiness(business: BusinessApi): BusinessT {
     }
   })
 
+  const minGroupSize = business.minGroupSize ?? null
+  const maxGroupSize = business.maxGroupSize ?? null
+  const ambience = (business.ambienceTypes ?? []).map((item) => item.trim())
+  const averageSpent = business.averageSpent ?? null
+  const costOfReservation = business.costOfReservation ?? null
+  const images = Object.values(business.imageGallery ?? {})
+    .map((item) => item.contentUrl.url.trim())
+    .filter((url) => url !== "")
+  const occasions = (business.occasions ?? []).map((item) => item.trim())
+  const vibes = (business.vibeTypes ?? []).map((item) => item.trim())
+
   return {
     amenities,
     category,
@@ -63,5 +74,13 @@ export function toBusiness(business: BusinessApi): BusinessT {
     description,
     street,
     hours,
+    minGroupSize,
+    maxGroupSize,
+    ambience,
+    averageSpent,
+    costOfReservation,
+    images,
+    occasions,
+    vibes,
   }
 }

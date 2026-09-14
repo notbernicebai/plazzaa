@@ -12,6 +12,7 @@ import * as Business from "@/app/pages/business"
 
 import { RateUs } from "@/app/pages/rate-us"
 import * as Recommendations from "@/app/pages/recommendations"
+import * as Planner from "@/app/pages/planner"
 import * as Logo from "@/components/logo"
 import { useTrackSessionDuration } from "@/utils/hooks"
 import { useCity } from "@/hooks"
@@ -98,6 +99,8 @@ export function Router() {
                 path="/recommendations/results"
                 component={Recommendations.Results}
               />
+
+              <Route path="/planner/questions" component={Planner.default} />
 
               <Route path="/business/:id" component={Business.Index} />
 

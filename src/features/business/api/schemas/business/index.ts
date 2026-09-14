@@ -1,6 +1,28 @@
 import Zod from "zod/v4"
 
 import type { Business } from "@/features/business/api/types"
+import type { PriceSpecification } from "@/types/price-specification"
+
+const PriceSpecificationSchema = Zod.optional(
+  Zod.nullable(
+    Zod.object({
+      price: Zod.optional(Zod.nullable(Zod.number())),
+      priceCurrency: Zod.optional(Zod.string()),
+    }),
+  ),
+).transform((val): PriceSpecification | null => {
+  if (
+    val === undefined ||
+    val === null ||
+    typeof val.price !== "number"
+  ) {
+    return null
+  }
+  return {
+    price: val.price,
+    priceCurrency: val.priceCurrency ?? "NGN",
+  }
+})
 
 export const Schema = Zod.object({
   amenities: Zod.array(Zod.object({ name: Zod.string() })),
@@ -43,4 +65,27 @@ export const Schema = Zod.object({
       ]),
     }),
   ),
+  minGroupSize: Zod.optional(Zod.nullable(Zod.number())),
+  maxGroupSize: Zod.optional(Zod.nullable(Zod.number())),
+  ambienceTypes: Zod.optional(Zod.array(Zod.string())).default([]),
+  averageSpent: PriceSpecificationSchema,
+  costOfReservation: PriceSpecificationSchema,
+  imageGallery: Zod.optional(
+    Zod.nullable(
+      Zod.record(
+        Zod.string(),
+        Zod.object({
+          id: Zod.optional(Zod.string()),
+          name: Zod.optional(Zod.string()),
+          contentSize: Zod.optional(Zod.string()),
+          contentUrl: Zod.object({
+            url: Zod.string(),
+            altText: Zod.optional(Zod.string()),
+          }),
+        }),
+      ),
+    ),
+  ).default({}),
+  occasions: Zod.optional(Zod.array(Zod.string())).default([]),
+  vibeTypes: Zod.optional(Zod.array(Zod.string())).default([]),
 }) satisfies Zod.ZodType<Business>

@@ -99,7 +99,7 @@ export function useOffersFromBusiness(id: string) {
   const context = React.useContext(Context)
   return React.useMemo(() => {
     return RD.map(context, (offers) => {
-      return offers.filter((offer) => offer.offeredBy.id === id)
+      return offers.filter((offer) => offer.offeredBy?.id === id)
     })
   }, [context, id])
 }

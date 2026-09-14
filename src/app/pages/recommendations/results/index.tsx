@@ -407,17 +407,61 @@ function BusinessCard({
           {/* </div> */}
         </header>
 
+        {business.averageSpent !== null && (
+          <div className="px-2">
+            <div className="h-4" />
+
+            <div className="border border-neutral-200 bg-neutral-100 w-min flex items-center gap-1 p-1 rounded-sm">
+              <Lucide.Wallet className="size-3.5 stroke-neutral-600" />
+              <p className="text-xs text-neutral-600 font-medium whitespace-nowrap">
+                {new Intl.NumberFormat("en-NG", {
+                  style: "currency",
+                  currency: "NGN",
+                  notation: "compact",
+                  maximumFractionDigits: 0,
+                  roundingMode: "ceil",
+                  compactDisplay: "short",
+                }).format(business.averageSpent.price)}{" "}
+              </p>
+              <p className="text-xs whitespace-nowrap text-neutral-600 font-medium">
+                / person
+              </p>
+            </div>
+          </div>
+        )}
+
         <div className="h-4" />
 
         <p className="px-2 text-sm text-neutral-700 line-clamp-4">
           {business.description}
         </p>
 
-        <div className="h-4" />
+        {business.occasions.length !== 0 && (
+          <>
+            <div className="h-4" />
 
-        <RecommendationRating business={business} />
+            <ul className="px-2 flex flex-row flex-wrap gap-x-1 gap-y-2">
+              {business.occasions.slice(0, 4).map((occasion) => {
+                const Icon = ICONS[occasion] ?? ICONS["default"]
+
+                return (
+                  <li key={occasion}>
+                    <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
+                      <Icon className="stroke-neutral-800 size-4" />
+                      <span className="text-xs text-neutral-800 font-normal">
+                        {occasion}
+                      </span>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
+          </>
+        )}
 
         <div className="h-6" />
+        <div className="h-px bg-neutral-300" />
+        <div className="h-4" />
 
         <div className="flex justify-start px-2 flex-wrap gap-2">
           <Wouter.Link

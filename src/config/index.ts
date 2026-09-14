@@ -2,7 +2,17 @@ import * as Lucide from "lucide-react"
 
 export const ICONS: Record<string, Lucide.LucideIcon> = {
   // occasions
-  ["Birthday"]: Lucide.Cake,
+  ["Birthday"]: Lucide.PartyPopper,
+  ["Date Night"]: Lucide.Heart,
+  ["Hangout with Friends"]: Lucide.Users,
+  ["Family Outing"]: Lucide.UsersRound,
+  ["Anniversary"]: Lucide.Sparkles,
+  ["Kids Party"]: Lucide.Gamepad2,
+  ["Corporate Hangout"]: Lucide.Briefcase,
+  ["Team Bonding"]: Lucide.Trophy,
+  ["Graduation"]: Lucide.GraduationCap,
+  ["Engagement"]: Lucide.Gem,
+  ["Celebration"]: Lucide.PartyPopper,
   ["Group Hangout"]: Lucide.UsersRound,
 
   // categories
@@ -32,11 +42,9 @@ export const ICONS: Record<string, Lucide.LucideIcon> = {
   ["Arts and Culture"]: Lucide.Palette,
   ["Boujee"]: Lucide.Gem,
   ["Budget Friendly"]: Lucide.Banknote,
-  ["Celebration"]: Lucide.PartyPopper,
   ["Chill and Casua"]: Lucide.Coffee,
   ["Chill and Casual"]: Lucide.Coffee,
   ["Chill and Casuall"]: Lucide.Coffee,
-  ["Date Night"]: Lucide.Heart,
   ["Diverse Cuisine"]: Lucide.Utensils,
   ["Family Fun"]: Lucide.UsersRound,
   ["Game"]: Lucide.Gamepad2,

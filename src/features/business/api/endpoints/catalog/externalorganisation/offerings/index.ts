@@ -38,6 +38,8 @@ export async function fetchBusinesses(
   const jsonPending = responsesSuccess.map((response) => response.json())
   const jsonResolved = await Promise.all(jsonPending)
 
+  console.log(jsonResolved)
+
   const parsedCollection = jsonResolved.map((item) =>
     Schemas.Collection.safeParse(item),
   )
@@ -70,6 +72,6 @@ export async function fetchBusinesses(
 export async function fetchBusinessesStatic() {
   const headers = { "Content-Type": "application/json" }
   const response = await fetch("/data/businesses.json", { headers })
-  const json: Array<any> = await response.json()
+  const json: Array<unknown> = await response.json()
   return json
 }
