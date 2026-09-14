@@ -116,10 +116,10 @@ function formatGroupSize(
 
 function getPaymentIcon(payment: string): Lucide.LucideIcon {
   const normalized = payment.toUpperCase().replace(/\s+/g, "_")
-  if (normalized.includes("CARD")) return Lucide.CreditCardCheck
+  if (normalized.includes("CARD")) return Lucide.CreditCard
   if (normalized.includes("CASH")) return Lucide.BanknoteCheck
   if (normalized.includes("TRANSFER")) return Lucide.ArrowLeftRight
-  return Lucide.CreditCardCheck
+  return Lucide.CreditCard
 }
 
 function Profile({
