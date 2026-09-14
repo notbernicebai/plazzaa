@@ -19,8 +19,8 @@ import { useRecommendationCriteria } from "@/stores/recommendations/criteria"
 import { calculate } from "@/utils/recommendations/engine"
 import { useOffers } from "@/stores/special-offers"
 import { isOfferNotExpired } from "@/utils/offer"
-import { analytics } from "@/api/analytics"
-import { useProfile } from "@/stores/user/profile"
+// import { analytics } from "@/api/analytics"
+// import { useProfile } from "@/stores/user/profile"
 
 export function Results() {
   const [city] = useCity()
@@ -514,60 +514,60 @@ function BusinessCard({
   )
 }
 
-function RecommendationRating({ business }: { business: BusinessT }) {
-  const [criteria] = useRecommendationCriteria()
-  const [rating, setRating] = React.useState<number | null>(null)
-  const [profile] = useProfile()
-
-  const handleRate = (value: number) => {
-    setRating(value)
-
-    let userEmail = "anonymous"
-    let userName = "anonymous"
-
-    RemoteData.map(profile, (p) => {
-      userEmail = p.email || "anonymous"
-      userName = p.name || "anonymous"
-    })
-
-    analytics.track("#RecommendationResultsRating", {
-      rating: value,
-      userEmail,
-      userName,
-      businessId: business.id,
-      businessName: business.name,
-      chioces: Object.fromEntries(criteria.map((item) => item.split(":"))),
-    })
-  }
-
-  return (
-    <div className="flex flex-col gap-1 items-start bg-neutral-50 p-3 rounded-md border border-neutral-200 mx-2">
-      <p className="text-xs font-medium text-neutral-700">
-        Rate is this recommendation?
-      </p>
-      <div className="flex gap-1 items-center mt-1">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <button
-            key={star}
-            type="button"
-            onClick={() => handleRate(star)}
-            className="focus:outline-none"
-          >
-            <Lucide.Star
-              className={`size-5 ${
-                (rating ?? 0) >= star
-                  ? "fill-secondary stroke-neutral-600"
-                  : "fill-transparent stroke-neutral-600"
-              }`}
-            />
-          </button>
-        ))}
-        {rating !== null && (
-          <span className="text-xs text-green-600 font-medium ml-2 flex items-center gap-1">
-            <Lucide.Check className="size-3" /> Thanks!
-          </span>
-        )}
-      </div>
-    </div>
-  )
-}
+// function RecommendationRating({ business }: { business: BusinessT }) {
+//   const [criteria] = useRecommendationCriteria()
+//   const [rating, setRating] = React.useState<number | null>(null)
+//   const [profile] = useProfile()
+//
+//   const handleRate = (value: number) => {
+//     setRating(value)
+//
+//     let userEmail = "anonymous"
+//     let userName = "anonymous"
+//
+//     RemoteData.map(profile, (p) => {
+//       userEmail = p.email || "anonymous"
+//       userName = p.name || "anonymous"
+//     })
+//
+//     analytics.track("#RecommendationResultsRating", {
+//       rating: value,
+//       userEmail,
+//       userName,
+//       businessId: business.id,
+//       businessName: business.name,
+//       chioces: Object.fromEntries(criteria.map((item) => item.split(":"))),
+//     })
+//   }
+//
+//   return (
+//     <div className="flex flex-col gap-1 items-start bg-neutral-50 p-3 rounded-md border border-neutral-200 mx-2">
+//       <p className="text-xs font-medium text-neutral-700">
+//         Rate is this recommendation?
+//       </p>
+//       <div className="flex gap-1 items-center mt-1">
+//         {[1, 2, 3, 4, 5].map((star) => (
+//           <button
+//             key={star}
+//             type="button"
+//             onClick={() => handleRate(star)}
+//             className="focus:outline-none"
+//           >
+//             <Lucide.Star
+//               className={`size-5 ${
+//                 (rating ?? 0) >= star
+//                   ? "fill-secondary stroke-neutral-600"
+//                   : "fill-transparent stroke-neutral-600"
+//               }`}
+//             />
+//           </button>
+//         ))}
+//         {rating !== null && (
+//           <span className="text-xs text-green-600 font-medium ml-2 flex items-center gap-1">
+//             <Lucide.Check className="size-3" /> Thanks!
+//           </span>
+//         )}
+//       </div>
+//     </div>
+//   )
+// }

@@ -4,7 +4,6 @@ import {
   CirclePlusIcon,
   MapPinIcon,
   StarIcon,
-  WalletIcon,
 } from "lucide-react"
 import { Link as LinkWouter } from "wouter"
 
