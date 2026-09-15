@@ -9,6 +9,11 @@ import type { BusinessT } from "@/types/business"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { useCompare } from "@/stores/compare"
 import { Full } from "@/components/compare/full"
+import { useBusinesses } from "@/features/business/stores"
+import { Loading } from "@/components/loading"
+import { GenericError } from "@/components/generic-error"
+import { usePlan } from "@/stores/planner"
+import { Page } from "@/components/page"
 
 export type RecommendationsProps = {
   readonly plan: UserPlan
@@ -16,35 +21,68 @@ export type RecommendationsProps = {
   readonly businesses: readonly BusinessT[]
 }
 
-export function Recommendations({
+export function Recommendations() {
+  const [, navigate] = Wouter.useLocation()
+  const [plan] = usePlan()
+  const businesses = useBusinesses()
+
+  return (
+    <Page>
+      {RemoteData.fold3(businesses, {
+        onNone: () => <Loading />,
+        onFailure: () => <GenericError />,
+        onSuccess: (businesses) => {
+          return (
+            <Inner
+              businesses={businesses}
+              plan={plan}
+              handleRetake={() => {
+                navigate("/planner")
+              }}
+            />
+          )
+        },
+      })}
+    </Page>
+  )
+}
+
+export function Inner({
   businesses,
   plan,
   handleRetake,
 }: RecommendationsProps) {
+  const [params, setParams] = Wouter.useSearchParams()
   const inCity = businesses.filter((item) => item.city === plan.city)
   const ranked = sortByUserPlan(inCity, plan).slice(0, 50)
 
   const FILTERS = [
-    { text: "Top Rated", icon: Lucide.Star } as const,
-    { text: "Reservations", icon: Lucide.Calendar } as const,
-    { text: "Plazzaa Picks", icon: Lucide.BadgeCheck } as const,
+    { slug: "top-rated", text: "Top Rated", icon: Lucide.Star } as const,
+    {
+      slug: "reservations",
+      text: "Reservations",
+      icon: Lucide.Calendar,
+    } as const,
+    {
+      slug: "plazzaa-picks",
+      text: "Plazzaa Picks",
+      icon: Lucide.BadgeCheck,
+    } as const,
   ]
 
-  type FilterOption = (typeof FILTERS)[number]["text"]
-  const [selectedFilters, setSelectedFilters] = React.useState<
-    Set<FilterOption>
-  >(new Set())
+  type FilterOption = (typeof FILTERS)[number]["slug"]
 
   function handleFilterToggle(option: FilterOption) {
-    setSelectedFilters((value) => {
-      const copy = new Set(value)
-      if (copy.has(option)) {
-        copy.delete(option)
+    setParams((prev) => {
+      const clone = new URLSearchParams(prev)
+
+      if (clone.has(option)) {
+        clone.delete(option)
       } else {
-        copy.add(option)
+        clone.append(option, "")
       }
 
-      return copy
+      return clone
     })
   }
 
@@ -55,9 +93,9 @@ export function Recommendations({
 
     let keep = true
 
-    keep &&= selectedFilters.has("Top Rated") ? isTopRated : true
-    keep &&= selectedFilters.has("Reservations") ? hasReservations : true
-    keep &&= selectedFilters.has("Plazzaa Picks") ? hasPlazzaaPickTag : true
+    keep &&= params.has("top-rated") ? isTopRated : true
+    keep &&= params.has("reservations") ? hasReservations : true
+    keep &&= params.has("plazzaa-picks") ? hasPlazzaaPickTag : true
 
     return keep
   })
@@ -94,8 +132,8 @@ export function Recommendations({
           <FilterButton
             text={item.text}
             icon={item.icon}
-            isActive={selectedFilters.has(item.text)}
-            handleClick={() => handleFilterToggle(item.text)}
+            isActive={params.has(item.slug)}
+            handleClick={() => handleFilterToggle(item.slug)}
           />
         ))}
       </div>
