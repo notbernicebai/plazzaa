@@ -1,5 +1,4 @@
 import * as React from "react"
-import * as RemoteData from "@/lib/remote-data"
 import {
   OptionListItem,
   OptionList,
@@ -7,22 +6,19 @@ import {
 import { Question } from "@/features/planner/components/question"
 import { Next } from "@/features/planner/components/next"
 import { Pagination } from "@/features/planner/components/pagination"
-import { useBusinesses } from "@/features/business/stores"
-import { getCities } from "@/utils/business"
 
 export function City({
+  options,
   defaultSelected,
   handleSubmit,
 }: {
+  options: readonly string[]
   defaultSelected?: string
   handleSubmit: (selected: string) => void
 }) {
   const [selected, setSelected] = React.useState<string | undefined>(
     defaultSelected,
   )
-
-  const businesses = useBusinesses()
-  const cities = RemoteData.map(businesses, getCities)
 
   return (
     <>
@@ -33,26 +29,19 @@ export function City({
       <div className="h-6" />
 
       <div className="px-6">
-        {RemoteData.fold3Unsafe(cities, {
-          onNone: () => <>loading</>,
-          onSuccess: (cities) => {
-            return (
-              <OptionList>
-                {cities.map((city) => (
-                  <OptionListItem
-                    key={city}
-                    slug={city}
-                    title={city}
-                    isSelected={selected === city}
-                    handleClick={() => {
-                      setSelected(city)
-                    }}
-                  />
-                ))}
-              </OptionList>
-            )
-          },
-        })}
+        <OptionList>
+          {options.map((city) => (
+            <OptionListItem
+              key={city}
+              slug={city}
+              title={city}
+              isSelected={selected === city}
+              handleClick={() => {
+                setSelected(city)
+              }}
+            />
+          ))}
+        </OptionList>
       </div>
 
       <div className="grow" />

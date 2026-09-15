@@ -2,10 +2,7 @@ import * as React from "react"
 import * as Wouter from "wouter"
 import * as Lucide from "lucide-react"
 
-import { useBusinesses } from "@/features/business/stores"
 import * as RemoteData from "@/lib/remote-data"
-import { Loading } from "@/components/loading"
-import { GenericError } from "@/components/generic-error"
 import { ICONS } from "@/config"
 import { formatRating } from "@/utils/business"
 import type { BusinessT } from "@/types/business"
@@ -19,122 +16,114 @@ type UserPlan = {
   readonly town?: string
   readonly groupSize?: string
   readonly budget?: string
-  readonly experience?: string[]
-  readonly venue?: string[]
+  readonly experience?: readonly string[]
+  readonly venue?: readonly string[]
   readonly date?: string
 }
 
 export type RecommendationsProps = {
   readonly plan: UserPlan
   readonly handleRetake: () => void
+  readonly businesses: readonly BusinessT[]
 }
 
-export function Recommendations({ plan, handleRetake }: RecommendationsProps) {
-  const businesses = useBusinesses()
+export function Recommendations({
+  businesses,
+  plan,
+  handleRetake,
+}: RecommendationsProps) {
+  const filtrate = businesses.filter((item) => item.city === plan.city)
 
   return (
     <>
-      {RemoteData.fold3(businesses, {
-        onNone: () => <Loading />,
-        onFailure: () => <GenericError />,
-        onSuccess: (items) => {
-          const filtrate = items.filter((item) => item.city === plan.city)
+      <div className="h-8" />
 
+      <button
+        type="button"
+        onClick={handleRetake}
+        className="px-6 data-disabled:opacity-40 flex items-center gap-1 cursor-pointer"
+      >
+        <Lucide.ArrowLeft className="stroke-neutral-800 size-3" />
+        <span className="tracking-tight text-xs text-neutral-700 font-normal ">
+          Retake quiz
+        </span>
+      </button>
+
+      <div className="h-4" />
+
+      <div className="px-6">
+        <header>
+          <h1 className="tracking-tight leading-tight font-medium text-2xl text-neutral-900">
+            We've picked the best spots that fit your plan
+          </h1>
+        </header>
+      </div>
+
+      <div className="h-6" />
+
+      <div className="flex px-6 flex-wrap gap-x-2 gap-y-2">
+        <button
+          type="button"
+          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
+        >
+          <Lucide.Star className="size-4 text-neutral-900" />
+          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
+            Top Rated
+          </p>
+        </button>
+
+        <button
+          type="button"
+          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
+        >
+          <Lucide.Calendar className="size-4 text-neutral-900" />
+          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
+            Reservations
+          </p>
+        </button>
+
+        <button
+          type="button"
+          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
+        >
+          <Lucide.Tag className="size-4 text-neutral-900" />
+          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
+            Offers Available
+          </p>
+        </button>
+
+        <button
+          type="button"
+          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
+        >
+          <Lucide.BadgeCheck className="size-4 text-neutral-900" />
+          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
+            Plazzaa Picks
+          </p>
+        </button>
+      </div>
+
+      <div className="h-8" />
+
+      <div className="flex gap-2 px-6 justify-between items-center">
+        <p className="text-sm text-neutral-900 font-semibold tracking-tight">
+          {filtrate.length} results
+        </p>
+
+        <div className="bg-neutral-300 h-px grow" />
+      </div>
+
+      <div className="h-4" />
+
+      <ul className="px-6 grid grid-cols-1 gap-6">
+        {filtrate.map((business) => {
           return (
-            <>
-              <div className="h-8" />
-
-              <button
-                type="button"
-                onClick={handleRetake}
-                className="px-6 data-disabled:opacity-40 flex items-center gap-1 cursor-pointer"
-              >
-                <Lucide.ArrowLeft className="stroke-neutral-800 size-3" />
-                <span className="tracking-tight text-xs text-neutral-700 font-normal ">
-                  Retake quiz
-                </span>
-              </button>
-
-              <div className="h-4" />
-
-              <div className="px-6">
-                <header>
-                  <h1 className="tracking-tight leading-tight font-medium text-2xl text-neutral-900">
-                    We've picked the best spots that fit your plan
-                  </h1>
-                </header>
-              </div>
-
-              <div className="h-4" />
-
-              <div className="flex px-6 flex-wrap gap-x-2 gap-y-2">
-                <button
-                  type="button"
-                  className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-                >
-                  <Lucide.Star className="size-4 text-neutral-900" />
-                  <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-                    Top Rated
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-                >
-                  <Lucide.Calendar className="size-4 text-neutral-900" />
-                  <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-                    Reservations
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-                >
-                  <Lucide.Tag className="size-4 text-neutral-900" />
-                  <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-                    Offers Available
-                  </p>
-                </button>
-
-                <button
-                  type="button"
-                  className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-                >
-                  <Lucide.BadgeCheck className="size-4 text-neutral-900" />
-                  <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-                    Plazzaa Picks
-                  </p>
-                </button>
-              </div>
-
-              <div className="h-12" />
-
-              <div className="flex gap-2 px-6 justify-between items-center">
-                <p className="text-sm text-neutral-900 font-semibold tracking-tight">
-                  {filtrate.length} results
-                </p>
-
-                <div className="bg-neutral-300 h-px grow" />
-              </div>
-
-              <div className="h-4" />
-
-              <ul className="px-6 grid grid-cols-1 gap-6">
-                {filtrate.map((business) => {
-                  return (
-                    <li key={business.id}>
-                      <BusinessCard business={business} />
-                    </li>
-                  )
-                })}
-              </ul>
-            </>
+            <li key={business.id}>
+              <BusinessCard business={business} />
+            </li>
           )
-        },
-      })}
-      <div className="h-12" />
+        })}
+      </ul>
     </>
   )
 }

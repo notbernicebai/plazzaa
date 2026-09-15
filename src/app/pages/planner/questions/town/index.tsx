@@ -1,6 +1,5 @@
 import * as Lucide from "lucide-react"
 import * as React from "react"
-import * as RemoteData from "@/lib/remote-data"
 import {
   OptionListItem,
   OptionList,
@@ -8,9 +7,6 @@ import {
 import { Question } from "@/features/planner/components/question"
 import { Next } from "@/features/planner/components/next"
 import { Pagination } from "@/features/planner/components/pagination"
-import { useBusinesses } from "@/features/business/stores"
-import { getTowns } from "@/utils/business"
-import { preferentialSort } from "@/lib/array"
 
 export type OccasionOption = {
   readonly slug: string
@@ -19,21 +15,16 @@ export type OccasionOption = {
 }
 
 export function Town({
-  city,
+  options,
   defaultSelected,
   handleSubmit,
 }: {
-  city: string
+  options: readonly string[]
   defaultSelected?: string
   handleSubmit: (selected: string) => void
 }) {
   const [selected, setSelected] = React.useState<string | undefined>(
     defaultSelected,
-  )
-
-  const businesses = useBusinesses()
-  const towns = RemoteData.map(businesses, (businesses) =>
-    getTowns(businesses, city),
   )
 
   return (
@@ -45,48 +36,19 @@ export function Town({
       <div className="h-6" />
 
       <div className="px-6">
-        {RemoteData.fold3Unsafe(towns, {
-          onNone: () => <>loading</>,
-          onSuccess: (towns) => {
-            console.log(towns)
-
-            const sorted = preferentialSort(
-              towns.toSorted(),
-              [
-                "Lekki",
-                "Ikoyi",
-                "Victoria Island",
-                "Ikeja",
-                "Yaba",
-                "Wuse",
-                "Wuse 2",
-                "Maitama",
-                "Gwarinpa",
-                "Jabi",
-                "Garki",
-                "Asokoro",
-              ],
-              (item, orderingItem) =>
-                item.toLowerCase() === orderingItem.toLowerCase(),
-            )
-            console.log(sorted)
-            return (
-              <OptionList>
-                {sorted.map((town) => (
-                  <OptionListItem
-                    key={town}
-                    slug={town}
-                    title={town}
-                    isSelected={selected === town}
-                    handleClick={() => {
-                      setSelected(town)
-                    }}
-                  />
-                ))}
-              </OptionList>
-            )
-          },
-        })}
+        <OptionList>
+          {options.map((town) => (
+            <OptionListItem
+              key={town}
+              slug={town}
+              title={town}
+              isSelected={selected === town}
+              handleClick={() => {
+                setSelected(town)
+              }}
+            />
+          ))}
+        </OptionList>
       </div>
 
       <div className="grow" />

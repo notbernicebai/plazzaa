@@ -22,8 +22,8 @@ export function OptionListItem({
       >
         {Icon && <Icon className="size-4 stroke-neutral-900" />}
 
-        <p className="text-left grow text-sm text-neutral-900 font-medium">
-          {title}
+        <p className="capitalize text-left grow text-sm text-neutral-900 font-medium">
+          {title.toLowerCase()}
         </p>
 
         {isSelected && <Lucide.Check className="size-4 stroke-neutral-900" />}

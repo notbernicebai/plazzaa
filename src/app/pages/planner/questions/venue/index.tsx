@@ -1,4 +1,3 @@
-import * as Lucide from "lucide-react"
 import * as React from "react"
 import {
   OptionListItem,
@@ -8,57 +7,16 @@ import { Question } from "@/features/planner/components/question"
 import { Next } from "@/features/planner/components/next"
 import { Pagination } from "@/features/planner/components/pagination"
 
-export type VenueOption = {
-  readonly slug: string
-  readonly title: string
-  readonly icon: Lucide.LucideIcon
-}
-
-export const VENUE_OPTIONS: readonly VenueOption[] = [
-  { slug: "restaurant", title: "Restaurant", icon: Lucide.Utensils },
-  { slug: "rooftop", title: "Rooftop", icon: Lucide.Telescope },
-  { slug: "lounge", title: "Lounge", icon: Lucide.Wine },
-  {
-    slug: "private-dining",
-    title: "Private Dining",
-    icon: Lucide.UtensilsCrossed,
-  },
-  {
-    slug: "beach-outdoor",
-    title: "Beach / Outdoor",
-    icon: Lucide.Palmtree,
-  },
-  {
-    slug: "event-space",
-    title: "Event Space",
-    icon: Lucide.Building2,
-  },
-  { slug: "cafe", title: "Café", icon: Lucide.Coffee },
-  {
-    slug: "apartment-hotel",
-    title: "Apartment / Hotel",
-    icon: Lucide.Hotel,
-  },
-  {
-    slug: "beauty-parlour-spa",
-    title: "Beauty Parlour / Spa",
-    icon: Lucide.Flower2,
-  },
-  {
-    slug: "anything",
-    title: "Show me anything",
-    icon: Lucide.Compass,
-  },
-] as const
-
 export function Venue({
+  options,
   defaultSelected,
   handleSubmit,
 }: {
-  defaultSelected?: string[]
-  handleSubmit: (selected: string[]) => void
+  options: readonly string[]
+  defaultSelected?: readonly string[]
+  handleSubmit: (selected: readonly string[]) => void
 }) {
-  const [selected, setSelected] = React.useState<string[]>(
+  const [selected, setSelected] = React.useState<readonly string[]>(
     defaultSelected ?? [],
   )
 
@@ -90,15 +48,14 @@ export function Venue({
 
       <div className="px-6">
         <OptionList>
-          {VENUE_OPTIONS.map((item) => (
+          {options.map((item) => (
             <OptionListItem
-              key={item.slug}
-              slug={item.slug}
-              icon={item.icon}
-              title={item.title}
-              isSelected={selected.includes(item.slug)}
+              key={item}
+              slug={item}
+              title={item}
+              isSelected={selected.includes(item)}
               handleClick={() => {
-                handleToggle(item.slug)
+                handleToggle(item)
               }}
             />
           ))}

@@ -305,16 +305,23 @@ function DiscoverLocalBusinesses() {
         },
         onSuccess: (businesses) => {
           const inCity = businesses.filter((business) => business.city === city)
-          const picksInCity = inCity.filter((business) =>
-            business.tags.includes("Plazzaa Picks"),
-          )
+          const picksInCity = inCity
+          {
+            /* .filter((business) => */
+          }
+          {
+            /*   business.tags.includes("Plazzaa Picks"), */
+          }
+          {
+            /* ) */
+          }
 
           return (
             <ScrollArea.Root className="">
               <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
                 <ScrollArea.Content className="flex flex-row gap-2">
                   {(picksInCity.length === 0 ? inCity : picksInCity)
-                    .slice(0, 6)
+                    .slice(0, 12)
                     .map((business) => (
                       <BusinessCard business={business} />
                     ))}

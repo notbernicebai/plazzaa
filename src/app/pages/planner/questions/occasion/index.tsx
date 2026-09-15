@@ -1,4 +1,3 @@
-import * as Lucide from "lucide-react"
 import * as React from "react"
 import {
   OptionListItem,
@@ -7,39 +6,19 @@ import {
 import { Question } from "@/features/planner/components/question"
 import { Next } from "@/features/planner/components/next"
 import { Pagination } from "@/features/planner/components/pagination"
+import { ICONS } from "@/config"
 
 export type OccasionOption = {
-  readonly slug: string
   readonly title: string
-  readonly icon: Lucide.LucideIcon
 }
-
-export const OCCASION_OPTIONS: readonly OccasionOption[] = [
-  { slug: "birthday", title: "Birthday", icon: Lucide.PartyPopper },
-  { slug: "date-night", title: "Date Night", icon: Lucide.Heart },
-  {
-    slug: "hangout-with-friends",
-    title: "Hangout with Friends",
-    icon: Lucide.Users,
-  },
-  { slug: "family-outing", title: "Family Outing", icon: Lucide.UsersRound },
-  { slug: "anniversary", title: "Anniversary", icon: Lucide.Sparkles },
-  { slug: "kids-party", title: "Kids Party", icon: Lucide.Gamepad2 },
-  {
-    slug: "corporate-hangout",
-    title: "Corporate Hangout",
-    icon: Lucide.Briefcase,
-  },
-  { slug: "team-bonding", title: "Team Bonding", icon: Lucide.Trophy },
-  { slug: "graduation", title: "Graduation", icon: Lucide.GraduationCap },
-  { slug: "engagement", title: "Engagement", icon: Lucide.Gem },
-] as const
 
 export function Occasion({
   defaultSelected,
   handleSubmit,
+  options,
 }: {
   defaultSelected?: string
+  options: readonly string[]
   handleSubmit: (selected: string) => void
 }) {
   const [selected, setSelected] = React.useState<string | undefined>(
@@ -59,15 +38,15 @@ export function Occasion({
 
       <div className="px-6">
         <OptionList>
-          {OCCASION_OPTIONS.map((item) => (
+          {options.map((item) => (
             <OptionListItem
-              key={item.slug}
-              slug={item.slug}
-              icon={item.icon}
-              title={item.title}
-              isSelected={selected === item.slug}
+              key={item}
+              slug={item}
+              icon={ICONS[item]}
+              title={item}
+              isSelected={selected === item}
               handleClick={() => {
-                setSelected(item.slug)
+                setSelected(item)
               }}
             />
           ))}

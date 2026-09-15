@@ -80,6 +80,32 @@ export function getTowns(
   return [...items]
 }
 
+export function getOccasions(
+  businesses: readonly BusinessT[],
+): readonly string[] {
+  const items = new Set(businesses.flatMap((b) => b.occasions))
+  return [...items]
+}
+
+export function getVibes(businesses: readonly BusinessT[]): readonly string[] {
+  const items = new Set(businesses.flatMap((b) => b.vibes))
+  return [...items]
+}
+
+export function getCategories(
+  businesses: readonly BusinessT[],
+): readonly string[] {
+  const items = new Set(businesses.map((b) => b.category))
+  return [...items]
+}
+
+export function getSubcategories(
+  businesses: readonly BusinessT[],
+): readonly string[] {
+  const items = new Set(businesses.flatMap((b) => b.subcategories))
+  return [...items]
+}
+
 export function formatRating(business: BusinessT) {
   const format = new Intl.NumberFormat("en-NG", {
     maximumFractionDigits: 1,
@@ -144,6 +170,6 @@ export function sortByDataQuality(
   )
 }
 
-export function rankByUserPlan(business: BusinessT[]): number {
+export function rankByUserPlan(business: BusinessT): number {
   throw "unimplemented"
 }

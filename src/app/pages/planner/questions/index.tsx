@@ -4,10 +4,19 @@ import { City } from "./city"
 import { Town } from "./town"
 import { GroupSize } from "./group-size"
 import { Budget } from "./budget"
-import { Experience } from "./experience"
+import { Vibe } from "./vibe"
 import { Venue } from "./venue"
 import { Date as DateQuestion } from "./date"
 import { Previous } from "@/features/planner/components/previous"
+import type { BusinessT } from "@/types/business"
+import {
+  getCities,
+  getOccasions,
+  getSubcategories,
+  getTowns,
+  getVibes,
+} from "@/utils/business"
+import { preferentialSort } from "@/lib/array"
 
 export type UserPlan = {
   readonly occasion?: string
@@ -15,17 +24,22 @@ export type UserPlan = {
   readonly town?: string
   readonly groupSize?: string
   readonly budget?: string
-  readonly experience?: string[]
-  readonly venue?: string[]
+  readonly vibe?: readonly string[]
+  readonly venue?: readonly string[]
   readonly date?: string
 }
 
 export type QuestionsProps = {
   readonly defaultPlan: UserPlan
+  readonly businesses: readonly BusinessT[]
   readonly handleSubmit: (plan: UserPlan) => void
 }
 
-export function Questions({ defaultPlan, handleSubmit }: QuestionsProps) {
+export function Questions({
+  defaultPlan,
+  businesses,
+  handleSubmit,
+}: QuestionsProps) {
   const [plan, setPlan] = React.useState<UserPlan>(defaultPlan)
   const [questionNumber, setQuestionNumber] = React.useState<number>(0)
 
@@ -46,6 +60,7 @@ export function Questions({ defaultPlan, handleSubmit }: QuestionsProps) {
 
       {questionNumber === 0 && (
         <Occasion
+          options={getOccasions(businesses)}
           defaultSelected={plan.occasion}
           handleSubmit={(selected) => {
             setPlan((value) => ({ ...value, occasion: selected }))
@@ -56,6 +71,7 @@ export function Questions({ defaultPlan, handleSubmit }: QuestionsProps) {
 
       {questionNumber === 1 && (
         <City
+          options={getCities(businesses)}
           defaultSelected={plan.city}
           handleSubmit={(selected) => {
             setPlan((value) => ({ ...value, city: selected }))
@@ -66,7 +82,25 @@ export function Questions({ defaultPlan, handleSubmit }: QuestionsProps) {
 
       {questionNumber === 2 && (
         <Town
-          city={plan.city ?? defaultPlan.city ?? "Lagos"}
+          options={preferentialSort(
+            getTowns(businesses, plan.city),
+            [
+              "Lekki",
+              "Ikoyi",
+              "Victoria Island",
+              "Ikeja",
+              "Yaba",
+              "Wuse",
+              "Wuse 2",
+              "Maitama",
+              "Gwarinpa",
+              "Jabi",
+              "Garki",
+              "Asokoro",
+            ],
+            (item, orderingItem) =>
+              item.toLowerCase() === orderingItem.toLowerCase(),
+          )}
           defaultSelected={plan.town}
           handleSubmit={(selected) => {
             setPlan((value) => ({ ...value, town: selected }))
@@ -96,10 +130,11 @@ export function Questions({ defaultPlan, handleSubmit }: QuestionsProps) {
       )}
 
       {questionNumber === 5 && (
-        <Experience
-          defaultSelected={plan.experience}
+        <Vibe
+          options={getVibes(businesses)}
+          defaultSelected={plan.vibe}
           handleSubmit={(selected) => {
-            setPlan((value) => ({ ...value, experience: selected }))
+            setPlan((value) => ({ ...value, vibe: selected }))
             setQuestionNumber((value) => value + 1)
           }}
         />
@@ -107,6 +142,7 @@ export function Questions({ defaultPlan, handleSubmit }: QuestionsProps) {
 
       {questionNumber === 6 && (
         <Venue
+          options={getSubcategories(businesses)}
           defaultSelected={plan.venue}
           handleSubmit={(selected) => {
             setPlan((value) => ({ ...value, venue: selected }))
