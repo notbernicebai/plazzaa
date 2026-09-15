@@ -49,7 +49,10 @@ export function GroupSize({
   return (
     <>
       <div className="px-6">
-        <Question title="How many people are going?" />
+        <Question
+          title="How many people are going?"
+          subtitle="We'll find venues with the right capacity for your party."
+        />
       </div>
 
       <div className="h-6" />

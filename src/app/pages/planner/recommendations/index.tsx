@@ -4,22 +4,11 @@ import * as Lucide from "lucide-react"
 
 import * as RemoteData from "@/lib/remote-data"
 import { ICONS } from "@/config"
-import { formatRating } from "@/utils/business"
+import { formatRating, sortByUserPlan, type UserPlan } from "@/utils/business"
 import type { BusinessT } from "@/types/business"
 import { useSavedBusiness } from "@/stores/user/saved/business"
 import { useCompare } from "@/stores/compare"
 import { Full } from "@/components/compare/full"
-
-type UserPlan = {
-  readonly occasion?: string
-  readonly city?: string
-  readonly town?: string
-  readonly groupSize?: string
-  readonly budget?: string
-  readonly experience?: readonly string[]
-  readonly venue?: readonly string[]
-  readonly date?: string
-}
 
 export type RecommendationsProps = {
   readonly plan: UserPlan
@@ -32,7 +21,46 @@ export function Recommendations({
   plan,
   handleRetake,
 }: RecommendationsProps) {
-  const filtrate = businesses.filter((item) => item.city === plan.city)
+  const inCity = businesses.filter((item) => item.city === plan.city)
+  const ranked = sortByUserPlan(inCity, plan).slice(0, 50)
+
+  const FILTERS = [
+    { text: "Top Rated", icon: Lucide.Star } as const,
+    { text: "Reservations", icon: Lucide.Calendar } as const,
+    { text: "Plazzaa Picks", icon: Lucide.BadgeCheck } as const,
+  ]
+
+  type FilterOption = (typeof FILTERS)[number]["text"]
+  const [selectedFilters, setSelectedFilters] = React.useState<
+    Set<FilterOption>
+  >(new Set())
+
+  function handleFilterToggle(option: FilterOption) {
+    setSelectedFilters((value) => {
+      const copy = new Set(value)
+      if (copy.has(option)) {
+        copy.delete(option)
+      } else {
+        copy.add(option)
+      }
+
+      return copy
+    })
+  }
+
+  const filtered = ranked.filter((item) => {
+    const isTopRated = 4 < item.rating
+    const hasReservations = item.amenities.includes("Reservations")
+    const hasPlazzaaPickTag = item.tags.includes("Plazzaa Picks")
+
+    let keep = true
+
+    keep &&= selectedFilters.has("Top Rated") ? isTopRated : true
+    keep &&= selectedFilters.has("Reservations") ? hasReservations : true
+    keep &&= selectedFilters.has("Plazzaa Picks") ? hasPlazzaaPickTag : true
+
+    return keep
+  })
 
   return (
     <>
@@ -62,52 +90,21 @@ export function Recommendations({
       <div className="h-6" />
 
       <div className="flex px-6 flex-wrap gap-x-2 gap-y-2">
-        <button
-          type="button"
-          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-        >
-          <Lucide.Star className="size-4 text-neutral-900" />
-          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-            Top Rated
-          </p>
-        </button>
-
-        <button
-          type="button"
-          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-        >
-          <Lucide.Calendar className="size-4 text-neutral-900" />
-          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-            Reservations
-          </p>
-        </button>
-
-        <button
-          type="button"
-          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-        >
-          <Lucide.Tag className="size-4 text-neutral-900" />
-          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-            Offers Available
-          </p>
-        </button>
-
-        <button
-          type="button"
-          className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
-        >
-          <Lucide.BadgeCheck className="size-4 text-neutral-900" />
-          <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
-            Plazzaa Picks
-          </p>
-        </button>
+        {FILTERS.map((item) => (
+          <FilterButton
+            text={item.text}
+            icon={item.icon}
+            isActive={selectedFilters.has(item.text)}
+            handleClick={() => handleFilterToggle(item.text)}
+          />
+        ))}
       </div>
 
       <div className="h-8" />
 
       <div className="flex gap-2 px-6 justify-between items-center">
         <p className="text-sm text-neutral-900 font-semibold tracking-tight">
-          {filtrate.length} results
+          {filtered.length} results
         </p>
 
         <div className="bg-neutral-300 h-px grow" />
@@ -116,7 +113,7 @@ export function Recommendations({
       <div className="h-4" />
 
       <ul className="px-6 grid grid-cols-1 gap-6">
-        {filtrate.map((business) => {
+        {filtered.map((business) => {
           return (
             <li key={business.id}>
               <BusinessCard business={business} />
@@ -124,6 +121,8 @@ export function Recommendations({
           )
         })}
       </ul>
+
+      <div className="h-8" />
     </>
   )
 }
@@ -190,6 +189,26 @@ function BusinessCard({ business }: { business: BusinessT }) {
             src={business.logo}
             className="absolute top-0 left-0 size-full object-center object-cover"
           />
+
+          {business.vibes.length !== 0 && (
+            <>
+              <div className="top-0 left-0 size-full absolute bg-linear-to-tl from-black/0 from-70% via-80% to-black" />
+
+              <div className="absolute top-0 left-0 w-full flex flex-col justify-end items-start gap-1 p-2">
+                {business.vibes
+                  .slice(0, 3)
+                  .toSorted((a, b) => b.length - a.length)
+                  .map((vibe) => (
+                    <p
+                      key={vibe}
+                      className="text-xxs font-bold text-white uppercase tracking-widest"
+                    >
+                      {vibe.toLowerCase()}
+                    </p>
+                  ))}
+              </div>
+            </>
+          )}
 
           <div className="absolute top-0 left-0 w-full flex flex-row gap-1 p-2 justify-end">
             <button
@@ -383,5 +402,45 @@ function BusinessCard({ business }: { business: BusinessT }) {
         <div className="h-2" />
       </div>
     </article>
+  )
+}
+
+function FilterButton({
+  text,
+  icon: Icon,
+  isActive,
+  handleClick,
+}: {
+  text: string
+  icon: Lucide.LucideIcon
+  isActive?: boolean
+  handleClick: () => void
+}) {
+  if (isActive) {
+    return (
+      <button
+        type="button"
+        onClick={handleClick}
+        className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-neutral-900 border-neutral-900 cursor-pointer"
+      >
+        <Icon className="size-4 text-neutral-900" />
+        <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
+          {text}
+        </p>
+      </button>
+    )
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      className="outline border rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 transition-colors outline-white border-neutral-400 cursor-pointer"
+    >
+      <Icon className="size-4 text-neutral-900" />
+      <p className="text-xs font-normal tracking-tight leading-none whitespace-nowrap text-neutral-900">
+        {text}
+      </p>
+    </button>
   )
 }

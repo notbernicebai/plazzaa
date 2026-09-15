@@ -7,11 +7,24 @@ import { Recommendations } from "./recommendations"
 import { useBusinesses } from "@/features/business/stores"
 import { Loading } from "@/components/loading"
 import { GenericError } from "@/components/generic-error"
+import { getCitiesWithTowns } from "@/utils/business"
+
+const SESSION_STORAGE_USER_PLAN = "planner:user_plan"
 
 export default function Planner() {
   const [city] = useCity()
   const businesses = useBusinesses()
-  const [plan, setPlan] = React.useState<UserPlan>({ city })
+  const [plan, setPlan] = React.useState<UserPlan>(() => {
+    const stored = sessionStorage.getItem(SESSION_STORAGE_USER_PLAN)
+
+    if (stored === null) {
+      return { city }
+    }
+
+    const parsed: UserPlan = JSON.parse(stored)
+
+    return parsed
+  })
   const [view, setView] = React.useState<"questions" | "recommendations">(
     "questions",
   )
@@ -26,6 +39,7 @@ export default function Planner() {
         onNone: () => <Loading />,
         onFailure: () => <GenericError />,
         onSuccess: (businesses) => {
+          console.log(getCitiesWithTowns(businesses))
           switch (view) {
             case "questions": {
               return (
@@ -33,7 +47,14 @@ export default function Planner() {
                   defaultPlan={plan}
                   businesses={businesses}
                   handleSubmit={(completedPlan) => {
-                    setPlan(completedPlan)
+                    setPlan(() => {
+                      sessionStorage.setItem(
+                        SESSION_STORAGE_USER_PLAN,
+                        JSON.stringify(completedPlan),
+                      )
+                      return completedPlan
+                    })
+
                     setView("recommendations")
                   }}
                 />

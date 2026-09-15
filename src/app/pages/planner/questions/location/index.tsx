@@ -18,10 +18,13 @@ type SelectedLocation =
       readonly town: string
     }
 
+type Options = Readonly<Record<string, readonly string[]>>
+
 export function Location({
   defaultSelected,
   handleSubmit,
 }: {
+  options: Options
   defaultSelected?: SelectedLocation
   handleSubmit: (selected: SelectedLocation) => void
 }) {

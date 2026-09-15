@@ -4,8 +4,9 @@ import * as Lucide from "lucide-react"
 import { Question } from "@/features/planner/components/question"
 import { Next } from "@/features/planner/components/next"
 import { Pagination } from "@/features/planner/components/pagination"
+import { Skip } from "@/features/planner/components/skip"
 
-export function DateQuestion({
+export function DateTime({
   defaultSelected,
   handleSubmit,
 }: {
@@ -124,14 +125,20 @@ export function DateQuestion({
       <div className="px-6 h-14 bg-neutral-50 sticky bottom-0 w-full border-t border-neutral-200 flex flex-row justify-between items-center">
         <Pagination page={8} total={8} />
 
-        <Next
-          handleClick={() => {
-            handleSubmit(selected ? formatDate(selected) : undefined)
-          }}
-        />
+        {selected !== undefined ? (
+          <Next
+            handleClick={() => {
+              handleSubmit(selected ? formatDate(selected) : undefined)
+            }}
+          />
+        ) : (
+          <Skip
+            handleClick={() => {
+              handleSubmit(undefined)
+            }}
+          />
+        )}
       </div>
     </>
   )
 }
-
-export { DateQuestion as Date }

@@ -6,7 +6,7 @@ import { GroupSize } from "./group-size"
 import { Budget } from "./budget"
 import { Vibe } from "./vibe"
 import { Venue } from "./venue"
-import { Date as DateQuestion } from "./date"
+import { DateTime } from "./date"
 import { Previous } from "@/features/planner/components/previous"
 import type { BusinessT } from "@/types/business"
 import {
@@ -152,7 +152,7 @@ export function Questions({
       )}
 
       {questionNumber === 7 && (
-        <DateQuestion
+        <DateTime
           defaultSelected={plan.date}
           handleSubmit={(selected) => {
             const nextPlan = { ...plan, date: selected }

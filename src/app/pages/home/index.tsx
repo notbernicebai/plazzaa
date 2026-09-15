@@ -841,7 +841,7 @@ function BusinessCard({ business }: { business: BusinessT }) {
 
             {business.vibes.length !== 0 && (
               <>
-                <div className="top-0 lef-0 size-full absolute bg-linear-to-tr from-black/0 from-70% via-80% to-black" />
+                <div className="top-0 left-0 size-full absolute bg-linear-to-tr from-black/0 from-70% via-80% to-black" />
 
                 <div className="absolute top-0 left-0 w-full flex flex-col justify-end items-end gap-1 p-2">
                   {business.vibes
@@ -850,7 +850,7 @@ function BusinessCard({ business }: { business: BusinessT }) {
                     .map((vibe) => (
                       <p
                         key={vibe}
-                        className="text-xxs font-semibold text-white uppercase tracking-widest"
+                        className="text-xxs font-bold text-white uppercase tracking-widest"
                       >
                         {vibe.toLowerCase()}
                       </p>

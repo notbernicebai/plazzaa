@@ -23,7 +23,10 @@ export function City({
   return (
     <>
       <div className="px-6">
-        <Question title="Where should this happen" />
+        <Question
+          title="Where should this happen"
+          subtitle="Choose your city to discover spots near you."
+        />
       </div>
 
       <div className="h-6" />

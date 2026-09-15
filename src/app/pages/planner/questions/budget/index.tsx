@@ -49,7 +49,10 @@ export function Budget({
   return (
     <>
       <div className="px-6">
-        <Question title="What is your budget per person" />
+        <Question
+          title="What is your budget per person"
+          subtitle="Estimated spend per person to help us match the right price range."
+        />
       </div>
 
       <div className="h-6" />

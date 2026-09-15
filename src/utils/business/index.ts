@@ -80,6 +80,28 @@ export function getTowns(
   return [...items]
 }
 
+type T = Record<string, readonly string[]>
+
+export function getCitiesWithTowns(
+  businesses: readonly BusinessT[],
+): Readonly<T> {
+  const map: Map<string, Set<string>> = new Map()
+
+  for (const { city, town } of businesses) {
+    if (!map.has(city)) {
+      map.set(city, new Set())
+    }
+
+    map.get(city)!.add(town)
+  }
+
+  const arrayed = Array.from(map).map(
+    ([key, value]) => [key, Array.from(value)] as const,
+  )
+
+  return Object.fromEntries(arrayed) as Readonly<T>
+}
+
 export function getOccasions(
   businesses: readonly BusinessT[],
 ): readonly string[] {
@@ -170,6 +192,138 @@ export function sortByDataQuality(
   )
 }
 
-export function rankByUserPlan(business: BusinessT): number {
-  throw "unimplemented"
+export type UserPlan = {
+  readonly occasion?: string
+  readonly city?: string
+  readonly town?: string
+  readonly groupSize?: string
+  readonly budget?: string
+  readonly vibe?: readonly string[]
+  readonly venue?: readonly string[]
+  readonly date?: string
+}
+
+export function rankByUserPlan(business: BusinessT, plan: UserPlan): number {
+  let score = 0
+
+  if (
+    plan.town !== undefined &&
+    business.town.toLowerCase() === plan.town.toLowerCase()
+  ) {
+    score += 25
+  }
+
+  if (plan.occasion !== undefined) {
+    const targetOccasion = plan.occasion.toLowerCase()
+    if (business.occasions.some((o) => o.toLowerCase() === targetOccasion)) {
+      score += 25
+    }
+  }
+
+  if (plan.vibe !== undefined && plan.vibe.length > 0) {
+    let matchedVibes = 0
+    for (const vibe of plan.vibe) {
+      const targetVibe = vibe.toLowerCase()
+      if (business.vibes.some((bv) => bv.toLowerCase() === targetVibe)) {
+        matchedVibes += 1
+      }
+    }
+    score += Math.min(30, matchedVibes * 10)
+  }
+
+  if (plan.venue !== undefined && plan.venue.length > 0) {
+    if (plan.venue.includes("anything")) {
+      score += 15
+    } else {
+      let matchedVenues = 0
+      for (const venue of plan.venue) {
+        const targetVenue = venue.toLowerCase()
+        if (
+          business.subcategories.some((s) => s.toLowerCase() === targetVenue)
+        ) {
+          matchedVenues += 1
+        }
+      }
+      if (matchedVenues > 0) {
+        score += Math.min(25, 15 + (matchedVenues - 1) * 5)
+      }
+    }
+  }
+
+  if (
+    plan.budget !== undefined &&
+    business.averageSpent !== null &&
+    typeof business.averageSpent.price === "number"
+  ) {
+    const price = business.averageSpent.price
+    let min = 0
+    let max = Infinity
+
+    if (plan.budget === "15k-20k") {
+      min = 15_000
+      max = 20_000
+    } else if (plan.budget === "25k-40k") {
+      min = 25_000
+      max = 40_000
+    } else if (plan.budget === "50k-plus") {
+      min = 50_000
+      max = Infinity
+    }
+
+    if (price >= min && price <= max) {
+      score += 20
+    } else if (
+      price >= min * 0.75 &&
+      (max === Infinity || price <= max * 1.25)
+    ) {
+      score += 10
+    }
+  }
+
+  if (plan.groupSize !== undefined) {
+    let reqMin = 1
+    let reqMax = Infinity
+
+    if (plan.groupSize === "1-5") {
+      reqMin = 1
+      reqMax = 5
+    } else if (plan.groupSize === "6-10") {
+      reqMin = 6
+      reqMax = 10
+    } else if (plan.groupSize === "11-15") {
+      reqMin = 11
+      reqMax = 15
+    } else if (plan.groupSize === "15-plus") {
+      reqMin = 15
+      reqMax = Infinity
+    }
+
+    if (business.minGroupSize === null && business.maxGroupSize === null) {
+      score += 5
+    } else {
+      const bMin = business.minGroupSize ?? 1
+      const bMax = business.maxGroupSize ?? Infinity
+      if (bMin <= reqMax && bMax >= reqMin) {
+        score += 15
+      }
+    }
+  }
+
+  score += Math.max(0, Math.min(5, business.rating ?? 0))
+
+  return score
+}
+
+export function sortByUserPlan(
+  businesses: readonly BusinessT[],
+  plan: UserPlan,
+): readonly BusinessT[] {
+  return [...businesses].sort((a, b) => {
+    const scoreA = rankByUserPlan(a, plan)
+    const scoreB = rankByUserPlan(b, plan)
+    if (scoreB !== scoreA) {
+      return scoreB - scoreA
+    }
+    return rankByDataQuality(b) - rankByDataQuality(a)
+  })
 }
