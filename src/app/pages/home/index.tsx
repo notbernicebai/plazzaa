@@ -638,7 +638,7 @@ function RecommendationsCta() {
           <div className="h-4" />
 
           <Wouter.Link
-            href="/recommendations/questions"
+            href="/planner"
             className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center shadow-md shadow-secondary border border-neutral-600"
             onClick={() => {
               const eventName = "#RecommendationsCtaClicked"

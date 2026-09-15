@@ -10,6 +10,7 @@ import { Next } from "@/features/planner/components/next"
 import { Pagination } from "@/features/planner/components/pagination"
 import { useBusinesses } from "@/features/business/stores"
 import { getTowns } from "@/utils/business"
+import { preferentialSort } from "@/lib/array"
 
 export type OccasionOption = {
   readonly slug: string
@@ -47,9 +48,31 @@ export function Town({
         {RemoteData.fold3Unsafe(towns, {
           onNone: () => <>loading</>,
           onSuccess: (towns) => {
+            console.log(towns)
+
+            const sorted = preferentialSort(
+              towns.toSorted(),
+              [
+                "Lekki",
+                "Ikoyi",
+                "Victoria Island",
+                "Ikeja",
+                "Yaba",
+                "Wuse",
+                "Wuse 2",
+                "Maitama",
+                "Gwarinpa",
+                "Jabi",
+                "Garki",
+                "Asokoro",
+              ],
+              (item, orderingItem) =>
+                item.toLowerCase() === orderingItem.toLowerCase(),
+            )
+            console.log(sorted)
             return (
               <OptionList>
-                {towns.toSorted().map((town) => (
+                {sorted.map((town) => (
                   <OptionListItem
                     key={town}
                     slug={town}

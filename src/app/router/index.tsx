@@ -100,7 +100,7 @@ export function Router() {
                 component={Recommendations.Results}
               />
 
-              <Route path="/planner/questions" component={Planner.default} />
+              <Route path="/planner" component={Planner.default} />
 
               <Route path="/business/:id" component={Business.Index} />
 
