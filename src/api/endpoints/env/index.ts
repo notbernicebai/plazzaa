@@ -2,7 +2,7 @@ import Zod from "zod"
 import type { Env } from "@/types/env"
 
 export async function fetchEnv(): Promise<Env> {
-  const path = `/env/dev/.env`
+  const path = `/env/prod/.env`
   const headers = { Accept: "text/plain" }
 
   const response = await fetch(path, { headers })

@@ -717,21 +717,18 @@ function PricingAndPayments({ business }: { business: BusinessT }) {
   }
 
   return (
-    <section className="px-6 pt-12">
-      <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
-        Pricing & Payments
-      </h3>
-
-      <div className="h-4" />
-
-      <div className="bg-neutral-50 border border-neutral-200 rounded-xl p-4 grid grid-cols-2 gap-4">
+    <section className="px-4 pt-16">
+      <div className="border border-neutral-400 rounded-md p-4 grid grid-cols-2 gap-6 shadow-md">
         {business.averageSpent !== null && (
-          <div className={business.payments.length === 0 ? "col-span-2" : ""}>
-            <div className="flex items-center gap-1.5 text-neutral-500 text-xs font-medium">
-              <Lucide.Wallet className="size-3.5 stroke-neutral-700" />
-              <span>Avg. Spend</span>
+          <div className="flex flex-col justify-between items-start gap-2">
+            <div className="flex items-center gap-1 ">
+              {/* <Lucide.PiggyBank className="size-4 stroke-neutral-700" /> */}
+              <p className="text-neutral-700 text-xs font-medium">
+                Average Spend
+              </p>
             </div>
-            <p className="mt-1 text-base font-bold text-neutral-900 tracking-tight">
+
+            <p className="text-lg font-bold text-neutral-900 tracking-tight">
               {new Intl.NumberFormat("en-NG", {
                 style: "currency",
                 currency: business.averageSpent.priceCurrency,
@@ -746,31 +743,30 @@ function PricingAndPayments({ business }: { business: BusinessT }) {
         )}
 
         {business.payments.length !== 0 && (
-          <div className={business.averageSpent === null ? "col-span-2" : ""}>
-            <div
-              className={`flex ${business.averageSpent === null ? "justify-start" : "justify-end"} items-center gap-1.5 text-neutral-500 text-xs font-medium`}
-            >
-              <Lucide.CreditCard className="size-3.5 stroke-neutral-700" />
-              <span>Payments</span>
-            </div>
-            <div
-              className={`mt-2 flex flex-wrap ${business.averageSpent === null ? "justify-start" : "justify-end"} gap-1.5`}
-            >
-              {business.payments.map((payment) => {
-                const Icon = getPaymentIcon(payment)
+          <div className="flex justify-end items-start">
+            {/* <div className="flex items-center gap-1"> */}
+            {/*   <Lucide.CreditCard className="size-3.5 stroke-neutral-700" /> */}
+            {/*   <p className="text-neutral-700 text-xs font-medium">Payments</p> */}
+            {/* </div> */}
 
-                return (
-                  <div
-                    key={payment}
-                    className="bg-white px-2 py-1 border border-neutral-200 rounded-md flex items-center gap-1"
-                  >
-                    <Icon className="size-3.5 stroke-neutral-700 shrink-0" />
-                    <span className="text-xs font-medium text-neutral-800 capitalize">
-                      {payment.replace(/_/g, " ").toLowerCase()}
-                    </span>
-                  </div>
-                )
-              })}
+            <div className="flex flex-col gap-1 justify-end items-end">
+              {business.payments
+                .toSorted((a, b) => a.length - b.length)
+                .map((payment) => {
+                  const Icon = getPaymentIcon(payment)
+
+                  return (
+                    <div
+                      key={payment}
+                      className="bg-white w-min px-2 py-1 border border-neutral-200 rounded-md flex items-center gap-1"
+                    >
+                      <Icon className="size-3.5 stroke-neutral-700 shrink-0" />
+                      <span className="text-xs font-medium text-neutral-800 capitalize">
+                        {payment.replace(/_/g, " ").toLowerCase()}
+                      </span>
+                    </div>
+                  )
+                })}
             </div>
           </div>
         )}
