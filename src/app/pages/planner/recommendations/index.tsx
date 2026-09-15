@@ -40,7 +40,19 @@ export function Recommendations({ plan: _plan }: RecommendationsProps) {
           return (
             <>
               <div className="h-8" />
-              <div className="h-2" />
+
+              <button
+                type="button"
+                onClick={() => {}}
+                className="px-6 data-disabled:opacity-40 flex items-center gap-1 cursor-pointer"
+              >
+                <Lucide.ArrowLeft className="stroke-neutral-800 size-3" />
+                <span className="tracking-tight text-xs text-neutral-700 font-normal ">
+                  Retake quiz
+                </span>
+              </button>
+
+              <div className="h-4" />
 
               <div className="px-6">
                 <header>
@@ -333,20 +345,19 @@ function BusinessCard({ business }: { business: BusinessT }) {
         <div className="h-px bg-neutral-300" />
         <div className="h-4" />
 
-        <div className="flex justify-start px-2 flex-wrap gap-2">
+        <div className="grid grid-cols-2 px-2 flex-wrap gap-2">
           <Wouter.Link
             href={`/business/${business.id}`}
-            className="bg-secondary border border-neutral-400 rounded-s-full rounded-e-full py-3 px-4 flex items-center gap-1"
+            className="bg-neutral-900 border border-neutral-900 rounded-s-full rounded-e-full py-3.5 px-4 flex items-center gap-1 justify-center"
           >
-            <p className="text-xs text-neutral-900 font-medium tracking-tight leading-none whitespace-nowrap">
+            <p className="text-xs text-white font-medium tracking-tight leading-none whitespace-nowrap">
               View details
             </p>
           </Wouter.Link>
 
           {compare.full && !compare.includes(business.id) ? (
             <Full>
-              <div className="opacity-25 border border-neutral-400 rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1">
-                <Lucide.GitCompareArrows className="size-4 stroke-neutral-900" />
+              <div className="opacity-25 border border-neutral-400 rounded-s-full rounded-e-full py-2 px-3 flex items-center justify-center gap-1">
                 <p className="text-xs text-neutral-900 font-medium tracking-tight leading-none whitespace-nowrap">
                   Compare
                 </p>
@@ -356,20 +367,20 @@ function BusinessCard({ business }: { business: BusinessT }) {
             <button
               type="button"
               onClick={() => compare.toggle(business)}
-              className="bg-primary border border-neutral-400 rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 cursor-pointer"
+              className="bg-primary border border-primary rounded-s-full rounded-e-full py-2 px-3 flex items-center justify-center gap-1 cursor-pointer"
             >
-              <Lucide.Check className="stroke-white size-4" />
-              <p className="text-xs text-white font-medium tracking-tight leading-none whitespace-nowrap">
-                Compare
+              {/* <Lucide.Check className="stroke-white size-4" /> */}
+              <p className="text-xs text-white font-bold tracking-tight leading-none whitespace-nowrap">
+                Comparing
               </p>
             </button>
           ) : (
             <button
               type="button"
               onClick={() => compare.toggle(business)}
-              className="border border-neutral-400 rounded-s-full rounded-e-full py-2 px-3 flex items-center gap-1 cursor-pointer"
+              className="border border-neutral-400 rounded-s-full rounded-e-full py-2 px-3 flex items-center justify-center gap-1 cursor-pointer"
             >
-              <Lucide.GitCompareArrows className="size-4 stroke-neutral-900" />
+              {/* <Lucide.GitCompareArrows className="size-4 stroke-neutral-900" /> */}
               <p className="text-xs text-neutral-900 font-medium tracking-tight leading-none whitespace-nowrap">
                 Compare
               </p>
