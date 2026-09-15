@@ -9,6 +9,7 @@ import {
 import { toBusiness } from "@/features/business/lib/transform"
 import { useEnv } from "@/stores/env"
 import type { BusinessT } from "@/types/business"
+import { sortByDataQuality } from "@/utils/business"
 
 type R = RemoteData.RemoteData<unknown, readonly BusinessT[]>
 
@@ -23,7 +24,8 @@ export function Provider({ children }: React.PropsWithChildren<{}>) {
       fetchBusinesses(API_URL)
         .then((value) => {
           const businesses = value.map(toBusiness)
-          setBusinesses(RemoteData.success(businesses))
+          const sorted = sortByDataQuality(businesses)
+          setBusinesses(RemoteData.success(sorted))
         })
         .catch((error) => setBusinesses(RemoteData.failure(error)))
     })

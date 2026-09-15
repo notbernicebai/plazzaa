@@ -88,3 +88,58 @@ export function formatRating(business: BusinessT) {
 
   return format.format(business.rating)
 }
+
+export function rankByDataQuality(business: BusinessT): number {
+  let score = 0
+
+  if (business.occasions.length > 0) {
+    score += Math.min(30, 20 + (business.occasions.length - 1) * 2.5)
+  }
+
+  if (business.images.length > 0) {
+    score += Math.min(20, 10 + (business.images.length - 1) * 2)
+  }
+
+  if (
+    business.averageSpent !== null &&
+    typeof business.averageSpent.price === "number"
+  ) {
+    score += 15
+  }
+
+  if (30 < business.description.length) {
+    score += business.description.length >= 300 ? 10 : 5
+  }
+
+  if (business.vibes.length > 0) score += 5
+  if (business.ambience.length > 0) score += 5
+
+  if (business.minGroupSize !== null || business.maxGroupSize !== null) {
+    score += 5
+  }
+
+  if (business.costOfReservation !== null) {
+    score += 5
+  }
+
+  if (business.hours.length > 0) {
+    score += 5
+  }
+
+  if (business.street !== "" && business.street !== "No Street") score += 2.5
+  if (business.telephone !== "" && business.telephone !== "No Telephone") {
+    score += 2.5
+  }
+
+  score += Math.round(Math.max(0, Math.min(5, business.rating ?? 0)) / 2)
+
+  return score
+}
+
+export function sortByDataQuality(
+  businesses: readonly BusinessT[],
+): readonly BusinessT[] {
+  return [...businesses].sort(
+    (a, b) => rankByDataQuality(b) - rankByDataQuality(a),
+  )
+}
