@@ -26,9 +26,10 @@ type UserPlan = {
 
 export type RecommendationsProps = {
   readonly plan: UserPlan
+  readonly handleRetake: () => void
 }
 
-export function Recommendations({ plan: _plan }: RecommendationsProps) {
+export function Recommendations({ plan, handleRetake }: RecommendationsProps) {
   const businesses = useBusinesses()
 
   return (
@@ -37,13 +38,15 @@ export function Recommendations({ plan: _plan }: RecommendationsProps) {
         onNone: () => <Loading />,
         onFailure: () => <GenericError />,
         onSuccess: (items) => {
+          const filtrate = items.filter((item) => item.city === plan.city)
+
           return (
             <>
               <div className="h-8" />
 
               <button
                 type="button"
-                onClick={() => {}}
+                onClick={handleRetake}
                 className="px-6 data-disabled:opacity-40 flex items-center gap-1 cursor-pointer"
               >
                 <Lucide.ArrowLeft className="stroke-neutral-800 size-3" />
@@ -110,7 +113,7 @@ export function Recommendations({ plan: _plan }: RecommendationsProps) {
 
               <div className="flex gap-2 px-6 justify-between items-center">
                 <p className="text-sm text-neutral-900 font-semibold tracking-tight">
-                  {items.length} results
+                  {filtrate.length} results
                 </p>
 
                 <div className="bg-neutral-300 h-px grow" />
@@ -119,7 +122,7 @@ export function Recommendations({ plan: _plan }: RecommendationsProps) {
               <div className="h-4" />
 
               <ul className="px-6 grid grid-cols-1 gap-6">
-                {items.map((business) => {
+                {filtrate.map((business) => {
                   return (
                     <li key={business.id}>
                       <BusinessCard business={business} />

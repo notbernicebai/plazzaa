@@ -11,6 +11,10 @@ export default function Planner() {
     "questions",
   )
 
+  const handleRetake = () => {
+    setView("questions")
+  }
+
   return (
     <Page>
       {view === "questions" && (
@@ -23,7 +27,9 @@ export default function Planner() {
         />
       )}
 
-      {view === "recommendations" && <Recommendations plan={plan} />}
+      {view === "recommendations" && (
+        <Recommendations plan={plan} handleRetake={handleRetake} />
+      )}
     </Page>
   )
 }

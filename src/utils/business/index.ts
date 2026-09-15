@@ -143,3 +143,7 @@ export function sortByDataQuality(
     (a, b) => rankByDataQuality(b) - rankByDataQuality(a),
   )
 }
+
+export function rankByUserPlan(business: BusinessT[]): number {
+  throw "unimplemented"
+}
