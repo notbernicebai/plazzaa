@@ -623,23 +623,16 @@ function RecommendationsCta() {
 
   return (
     <div className="px-6">
-      <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[35fr_65fr] px-3 py-4">
+      <div className="gap-4 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[35fr_65fr] px-3 py-4">
         <div className="relative">
           <img
-            className="shadow-lg shadow-neutral-400 absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
+            className="shadow-lg shadow-neutral-400 absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-0"
             src={`/images/${city.toLowerCase()}.jpg`}
           />
         </div>
         <div className="py-2">
-          <p className="font-black tracking-tight leading-none text-neutral-900 text-base">
-            Get recommendations
-          </p>
-
-          <div className="h-2" />
-
-          <p className="text-xs text-neutral-700 font-medium">
-            Answer a few questions and we'll find places across {city} that
-            match your vibe and budget
+          <p className="font-semibold tracking-tight text-neutral-900 text-xl/6">
+            Plan your perfect outing or celebration &mdash; without the stress.
           </p>
 
           <div className="h-4" />
@@ -656,7 +649,7 @@ function RecommendationsCta() {
           >
             <Lucide.Sparkles className="stroke-neutral-800 size-3.5" />
             <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
-              Start here
+              Start Planning
             </span>
           </Wouter.Link>
         </div>
