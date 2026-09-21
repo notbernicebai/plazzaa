@@ -11,7 +11,7 @@ import * as Wouter from "wouter"
 
 import * as RemoteData from "@/lib/remote-data"
 
-import { ICONS, PERFECT_FOR } from "@/config"
+import { ICONS } from "@/config"
 
 import { useOffersFromBusiness } from "@/stores/special-offers"
 import { useBusinesses } from "@/features/business/stores"
@@ -32,6 +32,7 @@ import type { SpecialOffer as OfferT } from "@/types/special-offer"
 import { ScrollArea } from "@base-ui/react/scroll-area"
 import type { Menu as MenuT } from "@/types/menu"
 import { analytics } from "@/api/analytics"
+import { NumberField } from "@base-ui/react/number-field"
 
 export function Index() {
   const { id = "empty-id-paramter" } = Wouter.useParams()
@@ -94,6 +95,33 @@ export function Index() {
   )
 }
 
+function formatGroupSize(
+  min: number | null,
+  max: number | null,
+): string | null {
+  if (min !== null && max !== null) {
+    if (min === max) {
+      return `${min} ${min === 1 ? "Guest" : "Guests"}`
+    }
+    return `${min}–${max} Guests`
+  }
+  if (min !== null) {
+    return `Min ${min} ${min === 1 ? "Guest" : "Guests"}`
+  }
+  if (max !== null) {
+    return `Up to ${max} Guests`
+  }
+  return null
+}
+
+function getPaymentIcon(payment: string): Lucide.LucideIcon {
+  const normalized = payment.toUpperCase().replace(/\s+/g, "_")
+  if (normalized.includes("CARD")) return Lucide.CreditCard
+  if (normalized.includes("CASH")) return Lucide.BanknoteCheck
+  if (normalized.includes("TRANSFER")) return Lucide.ArrowLeftRight
+  return Lucide.CreditCard
+}
+
 function Profile({
   business,
   offers,
@@ -105,6 +133,7 @@ function Profile({
   menu: MenuT
   nearby: readonly BusinessT[]
 }) {
+  console.log(business)
   const [saveStatus, setSaveStatus] = useSavedBusiness(business.id)
   const compare = useCompare()
 
@@ -156,11 +185,17 @@ function Profile({
   }
 
   const CategoryIcon = ICONS[business.category] ?? ICONS["default"]
+  const groupSize = formatGroupSize(
+    business.minGroupSize,
+    business.maxGroupSize,
+  )
   // const hours = getHours(business, "today")
+
+  console.log(business)
 
   return (
     <section>
-      <div className="h-4" />
+      <div className="h-6" />
 
       <header className="px-6">
         <h1 className="tracking-tight leading-tight text-neutral-800 font-black text-2xl">
@@ -337,13 +372,34 @@ function Profile({
         </div>
       </div>
 
-      <div className="h-4" />
+      <div className="h-6" />
 
-      <div className="relative h-56 bg-neutral-200">
+      <div className="relative h-60 bg-neutral-200">
         <img
           src={business.logo}
           className="absolute top-0 left-0 size-full object-center object-cover"
         />
+
+        <div className="top-0 lef-0 size-full absolute bg-linear-to-b from-black/0 from-60% to-black" />
+
+        <div className="absolute bottom-0 left-0 w-full flex justify-center items-center gap-8 h-12 px-6">
+          {business.vibes.length !== 0 && (
+            <>
+              {business.vibes.map((vibe) => (
+                <>
+                  <p
+                    key={vibe}
+                    className="text-xs font-semibold text-white uppercase tracking-widest"
+                  >
+                    {vibe.toLowerCase()}
+                  </p>
+
+                  <Lucide.X className="last:hidden size-3 stroke-white/80 stroke-3" />
+                </>
+              ))}
+            </>
+          )}
+        </div>
       </div>
 
       <div className="h-4" />
@@ -534,33 +590,36 @@ function Profile({
           </div>
         </button>
 
-        <div className="h-6" />
+        <div className="h-8" />
 
-        <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm">
-          Perfect for
-        </h4>
+        {business.occasions.length !== 0 && (
+          <>
+            <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm">
+              Perfect for
+            </h4>
 
-        <div className="h-4" />
+            <div className="h-4" />
 
-        <ul className="flex flex-col gap-4">
-          {business.tags.map((tag) => {
-            const _ = PERFECT_FOR[tag]
-            if (_ === undefined) return
+            <ul className="flex flex-row flex-wrap gap-x-1 gap-y-2">
+              {business.occasions.map((occasion) => {
+                const Icon = ICONS[occasion] ?? ICONS["default"]
 
-            return (
-              <li key={tag}>
-                <div className="bg-white flex flex-row gap-2 items-center justify-start ">
-                  <Lucide.Check className="stroke-neutral-800 size-4" />
-                  <span className="text-sm text-neutral-800 font-normal">
-                    {_}
-                  </span>
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+                return (
+                  <li key={occasion}>
+                    <div className="bg-neutral-100 px-3 py-2 border border-neutral-200 flex flex-row gap-1 items-center justify-start rounded-s-full rounded-e-full">
+                      <Icon className="stroke-neutral-800 size-4" />
+                      <span className="text-xs text-neutral-800 font-normal">
+                        {occasion}
+                      </span>
+                    </div>
+                  </li>
+                )
+              })}
+            </ul>
 
-        <div className="h-6" />
+            <div className="h-8" />
+          </>
+        )}
 
         <h4 className="tracking-tight leading-tight font-semibold text-neutral-800 text-sm">
           Features
@@ -569,6 +628,17 @@ function Profile({
         <div className="h-4" />
 
         <ul className="flex flex-row flex-wrap gap-x-1 gap-y-2">
+          {groupSize !== null && (
+            <li>
+              <div className="px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-0.5 items-center justify-center border border-neutral-600">
+                <Lucide.UsersRound className="stroke-neutral-800 size-4" />
+                <span className="text-xs text-neutral-800 font-normal">
+                  {groupSize}
+                </span>
+              </div>
+            </li>
+          )}
+
           {business.amenities.map((amenity) => {
             const Icon = ICONS[amenity] ?? ICONS["default"]
             return (
@@ -585,7 +655,11 @@ function Profile({
         </ul>
       </div>
 
+      <Gallery business={business} />
+
       <Menu business={business} menu={menu} />
+
+      <PricingAndPayments business={business} />
 
       <div className="h-8" />
 
@@ -600,6 +674,103 @@ function Profile({
       <Nearby business={business} nearby={nearby} />
 
       <div className="h-12" />
+    </section>
+  )
+}
+
+function Gallery({ business }: { business: BusinessT }) {
+  if (business.images.length === 0) return null
+
+  return (
+    <section className="px-6 pt-12">
+      <h3 className="tracking-tight leading-tight font-bold text-neutral-800 text-xl">
+        Gallery
+      </h3>
+
+      <div className="h-4" />
+
+      <ScrollArea.Root className="">
+        <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
+          <ScrollArea.Content className="flex flex-row gap-2">
+            {business.images.map((image, index) => (
+              <div
+                key={`${image}-${index}`}
+                className="snap-start shrink-0 size-72 rounded-lg overflow-hidden bg-neutral-100 border border-neutral-200"
+              >
+                <img
+                  src={image}
+                  alt={`${business.name} gallery image ${index + 1}`}
+                  className="size-full object-center object-cover"
+                />
+              </div>
+            ))}
+          </ScrollArea.Content>
+        </ScrollArea.Viewport>
+      </ScrollArea.Root>
+    </section>
+  )
+}
+
+function PricingAndPayments({ business }: { business: BusinessT }) {
+  if (business.averageSpent === null && business.payments.length === 0) {
+    return null
+  }
+
+  return (
+    <section className="px-4 pt-16">
+      <div className="border border-neutral-400 rounded-md p-4 grid grid-cols-2 gap-6 shadow-md">
+        {business.averageSpent !== null && (
+          <div className="flex flex-col justify-between items-start gap-2">
+            <div className="flex items-center gap-1 ">
+              {/* <Lucide.PiggyBank className="size-4 stroke-neutral-700" /> */}
+              <p className="text-neutral-700 text-xs font-medium">
+                Average Spend
+              </p>
+            </div>
+
+            <p className="text-lg font-bold text-neutral-900 tracking-tight">
+              {new Intl.NumberFormat("en-NG", {
+                style: "currency",
+                currency: business.averageSpent.priceCurrency,
+                maximumFractionDigits: 0,
+              }).format(business.averageSpent.price)}
+              <span className="text-xs font-normal text-neutral-500">
+                {" "}
+                / person
+              </span>
+            </p>
+          </div>
+        )}
+
+        {business.payments.length !== 0 && (
+          <div className="flex justify-end items-start">
+            {/* <div className="flex items-center gap-1"> */}
+            {/*   <Lucide.CreditCard className="size-3.5 stroke-neutral-700" /> */}
+            {/*   <p className="text-neutral-700 text-xs font-medium">Payments</p> */}
+            {/* </div> */}
+
+            <div className="flex flex-col gap-1 justify-end items-end">
+              {business.payments
+                .toSorted((a, b) => a.length - b.length)
+                .map((payment) => {
+                  const Icon = getPaymentIcon(payment)
+
+                  return (
+                    <div
+                      key={payment}
+                      className="bg-white w-min px-2 py-1 border border-neutral-200 rounded-md flex items-center gap-1"
+                    >
+                      <Icon className="size-3.5 stroke-neutral-700 shrink-0" />
+                      <span className="text-xs font-medium text-neutral-800 capitalize">
+                        {payment.replace(/_/g, " ").toLowerCase()}
+                      </span>
+                    </div>
+                  )
+                })}
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   )
 }
@@ -972,7 +1143,12 @@ const confirmBookingDialogHandle = Dialog.createHandle()
 function ReserveCard({ business }: { business: BusinessT }) {
   const now = Temporal.Now.plainDateTimeISO()
 
-  const [guests, setGuests] = React.useState(2)
+  const initialGuests = business.minGroupSize ?? 2
+  const [guests, setGuests] = React.useState(initialGuests)
+
+  React.useEffect(() => {
+    setGuests(initialGuests)
+  }, [initialGuests])
 
   const [date, setDate] = React.useState<Temporal.PlainDate>(() => {
     const { closes } = business.hours[now.dayOfWeek - 1]
@@ -1050,16 +1226,16 @@ function ReserveCard({ business }: { business: BusinessT }) {
               </p>
             </div>
           </Dialog.Trigger>
-
-          <Dialog.Trigger
-            handle={selectGuestsDialogHandle}
-            className="contents"
-          >
-            <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full">
-              <Lucide.UsersRound className="size-4 text-neutral-800" />
-              <p className="text-xs text-neutral-800 font-semibold">{guests}</p>
-            </div>
-          </Dialog.Trigger>
+          {/**/}
+          {/* <Dialog.Trigger */}
+          {/*   handle={selectGuestsDialogHandle} */}
+          {/*   className="contents" */}
+          {/* > */}
+          {/*   <div className="flex items-center gap-1 border border-neutral-400 px-4 py-3 rounded-s-full rounded-e-full"> */}
+          {/*     <Lucide.UsersRound className="size-4 text-neutral-800" /> */}
+          {/*     <p className="text-xs text-neutral-800 font-semibold">{guests}</p> */}
+          {/*   </div> */}
+          {/* </Dialog.Trigger> */}
         </div>
 
         <div className="h-2" />
@@ -1094,6 +1270,8 @@ function ReserveCard({ business }: { business: BusinessT }) {
 
       <SelectGuestsDialog
         defaultGuests={guests}
+        minGuests={business.minGroupSize ?? 2}
+        maxGuests={business.maxGroupSize ?? 20}
         handleGuests={(count) => {
           setGuests(count)
           selectGuestsDialogHandle.close()
@@ -1321,12 +1499,19 @@ function SelectTimeDialog({
 
 function SelectGuestsDialog({
   defaultGuests,
+  minGuests,
+  maxGuests,
   handleGuests,
 }: {
   defaultGuests: number
+  minGuests: number
+  maxGuests: number
   handleGuests: (count: number) => void
 }) {
-  const guestsOptions = Array.from({ length: 19 }, (_, i) => i + 2) // 2 to 20
+  const boundedMin = Math.min(minGuests, maxGuests)
+  const boundedMax = Math.max(minGuests, maxGuests)
+  const length = boundedMax - boundedMin + 1
+  const guestsOptions = Array.from({ length }, (_, i) => i + boundedMin)
 
   return (
     <Dialog.Root handle={selectGuestsDialogHandle}>
@@ -1339,11 +1524,9 @@ function SelectGuestsDialog({
               </div>
             </Dialog.Close>
 
-            <Dialog.Title className="px-6 text-2xl text-neutral-900 font-black tracking-tight leading-none">
+            <Dialog.Title className="pb-6 px-6 text-2xl text-neutral-900 font-black tracking-tight leading-none">
               How many guests?
             </Dialog.Title>
-
-            <div className="h-6" />
 
             <ScrollArea.Root className="contents">
               <ScrollArea.Viewport className="px-4 grow">
@@ -1466,13 +1649,7 @@ function ConfirmBookingDialog({
                               <Autocomplete.Root
                                 name="occasion"
                                 required
-                                items={[
-                                  "Birthday",
-                                  "Solo outing",
-                                  "Date night",
-                                  "Group hangout",
-                                  "Family time out",
-                                ]}
+                                items={business.occasions.toSorted()}
                                 openOnInputClick={true}
                                 mode="both"
                               >
@@ -1515,6 +1692,36 @@ function ConfirmBookingDialog({
                               <Field.Error className="text-xs text-red-700">
                                 Occasion - This field is required
                               </Field.Error>
+                            </Field.Root>
+
+                            <div className="h-6" />
+
+                            <Field.Root name="guests" className="flex flex-col">
+                              <NumberField.Root
+                                name="guests"
+                                className="flex flex-col"
+                                step={1}
+                                min={business.minGroupSize ?? undefined}
+                                max={business.maxGroupSize ?? undefined}
+                              >
+                                <Field.Label className="text-base font-semibold text-neutral-800 tracking-tight">
+                                  How many guests?
+                                </Field.Label>
+
+                                <div className="h-4" />
+
+                                <NumberField.Group className="grid grid-cols-[min-content_auto_min-content]">
+                                  <NumberField.Decrement className="px-3 bg-neutal-100 border-2 border-e-0 border-neutral-400 flex items-center justify-center rounded-s-md">
+                                    <Lucide.Minus className="stroke-neutral-700 size-5" />
+                                  </NumberField.Decrement>
+
+                                  <NumberField.Input className="text-center p-3 text-sm text-neutral-800 placeholder:text-neutral-600 bg-neutral-50 outline-none border-2 border-neutral-400 data-invalid:border-red-700 data-focused:border-neutral-800 grow" />
+
+                                  <NumberField.Increment className="px-3 bg-neutal-100 border-2 border-s-0 border-neutral-400 flex items-center justify-center rounded-e-md">
+                                    <Lucide.Plus className="stroke-neutral-700 size-5" />
+                                  </NumberField.Increment>
+                                </NumberField.Group>
+                              </NumberField.Root>
                             </Field.Root>
 
                             <div className="h-6" />
@@ -1638,11 +1845,10 @@ function BusinessPreviewCard({
   bookingDetails: {
     time: Temporal.PlainTime
     date: Temporal.PlainDate
-    guests: number
   }
 }) {
   return (
-    <article className="bg-white border-2 border-neutral-500 rounded-md min-h-34 grid grid-cols-[3fr_7fr] gap-4 p-4">
+    <article className="bg-white border-2 border-neutral-500 rounded-md min-h-32 grid grid-cols-[3fr_7fr] gap-4 p-4">
       <div className="bg-neutral-50 border border-neutral-200 h-full rounded-md overflow-hidden relative">
         <img
           src={business.logo}
@@ -1672,7 +1878,7 @@ function BusinessPreviewCard({
           </div>
         </div>
 
-        <div className="h-1" />
+        <div className="h-2" />
 
         <div className="flex flex-row items-center justify-start gap-1">
           <Lucide.Calendar className="shrink-0 size-3.5 stroke-neutral-800" />
@@ -1689,17 +1895,17 @@ function BusinessPreviewCard({
           </div>
         </div>
 
-        <div className="h-1" />
-
-        <div className="flex flex-row items-center justify-start gap-1">
-          <Lucide.UsersRound className="shrink-0 size-3.5 stroke-neutral-800" />
-
-          <div className="flex gap-1 items-center border-b border-neutral-600 w-min">
-            <span className="whitespace-nowrap text-neutral-700 font-normal text-xs">
-              Booking for {bookingDetails.guests}
-            </span>
-          </div>
-        </div>
+        {/* <div className="h-1" /> */}
+        {/**/}
+        {/* <div className="flex flex-row items-center justify-start gap-1"> */}
+        {/*   <Lucide.UsersRound className="shrink-0 size-3.5 stroke-neutral-800" /> */}
+        {/**/}
+        {/*   <div className="flex gap-1 items-center border-b border-neutral-600 w-min"> */}
+        {/*     <span className="whitespace-nowrap text-neutral-700 font-normal text-xs"> */}
+        {/*       Booking for {bookingDetails.guests} */}
+        {/*     </span> */}
+        {/*   </div> */}
+        {/* </div> */}
       </div>
     </article>
   )

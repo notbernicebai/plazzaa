@@ -1,5 +1,6 @@
 import type { Temporal } from "temporal-polyfill"
 import type { Weekday } from "../weekday"
+import type { PriceSpecification } from "../price-specification"
 
 export type BusinessT = Readonly<{
   amenities: readonly string[]
@@ -21,4 +22,12 @@ export type BusinessT = Readonly<{
     opens: Temporal.PlainTime
     closes: Temporal.PlainTime
   }[]
+  minGroupSize: number | null
+  maxGroupSize: number | null
+  ambience: readonly string[]
+  averageSpent: PriceSpecification | null
+  costOfReservation: PriceSpecification | null
+  images: readonly string[]
+  occasions: readonly string[]
+  vibes: readonly string[]
 }>

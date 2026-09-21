@@ -15,6 +15,7 @@ import "@/api/analytics"
 
 import { Router } from "./router"
 import { ErrorBoundary } from "./error"
+import { PlannerContext } from "@/stores/planner"
 
 export function App() {
   return (
@@ -24,23 +25,25 @@ export function App() {
           <Reviews.Provider>
             <City.Provider>
               <Recommendations.Criteria.Provider>
-                <Token.Provider>
-                  <Business.Provider>
-                    <Compare.Provider>
-                      <SpecialOffers.Provider>
-                        <Menu.Provider>
-                          <User.Store.Provider>
-                            <User.Profile.Provider>
-                              <User.Saved.Business.Provider>
-                                <Router />
-                              </User.Saved.Business.Provider>
-                            </User.Profile.Provider>
-                          </User.Store.Provider>
-                        </Menu.Provider>
-                      </SpecialOffers.Provider>
-                    </Compare.Provider>
-                  </Business.Provider>
-                </Token.Provider>
+                <PlannerContext>
+                  <Token.Provider>
+                    <Business.Provider>
+                      <Compare.Provider>
+                        <SpecialOffers.Provider>
+                          <Menu.Provider>
+                            <User.Store.Provider>
+                              <User.Profile.Provider>
+                                <User.Saved.Business.Provider>
+                                  <Router />
+                                </User.Saved.Business.Provider>
+                              </User.Profile.Provider>
+                            </User.Store.Provider>
+                          </Menu.Provider>
+                        </SpecialOffers.Provider>
+                      </Compare.Provider>
+                    </Business.Provider>
+                  </Token.Provider>
+                </PlannerContext>
               </Recommendations.Criteria.Provider>
             </City.Provider>
           </Reviews.Provider>

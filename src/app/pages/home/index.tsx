@@ -305,16 +305,23 @@ function DiscoverLocalBusinesses() {
         },
         onSuccess: (businesses) => {
           const inCity = businesses.filter((business) => business.city === city)
-          const picksInCity = inCity.filter((business) =>
-            business.tags.includes("Plazzaa Picks"),
-          )
+          const picksInCity = inCity
+          {
+            /* .filter((business) => */
+          }
+          {
+            /*   business.tags.includes("Plazzaa Picks"), */
+          }
+          {
+            /* ) */
+          }
 
           return (
             <ScrollArea.Root className="">
               <ScrollArea.Viewport className="w-full snap-x snap-mandatory">
                 <ScrollArea.Content className="flex flex-row gap-2">
                   {(picksInCity.length === 0 ? inCity : picksInCity)
-                    .slice(0, 6)
+                    .slice(0, 12)
                     .map((business) => (
                       <BusinessCard business={business} />
                     ))}
@@ -334,7 +341,7 @@ function AccessExclusiveOffers() {
 
   const active = RemoteData.map(offers, (offers) => {
     return offers.filter(
-      (o) => o.offeredBy.city === city && isOfferNotExpired(o),
+      (o) => o.offeredBy?.city === city && isOfferNotExpired(o),
     )
   })
 
@@ -616,29 +623,22 @@ function RecommendationsCta() {
 
   return (
     <div className="px-6">
-      <div className="gap-6 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[35fr_65fr] px-3 py-4">
+      <div className="gap-4 bg-secondary/40 rounded-md overflow-hidden grid grid-cols-[35fr_65fr] px-3 py-4">
         <div className="relative">
           <img
-            className="shadow-lg shadow-neutral-400 absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-5"
+            className="shadow-lg shadow-neutral-400 absolute size-full top-0 left-0 object-center object-cover rounded-md -rotate-0"
             src={`/images/${city.toLowerCase()}.jpg`}
           />
         </div>
         <div className="py-2">
-          <p className="font-black tracking-tight leading-none text-neutral-900 text-base">
-            Get recommendations
-          </p>
-
-          <div className="h-2" />
-
-          <p className="text-xs text-neutral-700 font-medium">
-            Answer a few questions and we'll find places across {city} that
-            match your vibe and budget
+          <p className="font-semibold tracking-tight text-neutral-900 text-xl/6">
+            Plan your perfect outing or celebration &mdash; without the stress.
           </p>
 
           <div className="h-4" />
 
           <Wouter.Link
-            href="/recommendations/questions"
+            href="/planner"
             className="w-min px-3 py-2 bg-white rounded-s-full rounded-e-full flex flex-row gap-1 items-center justify-center shadow-md shadow-secondary border border-neutral-600"
             onClick={() => {
               const eventName = "#RecommendationsCtaClicked"
@@ -649,7 +649,7 @@ function RecommendationsCta() {
           >
             <Lucide.Sparkles className="stroke-neutral-800 size-3.5" />
             <span className="whitespace-nowrap text-xs text-neutral-900 font-medium">
-              Start here
+              Start Planning
             </span>
           </Wouter.Link>
         </div>
@@ -831,6 +831,26 @@ function BusinessCard({ business }: { business: BusinessT }) {
               src={business.logo}
               className="size-full object-center object-cover absolute top-0 left-0"
             />
+
+            {business.vibes.length !== 0 && (
+              <>
+                <div className="top-0 left-0 size-full absolute bg-linear-to-tr from-black/0 from-70% via-80% to-black" />
+
+                <div className="absolute top-0 left-0 w-full flex flex-col justify-end items-end gap-1 p-2">
+                  {business.vibes
+                    .slice(0, 3)
+                    .toSorted((a, b) => b.length - a.length)
+                    .map((vibe) => (
+                      <p
+                        key={vibe}
+                        className="text-xxs font-bold text-white uppercase tracking-widest"
+                      >
+                        {vibe.toLowerCase()}
+                      </p>
+                    ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
 
@@ -897,6 +917,29 @@ function BusinessCard({ business }: { business: BusinessT }) {
               {/*   )} */}
               {/* </div> */}
             </div>
+
+            {business.averageSpent !== null && (
+              <>
+                <div className="h-3" />
+
+                <div className="bg-neutral-100 w-min flex items-center gap-1 p-1 rounded-sm">
+                  <Lucide.Wallet className="size-3.5 stroke-neutral-600" />
+                  <p className="text-xs text-neutral-600 font-medium whitespace-nowrap">
+                    {new Intl.NumberFormat("en-NG", {
+                      style: "currency",
+                      currency: "NGN",
+                      notation: "compact",
+                      maximumFractionDigits: 0,
+                      roundingMode: "ceil",
+                      compactDisplay: "short",
+                    }).format(business.averageSpent.price)}{" "}
+                  </p>
+                  <p className="text-xs whitespace-nowrap text-neutral-600 font-medium">
+                    / person
+                  </p>
+                </div>
+              </>
+            )}
 
             {/* <div className="h-1" /> */}
 
