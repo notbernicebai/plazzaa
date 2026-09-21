@@ -62,7 +62,7 @@ export function Vibe({
       <div className="px-6 h-14 bg-neutral-50 sticky bottom-0 w-full border-t border-neutral-200 flex flex-row justify-between items-center">
         <Pagination page={6} total={8} />
 
-        {selected.length === 3 && (
+        {selected.length >= 1 && selected.length <= 3 && (
           <Next
             handleClick={() => {
               handleSubmit(selected)
